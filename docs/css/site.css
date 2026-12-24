@@ -255,3 +255,15 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .it{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.it .bt{grid-column:1/-1;grid-row:2}.it .btn{grid-column:1/-1}
 }
 .bt>.badge{justify-self:start}.sec,.arsenal{scroll-margin-top:84px}.arsenal .chips+.sub{margin-bottom:8px}
+/* 랭크 순서 */
+.badge.rk{color:var(--ink);background:var(--paper);white-space:nowrap}.badge.rk.no{color:var(--sub);border-style:dashed}
+.rkc{display:grid;gap:12px}.rkc h2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.rkc h3{margin:0}.rkn{font-size:24px;font-weight:800;min-width:78px}
+.rkc.now{border-color:var(--accent);border-width:3px}.rkc.lock .rkn{color:var(--sub)}
+.rkq{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rkq li{display:grid;gap:2px;justify-items:start}.rkq.steps li{padding-bottom:10px;border-bottom:1px solid var(--line);gap:6px}
+.foe-row.wrapr{flex-wrap:wrap;overflow:visible}.rkf{display:grid;justify-items:center;gap:2px;width:104px;padding:8px 4px;border:1px solid var(--line);border-radius:6px;text-align:center;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}.rkf:hover{background:var(--soft)}.rkf small{color:var(--sub);text-decoration:underline}
+.rkn2{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.gr{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;font-weight:800;border:2px solid var(--ink);color:var(--ink);background:var(--paper)}.gr.gA{background:var(--ink);color:#fff}.gr.gB{background:#CFE5D3}.gr.gC{background:#FFF3C4}.gr.gD{border-style:dashed;color:var(--sub);border-color:var(--sub)}
+.srcs{list-style:none;margin:0;padding:0;display:grid}.srcs li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.srcs a{overflow-wrap:anywhere}.srcs .bt{display:grid;gap:3px}
+.cset{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:760px){.nav{grid-template-columns:repeat(5,1fr)}.nav a,.nav button{font-size:12px;white-space:nowrap}.rkf{width:calc(33.3% - 6px)}}
+.rkq.steps{margin-top:12px}.rkc details p{line-height:2}

@@ -1,0 +1,847 @@
+{
+"checked": "2026-12-24",
+"src": [
+{
+"k": "문서",
+"t": "하위·상위 퀘스트 해금 랭크 표",
+"by": "Game8",
+"n": null,
+"d": "2021-01 (표 기준)",
+"y": 2021.08,
+"w": "all",
+"s": [
+"hr"
+],
+"g": "A",
+"why": "퀘스트마다 적힌 HR을 읽고 게임 자료의 퀘스트 이름, GameWith 임무 순서와 대조했습니다. 이 수첩의 HR 순서는 이 표가 기준입니다.",
+"u": "https://game8.co/games/Monster-Hunter-World/archives/313550"
+},
+{
+"k": "문서",
+"t": "아이스본 퀘스트 해금 랭크 표",
+"by": "Game8",
+"n": null,
+"d": "2021-01 (표 기준)",
+"y": 2021.08,
+"w": "all",
+"s": [
+"mr",
+"end"
+],
+"g": "A",
+"why": "퀘스트마다 적힌 MR을 읽고 게임 자료의 퀘스트 이름, GameWith 임무 순서와 대조했습니다. 이 수첩의 MR 순서는 이 표가 기준입니다.",
+"u": "https://game8.co/games/Monster-Hunter-World/archives/313864"
+},
+{
+"k": "문서",
+"t": "메인 스토리 퀘스트와 랭크 상한",
+"by": "GameWith",
+"n": null,
+"d": "2022-08-21",
+"y": 2022.67,
+"w": "all",
+"s": [
+"hr",
+"mr"
+],
+"g": "A",
+"why": "임무 순서와 상한 해제 시점이 Game8 표와 맞습니다.",
+"u": "https://gamewith.net/monsterhunterworld-iceborne/article/show/9159"
+},
+{
+"k": "문서",
+"t": "마스터 랭크 올리기와 지대 레벨 상한",
+"by": "GameWith",
+"n": null,
+"d": "2022-08-21",
+"y": 2022.67,
+"w": "all",
+"s": [
+"end"
+],
+"g": "B",
+"why": "MR 24·50·70·100에서 지대 레벨 상한이 4·5·6·7로 오른다고 적혀 있습니다. 댓글에 MR 69부터 6이라는 반론이 하나 있어 경계값은 1쯤 다를 수 있습니다.",
+"u": "https://gamewith.net/monsterhunterworld-iceborne/article/show/11012"
+},
+{
+"k": "문서",
+"t": "단계별 태도 세팅",
+"by": "Game8",
+"n": null,
+"d": "2026-08-13",
+"y": 2026.67,
+"w": "ls",
+"s": [
+"mr",
+"end"
+],
+"g": "B",
+"why": "장비 이름을 모두 읽어 재료가 열리는 랭크와 대조했습니다. 결과는 아래 표에 있습니다.",
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314083"
+},
+{
+"k": "문서",
+"t": "단계별 쌍검 세팅",
+"by": "Game8",
+"n": null,
+"d": "2026-08-18",
+"y": 2026.67,
+"w": "db",
+"s": [
+"mr",
+"end"
+],
+"g": "B",
+"why": "장비 이름을 모두 읽어 재료가 열리는 랭크와 대조했습니다. 결과는 아래 표에 있습니다.",
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314162"
+},
+{
+"k": "문서",
+"t": "단계별 슬래시액스 세팅",
+"by": "Game8",
+"n": null,
+"d": "2026-08-18",
+"y": 2026.67,
+"w": "sa",
+"s": [
+"mr",
+"end"
+],
+"g": "B",
+"why": "장비 이름을 모두 읽어 재료가 열리는 랭크와 대조했습니다. 결과는 아래 표에 있습니다.",
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314805"
+},
+{
+"k": "문서",
+"t": "단계별 차지액스 세팅",
+"by": "Game8",
+"n": null,
+"d": "2026-08-18",
+"y": 2026.67,
+"w": "cb",
+"s": [
+"mr",
+"end"
+],
+"g": "B",
+"why": "장비 이름을 모두 읽어 재료가 열리는 랭크와 대조했습니다. 결과는 아래 표에 있습니다.",
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314812"
+},
+{
+"k": "이용자 글",
+"t": "Iceborne Story Progression Builds",
+"by": "Steam 이용자 가이드",
+"n": 9423,
+"d": "2020-10-02",
+"y": 2020.83,
+"w": "all",
+"s": [
+"mr",
+"end"
+],
+"g": "B",
+"why": "본문을 읽었습니다. 티가렉스 전까지 상위 방어구, 테오-테스카토르 뒤 달인의 재주, 사납게 터지는 브라키디오스 조합, 알바트리온에 속성 무기라는 흐름이 이 수첩의 계산과 맞습니다. 평가 89건으로 표본은 작습니다.",
+"u": "https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
+},
+{
+"k": "이용자 글",
+"t": "JPM's Complete Switch Axe Guide",
+"by": "Steam 이용자 가이드",
+"n": 26883,
+"d": "2020-10-13",
+"y": 2020.83,
+"w": "sa",
+"s": [
+"hr",
+"mr",
+"end"
+],
+"g": "B",
+"why": "병과 모드 설명 일부를 읽었고 게임 자료와 맞습니다. 평가 366건입니다.",
+"u": "https://steamcommunity.com/sharedfiles/filedetails/?id=1591169533"
+},
+{
+"k": "이용자 글",
+"t": "Longsword Guide by a Longsword Main",
+"by": "Steam 이용자 가이드",
+"n": 14414,
+"d": "2024-02-25",
+"y": 2024.17,
+"w": "ls",
+"s": [
+"hr",
+"mr"
+],
+"g": "B",
+"why": "마지막 업데이트 뒤의 글입니다. 게이지와 투구깨기 설명을 읽었고 게임 자료와 맞습니다. 평가 154건입니다.",
+"u": "https://steamcommunity.com/sharedfiles/filedetails/?id=3125326748"
+},
+{
+"k": "이용자 글",
+"t": "Ultimate Collection: Iceborne Builds",
+"by": "Steam 이용자 가이드",
+"n": 14872,
+"d": "2020-02-22",
+"y": 2020.17,
+"w": "all",
+"s": [
+"end"
+],
+"g": "D",
+"why": "레딧 메타 글을 옮긴 자료지만 알바트리온과 밀라보레아스 이전에 멈췄습니다. 지금 엔드게임에는 맞지 않습니다.",
+"u": "https://steamcommunity.com/sharedfiles/filedetails/?id=1966202891"
+},
+{
+"k": "이용자 글",
+"t": "인도하는 땅 각 지대 레벨별 출현 몬스터",
+"by": "루리웹 J.Eyck",
+"n": 3166675,
+"d": "2019-12-10",
+"y": 2020.0,
+"w": "all",
+"s": [
+"end"
+],
+"g": "B",
+"why": "헌터 노트를 옮긴 표이고 댓글에서 교차 확인되었습니다. 추천 83건입니다. 용암 지대 이후의 추가 몬스터 일부는 빠져 있습니다.",
+"u": "https://bbs.ruliweb.com/family/4442/board/184513/read/196833"
+},
+{
+"k": "이용자 글",
+"t": "인도하는 땅 소재와 커스텀 강화 재료",
+"by": "루리웹 J.Eyck",
+"n": 3253353,
+"d": "2020-01-20",
+"y": 2020.08,
+"w": "all",
+"s": [
+"end"
+],
+"g": "B",
+"why": "본문을 읽었고 소재 이름이 게임 자료와 맞습니다. 추천 159건입니다.",
+"u": "https://bbs.ruliweb.com/family/4442/board/184513/read/197801"
+},
+{
+"k": "이용자 글",
+"t": "컨텐츠 개방 순서 (월드)",
+"by": "루리웹 림림",
+"n": 3589249,
+"d": "2018-02-03",
+"y": 2018.17,
+"w": "all",
+"s": [
+"hr"
+],
+"g": "B",
+"why": "HR 29 뒤 역전 몬스터, HR 49 뒤 역전 고룡이라는 순서가 랭크 표와 맞습니다. 월드 시절 글이라 고룡 수 같은 세부는 옛 정보입니다.",
+"u": "https://bbs.ruliweb.com/family/4442/board/184513/read/20163"
+},
+{
+"k": "영상",
+"t": "MHW: Iceborne Full Progressional Set Guide 2024+ [NO FATALIS/SAFI/KULVE/ALATREON NEEDED]",
+"by": "LordViettner",
+"n": 269870,
+"d": "2024-01-23",
+"y": 2024.08,
+"w": "all",
+"s": [
+"hr",
+"mr",
+"end"
+],
+"g": "B",
+"why": "마지막 업데이트 뒤 영상입니다. 목차가 하위·상위 → 마스터 스토리 → MR 69 → 사납게 터지는 브라키디오스 이후 순서로, 랭크 표와 맞습니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=qoS9CdR1-NY"
+},
+{
+"k": "영상",
+"t": "COMPLETE Weapon Progression Guide for Monster Hunter World Iceborne",
+"by": "LightItUpDan",
+"n": 153723,
+"d": "2024-12-04",
+"y": 2025.0,
+"w": "all",
+"s": [
+"mr"
+],
+"g": "C",
+"why": "마지막 업데이트 뒤 영상이지만 목차와 장비 이름이 공개되어 있지 않아 대조하지 못했습니다.",
+"u": "https://www.youtube.com/watch?v=9iJMRDAWIN4"
+},
+{
+"k": "영상",
+"t": "ZSD is SO STRONG!! Endgame Progressional Switch Axe [MHW:I Sets 2025]",
+"by": "LordViettner",
+"n": 45323,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "sa",
+"s": [
+"hr",
+"mr",
+"end"
+],
+"g": "B",
+"why": "마지막 업데이트 뒤 영상입니다. 목차가 밀라보레아스 이전 → 물리 → 속성 순서로 나뉩니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=ObiQPhbK7_4"
+},
+{
+"k": "영상",
+"t": "2,000 Hours Later: My BEST Tips For Starting MHW in 2026",
+"by": "WreckitRai",
+"n": 173794,
+"d": "약 7개월 전",
+"y": 2026.4,
+"w": "all",
+"s": [
+"hr",
+"mr"
+],
+"g": "C",
+"why": "찾은 자료 가운데 가장 최근입니다. 세팅이 아니라 요령 모음이고, 목차만 확인했습니다.",
+"u": "https://www.youtube.com/watch?v=Cn9OBHoPd54"
+},
+{
+"k": "영상",
+"t": "6 Things Every Player Should Do BEFORE Playing Iceborne - Monster Hunter World Guide",
+"by": "DarkHero 2 (DarkHero2)",
+"n": 448973,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "all",
+"s": [
+"hr"
+],
+"g": "B",
+"why": "목차의 준비 항목(특수 장비, 식당, 아이루 도구, 맘-타로트, 장식품)이 게임 자료와 맞습니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=l1UF8CSPoxs"
+},
+{
+"k": "영상",
+"t": "Best Long Sword Gear for Slaying Fatalis (No Fatalis Gear) | Monster Hunter World: Iceborne",
+"by": "Pike Analysis",
+"n": 69938,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "ls",
+"s": [
+"end"
+],
+"g": "B",
+"why": "마지막 업데이트 뒤 영상이고, 밀라보레아스 장비 없이 도전하는 세팅 세 가지를 비교합니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=04jQJGkeAcM"
+},
+{
+"k": "영상",
+"t": "Full Charge Blade Guide for MHW: Iceborne ~ Moves | SAED vs SAXE | Builds | All you Need to Know!",
+"by": "Hi im Fox",
+"n": 225965,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "cb",
+"s": [
+"hr",
+"mr",
+"end"
+],
+"g": "B",
+"why": "목차가 하위·상위 → 아이스본 초반 → 스토리 끝 → 알바트리온 → 밀라보레아스 순서로, 랭크 표와 맞습니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=QkRdA_yLwuQ"
+},
+{
+"k": "영상",
+"t": "Monster Hunter World: Iceborne Ultimate Weapon Builds - Long Sword",
+"by": "Nixz Xin",
+"n": 61743,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "ls",
+"s": [
+"end"
+],
+"g": "B",
+"why": "목차가 사납게 터지는 브라키디오스 이전(MR 70) → 밀라보레아스 이전 → 이후 순서로, 랭크 표와 맞습니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=47AvMTeeY7U"
+},
+{
+"k": "영상",
+"t": "Monster Hunter World: Iceborne Ultimate Weapon Builds - Dual Blades",
+"by": "Nixz Xin",
+"n": 58074,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "db",
+"s": [
+"end"
+],
+"g": "B",
+"why": "목차가 MR 70 → 알바트리온 → 밀라보레아스 순서로, 랭크 표와 맞습니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=2G6O__RhCzE"
+},
+{
+"k": "영상",
+"t": "Monster Hunter World: Iceborne Ultimate Weapon Builds - Switch Axe",
+"by": "Nixz Xin",
+"n": 32226,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "sa",
+"s": [
+"end"
+],
+"g": "B",
+"why": "목차가 사납게 터지는 브라키디오스 이전 → 알바트리온 → 밀라보레아스 순서로, 랭크 표와 맞습니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=_79rZ2eBHfU"
+},
+{
+"k": "영상",
+"t": "Monster Hunter World: Iceborne Ultimate Weapon Builds - Charge Blade",
+"by": "Nixz Xin",
+"n": 38256,
+"d": "약 2년 전",
+"y": 2024.9,
+"w": "cb",
+"s": [
+"end"
+],
+"g": "B",
+"why": "목차가 사납게 터지는 브라키디오스 이전 → 밀라보레아스 이전 → 이후 순서로, 랭크 표와 맞습니다. 목차만 확인했고 영상은 보지 않았습니다.",
+"u": "https://www.youtube.com/watch?v=m6IwuVYb6NA"
+},
+{
+"k": "영상",
+"t": "Monster Hunter World - Master Weapon Progression Guide",
+"by": "Recommended Playing",
+"n": 1682994,
+"d": "약 8년 전",
+"y": 2018.5,
+"w": "all",
+"s": [
+"hr"
+],
+"g": "D",
+"why": "찾은 영상 가운데 조회수가 가장 많지만 아이스본 이전 자료입니다. 하위·상위 구간에서만 참고하세요.",
+"u": "https://www.youtube.com/watch?v=bY-KpJRTwTQ"
+},
+{
+"k": "영상",
+"t": "MHW: Iceborne Long Sword Equipment Progression Guide Step by Step (Recomended Playing)",
+"by": "Recommended Playing",
+"n": 1084097,
+"d": "약 6년 전",
+"y": 2020.6,
+"w": "ls",
+"s": [
+"hr",
+"mr"
+],
+"g": "C",
+"why": "태도 단계별 자료 가운데 조회수가 가장 많습니다. 마지막 업데이트(2020년 10월) 전후인지 확인하지 못했고 목차도 공개되어 있지 않습니다.",
+"u": "https://www.youtube.com/watch?v=J1-kEZirp90"
+},
+{
+"k": "영상",
+"t": "MHW: Iceborne - Dual Blades Equipment Progression Step By Step Guide (Recommended Playing)",
+"by": "Recommended Playing",
+"n": 930732,
+"d": "약 7년 전",
+"y": 2019.8,
+"w": "db",
+"s": [
+"hr",
+"mr"
+],
+"g": "C",
+"why": "쌍검 자료 가운데 조회수가 가장 많습니다. 목차 순서는 랭크 표와 맞지만, 마지막 업데이트 전 자료라 엔드게임에는 맞지 않습니다.",
+"u": "https://www.youtube.com/watch?v=X6TXyp6b6so"
+},
+{
+"k": "영상",
+"t": "MHW: Iceborne Charge Blade Equipment Progression Guide Step By Step (Recommended Playing)",
+"by": "Recommended Playing",
+"n": 754650,
+"d": "2020-01-24",
+"y": 2020.08,
+"w": "cb",
+"s": [
+"hr",
+"mr"
+],
+"g": "C",
+"why": "차지액스 자료 가운데 조회수가 가장 많습니다. 설명란의 단계 순서는 랭크 표와 맞지만, 마지막 업데이트 전 자료라 엔드게임에는 맞지 않습니다.",
+"u": "https://www.youtube.com/watch?v=RRmVh52pzvw"
+},
+{
+"k": "영상",
+"t": "Powerful Fast: LONGSWORD Build Order (Beginner build to End Game) | MHW Iceborne",
+"by": "TheGameconomist",
+"n": 620211,
+"d": "2020-01-14",
+"y": 2020.08,
+"w": "ls",
+"s": [
+"mr"
+],
+"g": "C",
+"why": "목차가 스토리 → 스토리 뒤 → 인도하는 땅 → 엔드게임 순서입니다. 마지막 업데이트 전 자료라 엔드게임에는 맞지 않습니다.",
+"u": "https://www.youtube.com/watch?v=r0PKQspk3D0"
+},
+{
+"k": "영상",
+"t": "What do I Build in Master Rank? Early MR Sets (MHW Iceborne)",
+"by": "JinJinx and Tuner",
+"n": 481387,
+"d": "약 7년 전",
+"y": 2019.8,
+"w": "all",
+"s": [
+"mr"
+],
+"g": "C",
+"why": "아이스본 출시 무렵 자료입니다. 마스터 초반 참고용입니다. 목차만 확인했습니다.",
+"u": "https://www.youtube.com/watch?v=ecMLvSrWsYs"
+},
+{
+"k": "영상",
+"t": "MHW Iceborne | Best Early MR Charge Blade Build",
+"by": "Team Darkside",
+"n": 365292,
+"d": "약 7년 전",
+"y": 2019.8,
+"w": "cb",
+"s": [
+"mr"
+],
+"g": "C",
+"why": "아이스본 출시 무렵 자료입니다. 마스터 초반 참고용입니다. 목차만 확인했습니다.",
+"u": "https://www.youtube.com/watch?v=8OZnaBUG_aA"
+},
+{
+"k": "영상",
+"t": "Best of the Best Long Sword Builds : MHW Iceborne Amazing Builds : Series 7",
+"by": "Darcblade",
+"n": 466618,
+"d": "약 5년 전",
+"y": 2021.5,
+"w": "ls",
+"s": [
+"end"
+],
+"g": "C",
+"why": "엔드게임 세팅 모음입니다. 목차만 확인했고 랭크 구분은 없습니다.",
+"u": "https://www.youtube.com/watch?v=9BbWC8fpTKU"
+},
+{
+"k": "영상",
+"t": "Best of the Best Dual Blades Builds : MHW Iceborne Amazing Builds : Series 7",
+"by": "Darcblade",
+"n": 395003,
+"d": "약 6년 전",
+"y": 2020.6,
+"w": "db",
+"s": [
+"end"
+],
+"g": "C",
+"why": "엔드게임 세팅 모음입니다. 마지막 업데이트 전후인지 확인하지 못했고 랭크 구분은 없습니다.",
+"u": "https://www.youtube.com/watch?v=D65HNZ6g-GY"
+},
+{
+"k": "영상",
+"t": "Best of the Best Switch Axe Builds : MHW Iceborne Amazing Builds : Series 7",
+"by": "Darcblade",
+"n": 225019,
+"d": "약 5년 전",
+"y": 2021.5,
+"w": "sa",
+"s": [
+"end"
+],
+"g": "C",
+"why": "엔드게임 세팅 모음입니다. 목차만 확인했고 랭크 구분은 없습니다.",
+"u": "https://www.youtube.com/watch?v=maY7HdmgRGI"
+},
+{
+"k": "영상",
+"t": "Best of the Best Charge Blade Builds : MHW Iceborne Amazing Builds : Series 7",
+"by": "Darcblade",
+"n": 376221,
+"d": "약 6년 전",
+"y": 2020.6,
+"w": "cb",
+"s": [
+"end"
+],
+"g": "C",
+"why": "엔드게임 세팅 모음입니다. 마지막 업데이트 전후인지 확인하지 못했고 랭크 구분은 없습니다.",
+"u": "https://www.youtube.com/watch?v=C2NGBWyvXuw"
+},
+{
+"k": "영상",
+"t": "아이스본 쌍검 강좌 (영문 제목만 확인)",
+"by": "단추",
+"n": 378621,
+"d": "약 6년 전",
+"y": 2020.6,
+"w": "db",
+"s": [
+"hr",
+"mr"
+],
+"g": "C",
+"why": "한국어 조작 강좌입니다. 세팅 자료는 아니며, 제목과 조회수만 확인했습니다.",
+"u": "https://www.youtube.com/watch?v=3pEMedM3pEQ"
+},
+{
+"k": "영상",
+"t": "아이스본 슬래시액스 강좌 (영문 제목만 확인)",
+"by": "단추",
+"n": 328438,
+"d": "약 6년 전",
+"y": 2020.6,
+"w": "sa",
+"s": [
+"hr",
+"mr"
+],
+"g": "C",
+"why": "한국어 조작 강좌입니다. 세팅 자료는 아니며, 제목과 조회수만 확인했습니다.",
+"u": "https://www.youtube.com/watch?v=aO7WV8QaBOw"
+},
+{
+"k": "영상",
+"t": "월드 시작부터 아이스본 끝까지 커스터마이징 총정리 (영문 제목만 확인)",
+"by": "단추",
+"n": 249269,
+"d": "약 6년 전",
+"y": 2020.6,
+"w": "all",
+"s": [
+"end"
+],
+"g": "C",
+"why": "한국어 자료입니다. 목차가 월드 → 테오 이후 → 아이스본 초·중반 → 스토리 뒤 → 사납게 터지는 브라키디오스 뒤 순서로 랭크 표와 맞습니다. 마지막 업데이트 전후인지는 확인하지 못했습니다.",
+"u": "https://www.youtube.com/watch?v=GOHvE5tKmQU"
+}
+],
+"sets": [
+{
+"w": "ls",
+"t": "아이스본 초반",
+"ids": [
+"w2100",
+"a783",
+"a784",
+"a884",
+"a880",
+"a881"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314083"
+},
+{
+"w": "ls",
+"t": "아이스본 중후반",
+"ids": [
+"w2104",
+"a1187",
+"a1193",
+"a1089",
+"a990",
+"a1191"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314083"
+},
+{
+"w": "db",
+"t": "아이스본 초반",
+"ids": [
+"w2267",
+"a783",
+"a784",
+"a884",
+"a880",
+"a881"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314162"
+},
+{
+"w": "db",
+"t": "아이스본 중후반",
+"ids": [
+"w2261",
+"a1187",
+"a1193",
+"a1089",
+"a990",
+"a1191"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314162"
+},
+{
+"w": "sa",
+"t": "아이스본 초반",
+"ids": [
+"w2703",
+"a783",
+"a784",
+"a884",
+"a880",
+"a881"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314805"
+},
+{
+"w": "sa",
+"t": "아이스본 중후반",
+"ids": [
+"w2669",
+"a1222",
+"a1198",
+"a1224",
+"a1405",
+"a1226",
+"c6"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314805"
+},
+{
+"w": "cb",
+"t": "아이스본 초반",
+"ids": [
+"w2761",
+"a912",
+"a968",
+"a969",
+"a960",
+"a986",
+"c177"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314812"
+},
+{
+"w": "cb",
+"t": "아이스본 중후반",
+"ids": [
+"w2760",
+"a1377",
+"a1378",
+"a1119",
+"a1380",
+"a1181",
+"c69"
+],
+"u": "https://game8.co/games/Monster-Hunter-World/archives/314812"
+}
+],
+"steps": [
+{
+"t": "월드 고룡 세 마리를 잡은 뒤",
+"r": [
+"HR",
+15
+],
+"q": "q804",
+"u": [
+"https://www.youtube.com/watch?v=GOHvE5tKmQU"
+]
+},
+{
+"t": "이베르카나를 물리친 뒤",
+"r": [
+"MR",
+17
+],
+"q": "q1501",
+"u": [
+"https://www.youtube.com/watch?v=X6TXyp6b6so"
+]
+},
+{
+"t": "마스터 테오-테스카토르를 잡은 뒤",
+"r": [
+"MR",
+19
+],
+"q": "q1592",
+"u": [
+"https://www.youtube.com/watch?v=GOHvE5tKmQU",
+"https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
+]
+},
+{
+"t": "스토리를 끝내고 인도하는 땅에 들어간 뒤",
+"r": [
+"MR",
+24
+],
+"q": "q1606",
+"u": [
+"https://www.youtube.com/watch?v=qoS9CdR1-NY",
+"https://www.youtube.com/watch?v=GOHvE5tKmQU",
+"https://www.youtube.com/watch?v=r0PKQspk3D0",
+"https://www.youtube.com/watch?v=QkRdA_yLwuQ"
+]
+},
+{
+"t": "MR 70 안팎",
+"r": [
+"MR",
+70
+],
+"q": "q1604",
+"u": [
+"https://www.youtube.com/watch?v=qoS9CdR1-NY",
+"https://www.youtube.com/watch?v=47AvMTeeY7U",
+"https://www.youtube.com/watch?v=2G6O__RhCzE"
+]
+},
+{
+"t": "사납게 터지는 브라키디오스를 잡은 뒤",
+"r": [
+"MR",
+24
+],
+"q": "q51611",
+"u": [
+"https://www.youtube.com/watch?v=qoS9CdR1-NY",
+"https://www.youtube.com/watch?v=47AvMTeeY7U",
+"https://www.youtube.com/watch?v=_79rZ2eBHfU",
+"https://www.youtube.com/watch?v=m6IwuVYb6NA",
+"https://www.youtube.com/watch?v=GOHvE5tKmQU",
+"https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
+]
+},
+{
+"t": "알바트리온에 도전할 때",
+"r": [
+"MR",
+24
+],
+"q": "q51611",
+"u": [
+"https://www.youtube.com/watch?v=2G6O__RhCzE",
+"https://www.youtube.com/watch?v=_79rZ2eBHfU",
+"https://www.youtube.com/watch?v=QkRdA_yLwuQ",
+"https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
+]
+},
+{
+"t": "밀라보레아스에 도전할 때",
+"r": [
+"MR",
+24
+],
+"q": "q67803",
+"u": [
+"https://www.youtube.com/watch?v=04jQJGkeAcM",
+"https://www.youtube.com/watch?v=47AvMTeeY7U",
+"https://www.youtube.com/watch?v=2G6O__RhCzE",
+"https://www.youtube.com/watch?v=_79rZ2eBHfU",
+"https://www.youtube.com/watch?v=m6IwuVYb6NA",
+"https://www.youtube.com/watch?v=ObiQPhbK7_4",
+"https://www.youtube.com/watch?v=QkRdA_yLwuQ",
+"https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
+]
+}
+]
+}

@@ -48,5 +48,15 @@ T('같은 상대에 중복 조합 없음', (() => { const u = {}; return all.map
 T('장식품 한두 개만 다른 조합을 따로 세지 않음', (() => { const keep = /^(crit|sharp|evade|guard|ear|part|bare|surv)$/, u = {}; return all.map(b => { if (b.vs.some(v => keep.test(v))) return 0; const k = [b.t, b.p.seg, b.p.m, b.w.id, b.arm.map(a => a.id)].join(), l = u[k] = u[k] || [], dec = b.d.map(x => x[2]); const hit = l.some(o => { const c = o.d.slice(); let n = o.c === b.c ? 0 : 1; dec.forEach(x => { const i = c.indexOf(x); if (i < 0) n++; else c.splice(i, 1); }); return n <= 2; }); l.push({ d: dec, c: b.c }); return hit && b.id; }); })());
 T('초과로 낭비되는 장식품 없음', all.map(b => { const s = SkillCalc.compute({ weapon: b.w, armor: b.arm, charm: b.c, decos: b.d.map(x => ix[x[2]]) }, db).skills; return b.d.some(d => { const z = ix[d[2]].sk; return z.length === 1 && s.find(x => x.id === z[0][0]).over >= z[0][1]; }) && b.id; }));
 T('화력 추정값 재계산 일치', all.filter((b, i) => i % 7 === 0).map(b => Math.abs(ENG.estimate(b.w, b.arm, b.c, b.d.map(x => ix[x[2]]), ENG.targetOf(b.p.m), b.p.T >= 100) - b.pw) > .02 && b.id));
+// ── 랭크 순서
+const rkq = q => ix[q].rk?.[0]; T('퀘스트마다 랭크 있음', D.quests.filter(q => ['story', 'free', 'special'].includes(q.cat) && !(q.rk && q.rk[0] > 0 && 'abcd'.includes(q.rk[1]))).map(q => q.id + q.ko));
+T('임무 랭크가 선행 임무보다 낮아지지 않음', story.flatMap(q => (q.pre || []).map(p => rkq(p) > rkq(q.id) && p + '→' + q.id)));
+T('등급과 랭크 종류 일치', D.quests.map(q => q.rk && (q.rank === 'MR') !== (q.rk[0] > 1000) && q.id + q.ko));
+T('구간 첫 랭크가 뒤로 갈수록 낮아지지 않음', (() => { const f = seg.map(s => Math.min(...D.quests.filter(q => q.seg === s && ['story', 'special'].includes(q.cat)).map(q => q.rk[0]))); return f.map((v, i) => i && f[i - 1] > v && seg[i]); })());
+T('장비마다 랭크 있음', [...D.weapons, ...D.armor, ...D.charms].map(x => x.ord != null && !(x.rk && x.rk[0] > 0) && x.en));
+T('조합에 랭크가 모자란 장비 없음', all.flatMap(b => [b.w, ...b.arm, b.c].map(x => x && x.rk[0] > b.p.R && b.id + ':' + x.en)));
+T('추천에 랭크가 모자란 장비 없음', D.loadouts.filter(l => l.v !== 'final').flatMap(l => [l.weapon, ...l.armor, l.charm].map(i => i && ix[i].rk[0] > rkq(l.q) && l.id + ':' + ix[i].en)));
+T('나나 장비는 HR 16, 금화룡 장비는 MR 70부터', [D.armor.find(a => a.en === 'Empress Mail β').rk[0] !== 16, !D.sets.filter(s => ix[s.mon]?.en === 'Gold Rathian').some(s => D.armor.some(a => a.set === s.id && a.rk?.[0] >= 1070))]);
+T('커뮤니티 자료 형식·주소', D.community.src.map(s => (!/^[ABCD]$/.test(s.g) || !/^https:/.test(s.u) || !s.why || !s.d) && s.t)); T('커뮤니티 자료 참조', [...D.community.steps.flatMap(s => [s.q && !ix[s.q] && s.t, ...s.u.map(u => !D.community.src.some(x => x.u === u) && s.t + u)]), ...D.community.sets.flatMap(s => s.ids.map(i => !ix[i] && i))]);
 console.log('상대', D.pairs.length, '· 조합', all.length, '· 상대당 무기별 평균', (all.length / D.pairs.length / 4).toFixed(1));
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);

@@ -19,10 +19,11 @@ tips = {t: {s: E.tip(t, s) for s in E.STAGE} for t in E.W}
 farm = [dict(goal=a, seg=s, w=w, q=q, get=g, why=y, stop=st, alt=al) for a, s, w, q, g, y, st, al in E.FARM]
 field = [dict(seg=a, id=i, after=q, t=t, d=d) for a, i, q, t, d in E.FIELD]
 VR = json.load(open(f'{ROOT}/build/variants.json'))
-pairs = [{k: r[k] for k in ('seg', 'm', 'q', 'T', 'main')} for r in VR if r['type'] == 'ls']
+pairs = [{k: r[k] for k in ('seg', 'm', 'q', 'T', 'R', 'main')} for r in VR if r['type'] == 'ls']
 lo = [dict(id='-'.join((l['type'], l['stage'], l['v'])), w=l['type'], seg=l['stage'], v=l['v'], label=l['label'] if not (l['fallback'] and l['v'] == 'alt') else '대체 무기', q=l['quest'], T=l['T'], mon=l['target'], weapon=l['w'], armor=l['arm'], charm=l['charm'], decos=l['decos']) for l in L]
 ver = ev.get('_checked')
-out = dict(meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
+com = json.load(open(f'{ROOT}/source/community.json'))
+out = dict(community=com, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')

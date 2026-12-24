@@ -216,6 +216,8 @@ for n, i in list(items.items()):
         ss.append(s)
     IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(base.get(n, {}).get('rarity', '')), ord=iord.get(n), src=ss))
 out = dict(monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, locs=list(loc.values()))
+import ranks
+ranks.apply(out, f'{ROOT}/source/ranks.json', json.load(open(f'{ROOT}/source/event_status.json')))
 os.makedirs(f'{ROOT}/build', exist_ok=True)
 json.dump(out, open(f'{ROOT}/build/base.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({k: sorted(set(map(str, v))) for k, v in issues.items()}, open(f'{ROOT}/build/issues.json', 'w'), ensure_ascii=False, indent=1)
