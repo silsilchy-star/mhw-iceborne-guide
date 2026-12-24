@@ -1,5 +1,5 @@
 """build/base.json + build/loadouts.json + 편집 글 → docs/js/data.js"""
-import json, os, sys, shutil, datetime
+import collections, json, os, sys, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import editorial as E
 from progress import ASSIGNED, MANUAL
@@ -27,6 +27,21 @@ os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')
 for n in ('engine', 'concepts'): shutil.copy(f'{ROOT}/tools/{n}.js', f'{ROOT}/docs/js/{n}.js')
+# 무기·방어구가 같고 장식품·호석이 두 곳 이하만 다른 조합은 이름만 합친다. 이름에 맞는 스킬이 있어야 하는 조합은 그대로 둔다
+KEEP = {'crit', 'sharp', 'evade', 'guard', 'ear', 'part', 'bare', 'surv'}; merged = 0
+def merge(rows):
+    global merged; out = []
+    for x in rows:
+        hit = None
+        for y in out:
+            if y['w'] == x['w'] and y['a'] == x['a'] and not KEEP & set(x['v'] + y['v']):
+                n = sum((collections.Counter(d[2] for d in x['d']) - collections.Counter(d[2] for d in y['d'])).values()) + (x['c'] != y['c'])
+                if n <= 2: hit = y; break
+        if hit: hit['v'] = hit['v'] + [v for v in x['v'] if v not in hit['v']]; merged += 1
+        else: out.append(dict(x))
+    return out
+for r in VR: r['rows'] = merge(r['rows'])
+print('합친 조합', merged)
 for t in ('ls', 'db', 'sa', 'cb'):
     o = {r['seg'] + r['m']: [[x['v'], x['w'], x['a'], x['c'], x['d'], x['p']] for x in r['rows']] for r in VR if r['type'] == t}
     open(f'{ROOT}/docs/js/builds-{t}.js', 'w', encoding='utf-8').write(f'(window.MHWB=window.MHWB||{{}}).{t}=' + json.dumps(o, separators=(',', ':')) + ';\n')
