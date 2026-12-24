@@ -1,0 +1,131 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>사냥 수첩 | 장비 화면 시안 3종</title><style>*{box-sizing:border-box;min-width:0}
+:root{--ink:#152925;--gold:#eacb92;--paper:#fcf9ef;--line:#c6bdab;--accent:#755322;--mint:#bcf2cb;--text:#465551}
+body{margin:0;font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#eeeae0;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+b,strong,h1,h2,p{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #318ac2;outline-offset:3px}header{background:#112522;color:white;border-bottom:3px double #c6a669}
+.bar,main{max-width:1224px;padding-inline:24px;margin:auto}.bar,.tabs,.weps,.line,.entry,.meta{display:flex;align-items:center}
+.bar{justify-content:space-between;gap:12px;min-height:64px}.bar b{font-size:19px}.bar b:before,.section:before{content:"◆";color:#c59851;margin-right:10px;font-size:14px}.bar a{font-size:14px;color:var(--gold);padding-block:12px}
+main{padding-block:24px 44px}.line{justify-content:space-between;gap:14px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--accent)}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}.tabs,.weps{gap:4px;flex-wrap:wrap}.tabs{background:#152b27;padding:5px;border-radius:6px}
+.tabs a,.weps button{padding:10px 16px;font-weight:700;font-size:15px;min-height:44px;display:grid;place-items:center;border-radius:3px}
+.tabs a{color:white}.tabs a[aria-current]{background:#f1d6a0;color:#20231e}
+.weps{margin:22px 0 16px;border-bottom:1px solid var(--line);gap:10px}.weps button{border-bottom:4px solid transparent;border-radius:0;color:var(--text)}.weps [aria-pressed=true]{color:var(--ink);border-color:#b58b46}
+#hint{color:var(--text);font-size:15px;margin:10px 0 20px}
+.stage,.grid,.pair{display:grid;gap:14px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entry{position:relative;gap:18px;text-align:left;border:1px solid var(--line);padding:14px;background:var(--paper);border-radius:6px;width:100%;cursor:zoom-in}
+.entry:hover{border-color:#4a8068;box-shadow:0 0 0 2px #4a8068}
+.copy{display:grid;gap:4px}.copy strong{font-size:19px;line-height:1.32}.copy small{color:var(--text);font-size:14px}.meta{flex-wrap:wrap;gap:6px;color:var(--accent);font-size:13px;font-weight:700}
+.frame{display:grid;place-items:center;flex:none;width:var(--size,96px);aspect-ratio:1;background:#222526;border:1px solid #99805a;box-shadow:inset 0 0 0 3px #141a19;border-radius:3px}
+.frame.wide{aspect-ratio:18/11;background:#111414}.frame.light{background:#efe4c7;box-shadow:inset 0 0 0 3px #fbf5e3}
+.frame{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.sprite{display:block;width:88%;aspect-ratio:1;background-image:var(--art);background-size:var(--scale) var(--scale);background-position:var(--xy);background-repeat:no-repeat}
+.wide .sprite{aspect-ratio:18/11;width:94%}
+.section{font-size:18px;font-weight:800;margin:6px 0 0;display:flex;align-items:center;gap:4px}.section:after{content:"";flex:1;height:1px;background:var(--line);margin-left:12px}
+.pair .entry{--size:clamp(130px,17vw,220px)}.pair .light{width:calc(var(--size)*.611111)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid .entry{--size:104px;padding:10px 14px}
+[data-view=b]{background:radial-gradient(ellipse at top,#29413d,#111f20);--ink:#fffbef;--paper:#1c302e;--line:#57716a;--text:#d2dfd9;--accent:#f0d299;color:var(--ink)}
+[data-view=b] .entry{flex-direction:column;align-items:stretch;gap:12px;padding:14px;box-shadow:inset 0 0 0 3px #172825}
+[data-view=b] .entry:hover{border-color:var(--mint)}
+[data-view=b] .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+[data-view=b] .frame{width:100%}
+[data-view=b] .pair{grid-template-columns:1fr 1fr}
+[data-view=b] .pair .entry{flex-direction:row;align-items:center}
+[data-view=b] .pair .frame{width:51%}
+[data-view=b] .pair .light{width:31.1667%}
+[data-view=b] .grid .copy{padding:0 2px 4px}
+[data-view=c] .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;gap:22px}
+[data-view=c] .pair{display:none}
+[data-view=c] .section{grid-column:2}
+[data-view=c] .grid{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-view=c] .grid .entry{--size:76px;padding:10px;gap:10px;cursor:pointer}
+[data-view=c] .grid .entry[aria-pressed=true]{border-color:#367554;background:#e2edda;box-shadow:inset 4px 0 #367554}
+[data-view=c] .grid .entry .frame{aspect-ratio:1}
+[data-view=c] .grid .copy strong{font-size:16px}
+.preview{grid-row:1/3;grid-column:1;position:sticky;top:12px}
+.preview .entry{display:grid;gap:16px;justify-items:center;padding:20px;background:#162b28;color:#fff;--accent:var(--gold);--text:#e2ebe8}
+.preview .frame{width:min(100%,340px)}.preview .wide{width:100%}.preview .copy{justify-self:start}.preview strong{font-size:24px}
+dialog{border:1px solid #997d4c;padding:18px;background:var(--paper);color:var(--ink);width:min(92vw,710px);border-radius:7px}dialog::backdrop{background:#061513cc}dialog .frame{width:min(100%,52vh);margin:16px auto}dialog .wide{width:min(100%,85vh)}dialog button{padding:9px 16px;border:1px solid var(--line);border-radius:4px;min-height:44px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-block:16px;font-size:13px;color:var(--text)}footer a{text-decoration:underline}#status{margin-bottom:10px}
+@media(max-width:1000px){[data-view=b] .grid{grid-template-columns:repeat(3,1fr)}[data-view=c] .stage{grid-template-columns:40% minmax(0,1fr);gap:12px}[data-view=c] .grid .entry{flex-direction:column;align-items:start}.pair .entry{gap:10px}}
+@media(max-width:760px){
+.bar,main{padding-inline:14px}.bar{min-height:54px}.bar b{font-size:16px}
+main{padding-top:16px}.tabs,.weps{width:100%;gap:2px;display:grid}.tabs{grid-template-columns:repeat(3,1fr)}.weps{grid-template-columns:repeat(4,1fr);margin:12px 0}.tabs a,.weps button{font-size:14px;padding:6px 1px}
+.grid{grid-template-columns:1fr}.grid .entry{--size:92px}.pair,[data-view=b] .pair{grid-template-columns:1fr;gap:10px}
+.pair .entry,[data-view=b] .pair .entry{padding:10px;gap:12px;--size:min(41vw,215px)}[data-view=b] .pair .frame{width:var(--size)}[data-view=b] .pair .light{width:calc(var(--size)*.611111)}
+.copy strong{font-size:17px}.copy small{font-size:13px}
+[data-view=b] .grid{grid-template-columns:repeat(2,1fr);gap:10px}[data-view=b] .grid .entry{padding:10px}
+[data-view=c] .stage{display:block}.preview{z-index:2;top:4px}.preview .entry{display:flex;align-items:center;gap:10px;padding:10px}.preview .frame{width:min(31vw,154px)}.preview .wide{width:min(49vw,250px)}
+[data-view=c] .section{margin-block:16px 10px}
+[data-view=c] .grid .entry{align-items:center;text-align:center;scroll-margin-top:180px}
+[data-view=c] .grid .copy{justify-items:center}[data-view=c] .grid .entry{--size:min(27vw,124px)}
+}
+@media(max-width:365px){.tabs a,.weps button{font-size:12px}.grid .entry{padding:9px;gap:10px}.copy strong{font-size:16px}}
+</style></head>
+<body data-view="b"><header><div class="bar"><b>사냥 수첩　/　시안 비교</b><a id="live" href="./#setup-ls-W04-basic">공략집 열기 ↗</a></div></header>
+<main><div class="line"><div><p class="kicker">WORLD　/　W04　하위 후반</p><h1>리오레우스 사냥 준비</h1></div>
+<nav class="tabs" aria-label="레이아웃 시안"><a href="#a">A　목록형</a><a href="#b">B　도감형</a><a href="#c">C　확대형</a></nav></div>
+<div class="weps" role="group" aria-label="무기 선택"><button data-w="ls">태도</button><button data-w="db">쌍검</button><button data-w="sa">슬래시액스</button><button data-w="cb">차지액스</button></div>
+<p id="hint"></p><div class="stage"></div><footer><p id="status"></p>W04 기본 세팅 기준 시안입니다. 호석은 등급별 대표 아이콘입니다. 진행 기록은 변경되지 않습니다.<br>© CAPCOM　/　<a href="https://mhworld.kiranico.com/ko/">Kiranico</a>　/　<a href="licenses/MHWorldDatabase.txt">MHWorldDatabase</a></footer></main>
+<dialog aria-labelledby="title"><div class="line"><h2 id="title"></h2><button id="close">닫기 ×</button></div><div id="zoom"></div><p id="detail"></p></dialog>
+<script>const $=s=>document.querySelector(s)
+const data={"ls":[{"id":"w158","name":"용골도Ⅱ","slot":"태도","info":"공격력 363 / 회심 0%","rar":4,"art":["forge0",0]},{"id":"a16","name":"본헬름","slot":"머리","info":"체력 증강 Lv.1","rar":1,"art":["armor0",15]},{"id":"a17","name":"본메일","slot":"몸통","info":"공격 Lv.1","rar":1,"art":["armor0",16]},{"id":"a116","name":"잉곳암","slot":"팔","info":"체력 증강 Lv.1","rar":4,"art":["armor1",46]},{"id":"a117","name":"잉곳코일","slot":"허리","info":"풍압 내성 Lv.1","rar":4,"art":["armor1",47]},{"id":"a118","name":"잉곳그리브","slot":"다리","info":"방어 Lv.1","rar":4,"art":["armor1",48]},{"id":"c22","name":"체력의 호석Ⅰ","slot":"호석","info":"체력 증강 Lv.1","rar":3,"art":["ui0",11]},{"id":"m31","name":"리오레우스","slot":"사냥 대상","info":"★5  불의 용은 숲의 꼭대기에","art":["m0",36]}],"db":[{"id":"w333","name":"용골쌍검Ⅱ","slot":"쌍검","info":"공격력 168 / 회심 0%","rar":4,"art":["forge2",4]},{"id":"a16","name":"본헬름","slot":"머리","info":"체력 증강 Lv.1","rar":1,"art":["armor0",15]},{"id":"a17","name":"본메일","slot":"몸통","info":"공격 Lv.1","rar":1,"art":["armor0",16]},{"id":"a116","name":"잉곳암","slot":"팔","info":"체력 증강 Lv.1","rar":4,"art":["armor1",46]},{"id":"a117","name":"잉곳코일","slot":"허리","info":"풍압 내성 Lv.1","rar":4,"art":["armor1",47]},{"id":"a118","name":"잉곳그리브","slot":"다리","info":"방어 Lv.1","rar":4,"art":["armor1",48]},{"id":"c22","name":"체력의 호석Ⅰ","slot":"호석","info":"체력 증강 Lv.1","rar":3,"art":["ui0",11]},{"id":"m31","name":"리오레우스","slot":"사냥 대상","info":"★5  불의 용은 숲의 꼭대기에","art":["m0",36]}],"sa":[{"id":"w692","name":"선더액스Ⅱ","slot":"슬래시액스","info":"공격력 490 / 회심 0%","rar":4,"art":["forge5",1]},{"id":"a16","name":"본헬름","slot":"머리","info":"체력 증강 Lv.1","rar":1,"art":["armor0",15]},{"id":"a17","name":"본메일","slot":"몸통","info":"공격 Lv.1","rar":1,"art":["armor0",16]},{"id":"a60","name":"카가치암","slot":"팔","info":"회피 거리 UP Lv.1","rar":2,"art":["armor0",59]},{"id":"a61","name":"카가치코일","slot":"허리","info":"번개속성 공격 강화 Lv.1","rar":2,"art":["armor0",60]},{"id":"a62","name":"카가치그리브","slot":"다리","info":"번개 내성 Lv.1","rar":2,"art":["armor0",61]},{"id":"c22","name":"체력의 호석Ⅰ","slot":"호석","info":"체력 증강 Lv.1","rar":3,"art":["ui0",11]},{"id":"m31","name":"리오레우스","slot":"사냥 대상","info":"★5  불의 용은 숲의 꼭대기에","art":["m0",36]}],"cb":[{"id":"w822","name":"용골순부Ⅱ","slot":"차지액스","info":"공격력 396 / 회심 0%","rar":4,"art":["forge7",6]},{"id":"a16","name":"본헬름","slot":"머리","info":"체력 증강 Lv.1","rar":1,"art":["armor0",15]},{"id":"a17","name":"본메일","slot":"몸통","info":"공격 Lv.1","rar":1,"art":["armor0",16]},{"id":"a116","name":"잉곳암","slot":"팔","info":"체력 증강 Lv.1","rar":4,"art":["armor1",46]},{"id":"a66","name":"하이메탈코일","slot":"허리","info":"포탄 장전 수 UP Lv.1","rar":3,"art":["armor1",1]},{"id":"a118","name":"잉곳그리브","slot":"다리","info":"방어 Lv.1","rar":4,"art":["armor1",48]},{"id":"c22","name":"체력의 호석Ⅰ","slot":"호석","info":"체력 증강 Lv.1","rar":3,"art":["ui0",11]},{"id":"m31","name":"리오레우스","slot":"사냥 대상","info":"★5  불의 용은 숲의 꼭대기에","art":["m0",36]}]}
+function layout(view,rows,sel){
+ const chosen=view==='c'
+ function tile(i){
+  const [sheet,n]=rows[i].art, cols=i===0?3:8
+  const xy=(n%cols)*100/(cols-1)+'% '+Math.floor(n/cols)*100/(cols-1)+'%'
+  return '<span class="frame '+(i===0?'wide':i>=6?'light':'')+'"><span aria-hidden="true" class="sprite" style="--art:url(art/'+sheet+'.webp);--scale:'+cols*100+'%;--xy:'+xy+'"></span></span>'
+ }
+ function card(i,focus=false){
+  const x=rows[i], pick=chosen&&!focus
+  return '<button class="entry" '+(pick?'data-pick="'+i+'" aria-pressed="'+(sel===i)+'"':'data-open="'+i+'"')+'>'+tile(i)+'<span class="copy"><span class="meta">'+x.slot+(x.rar?'　R'+x.rar:'')+'</span><strong>'+x.name+'</strong><small>'+x.info+'</small>'+(focus?'<small>＋ 크게 보기</small>':'')+'</span></button>'
+ }
+ return (chosen?'<div class="preview" aria-live="polite">'+card(sel,true)+'</div>':'<div class="pair">'+card(0)+card(7)+'</div>')+'<h2 class="section">'+(chosen?'장비와 사냥 대상':'방어구와 호석')+'</h2><div class="grid">'+(chosen?[0,7,1,2,3,4,5,6]:[1,2,3,4,5,6]).map(i=>card(i)).join('')+'</div>'
+}
+let w='ls',sel=0,view='b'
+const hints={a:'장비 이름과 스킬을 한 줄씩 비교하세요. 각 항목을 누르면 이미지가 커집니다.',b:'부위별 외형을 같은 크기로 비교하세요. 카드를 누르면 이미지를 크게 볼 수 있습니다.',c:'장비를 선택하면 큰 이미지가 바뀝니다. 큰 이미지를 누르면 더 자세히 볼 수 있습니다.'}
+const stage=$('.stage'), dlg=$('dialog'), files=new Map()
+function check(){
+ let bad=0
+ for(const el of document.querySelectorAll('.stage .sprite')){
+  const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect()
+  if(!r.width||r.left<p.left-1||r.right>p.right+1||r.top<p.top-1||r.bottom>p.bottom+1||Math.abs(r.width-r.height*(el.parentElement.classList.contains('wide')?18/11:1))>1)bad++
+ }
+ const errors=[...files.values()].filter(m=>m.complete&&!m.naturalWidth).length
+ const loading=[...files.values()].some(m=>!m.complete)
+ $('#status').textContent='화면 폭 '+innerWidth+'px　/　'+(document.documentElement.scrollWidth>innerWidth+1?'가로 넘침 발생':'가로 넘침 없음')+'　/　프레임 이탈 '+bad+'건　/　'+(loading?'이미지 확인 중':'파일 오류 '+errors+'건')
+}
+function draw(){
+ view=['a','b','c'].includes(location.hash.slice(1))?location.hash.slice(1):'b'
+ document.body.dataset.view=view
+ for(const a of document.querySelectorAll('.tabs a')){if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const b of document.querySelectorAll('.weps button'))b.setAttribute('aria-pressed',b.dataset.w===w)
+ $('#live').href='./#setup-'+w+'-W04-basic'
+ $('#hint').textContent=hints[view]
+ stage.innerHTML=layout(view,data[w],sel)
+ for(const x of data[w]){
+  const src='art/'+x.art[0]+'.webp'
+  if(!files.has(src)){const img=new Image();files.set(src,img);img.onload=img.onerror=check;img.src=src}
+ }
+ requestAnimationFrame(check)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.w){w=b.dataset.w;draw()}
+ else if(b.hasAttribute('data-pick')){
+  sel=+b.dataset.pick
+  const holder=document.createElement('div');holder.innerHTML=layout(view,data[w],sel)
+  $('.preview').innerHTML=holder.querySelector('.preview').innerHTML
+  for(const x of document.querySelectorAll('[data-pick]'))x.setAttribute('aria-pressed',x===b)
+  requestAnimationFrame(check)
+ }else if(b.hasAttribute('data-open')){
+  const x=data[w][+b.dataset.open]
+  $('#title').textContent=x.name
+  $('#detail').textContent=x.slot+'　/　'+x.info
+  $('#zoom').replaceChildren(b.querySelector('.frame').cloneNode(true))
+  dlg.showModal()
+ }else if(b.id==='close')dlg.close()
+})
+window.addEventListener('hashchange',draw)
+window.addEventListener('resize',check)
+draw()</script></body></html>
