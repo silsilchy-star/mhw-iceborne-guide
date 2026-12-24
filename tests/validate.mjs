@@ -35,6 +35,8 @@ const B = { window: {} }; for (const t of ['ls', 'db', 'sa', 'cb']) vm.runInNewC
 for (const p of D.pairs) for (const t of ['ls', 'db', 'sa', 'cb']) for (const r of B.window.MHWB[t][p.seg + p.m] || []) all.push({ id: [t, p.seg, ix[p.m].en, r[0][0]].join('-'), t, p, vs: r[0], w: ix[r[1]], arm: r[2].map(x => ix[x]), c: ix[r[3]], d: r[4], pw: r[5] });
 const foes = new Set(D.quests.filter(q => ['story', 'free', 'special'].includes(q.cat) && q.seg && q.ord).flatMap(q => q.goals.filter(x => ix[x.m].large && ix[x.m].hz.length).map(x => q.seg + x.m)));
 T('구간의 모든 대형 몬스터를 고를 수 있음', [...foes].map(k => !D.pairs.some(p => p.seg + p.m === k) && k)); T('구간마다 이번 목표 하나', seg.map(s => D.pairs.filter(p => p.seg === s && p.main).length !== 1 && s));
+const fst = { MR: { "Raging Brachydios": 164, 'Furious Rajang': 165, 'Stygian Zinogre': 161, 'Gold Rathian': 156, 'Silver Rathalos': 156, 'Savage Deviljho': 145 }, HR: { Behemoth: 83, Deviljho: 55 } };
+T('늦게 만나는 몬스터를 앞 구간에 두지 않음', D.quests.filter(q => q.ord && q.cat === 'free' && q.goals.some(g => (fst[q.rank] || {})[ix[g.m].en] > q.ord)).map(q => q.id + q.ko)); T('일반 퀘스트가 있으면 특수 격투장을 대표로 쓰지 않음', D.pairs.filter(p => /특수 격투장/.test(ix[p.q].ko) && D.quests.some(q => q.ord === ix[p.q].ord && q.cat === 'free' && !/특수 격투장/.test(q.ko) && q.goals.some(g => g.m === p.m))).map(p => p.seg + ix[p.m].ko));
 T('상대마다 네 무기 조합 4개 이상', D.pairs.flatMap(p => ['ls', 'db', 'sa', 'cb'].map(t => (B.window.MHWB[t][p.seg + p.m] || []).length + (p.main ? 3 : 0) < 4 && t + p.seg + ix[p.m].en)));
 T('조합 부위·무기군', all.map(b => (b.w?.type !== b.t || b.arm.map(a => a?.part).join() !== 'head,chest,arms,waist,legs') && b.id));
 T('조합에 미래 장비 없음', all.flatMap(b => [b.w, ...b.arm, b.c].map(x => x && !(x.ord < b.p.T) && b.id + ':' + x.en)));

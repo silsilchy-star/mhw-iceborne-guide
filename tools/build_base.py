@@ -47,6 +47,10 @@ for x in R('quest_base'):
     k = kq[x['id']]
     goals = [dict(m=mons[m['monster_en']], n=I(m['quantity'])) for m in qm[x['id']] if m['is_objective'] == 'TRUE' and m['monster_en'] in mons]
     others = [mons[m['monster_en']] for m in qm[x['id']] if m['is_objective'] != 'TRUE' and m['monster_en'] in mons]
+    # 자유 퀘스트는 별 등급보다 늦게 처음 만나는 몬스터가 있으면 그 시점으로 미룬다
+    if cat == 'optional' and o:
+        late = max([MON_ORD.get((m['monster_en'], rk), 0) for m in qm[x['id']] if m['is_objective'] == 'TRUE' and m['monster_en'] not in ('Velkhana', 'Zorah Magdaros')] + [0])
+        if late > o: o = late; seg = 'I07' if 160 <= o < 170 else seg
     q = dict(id='q' + x['id'], ko=k['name_ko'] or None, en=k['name_en'], cat=c, rank=rk, star=st, type=x['quest_type'], loc=loc[x['location_en']]['id'],
              obj=k['objective_ko'] or XK['objective'].get(x['id']), objEn=k['objective_en'], goals=goals, others=others, seg=seg, ord=o, zenny=I(x['zenny']))
     if k['note']: q['fixed'] = 1
