@@ -38,7 +38,7 @@ for x in kq.values(): x['name_ko'] = x['name_ko'] or XK['quest'].get(x['name_en'
 Q = {}; mord = {}
 DROP = {'50891','995x'}
 for x in R('quest_base'):
-    i = int(x['id']); cat, st, rk = x['category'], I(x['stars']), x['rank']
+    i = int(x['id']); cat, st, rk = x['category'], XK['quest_star'].get(x['id'], I(x['stars'])), x['rank']
     if cat in ('arena',): seg, o = None, None
     elif i in ASSIGNED and cat == 'assigned': seg, o = ASSIGNED[i][:2]
     elif i in SPECIAL: seg, o = SPECIAL[i]
@@ -48,7 +48,7 @@ for x in R('quest_base'):
     goals = [dict(m=mons[m['monster_en']], n=I(m['quantity'])) for m in qm[x['id']] if m['is_objective'] == 'TRUE' and m['monster_en'] in mons]
     others = [mons[m['monster_en']] for m in qm[x['id']] if m['is_objective'] != 'TRUE' and m['monster_en'] in mons]
     q = dict(id='q' + x['id'], ko=k['name_ko'] or None, en=k['name_en'], cat=c, rank=rk, star=st, type=x['quest_type'], loc=loc[x['location_en']]['id'],
-             obj=k['objective_ko'] or None, objEn=k['objective_en'], goals=goals, others=others, seg=seg, ord=o, zenny=I(x['zenny']))
+             obj=k['objective_ko'] or XK['objective'].get(x['id']), objEn=k['objective_en'], goals=goals, others=others, seg=seg, ord=o, zenny=I(x['zenny']))
     if k['note']: q['fixed'] = 1
     if not k['name_ko']: issues['ko:quest'].append(k['name_en'])
     if i in ASSIGNED and c == 'story': q['pre'] = ['q%d' % p for p in ASSIGNED[i][2]]
@@ -169,7 +169,7 @@ for x in rows:
     k = (x['name_en'], x['weapon_type']); t = TY[k[1]]
     el = [[x[f'element{i}'].lower(), I(x[f'element{i}_attack'])] for i in (1, 2) if x[f'element{i}']]
     w = dict(id=wid[k], en=k[0], ko=name(kW, (norm(k[0]), k[1]), 'weapon'), type=t, prev=wid.get((x['previous_en'], k[1])), rar=I(x['rarity']), atk=I(x['attack']), raw=round(I(x['attack']) / ML[t]),
-             aff=I(x['affinity']), df=I(x['defense']), el=el, hidden=x['element_hidden'] == 'TRUE', slots=[v for v in (I(x['slot_1']), I(x['slot_2']), I(x['slot_3'])) if v],
+             aff=I(x['affinity']), df=I(x['defense']), el=el or XK['weapon_el'].get(name(kW, (norm(k[0]), k[1]), 'weapon') or '', []) if t == 'db' else el, hidden=x['element_hidden'] == 'TRUE', slots=[v for v in (I(x['slot_1']), I(x['slot_2']), I(x['slot_3'])) if v],
              sharp=sh[k].get('v'), sharpMax=sh[k].get('mx', False), craft={z['type'].lower(): craft(z) for z in wcr.get(k, [])}, ord=word(k))
     if x['phial']: w['phial'] = x['phial']; 
     if x['phial_power']: w['phialPow'] = I(x['phial_power'])

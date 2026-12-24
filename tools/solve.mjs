@@ -92,16 +92,19 @@ const def = w => w.en.startsWith('Defender');
 const FL = { raw: w => !def(w), power: w => !def(w) && w.phial === 'power', pelem: w => !def(w) && w.phial === 'power element' && !w.hidden, impact: w => !def(w) && w.phial === 'impact', anysa: w => !def(w) };
 function chain(type, only) { const out = []; const last = {};
   const elemOK = (w, tg) => { const e = w.el.find(x => EL.includes(x[0])); return e && !w.hidden && tg.el[EL.indexOf(e[0])] >= 10; };
+  // 상대에게 통하는 속성인지: 가장 잘 통하는 속성 대비 비율 k 이상
+  const elemAt = k => (w, tg) => { const e = w.el.find(x => EL.includes(x[0])); return elemOK(w, tg) && tg.el[EL.indexOf(e[0])] >= k * Math.max(...tg.el); };
+  const noEl = w => !w.el.some(e => EL.includes(e[0])) || w.hidden;
   const run = (st, v, label, T, tname, mode, wfs, extra = {}) => { const tg = extra.tg || target(tname, extra.form); let r = null, used = 0; for (const wf of wfs) { r = solve({ type, T, mode, tg, wf: w => wf(w, tg), prev: last[v] || last.basic, ...extra.opt }); if (r) break; used++; } if (!r) return null; last[v] = [r.w, ...r.arm, r.c]; if (process.env.V) console.log(type, st[0], v, r.v.toFixed(1), Math.round(performance.now()/1000)); out.push({ stage: st[0], quest: extra.quest || st[1], T, target: M[tname].id, type, v, label, fallback: used, w: r.w, arm: r.arm, charm: r.c, decos: r.put, score: +r.v.toFixed(1) }); return r; };
   for (const st of STAGES) { const [sg, , tn, T] = st; const form = tn === 'Alatreon' ? '불 활성' : null; const E = { form }; if (sg === 'I08') { const t0 = target(tn, form); E.tg = { ...t0, el: t0.el.map(x => x * 2.5) }; } // 알바트리온은 속성 누적 피해가 공략 조건
     const need = sg === 'I08'; const iw = f => (w, tg) => f(w, tg) && ['ice','water'].includes(w.el[0][0]); // 알바트리온: 속성 피해가 핵심
-    const B0 = { ls: [need ? iw(elemOK) : FL.raw], db: need ? [iw(elemOK)] : [elemOK, FL.raw], sa: need ? [(w, tg) => FL.power(w) && iw(elemOK)(w, tg), elemOK] : [FL.power, FL.anysa], cb: need ? [iw(elemOK)] : [FL.impact, FL.raw] }[type];
+    const B0 = { ls: [need ? iw(elemOK) : FL.raw], db: need ? [iw(elemOK)] : [elemAt(.9), elemAt(.6), elemOK, FL.raw], sa: need ? [(w, tg) => FL.power(w) && iw(elemOK)(w, tg), elemOK] : [FL.power, FL.anysa], cb: need ? [iw(elemOK)] : [FL.impact, FL.raw] }[type];
     const b = run(st, 'basic', '기본', T, tn, 'atk', B0.map(f => (w, t) => !def(w) && f(w, t)), E); if (!b) continue;
     run(st, 'surv', '생존', T, tn, 'surv', B0.map(f => (w, t) => !def(w) && f(w, t)), E);
     const nb = w => w.id !== b.w && !def(w); const bw = D.weapons.find(w => w.id === b.w); const be = (bw.el[0] || [])[0];
-    const A0 = { ls: [(w, t) => nb(w) && elemOK(w, t) && (w.el[0][0] !== be || bw.hidden), (w, t) => nb(w) && (w.el[0] || [])[0] !== be, nb], db: [w => nb(w) && (w.el[0] || [])[0] !== be], sa: [(w, t) => nb(w) && FL.pelem(w), nb], cb: [(w, t) => nb(w) && FL.pelem(w), nb] }[type];
+    const A0 = { ls: [(w, t) => nb(w) && elemAt(.6)(w, t) && (w.el[0][0] !== be || bw.hidden), (w, t) => nb(w) && (w.el[0] || [])[0] !== be, nb], db: [(w, t) => nb(w) && (w.el[0] || [])[0] !== be && (elemAt(.5)(w, t) || noEl(w)), nb], sa: [(w, t) => nb(w) && FL.pelem(w) && elemAt(.6)(w, t), (w, t) => nb(w) && FL.pelem(w) && elemOK(w, t), nb], cb: [(w, t) => nb(w) && FL.pelem(w) && elemAt(.6)(w, t), (w, t) => nb(w) && FL.pelem(w) && elemOK(w, t), nb] }[type];
     const A1 = need ? [(w, t) => nb(w) && iw(elemOK)(w, t) && (type !== 'sa' && type !== 'cb' || FL.pelem(w)), ...A0] : A0;
-    run(st, 'alt', { ls: '속성', db: '범용', sa: '강속성병', cb: '강속성병' }[type], T, tn, 'atk', A1, { ...E, ...(type === 'db' ? { tg: { ...target(tn, form), el: need ? E.tg.el : [9, 9, 9, 9, 9] }, opt: { distCost: 3.5 } } : {}) });
+    run(st, 'alt', { ls: '속성', db: '대체 무기', sa: '강속성병', cb: '강속성병' }[type], T, tn, 'atk', A1, { ...E, ...(type === 'db' ? { opt: { distCost: 2.5 } } : {}) });
     if (T <= 101) run(st, 'fast', '빠른 진행', T, tn, 'surv', [def], { opt: { distCost: 3 } });
     if (sg === 'I08') { run(st, 'black', '밀라보레아스 대비', 180, 'Fatalis', 'atk', type === 'cb' ? [FL.impact] : type === 'sa' ? [FL.power] : [FL.raw], { quest: 'q67803' });
       run(st, 'final', '클리어 후 완성', 900, 'Fatalis', 'atk', type === 'cb' ? [FL.impact] : type === 'sa' ? [FL.power] : [FL.raw], { quest: 'q67803', opt: { reuse: 0 } }); } }
