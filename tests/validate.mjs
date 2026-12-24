@@ -1,0 +1,33 @@
+// 데이터 자동 검증: 참조·순환·미래 장비·슬롯·상한·이벤트 상태. 스킬 합계는 calc.js와 별도로 다시 계산해 대조한다.
+import fs from 'fs'; import vm from 'vm'; import '../docs/js/calc.js';
+const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(new URL('../docs/js/data.js', import.meta.url), 'utf8'), ctx); const D = ctx.window.MHW;
+let bad = 0, n = 0; const T = (name, errs) => { n++; const e = errs.filter(Boolean); if (e.length) bad++; console.log((e.length ? 'FAIL' : 'ok  ') + ' ' + name + (e.length ? ' :: ' + e.length + ' ' + e.slice(0, 5).join(' | ') : '')); };
+const ix = {}; for (const k of ['monsters', 'quests', 'items', 'skills', 'bonuses', 'sets', 'armor', 'charms', 'weapons', 'decos', 'locs']) for (const x of D[k]) { if (ix[x.id]) { console.log('dup', x.id); bad++; } ix[x.id] = x; }
+const seg = D.stages.map(s => s.id), need = (i, w) => i && !ix[i] ? w + '→' + i : null; const db = { S: ix, B: ix };
+T('끊어진 참조', [...D.quests.flatMap(q => [need(q.loc, q.id), ...q.goals.map(g => need(g.m, q.id)), ...(q.pre || []).map(p => need(p, q.id))]), ...D.armor.flatMap(a => [...a.sk.map(s => need(s[0], a.id)), ...a.craft.map(c => need(c[0], a.id)), need(a.bonus, a.id), need(a.set, a.id)]), ...D.weapons.flatMap(w => [need(w.prev, w.id), ...Object.values(w.craft).flat().map(c => need(c[0], w.id))]), ...D.charms.flatMap(c => [need(c.prev, c.id), ...c.sk.map(s => need(s[0], c.id))]), ...D.loadouts.flatMap(l => [l.weapon, ...l.armor, l.charm, l.q, l.mon, ...l.decos.map(d => d[2])].map(i => need(i, l.id))), ...D.farm.flatMap(f => [...f.q, ...f.alt].map(i => need(i, 'farm'))), ...D.items.flatMap(i => i.src.filter(s => 'mlq'.includes(s[0])).map(s => need(s[1], i.id)))]);
+const story = D.quests.filter(q => q.cat === 'story'); T('스토리 임무 53건 모두 구간 배정', [story.length !== 53 && story.length, ...story.map(q => !seg.includes(q.seg) && q.en)]);
+T('스토리 임무 목표·수량', story.map(q => (!q.goals.length || q.goals.some(g => !(g.n > 0))) && q.en));
+T('스토리 한국어 이름', story.map(q => !q.ko && q.en));
+const seen = {}; const cyc = (id, st = []) => { if (st.includes(id)) return true; if (seen[id]) return false; const r = (ix[id].pre || []).some(p => cyc(p, [...st, id])); seen[id] = 1; return r; }; T('선행 순환', story.map(q => cyc(q.id) && q.id));
+T('선행 순서 역전', story.flatMap(q => (q.pre || []).map(p => ix[p].ord >= q.ord && q.id)));
+T('64개 확인 지점(기본안)', ['ls', 'db', 'sa', 'cb'].flatMap(w => seg.map(s => !D.loadouts.some(l => l.w === w && l.seg === s && l.v === 'basic') && w + s)));
+T('구간마다 세 가지 이상 세팅', ['ls', 'db', 'sa', 'cb'].flatMap(w => seg.map(s => D.loadouts.filter(l => l.w === w && l.seg === s).length < 3 && w + s)));
+const g = l => ({ weapon: ix[l.weapon], armor: l.armor.map(a => ix[a]), charm: ix[l.charm], decos: l.decos.map(d => ix[d[2]]) });
+T('부위 순서·무기군', D.loadouts.map(l => { const b = g(l); return (b.weapon.type !== l.w || b.armor.map(a => a.part).join() !== 'head,chest,arms,waist,legs') && l.id; }));
+T('첫 클리어 전 세팅에 미래 장비 없음', D.loadouts.flatMap(l => { const b = g(l); return [b.weapon, ...b.armor, b.charm].map(x => x && !(x.ord < l.T) && l.id + ':' + x.en); }));
+T('월드 구간에 마스터 랭크 장비 없음', D.loadouts.filter(l => l.seg[0] === 'W').flatMap(l => { const b = g(l); return [b.weapon, ...b.armor].map(x => (x.rank === 'MR' || x.rar >= 9) && l.id); }));
+T('장식품 슬롯 크기·중복 사용', D.loadouts.flatMap(l => { const u = {}; return l.decos.map(([gid, i, d]) => { const k = gid + i, r = u[k] || ![l.weapon, ...l.armor].includes(gid) || !(ix[gid].slots[i] >= ix[d].slot); u[k] = 1; return r && l.id; }); }));
+T('하위 구간에 장식품 없음', D.loadouts.filter(l => l.T < 50).map(l => l.decos.length && l.id));
+T('스킬 합계 독립 재계산', D.loadouts.map(l => { const b = g(l), s = {}, p = {}; const ad = (a) => a && a.sk.forEach(([k, v]) => s[k] = (s[k] || 0) + v); [...b.armor, b.charm, ...b.decos].forEach(ad); [...b.armor, b.weapon].forEach(a => a.bonus && (p[a.bonus] = (p[a.bonus] || 0) + 1)); if (b.weapon.skset) s[b.weapon.skset] = (s[b.weapon.skset] || 0) + 1; for (const k in p) ix[k].eff.forEach(([sk, need]) => { if (p[k] >= need) s[sk] = (s[sk] || 0) + 1; }); const r = SkillCalc.compute(b, db).skills; const inh = r.some(x => ix[x.id].en === 'Inheritance'); const un = Object.keys(s).map(k => ix[k].unlocks).filter(Boolean); return (r.length !== Object.keys(s).length || r.some(x => { const c = ix[x.id].max + (inh || un.includes(x.id) ? ix[x.id].secret : 0); return x.sum !== s[x.id] || x.lv !== Math.min(s[x.id], c) || x.over !== Math.max(0, s[x.id] - c); })) && l.id; }));
+const wex = D.skills.find(s => s.en === 'Weakness Exploit').id, arm = (v, i = 'x') => ({ id: i, sk: [[wex, v]], slots: [] }); const lv = (a, d) => SkillCalc.compute({ armor: [arm(a)], decos: d ? [arm(d, 'd')] : [] }, db).skills[0];
+T('합성 예시 2+1=3/3, 2/3, 3+1 초과 1', [lv(2, 1).lv !== 3, lv(2).lv !== 2, lv(3, 1).lv !== 3 || lv(3, 1).over !== 1]);
+const E = Object.fromEntries(D.armor.map(a => [a.en, a])), L = ['Leather Headgear', 'Leather Mail', 'Leather Gloves', 'Leather Belt', 'Leather Trousers']; const lr = SkillCalc.compute({ armor: L.map(x => E[x]) }, db).skills;
+T('하위 레더 5부위 배고픔 내성 Lv1', [!lr.some(s => ix[s.id].ko === '배고픔 내성' && s.lv === 1)]); console.log('     레더 합계:', lr.map(s => ix[s.id].ko + s.lv).join(', '));
+const qn = k => D.quests.filter(q => q.ko === k); const a = qn('고고한 백기사')[0], c = qn('얼어붙은 땅의 백기사')[0];
+T('백기사 두 퀘스트 분리', [!a || !c || a.id === c.id || (a.pre || []).includes(c.id)]);
+const dusk = qn('날이 저물기까지의 짧은 순간')[0]; T('★3 쌍검 이벤트 두 목표', [dusk.star !== 3 || dusk.goals.map(x => ix[x.m].ko).join() !== '푸케푸케,토비카가치' || ix[dusk.loc].ko !== '고대수의 숲']);
+const zin = qn('땅을 차고 달을 날다')[0]; T('진오우거 이벤트 M★6 육산호의 대지', [zin.star !== 6 || zin.rank !== 'MR' || ix[zin.loc].ko !== '육산호의 대지']);
+T('검수용 시작 무기 4종', [['ls', '철도Ⅰ'], ['db', '트윈대거Ⅰ'], ['sa', '철제시험작검부Ⅰ'], ['cb', '조사단시험작순부Ⅰ']].map(([t, k]) => !D.weapons.some(w => w.type === t && w.ko === k) && k));
+T('확인 안 된 이벤트가 배포 중으로 표시되지 않음', D.quests.map(q => q.ev && q.ev.st === 'on' && !q.ev.src && q.id));
+T('무기 파생 순환', D.weapons.map(w => { let x = w, k = 0; while (x && k++ < 40) x = ix[x.prev]; return k > 39 && w.en; }));
+console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);

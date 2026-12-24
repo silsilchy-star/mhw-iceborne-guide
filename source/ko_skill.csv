@@ -1,0 +1,179 @@
+name_en,name_ko
+Poison Resistance,독 내성
+Paralysis Resistance,마비 내성
+Sleep Resistance,수면 내성
+Stun Resistance,기절 내성
+Muck Resistance,진흙 내성
+Blast Resistance,폭파 피해 내성
+Bleeding Resistance,열상 내성
+Iron Skin,방어력 DOWN 내성
+Earplugs,귀마개
+Windproof,풍압 내성
+Tremor Resistance,내진
+Dungmaster,거름 명인
+Effluvial Expert,독기 환경 적응
+Heat Guard,열 데미지 무효
+Attack Boost,공격
+Defense Boost,방어
+Health Boost,체력 증강
+Recovery Up,체력 회복량 UP
+Recovery Speed,회복 속도
+Fire Resistance,불 내성
+Water Resistance,물 내성
+Ice Resistance,얼음 내성
+Thunder Resistance,번개 내성
+Dragon Resistance,용 내성
+Blight Resistance,속성 피해 내성
+Fire Attack,불속성 공격 강화
+Water Attack,물속성 공격 강화
+Ice Attack,얼음속성 공격 강화
+Thunder Attack,번개속성 공격 강화
+Dragon Attack,용속성 공격 강화
+Poison Attack,독속성 강화
+Paralysis Attack,마비속성 강화
+Sleep Attack,수면속성 강화
+Blast Attack,폭파속성 강화
+Normal Shots,통상탄/통상화살 강화
+Piercing Shots,관통탄/용화살 강화
+Spread/Power Shots,산탄/강사 강화
+Free Elem/Ammo Up,속성해방/장전 확장
+Critical Eye,간파
+Critical Boost,슈퍼회심
+Weakness Exploit,약점 특효
+Focus,집중
+Power Prolonger,강화 지속
+Handicraft,장인
+Critical Draw,발도술【기】
+Partbreaker,파괴왕
+Slugger,KO술
+Stamina Thief,스태미나 탈취
+Master Mounter,탑승 명인
+Airborne,비연
+Latent Power,힘의 해방
+Agitator,도전자
+Peak Performance,완전 충전
+Heroics,재난대처능력
+Fortify,불굴
+Resentment,앙심
+Resuscitate,돌파구
+Horn Maestro,피리 명인
+Capacity Boost,포탄 장전 수 UP
+Special Ammo Boost,특수 사격 강화
+Artillery,포술
+Heavy Artillery,포격수
+Marathon Runner,런너
+Constitution,체술
+Leap of Faith,뛰어들기
+Stamina Surge,스태미나 급속 회복
+Hunger Resistance,배고픔 내성
+Evade Window,회피 성능
+Evade Extender,회피 거리 UP
+Guard,가드 성능
+Quick Sheath,납도술
+Wide-Range,광역화
+Item Prolonger,아이템 사용 강화
+Free Meal,만족감
+Speed Eating,빨리 먹기
+Speed Sharpening,숫돌 사용 고속화
+Bombardier,보머
+Mushroomancer,버섯 애호가
+Master Fisher,낚시 명인
+Pro Transporter,운반의 달인
+Master Gatherer,채집의 달인
+Honey Hunter,허니 헌터
+Carving Pro,갈무리 철인
+Divine Blessing,정령의 가호
+Palico Rally,동반자 지휘
+Botanist,식생학
+Geologist,지질학
+Maximum Might,혼신
+Slinger Capacity,슬링어 장전 수 UP
+Stealth,잠복
+Flinch Free,움찔 감소
+Scoutfly Range Up,안내벌레의 반응 거리 UP
+Speed Crawler,앉아 이동 속도 UP
+Jump Master,점프 철인
+Survival Expert,환경 이용 지식
+Aquatic/Polar Mobility,물가/쌓인 눈 적응
+Cliffhanger,클라이머
+Blindsider,섬광 강화
+Scholar,연구자
+Entomologist,곤충 표본의 달인
+Effluvia Resistance,독기 내성
+Scenthound,추적의 달인
+Forager's Luck,탐색자의 행운
+Detector,감지
+Tool Specialist,정비
+Affinity Sliding,활주 강화
+Intimidator,위협
+Hasten Recovery,가속 재생
+Super Recovery,슈퍼회복력
+Poison Duration Up,독 데미지 강화
+Adrenaline,분발
+Stamina Cap Up,스태미나 한계 돌파
+Critical Element,회심격【속성】
+Mind's Eye/Ballistics,심안/탄도 강화
+Bludgeoner,둔기 사용
+Non-elemental Boost,무속성 강화
+Capture Master,포획 명인
+Guard Up,가드 강화
+Guts,근성
+Master's Touch,달인의 재주
+Nullify Wind Pressure,풍압 완전 무효
+Razor Sharp/Spare Shot,명검/탄환 절약
+Critical Status,회심격【특수】
+Great Luck,강운
+Carving Master,갈무리 명인
+Good Luck,행운
+Bow Charge Plus,활 모으기 단계 해제
+Punishing Draw,발도술【힘】
+Protective Polish,칼날 연마
+BBQ Master,고기굽기 명인
+Blast Functionality,폭파병 추가
+Elderseal Boost,용봉력 강화
+Para Functionality,마비병 추가
+Poison Functionality,독병 추가
+Sleep Functionality,수면병 추가
+Elemental Airborne,비연【속성】
+True Razor Sharp/Spare Shot,진-명검/탄환 절약
+Offensive Guard,공격적인 방어
+Coalescence,전화위복
+Frostcraft,얼음연성
+Element Acceleration,속성 가속
+True Element Acceleration,진-속성 가속
+Gaia's Veil,대지봉전
+True Gaia's Veil,진-대지봉전
+Dragonvein Awakening,용맥각성
+True Dragonvein Awakening,진-용맥각성
+Free Meal Secret,만족감-극의
+Maximum Might Secret,혼신-극의
+Bombardier Secret,보머-극의
+Slugger Secret,KO술-극의
+Agitator Secret,도전자-극의
+Artillery Secret,포술-극의
+Stamina Thief Secret,스태미나 탈취-극의
+Tool Specialist Secret,정비-극의
+Latent Power Secret,힘의 해방-극의
+Divine Blessing Secret,정령의 가호-극의
+Slinger Ammo Secret,슬링어 장전-극의
+Heroics Secret,재난대처능력-극의
+True Critical Status,진-회심격【특수】
+True Critical Element,진-회심격【속성】
+Joy's Gift,만복 선물
+Joy's Gratitude,만복 혜택
+Gratitude's Gift,대감사 선물
+Gratitude's Blessing,대감사 혜택
+Full Bloom's Gift,만개 선물
+Full Bloom Gratitude,만개 혜택
+Element Conversion,내성 변환【속성】
+All Elemental Resistance,모든 속성 내성 강화
+Clutch Claw Boost,
+Inheritance,
+Transcendance,
+Fun Fright's Gift,
+Fun Fright's Gratitude,
+Sizzling Gift,
+Sizzling Gratitude,
+Coldproof,
+Provoker,
+Safe Landing,

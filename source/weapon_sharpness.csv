@@ -1,0 +1,1021 @@
+base_name_en,weapon_type,maxed,red,orange,yellow,green,blue,white,purple
+Defender Katana I,long-sword,FALSE,30,60,20,140,0,0,0
+Defender Katana II,long-sword,FALSE,30,60,20,150,40,0,0
+Defender Katana III,long-sword,FALSE,50,50,50,80,120,0,0
+Defender Katana IV,long-sword,FALSE,30,50,50,80,140,0,0
+Defender Katana V,long-sword,FALSE,90,30,30,110,40,100,0
+Iron Katana I,long-sword,FALSE,100,50,80,20,0,0,0
+Iron Katana II,long-sword,FALSE,80,70,30,70,0,0,0
+Iron Katana III,long-sword,FALSE,60,70,30,90,0,0,0
+Iron Grace I,long-sword,FALSE,80,50,80,90,0,0,0
+Iron Grace II,long-sword,FALSE,70,50,80,100,0,0,0
+Iron Grace III,long-sword,FALSE,90,50,50,80,80,0,0
+Iron Gospel I,long-sword,FALSE,70,50,50,80,100,0,0
+Iron Gospel II,long-sword,FALSE,50,60,20,150,90,30,0
+Iron Eschaton I,long-sword,FALSE,90,80,30,30,80,90,0
+Iron Eschaton II,long-sword,FALSE,80,80,30,30,80,100,0
+Iron Eschaton III,long-sword,FALSE,120,30,30,60,50,80,30
+Daito Crow,long-sword,FALSE,150,30,90,30,30,50,20
+Daito Wolf,long-sword,FALSE,140,30,90,30,30,60,20
+Usurper's Boltslicer,long-sword,FALSE,100,80,30,30,80,80,0
+Usurper Boltslicer+,long-sword,FALSE,130,30,90,30,30,70,20
+Despot's Boltbreaker,long-sword,FALSE,120,30,90,30,30,80,20
+Nergal Reaver,long-sword,TRUE,120,120,40,50,70,0,0
+Extermination's Edge,long-sword,TRUE,110,120,40,50,80,0,0
+Ruinous Extermination,long-sword,TRUE,80,30,30,110,40,110,0
+Flickering Glow I,long-sword,FALSE,70,50,80,100,0,0,0
+Flickering Glow II,long-sword,FALSE,60,50,80,110,0,0,0
+Dazzling Flash I,long-sword,FALSE,100,50,50,80,70,0,0
+Dazzling Flash II,long-sword,FALSE,90,50,50,80,80,0,0
+Dazzling Flash III,long-sword,FALSE,80,50,60,120,50,40,0
+Blinding Blaze I,long-sword,FALSE,120,30,30,110,40,70,0
+Blinding Blaze II,long-sword,FALSE,90,30,30,110,40,100,0
+Ambertooth I,long-sword,FALSE,110,30,30,110,40,80,0
+Ambertooth II,long-sword,FALSE,110,30,30,110,40,80,0
+Adularia Edge,long-sword,FALSE,10,40,50,50,60,120,70
+First Dance I,long-sword,FALSE,70,70,30,80,0,0,0
+First Dance II,long-sword,FALSE,80,50,80,90,0,0,0
+First Dance III,long-sword,FALSE,60,50,80,110,0,0,0
+Last Dance I,long-sword,FALSE,110,50,50,80,60,0,0
+Last Dance II,long-sword,FALSE,80,50,50,80,90,0,0
+Last Dance III,long-sword,FALSE,80,60,80,80,80,20,0
+Rafiq al-Nasr I,long-sword,FALSE,110,30,30,110,40,80,0
+Rafiq al-Nasr II,long-sword,FALSE,110,30,30,110,40,80,0
+Hidden Saber,long-sword,FALSE,80,80,30,30,80,100,0
+Hidden Saber+,long-sword,FALSE,150,20,20,70,40,30,70
+Deepest Night,long-sword,FALSE,140,20,20,70,40,30,80
+Brazenridge I,long-sword,FALSE,100,50,50,80,70,0,0
+Brazenridge II,long-sword,FALSE,90,50,50,80,130,0,0
+Brazenreach I,long-sword,FALSE,110,50,50,80,110,0,0
+Brazenreach II,long-sword,FALSE,100,50,50,80,120,0,0
+Glavenus Spada I,long-sword,FALSE,100,80,30,30,80,80,0
+Glavenus Spada II,long-sword,FALSE,130,30,30,60,50,70,30
+"Wyvern Blade ""Leaf""",long-sword,FALSE,90,50,80,80,0,0,0
+"Wyvern Blade ""Verde""",long-sword,FALSE,110,50,50,80,60,0,0
+"Wyvern Blade ""Holly""",long-sword,FALSE,80,60,60,100,70,30,0
+"Wyvern Blade ""Blossom""",long-sword,FALSE,90,100,40,50,70,50,0
+"Wyvern Blade ""Blossom""+",long-sword,FALSE,110,30,30,110,40,80,0
+"Wyvern Blade ""Luna""",long-sword,FALSE,70,80,30,30,80,110,0
+"Wyvern Blade ""Fall""",long-sword,FALSE,80,50,80,90,0,0,0
+"Wyvern Blade ""Blood""",long-sword,FALSE,110,50,50,80,60,0,0
+"Wyvern Blade ""Azure""",long-sword,FALSE,100,60,80,80,60,20,0
+"Wyvern Blade ""Indigo""",long-sword,FALSE,70,50,60,120,60,40,0
+"Wyvern Blade ""Indigo""+",long-sword,FALSE,90,100,40,50,70,50,0
+"Wyvern Blade ""Empyrean""",long-sword,FALSE,100,80,30,30,80,80,0
+"Wyvern Blade ""Pale""",long-sword,FALSE,130,30,30,60,50,70,30
+Bone Shotel I,long-sword,FALSE,100,60,80,10,0,0,0
+Bone Shotel II,long-sword,FALSE,90,50,80,30,0,0,0
+Bone Shotel III,long-sword,FALSE,70,60,60,60,0,0,0
+Hard Bone Shotel I,long-sword,FALSE,130,70,30,70,0,0,0
+Hard Bone Shotel II,long-sword,FALSE,110,70,30,90,0,0,0
+Hard Bone Shotel III,long-sword,FALSE,140,70,30,100,10,0,0
+Bone Reaper I,long-sword,FALSE,100,100,40,40,70,0,0
+Bone Reaper II,long-sword,FALSE,100,120,40,50,90,0,0
+Grand Khopesh I,long-sword,FALSE,100,100,40,50,60,50,0
+Grand Khopesh II,long-sword,FALSE,90,100,40,50,70,50,0
+Grand Khopesh III,long-sword,FALSE,80,100,40,50,80,50,0
+Icebrink,long-sword,FALSE,150,30,30,60,50,30,50
+Reverent Elusarca,long-sword,FALSE,140,30,30,60,50,40,50
+Tigrine Edge,long-sword,FALSE,80,30,30,110,40,110,0
+Tigrine Edge+,long-sword,FALSE,70,30,30,110,40,120,0
+Tigrine Need,long-sword,FALSE,60,30,30,110,40,130,0
+Tigerfang,long-sword,FALSE,100,20,30,90,90,30,40
+Ravenbite,long-sword,FALSE,90,20,30,90,90,40,40
+Rookslayer Long Sword,long-sword,FALSE,100,100,40,40,70,0,0
+Bazel Varga Rookslayer,long-sword,FALSE,60,120,80,60,30,50,0
+Rooksearer Long Sword,long-sword,FALSE,150,30,30,60,50,30,50
+Bazel Prozio Rooksearer,long-sword,FALSE,140,30,30,60,50,40,50
+Blazing Shotel I,long-sword,FALSE,130,70,30,70,0,0,0
+Blazing Shotel II,long-sword,FALSE,120,70,30,80,0,0,0
+Anja Scimitar I,long-sword,FALSE,140,70,30,100,10,0,0
+Anja Scimitar II,long-sword,FALSE,100,100,40,40,70,0,0
+Anja Scimitar III,long-sword,FALSE,110,120,40,50,80,0,0
+Anja Direfang I,long-sword,FALSE,80,100,40,50,80,50,0
+Anja Direfang II,long-sword,FALSE,80,100,40,50,80,50,0
+Gnashing Fulgur I,long-sword,FALSE,80,100,40,50,80,50,0
+Gnashing Fulgur II,long-sword,FALSE,80,100,40,50,80,50,0
+Jyura Shotel I,long-sword,FALSE,80,70,30,70,0,0,0
+Jyura Shotel II,long-sword,FALSE,120,70,30,80,0,0,0
+Jyura Shotel III,long-sword,FALSE,110,70,30,90,0,0,0
+Dipterus I,long-sword,FALSE,140,70,30,100,10,0,0
+Dipterus II,long-sword,FALSE,110,100,40,40,60,0,0
+Dipterus III,long-sword,FALSE,170,100,30,30,40,30,0
+Dipterus Varzea I,long-sword,FALSE,100,100,40,50,60,50,0
+Dipterus Varzea II,long-sword,FALSE,100,100,40,50,60,50,0
+Mammoth Longblade I,long-sword,FALSE,90,50,50,80,130,0,0
+Mammoth Longblade II,long-sword,FALSE,90,50,50,80,130,0,0
+Hazak Grosser I,long-sword,FALSE,160,100,30,30,50,30,0
+Hazak Grosser II,long-sword,FALSE,200,70,20,20,50,40,0
+Deathblade Vaal Grosser,long-sword,FALSE,80,80,30,30,80,100,0
+Acid Scimitar I,long-sword,FALSE,160,100,30,30,50,30,0
+Acid Scimitar II,long-sword,FALSE,60,50,110,90,60,20,10
+Pulsar Shotel I,long-sword,FALSE,60,70,30,90,0,0,0
+Pulsar Shotel II,long-sword,FALSE,100,70,30,100,0,0,0
+Pulsar Shotel III,long-sword,FALSE,90,70,30,110,0,0,0
+Kadachi Fang I,long-sword,FALSE,100,100,40,40,70,0,0
+Kadachi Fang II,long-sword,FALSE,90,100,40,40,80,0,0
+Kadachi Fang III,long-sword,FALSE,150,100,30,30,60,30,0
+Kadachi Daito I,long-sword,FALSE,100,30,30,110,40,90,0
+Kadachi Daito II,long-sword,FALSE,130,30,90,30,30,70,20
+Crimson Viperfang I,long-sword,FALSE,100,30,30,110,40,90,0
+Crimson Viperfang II,long-sword,FALSE,130,30,30,60,50,70,30
+Glacial Shotel I,long-sword,FALSE,90,70,30,110,0,0,0
+Glacial Shotel II,long-sword,FALSE,90,100,40,40,80,0,0
+Stealer,long-sword,FALSE,80,100,40,40,90,0,0
+Legia Stealer,long-sword,FALSE,240,20,20,20,30,70,0
+Legia Stealer+,long-sword,FALSE,100,30,30,110,40,90,0
+Hoarcry Stealer,long-sword,FALSE,90,30,30,110,40,100,0
+Apsara Glacia,long-sword,FALSE,60,20,30,90,90,70,40
+Dark Shotel I,long-sword,FALSE,80,70,30,120,0,0,0
+Dark Shotel II,long-sword,FALSE,70,70,30,130,0,0,0
+Dark Scimitar I,long-sword,FALSE,100,100,40,40,70,0,0
+Dark Scimitar II,long-sword,FALSE,80,100,40,40,90,0,0
+Dark Scimitar III,long-sword,FALSE,110,30,60,80,40,80,0
+Abyss Piercer I,long-sword,FALSE,100,30,30,110,40,90,0
+Abyss Piercer II,long-sword,FALSE,120,20,20,70,40,30,100
+Brachydios Scimitar I,long-sword,FALSE,100,30,30,110,40,90,0
+Brachydios Scimitar II,long-sword,FALSE,90,30,30,110,40,100,0
+Dragonbone Stabber I,long-sword,FALSE,110,70,30,90,0,0,0
+Dragonbone Stabber II,long-sword,FALSE,100,70,30,100,0,0,0
+Dragonbone Stabber III,long-sword,FALSE,150,100,30,30,60,30,0
+Dragonseal Aldblade I,long-sword,FALSE,130,100,30,30,80,30,0
+Dragonseal Aldblade II,long-sword,FALSE,70,60,60,100,80,30,0
+Radiant Flow,long-sword,FALSE,170,30,30,60,50,30,30
+Magda Facultas I,long-sword,FALSE,110,50,80,100,10,0,0
+Magda Facultas II,long-sword,FALSE,210,30,40,90,30,0,0
+Magdaros Volcansword,long-sword,FALSE,140,40,40,70,70,20,20
+Hydra Tornaria,long-sword,FALSE,90,80,30,30,80,90,0
+Black Tornaria,long-sword,FALSE,70,80,30,30,80,110,0
+Blacksteel Long Sword I,long-sword,FALSE,150,110,40,40,10,0,0
+Blacksteel Long Sword II,long-sword,FALSE,140,110,40,40,20,0,0
+Imperial Saber,long-sword,FALSE,100,60,80,80,60,20,0
+Imperial Shimmer,long-sword,FALSE,70,50,60,120,60,40,0
+Imperial Flickerflame,long-sword,FALSE,110,30,30,110,40,80,0
+Xeno Cypher,long-sword,FALSE,130,30,60,80,40,60,0
+Supremacy Blade,long-sword,FALSE,100,50,50,80,70,0,0
+Divine Slasher,long-sword,FALSE,100,60,60,100,50,30,0
+Hellish Slasher,long-sword,FALSE,60,30,30,110,40,130,0
+"Reaver ""Cruelty""",long-sword,FALSE,60,120,80,60,30,50,0
+"Reaver ""Calamity""",long-sword,FALSE,50,120,80,60,40,50,0
+Consummate Katana,long-sword,FALSE,160,30,30,60,50,40,30
+Azure Star Blade,long-sword,FALSE,100,70,30,100,0,0,0
+"Azure Star ""Dragon Dance""",long-sword,FALSE,120,30,60,80,40,70,0
+Empress Sword,long-sword,FALSE,110,30,60,80,40,80,0
+"Empress Sword ""Blaze""",long-sword,FALSE,110,30,60,80,40,80,0
+"Soulfire Lash ""Blaze""",long-sword,FALSE,120,30,90,30,30,80,20
+"Empress Sword ""Ruin""",long-sword,FALSE,110,30,60,80,40,80,0
+"Soulfire Lash ""Ruin""",long-sword,FALSE,120,30,90,30,30,80,20
+"Empress Sword ""Styx""",long-sword,FALSE,110,30,60,80,40,80,0
+"Soulfire Lash ""Styx""",long-sword,FALSE,120,30,90,30,30,80,20
+Demon Halberd,long-sword,FALSE,110,100,40,50,50,50,0
+Great Demon Halberd,long-sword,FALSE,100,100,40,50,60,50,0
+Demonlord Halberd,long-sword,FALSE,120,20,20,70,40,30,100
+Brimstren Drakebone,long-sword,FALSE,150,20,20,70,40,30,70
+Stygian Gula,long-sword,FALSE,130,20,20,70,40,30,90
+Lightbreak Edge,long-sword,TRUE,150,30,90,30,30,50,20
+Mad Scavenger Pickaxe,long-sword,FALSE,110,30,30,110,40,80,0
+Demon Scavenger Pickaxe,long-sword,FALSE,90,30,30,110,40,100,0
+Guild Palace Rapier,long-sword,FALSE,150,30,30,60,50,50,30
+Royal Captain Rapier,long-sword,FALSE,150,30,30,60,50,30,50
+Defender Chainsaws I,dual-blades,FALSE,30,60,20,140,0,0,0
+Defender Chainsaws II,dual-blades,FALSE,30,60,20,150,40,0,0
+Defender Chainsaws III,dual-blades,FALSE,50,50,50,80,120,0,0
+Defender Chainsaws IV,dual-blades,FALSE,30,50,50,80,140,0,0
+Defender Chainsaws V,dual-blades,FALSE,90,30,30,110,40,100,0
+Matched Slicers I,dual-blades,FALSE,90,50,80,30,0,0,0
+Matched Slicers II,dual-blades,FALSE,70,70,30,80,0,0,0
+Matched Slicers III,dual-blades,FALSE,50,70,30,100,0,0,0
+Dual Slicers I,dual-blades,FALSE,60,50,80,110,0,0,0
+Dual Slicers II,dual-blades,FALSE,50,50,80,120,0,0,0
+Dual Slicers III,dual-blades,FALSE,90,50,50,80,80,0,0
+Chrome Slicers I,dual-blades,FALSE,80,50,50,80,90,0,0
+Chrome Slicers II,dual-blades,FALSE,60,60,20,150,90,20,0
+Chrome Cross I,dual-blades,FALSE,70,80,30,30,80,110,0
+Chrome Cross II,dual-blades,FALSE,60,80,30,30,80,120,0
+Chrome Cross III,dual-blades,FALSE,100,30,30,60,50,100,30
+Usurper's Fulgur,dual-blades,FALSE,90,80,30,30,80,90,0
+Usurper's Fulgur+,dual-blades,FALSE,120,30,90,30,30,80,20
+Despot's Blitz,dual-blades,FALSE,110,30,90,30,30,90,20
+Nergal Gouge,dual-blades,TRUE,110,120,40,50,80,0,0
+Decimation Claws,dual-blades,TRUE,90,120,40,50,100,0,0
+Ruinous Decimation,dual-blades,TRUE,70,30,30,110,40,120,0
+Luminous Daggers I,dual-blades,FALSE,70,50,80,100,0,0,0
+Luminous Daggers II,dual-blades,FALSE,60,50,80,110,0,0,0
+Dual Destroyers I,dual-blades,FALSE,100,50,50,80,70,0,0
+Dual Destroyers II,dual-blades,FALSE,90,50,50,80,80,0,0
+Dual Destroyers III,dual-blades,FALSE,80,50,60,120,50,40,0
+Cross Destroyers I,dual-blades,FALSE,110,30,30,110,40,80,0
+Cross Destroyers II,dual-blades,FALSE,80,30,30,110,40,110,0
+Hidden Tomahawk I,dual-blades,FALSE,90,80,30,30,80,90,0
+Hidden Tomahawk II,dual-blades,FALSE,120,20,20,70,40,30,100
+Rookslayer Handaxes,dual-blades,FALSE,100,50,50,80,70,0,0
+Bazelhawk Rookslayer,dual-blades,FALSE,60,120,80,60,30,50,0
+Blazing Warhawks,dual-blades,FALSE,150,30,30,60,50,30,50
+Bazel Bombers,dual-blades,FALSE,130,30,30,60,50,50,50
+Freeze Daggers I,dual-blades,FALSE,50,50,80,120,0,0,0
+Freeze Daggers II,dual-blades,FALSE,100,50,50,80,70,0,0
+Freeze Chain I,dual-blades,FALSE,90,50,50,80,80,0,0
+Freeze Chain II,dual-blades,FALSE,80,50,60,120,50,40,0
+Blizzarioths,dual-blades,FALSE,90,30,30,110,40,100,0
+Blizzarioths+,dual-blades,FALSE,90,30,30,110,40,100,0
+Mountain Blizzarioths,dual-blades,FALSE,90,30,30,110,40,100,0
+Bergel Vetra,dual-blades,FALSE,10,30,50,50,60,120,80
+Rending Beaks I,dual-blades,FALSE,60,70,30,90,0,0,0
+Rending Beaks II,dual-blades,FALSE,60,50,80,110,0,0,0
+Rending Beaks III,dual-blades,FALSE,50,50,80,120,0,0,0
+Arcanaria I,dual-blades,FALSE,90,50,50,80,80,0,0
+Arcanaria II,dual-blades,FALSE,80,50,50,80,90,0,0
+Arcanaria III,dual-blades,FALSE,80,60,60,100,70,30,0
+Asefar al-Nasr I,dual-blades,FALSE,90,100,40,50,70,50,0
+Asefar al-Nasr II,dual-blades,FALSE,90,30,30,110,40,100,0
+Rex Chain I,dual-blades,FALSE,70,30,30,110,40,120,0
+Rex Chain II,dual-blades,FALSE,50,30,30,110,40,140,0
+Accursed Chain,dual-blades,FALSE,90,20,30,90,90,40,40
+Twin Flames,dual-blades,FALSE,90,100,40,50,70,50,0
+Wyvern Lovers,dual-blades,FALSE,90,30,30,110,40,100,0
+Wyvern Strife,dual-blades,FALSE,110,30,30,60,50,90,30
+Sworn Rapiers,dual-blades,FALSE,50,50,80,120,0,0,0
+Sworn Rapiers+,dual-blades,FALSE,90,50,50,80,80,0,0
+Holy Sabers,dual-blades,FALSE,60,50,60,120,70,40,0
+Guild Knight Sabers,dual-blades,FALSE,80,80,30,30,80,100,0
+Master Sabers,dual-blades,FALSE,130,30,30,60,50,50,50
+Holy Guild Knight,dual-blades,FALSE,140,20,20,70,40,30,80
+Bone Hatchets I,dual-blades,FALSE,100,60,80,10,0,0,0
+Bone Hatchets II,dual-blades,FALSE,90,50,80,30,0,0,0
+Bone Hatchets III,dual-blades,FALSE,80,70,30,70,0,0,0
+Wild Hatchets I,dual-blades,FALSE,110,70,30,90,0,0,0
+Wild Hatchets II,dual-blades,FALSE,90,70,30,110,0,0,0
+Wild Hatchets III,dual-blades,FALSE,120,70,30,100,30,0,0
+Strong Hatchets I,dual-blades,FALSE,60,60,60,100,70,0,0
+Strong Hatchets II,dual-blades,FALSE,110,50,50,80,110,0,0
+Hulking Choppers I,dual-blades,FALSE,80,100,40,50,80,50,0
+Hulking Choppers II,dual-blades,FALSE,70,100,40,50,90,50,0
+Hulking Choppers III,dual-blades,FALSE,60,100,40,50,100,50,0
+Icefeather,dual-blades,FALSE,130,30,30,60,50,50,50
+Untouched Hel,dual-blades,FALSE,120,30,30,60,50,60,50
+Blazing Hatchets I,dual-blades,FALSE,120,70,30,80,0,0,0
+Blazing Hatchets II,dual-blades,FALSE,100,70,30,100,0,0,0
+Anja Cyclone I,dual-blades,FALSE,140,70,30,100,10,0,0
+Anja Cyclone II,dual-blades,FALSE,130,70,30,100,20,0,0
+Anja Cyclone III,dual-blades,FALSE,100,120,40,50,90,0,0
+Anja Twinrippers I,dual-blades,FALSE,60,100,40,50,100,50,0
+Anja Twinrippers II,dual-blades,FALSE,60,100,40,50,100,50,0
+Fulguring Tornado I,dual-blades,FALSE,60,100,40,50,100,50,0
+Fulguring Tornado II,dual-blades,FALSE,60,100,40,50,100,50,0
+Diablos Hatchets I,dual-blades,FALSE,110,70,30,90,0,0,0
+Diablos Hatchets II,dual-blades,FALSE,140,70,30,100,10,0,0
+Diablos Clubs I,dual-blades,FALSE,100,100,40,40,70,0,0
+Diablos Clubs II,dual-blades,FALSE,90,50,60,120,60,20,0
+Diablos Clubs III,dual-blades,FALSE,100,100,40,50,60,50,0
+Thanatos Mauls,dual-blades,FALSE,70,50,90,70,70,40,10
+Sulfurteinn Ortho,dual-blades,FALSE,160,100,30,30,50,30,0
+The Stripping Shears,dual-blades,FALSE,60,50,110,90,60,20,10
+Mammoth Direbones I,dual-blades,FALSE,60,100,40,50,100,50,0
+Mammoth Direbones II,dual-blades,FALSE,60,100,40,50,100,50,0
+Madness Pangas I,dual-blades,FALSE,80,50,50,70,0,0,0
+Madness Pangas II,dual-blades,FALSE,120,70,30,80,0,0,0
+Madness Pangas III,dual-blades,FALSE,110,70,30,90,0,0,0
+Jyura Hatchets I,dual-blades,FALSE,140,70,30,100,10,0,0
+Jyura Hatchets II,dual-blades,FALSE,100,100,40,40,70,0,0
+Jyura Hatchets III,dual-blades,FALSE,160,100,30,30,50,30,0
+Jyura Keenblades I,dual-blades,FALSE,80,100,40,50,80,50,0
+Jyura Keenblades II,dual-blades,FALSE,80,100,40,50,80,50,0
+Raven Tessen,dual-blades,FALSE,130,30,90,30,30,70,20
+Wolf Tessen,dual-blades,FALSE,130,30,90,30,30,70,20
+Beo Hatchets I,dual-blades,FALSE,70,30,30,110,40,120,0
+Beo Hatchets II,dual-blades,FALSE,70,30,30,110,40,120,0
+Lava Cyclone I,dual-blades,FALSE,100,100,40,40,70,0,0
+Lava Cyclone II,dual-blades,FALSE,200,70,20,20,50,40,0
+Shattering Flames I,dual-blades,FALSE,80,100,40,50,80,50,0
+Shattering Flames II,dual-blades,FALSE,80,100,40,50,80,50,0
+Smoldering Cities,dual-blades,FALSE,110,30,30,110,40,80,0
+Smoldering Cities+,dual-blades,FALSE,130,30,30,60,50,70,30
+Smoldering Kingdoms,dual-blades,FALSE,100,30,30,60,50,100,30
+Taurus Pangas I,dual-blades,FALSE,100,70,30,100,0,0,0
+Taurus Pangas II,dual-blades,FALSE,80,70,30,120,0,0,0
+Dark Ripper I,dual-blades,FALSE,90,100,40,40,80,0,0
+Dark Ripper II,dual-blades,FALSE,80,100,40,40,90,0,0
+Dark Ripper III,dual-blades,FALSE,110,30,60,80,40,80,0
+Abyss Eaters I,dual-blades,FALSE,80,30,30,110,40,110,0
+Abyss Eaters II,dual-blades,FALSE,100,20,20,70,40,30,120
+Brachydios Blasters I,dual-blades,FALSE,80,30,30,110,40,110,0
+Brachydios Blasters II,dual-blades,FALSE,80,30,30,110,40,110,0
+Pulsar Hatchets I,dual-blades,FALSE,70,50,50,80,0,0,0
+Pulsar Hatchets II,dual-blades,FALSE,100,70,30,100,0,0,0
+Pulsar Hatchets III,dual-blades,FALSE,90,70,30,110,0,0,0
+Kadachi Claws I,dual-blades,FALSE,100,100,40,40,70,0,0
+Kadachi Claws II,dual-blades,FALSE,90,100,40,40,80,0,0
+Kadachi Claws III,dual-blades,FALSE,200,70,20,20,50,40,0
+Kadachi Greathawks I,dual-blades,FALSE,100,30,30,110,40,90,0
+Kadachi Greathawks II,dual-blades,FALSE,140,30,30,60,50,40,50
+Crimson Viperclaws I,dual-blades,FALSE,80,30,30,110,40,110,0
+Crimson Viperclaws II,dual-blades,FALSE,120,30,30,60,50,80,30
+Garon Hatchets I,dual-blades,FALSE,80,70,30,120,0,0,0
+Garon Hatchets II,dual-blades,FALSE,90,100,40,40,80,0,0
+Blood-drinker Chainblade,dual-blades,FALSE,80,100,40,40,90,0,0
+Sin,dual-blades,TRUE,200,70,20,20,50,40,0
+Sin+,dual-blades,TRUE,90,80,30,30,80,90,0
+Crime,dual-blades,TRUE,90,80,30,30,80,90,0
+Nether Chainblades,dual-blades,TRUE,90,80,30,30,80,90,0
+Death Row,dual-blades,TRUE,90,80,30,30,80,90,0
+Dragonbone Twinblades I,dual-blades,FALSE,110,70,30,90,0,0,0
+Dragonbone Twinblades II,dual-blades,FALSE,70,70,30,130,0,0,0
+Enduring Schism,dual-blades,FALSE,110,110,40,40,80,20,0
+Enduring Sacrifice,dual-blades,FALSE,160,70,20,20,90,40,0
+Enduring Surrender,dual-blades,FALSE,160,70,20,20,90,40,0
+Boundless Farsight,dual-blades,FALSE,150,30,30,60,50,50,30
+Kirin Bolts,dual-blades,FALSE,70,70,30,130,0,0,0
+Kirin Bolts+,dual-blades,FALSE,110,20,20,140,110,0,0
+Monarch,dual-blades,FALSE,110,20,20,120,130,0,0
+Wunderkirins,dual-blades,FALSE,40,80,30,30,80,140,0
+Magda Ungulae I,dual-blades,FALSE,110,50,80,100,10,0,0
+Magda Ungulae II,dual-blades,FALSE,180,30,60,90,40,0,0
+Magdaros Volcancross,dual-blades,FALSE,140,40,40,70,70,20,20
+Blacksteel Twins I,dual-blades,FALSE,150,110,40,40,10,0,0
+Blacksteel Twins II,dual-blades,FALSE,140,110,40,40,20,0,0
+Twin Nails,dual-blades,FALSE,100,60,80,80,60,20,0
+Fire and Ice,dual-blades,FALSE,60,50,60,120,70,40,0
+Blizzard and Blaze,dual-blades,FALSE,140,30,30,60,50,60,30
+Xeno Raqs,dual-blades,FALSE,120,30,60,80,40,70,0
+Wrath & Rancor,dual-blades,FALSE,50,120,80,60,40,50,0
+Wrathful Predation,dual-blades,FALSE,40,120,80,60,50,50,0
+Consummate Pair,dual-blades,FALSE,140,30,30,60,50,40,50
+Empress Daggers,dual-blades,FALSE,90,30,60,80,40,100,0
+"Empress Daggers ""Blaze""",dual-blades,FALSE,90,30,60,80,40,100,0
+"Soulfire Fangs ""Blaze""",dual-blades,FALSE,110,30,30,60,50,90,30
+"Empress Daggers ""Ruin""",dual-blades,FALSE,90,30,60,80,40,100,0
+"Soulfire Fangs ""Ruin""",dual-blades,FALSE,110,30,30,60,50,90,30
+"Empress Daggers ""Styx""",dual-blades,FALSE,90,30,60,80,40,100,0
+"Soulfire Fangs ""Styx""",dual-blades,FALSE,110,30,30,60,50,90,30
+Downy Crake Brooms,dual-blades,FALSE,60,50,60,120,10,0,0
+Downy Crake Love,dual-blades,FALSE,90,50,50,80,130,0,0
+Downy Paradise,dual-blades,FALSE,40,80,30,30,80,140,0
+Zireael,dual-blades,FALSE,230,20,20,20,30,80,0
+Zireael+,dual-blades,FALSE,140,20,20,70,40,30,80
+Suzuka Takamaru,dual-blades,FALSE,90,100,40,50,70,50,0
+Suzuka Otakemaru,dual-blades,FALSE,80,100,40,50,80,50,0
+Demonlord Hellfists,dual-blades,FALSE,110,20,20,70,40,30,110
+Drakespirit Hellclaws,dual-blades,FALSE,130,20,20,70,40,30,90
+Stygian Bloodclaws,dual-blades,FALSE,100,20,20,70,40,30,120
+Lightbreak Twins,dual-blades,TRUE,140,30,30,60,50,60,30
+Alatreon Dual Blades,dual-blades,FALSE,120,20,20,70,40,30,100
+Alatreon Madness,dual-blades,FALSE,80,20,20,70,40,30,140
+Whetfish Sabers,dual-blades,TRUE,80,50,110,90,40,20,10
+Whetfish Sabers+,dual-blades,TRUE,170,30,30,60,50,30,30
+Guild Palace Sabers,dual-blades,FALSE,130,30,30,60,50,70,30
+Royal Savior Daggers,dual-blades,FALSE,130,30,30,60,50,50,50
+Defender Switch Axe I,switch-axe,FALSE,30,60,20,140,0,0,0
+Defender Switch Axe II,switch-axe,FALSE,30,60,20,150,40,0,0
+Defender Switch Axe III,switch-axe,FALSE,50,50,50,80,120,0,0
+Defender Switch Axe IV,switch-axe,FALSE,30,50,50,80,140,0,0
+Defender Switch Axe V,switch-axe,FALSE,90,30,30,110,40,100,0
+Proto Iron Axe I,switch-axe,FALSE,100,50,80,20,0,0,0
+Proto Iron Axe II,switch-axe,FALSE,80,70,30,70,0,0,0
+Proto Iron Axe III,switch-axe,FALSE,60,70,30,90,0,0,0
+Improved Steel Axe I,switch-axe,FALSE,70,50,80,100,0,0,0
+Improved Steel Axe II,switch-axe,FALSE,60,50,80,110,0,0,0
+Improved Steel Axe III,switch-axe,FALSE,90,50,50,80,80,0,0
+Perfected Alloy Axe I,switch-axe,FALSE,70,50,50,80,100,0,0
+Perfected Alloy Axe II,switch-axe,FALSE,60,60,20,150,90,20,0
+Chrome Machina I,switch-axe,FALSE,90,80,30,30,80,90,0
+Chrome Machina II,switch-axe,FALSE,80,80,30,30,80,100,0
+Chrome Machina III,switch-axe,FALSE,120,30,30,60,50,80,30
+Blackwing Switch Axe I,switch-axe,FALSE,150,30,90,30,30,50,20
+Blackwing Switch Axe II,switch-axe,FALSE,150,30,90,30,30,50,20
+Nergal Gash,switch-axe,TRUE,120,120,40,50,70,0,0
+Dying Light,switch-axe,TRUE,110,120,40,50,80,0,0
+Ruinous Light,switch-axe,TRUE,80,30,30,110,40,110,0
+Glacial Axe I,switch-axe,FALSE,60,50,80,110,0,0,0
+Glacial Axe II,switch-axe,FALSE,100,50,50,80,70,0,0
+Frostreaver,switch-axe,FALSE,90,50,50,80,80,0,0
+Legia Frostreaver,switch-axe,FALSE,130,30,60,80,40,60,0
+Legia Frostreaver+,switch-axe,FALSE,90,80,30,30,80,90,0
+Hoarcry Frostreaver,switch-axe,FALSE,80,80,30,30,80,100,0
+Hector Glacia,switch-axe,FALSE,60,20,30,90,90,70,40
+Thunder Axe I,switch-axe,FALSE,90,50,80,80,0,0,0
+Thunder Axe II,switch-axe,FALSE,80,50,80,90,0,0,0
+Lightning Chopper I,switch-axe,FALSE,110,50,80,100,10,0,0
+Lightning Chopper II,switch-axe,FALSE,100,50,50,80,70,0,0
+Lightning Chopper III,switch-axe,FALSE,90,60,80,80,70,20,0
+Lightning Chopper IV,switch-axe,FALSE,110,80,30,30,80,70,0
+Thundercleave I,switch-axe,FALSE,100,80,30,30,80,80,0
+Thundercleave II,switch-axe,FALSE,130,30,90,30,30,70,20
+Hidden Axe,switch-axe,FALSE,80,80,30,30,80,100,0
+Hidden Axe+,switch-axe,FALSE,70,80,30,30,80,110,0
+Night's Crescent,switch-axe,FALSE,140,20,20,70,40,30,80
+Datura Garden I,switch-axe,FALSE,70,80,30,30,80,110,0
+Datura Garden II,switch-axe,FALSE,120,30,30,60,50,60,50
+Deep Lagoon I,switch-axe,FALSE,70,80,30,30,80,110,0
+Deep Lagoon II,switch-axe,FALSE,120,30,30,60,50,60,50
+Motor Chopper I,switch-axe,FALSE,90,50,50,80,80,0,0
+Motor Chopper II,switch-axe,FALSE,80,50,80,100,90,0,0
+Gigan Motor I,switch-axe,FALSE,110,50,50,80,110,0,0
+Gigan Motor II,switch-axe,FALSE,100,50,50,80,120,0,0
+Rex Raider I,switch-axe,FALSE,70,30,30,110,40,120,0
+Rex Raider II,switch-axe,FALSE,50,30,30,110,40,140,0
+Accursed Raider,switch-axe,FALSE,90,20,30,90,90,40,40
+Jagras Axe I,switch-axe,FALSE,60,70,30,90,0,0,0
+Jagras Axe II,switch-axe,FALSE,70,50,80,100,0,0,0
+Jagras Axe III,switch-axe,FALSE,50,50,80,120,0,0,0
+Jagras Raider I,switch-axe,FALSE,110,50,50,80,60,0,0
+Jagras Raider II,switch-axe,FALSE,100,50,50,80,70,0,0
+Jagras Raider III,switch-axe,FALSE,110,120,40,50,80,0,0
+Saber's Bite I,switch-axe,FALSE,100,50,50,80,120,0,0
+Saber's Bite II,switch-axe,FALSE,110,80,30,30,80,70,0
+Amber Slash,switch-axe,FALSE,90,100,40,50,70,50,0
+Amber Slash+,switch-axe,FALSE,110,30,30,110,40,80,0
+Amber Hoarfrost,switch-axe,FALSE,110,30,30,110,40,80,0
+Moonstone Hoarfrost,switch-axe,FALSE,10,40,50,50,60,120,70
+Bazel Raider I,switch-axe,FALSE,100,50,50,80,70,0,0
+Bazel Raider II,switch-axe,FALSE,70,120,80,60,20,50,0
+Bazelheart,switch-axe,FALSE,170,30,30,60,50,10,50
+Rathalos Axe I,switch-axe,FALSE,60,50,80,110,0,0,0
+Rathalos Axe II,switch-axe,FALSE,100,50,80,100,20,0,0
+Rathbringer Axe I,switch-axe,FALSE,90,50,50,80,80,0,0
+Rathbringer Axe II,switch-axe,FALSE,90,60,80,80,70,20,0
+Rathbringer Axe III,switch-axe,FALSE,100,100,40,50,60,50,0
+Azure Rathbringer,switch-axe,FALSE,110,30,30,110,40,80,0
+Silver Rathbringer,switch-axe,FALSE,130,30,30,60,50,70,30
+Dragonmaiden Axe,switch-axe,FALSE,100,100,40,50,60,50,0
+Dragonmaiden Axe+,switch-axe,FALSE,110,30,30,110,40,80,0
+Golden Crescent,switch-axe,FALSE,70,80,30,30,80,110,0
+Bone Axe I,switch-axe,FALSE,100,60,80,10,0,0,0
+Bone Axe II,switch-axe,FALSE,90,50,80,30,0,0,0
+Bone Axe III,switch-axe,FALSE,80,50,50,70,0,0,0
+Bone Smasher I,switch-axe,FALSE,120,70,30,80,0,0,0
+Bone Smasher II,switch-axe,FALSE,110,70,30,90,0,0,0
+Bone Smasher III,switch-axe,FALSE,140,70,30,100,10,0,0
+Power Smasher I,switch-axe,FALSE,100,100,40,40,70,0,0
+Power Smasher II,switch-axe,FALSE,100,120,40,50,90,0,0
+Mighty Gear I,switch-axe,FALSE,100,100,40,50,60,50,0
+Mighty Gear II,switch-axe,FALSE,90,100,40,50,70,50,0
+Mighty Gear III,switch-axe,FALSE,80,100,40,50,80,50,0
+Icerood,switch-axe,FALSE,150,30,30,60,50,30,50
+Wicked Niddoq,switch-axe,FALSE,140,30,30,60,50,40,50
+Hazak Demios I,switch-axe,FALSE,140,110,40,40,50,20,0
+Hazak Demios II,switch-axe,FALSE,200,70,20,20,50,40,0
+Deathedge Vaal Demios,switch-axe,FALSE,80,80,30,30,80,100,0
+Acid Smasher I,switch-axe,FALSE,160,100,30,30,50,30,0
+Acid Smasher II,switch-axe,FALSE,60,50,110,90,60,20,10
+Madness Axe I,switch-axe,FALSE,80,50,50,70,0,0,0
+Madness Axe II,switch-axe,FALSE,120,70,30,80,0,0,0
+Madness Axe III,switch-axe,FALSE,110,70,30,90,0,0,0
+Jyura Drought I,switch-axe,FALSE,110,60,80,80,20,0,0
+Jyura Drought II,switch-axe,FALSE,110,100,40,40,60,0,0
+Jyura Drought III,switch-axe,FALSE,140,110,40,40,50,20,0
+Jyura Cataclysm I,switch-axe,FALSE,130,100,30,30,80,30,0
+Jyura Cataclysm II,switch-axe,FALSE,100,100,40,50,60,50,0
+Mammoth Halberd I,switch-axe,FALSE,90,50,50,80,130,0,0
+Mammoth Halberd II,switch-axe,FALSE,90,50,50,80,130,0,0
+Lumu Axe I,switch-axe,FALSE,120,70,30,80,0,0,0
+Lumu Axe II,switch-axe,FALSE,100,70,30,100,0,0,0
+Lumu Smasher I,switch-axe,FALSE,130,70,30,100,20,0,0
+Lumu Smasher II,switch-axe,FALSE,90,100,40,40,80,0,0
+Lumu Smasher III,switch-axe,FALSE,140,100,30,30,70,30,0
+Mechanical Lumu I,switch-axe,FALSE,90,100,40,50,70,50,0
+Mechanical Lumu II,switch-axe,FALSE,150,30,30,60,50,50,30
+Nyx Smasher I,switch-axe,FALSE,80,30,30,110,40,110,0
+Nyx Smasher II,switch-axe,FALSE,80,30,30,110,40,110,0
+Glavenus Smasher I,switch-axe,FALSE,110,30,30,110,40,80,0
+Glavenus Smasher II,switch-axe,FALSE,130,30,30,60,50,70,30
+Carapace Axe I,switch-axe,FALSE,90,50,50,60,0,0,0
+Carapace Axe II,switch-axe,FALSE,110,70,30,90,0,0,0
+Carapace Axe III,switch-axe,FALSE,90,70,30,110,0,0,0
+Barroth Grinder I,switch-axe,FALSE,130,70,30,100,20,0,0
+Barroth Grinder II,switch-axe,FALSE,120,70,30,100,30,0,0
+Barroth Grinder III,switch-axe,FALSE,120,70,30,100,80,0,0
+Barroth Dozer I,switch-axe,FALSE,130,100,30,30,80,30,0
+Barroth Dozer II,switch-axe,FALSE,70,60,60,100,80,30,0
+Dios Smasher I,switch-axe,FALSE,90,100,40,50,70,50,0
+Dios Smasher II,switch-axe,FALSE,100,30,30,110,40,90,0
+Diablos Axe I,switch-axe,FALSE,100,70,30,100,0,0,0
+Diablos Axe II,switch-axe,FALSE,140,70,30,100,10,0,0
+Axe Semper Tyrannis,switch-axe,FALSE,110,50,50,80,60,0,0
+Axe of Thanatos,switch-axe,FALSE,140,110,40,40,50,20,0
+Axe of Demons,switch-axe,FALSE,90,50,60,120,60,20,0
+Axe of Demons+,switch-axe,FALSE,100,100,40,50,60,50,0
+Axe of Hades,switch-axe,FALSE,70,50,90,70,70,40,10
+Flammenbeil,switch-axe,FALSE,120,70,30,80,0,0,0
+Flammenbeil+,switch-axe,FALSE,110,100,40,40,60,0,0
+Gnashing Flammenbeil,switch-axe,FALSE,110,120,40,50,80,0,0
+Gnashing Flammenbeil+,switch-axe,FALSE,80,100,40,50,80,50,0
+Lohenbeil,switch-axe,FALSE,80,100,40,50,80,50,0
+Donnerbeil,switch-axe,FALSE,80,100,40,50,80,50,0
+Donnerbeil+,switch-axe,FALSE,80,100,40,50,80,50,0
+Fulguration's Bite,switch-axe,FALSE,80,100,40,50,80,50,0
+Dragonbone Slicer I,switch-axe,FALSE,110,70,30,90,0,0,0
+Dragonbone Slicer II,switch-axe,FALSE,70,70,30,130,0,0,0
+Dragonbone Slicer III,switch-axe,FALSE,120,110,40,40,70,20,0
+Dragonseal Axe I,switch-axe,FALSE,130,100,30,30,80,30,0
+Dragonseal Axe II,switch-axe,FALSE,70,60,60,100,80,30,0
+Evanescent Glow,switch-axe,FALSE,170,30,30,60,50,30,30
+Peal,switch-axe,FALSE,60,50,80,110,0,0,0
+Peal+,switch-axe,FALSE,110,20,20,150,100,0,0
+Kirin Thunderpeal,switch-axe,FALSE,110,20,20,140,110,0,0
+Archbeast Kirin,switch-axe,FALSE,60,80,30,30,80,120,0
+Hydra Strobila,switch-axe,FALSE,70,80,30,30,80,110,0
+Black Strobila,switch-axe,FALSE,70,80,30,30,80,110,0
+Blacksteel Switch Axe I,switch-axe,FALSE,150,110,40,40,10,0,0
+Blacksteel Switch Axe II,switch-axe,FALSE,140,110,40,40,20,0,0
+Teostra's Arx,switch-axe,FALSE,110,60,80,80,50,20,0
+Teostra's Castle,switch-axe,FALSE,90,60,60,100,60,30,0
+Teostra's Hellebarde,switch-axe,FALSE,100,80,30,30,80,80,0
+Xeno Martshu,switch-axe,FALSE,130,30,60,80,40,60,0
+Tyrannos,switch-axe,FALSE,60,120,80,60,30,50,0
+Terror Tyrannos,switch-axe,FALSE,50,120,80,60,40,50,0
+Saligia Vileaxe,switch-axe,FALSE,160,30,30,60,50,40,30
+Empress Axe,switch-axe,FALSE,110,30,60,80,40,80,0
+"Empress Axe ""Blaze""",switch-axe,FALSE,110,30,60,80,40,80,0
+"Soulfire Scourge ""Blaze""",switch-axe,FALSE,120,30,90,30,30,80,20
+"Empress Axe ""Ruin""",switch-axe,FALSE,110,30,60,80,40,80,0
+"Soulfire Scourge ""Ruin""",switch-axe,FALSE,120,30,90,30,30,80,20
+"Empress Axe ""Styx""",switch-axe,FALSE,110,30,60,80,40,80,0
+"Soulfire Scourge ""Styx""",switch-axe,FALSE,120,30,90,30,30,80,20
+Undying Axe,switch-axe,FALSE,110,100,40,50,50,50,0
+Undying Light,switch-axe,FALSE,100,100,40,50,60,50,0
+Demonlord Edge,switch-axe,FALSE,120,20,20,70,40,30,100
+Infernal Cleave-axe,switch-axe,FALSE,150,20,20,70,40,30,70
+Infernal Cleave-axe+,switch-axe,FALSE,130,20,20,70,40,30,90
+Lightbreak Axe,switch-axe,TRUE,150,30,90,30,30,50,20
+Dark Switch Axe,switch-axe,FALSE,120,20,20,70,40,30,100
+Black Harvest,switch-axe,FALSE,80,20,20,70,40,30,140
+Guild Palace Cleaver,switch-axe,FALSE,150,30,30,60,50,50,30
+Royal Titan Axe,switch-axe,FALSE,140,30,30,60,50,40,50
+Defender Shield I,charge-blade,FALSE,30,60,20,140,0,0,0
+Defender Shield II,charge-blade,FALSE,30,60,20,150,40,0,0
+Defender Shield III,charge-blade,FALSE,50,50,50,80,120,0,0
+Defender Shield IV,charge-blade,FALSE,30,50,50,80,140,0,0
+Defender Shield V,charge-blade,FALSE,90,30,30,110,40,100,0
+Proto Commission Axe I,charge-blade,FALSE,90,50,80,30,0,0,0
+Proto Commission Axe II,charge-blade,FALSE,70,70,30,80,0,0,0
+Proto Commission Axe III,charge-blade,FALSE,50,70,30,100,0,0,0
+Elite Commission Axe I,charge-blade,FALSE,70,50,80,100,0,0,0
+Elite Commission Axe II,charge-blade,FALSE,50,50,80,120,0,0,0
+Elite Commission Axe III,charge-blade,FALSE,100,50,50,80,70,0,0
+Chrome Guardian I,charge-blade,FALSE,80,50,50,80,90,0,0
+Chrome Guardian II,charge-blade,FALSE,60,60,20,150,90,20,0
+Chrome Fortress I,charge-blade,FALSE,90,80,30,30,80,90,0
+Chrome Fortress II,charge-blade,FALSE,80,80,30,30,80,100,0
+Chrome Fortress III,charge-blade,FALSE,120,30,30,60,50,80,30
+Usurper's Lightning,charge-blade,FALSE,90,80,30,30,80,90,0
+Usurper's Lightning+,charge-blade,FALSE,120,30,90,30,30,80,20
+Despot's Thundergale,charge-blade,FALSE,110,30,90,30,30,90,20
+Nergal Lacerator,charge-blade,TRUE,110,120,40,50,80,0,0
+Devastation's Thorns,charge-blade,TRUE,100,120,40,50,90,0,0
+Ruinous Devastation,charge-blade,TRUE,80,30,30,110,40,110,0
+Rathsblade I,charge-blade,FALSE,60,50,80,110,0,0,0
+Rathsblade II,charge-blade,FALSE,100,50,80,100,20,0,0
+Axelion Blade,charge-blade,FALSE,90,50,50,80,80,0,0
+Halberion Blade,charge-blade,FALSE,70,50,60,120,60,40,0
+Halberion Blade+,charge-blade,FALSE,100,100,40,50,60,50,0
+Azure Soulbrand,charge-blade,FALSE,100,30,30,110,40,90,0
+Hellsire Blade,charge-blade,FALSE,110,30,90,30,30,90,20
+Mudslide Blade I,charge-blade,FALSE,80,70,30,70,0,0,0
+Mudslide Blade II,charge-blade,FALSE,90,50,80,80,0,0,0
+Mudslide Blade III,charge-blade,FALSE,80,50,80,90,0,0,0
+Jyura Depth I,charge-blade,FALSE,110,50,80,100,10,0,0
+Jyura Depth II,charge-blade,FALSE,110,50,50,80,60,0,0
+Jyura Depth III,charge-blade,FALSE,100,60,60,100,50,30,0
+Deep Terroir I,charge-blade,FALSE,90,100,40,50,70,50,0
+Deep Terroir II,charge-blade,FALSE,90,100,40,50,70,50,0
+Hidden Guardian I,charge-blade,FALSE,100,80,30,30,80,80,0
+Hidden Guardian II,charge-blade,FALSE,130,20,20,70,40,30,90
+Deep Schnegel I,charge-blade,FALSE,70,80,30,30,80,110,0
+Deep Schnegel II,charge-blade,FALSE,70,80,30,30,80,110,0
+Everfrost Blade I,charge-blade,FALSE,70,50,80,100,0,0,0
+Everfrost Blade II,charge-blade,FALSE,100,50,80,100,20,0,0
+Gigafrost I,charge-blade,FALSE,100,50,50,80,70,0,0
+Gigafrost II,charge-blade,FALSE,90,60,80,80,70,20,0
+Gigafrost III,charge-blade,FALSE,70,60,60,100,80,30,0
+Weissritter,charge-blade,FALSE,100,30,30,110,40,90,0
+Weissritter+,charge-blade,FALSE,100,30,30,110,40,90,0
+Elder Wolf Fang,charge-blade,FALSE,100,30,30,110,40,90,0
+Raging Wolf Fang,charge-blade,FALSE,10,30,50,50,60,120,80
+Dear Lutemis,charge-blade,FALSE,70,50,80,100,0,0,0
+Dear Lutemia,charge-blade,FALSE,100,50,50,80,70,0,0
+Dear Hecatel,charge-blade,FALSE,90,50,50,80,80,0,0
+Dear Hecatelia,charge-blade,FALSE,70,50,60,120,60,40,0
+Dear Rose,charge-blade,FALSE,90,100,40,50,70,50,0
+Dear Rosetta,charge-blade,FALSE,100,30,30,110,40,90,0
+Luna Eostre,charge-blade,FALSE,60,80,30,30,80,120,0
+Bone Strongarm I,charge-blade,FALSE,90,60,80,20,0,0,0
+Bone Strongarm II,charge-blade,FALSE,80,50,80,40,0,0,0
+Bone Strongarm III,charge-blade,FALSE,80,50,50,70,0,0,0
+Hard Bone Strongarm I,charge-blade,FALSE,110,70,30,90,0,0,0
+Hard Bone Strongarm II,charge-blade,FALSE,100,70,30,100,0,0,0
+Hard Bone Strongarm III,charge-blade,FALSE,130,70,30,100,20,0,0
+Mighty Strongarm I,charge-blade,FALSE,90,100,40,40,80,0,0
+Mighty Strongarm II,charge-blade,FALSE,90,120,40,50,100,0,0
+Wild Force I,charge-blade,FALSE,90,100,40,50,70,50,0
+Wild Force II,charge-blade,FALSE,80,100,40,50,80,50,0
+Wild Force III,charge-blade,FALSE,70,100,40,50,90,50,0
+Ice Guardian,charge-blade,FALSE,140,30,30,60,50,40,50
+Regal Daruq,charge-blade,FALSE,130,30,30,60,50,50,50
+Diablos Wall I,charge-blade,FALSE,100,70,30,100,0,0,0
+Diablos Wall II,charge-blade,FALSE,140,70,30,100,10,0,0
+Diablos Tyrannis I,charge-blade,FALSE,110,100,40,40,60,0,0
+Diablos Tyrannis II,charge-blade,FALSE,90,50,60,120,60,20,0
+Diablos Tyrannis III,charge-blade,FALSE,100,100,40,50,60,50,0
+Thanatos Force,charge-blade,FALSE,70,50,90,70,70,40,10
+Sulfurteinn Machmar,charge-blade,FALSE,160,100,30,30,50,30,0
+The Melting Grasp,charge-blade,FALSE,60,50,110,90,60,20,10
+Jagras Strongarm I,charge-blade,FALSE,70,50,50,80,0,0,0
+Jagras Strongarm II,charge-blade,FALSE,100,70,30,100,0,0,0
+Jagras Strongarm III,charge-blade,FALSE,90,70,30,110,0,0,0
+Jagras Escudo I,charge-blade,FALSE,130,70,30,100,20,0,0
+Jagras Escudo II,charge-blade,FALSE,90,100,40,40,80,0,0
+Jagras Escudo III,charge-blade,FALSE,100,120,40,50,90,0,0
+Saber's Maw I,charge-blade,FALSE,80,100,40,40,140,0,0
+Saber's Maw II,charge-blade,FALSE,100,80,30,30,80,80,0
+Scorching Demander,charge-blade,FALSE,110,30,30,110,40,80,0
+Scorching Demander+,charge-blade,FALSE,130,30,30,60,50,70,30
+Glavenus Bardred,charge-blade,FALSE,110,30,30,60,50,90,30
+Gama Silt I,charge-blade,FALSE,80,100,40,40,90,0,0
+Gama Silt II,charge-blade,FALSE,110,110,40,40,80,20,0
+Gama Escudo I,charge-blade,FALSE,100,80,30,30,80,80,0
+Gama Escudo II,charge-blade,FALSE,140,30,30,60,50,60,30
+Rex Arms I,charge-blade,FALSE,70,30,30,110,40,120,0
+Rex Arms II,charge-blade,FALSE,50,30,30,110,40,140,0
+Accursed Arms,charge-blade,FALSE,90,20,30,90,90,40,40
+Girros Strongarm I,charge-blade,FALSE,110,70,30,90,0,0,0
+Girros Strongarm II,charge-blade,FALSE,100,70,30,100,0,0,0
+Girros Nadja I,charge-blade,FALSE,110,100,40,40,60,0,0
+Girros Nadja II,charge-blade,FALSE,100,100,40,40,70,0,0
+Girros Nadja III,charge-blade,FALSE,110,110,40,40,80,20,0
+Naaga Ghadab I,charge-blade,FALSE,60,60,60,100,90,30,0
+Naaga Ghadab II,charge-blade,FALSE,50,60,20,150,90,30,0
+Dios Strongarm,charge-blade,FALSE,90,30,30,110,40,100,0
+Volatile Blade,charge-blade,FALSE,80,30,30,110,40,110,0
+Hazak Aspida I,charge-blade,FALSE,130,110,40,40,60,20,0
+Hazak Aspida II,charge-blade,FALSE,200,70,20,20,50,40,0
+Deathaxe Vaal Aspida,charge-blade,FALSE,70,80,30,30,80,110,0
+Hydros Kardia,charge-blade,FALSE,70,30,30,110,40,120,0
+Pulsar Strongarm I,charge-blade,FALSE,60,70,30,90,0,0,0
+Pulsar Strongarm II,charge-blade,FALSE,100,70,30,100,0,0,0
+Pulsar Strongarm III,charge-blade,FALSE,80,70,30,120,0,0,0
+Kadachi Kaina I,charge-blade,FALSE,90,100,40,40,80,0,0
+Kadachi Kaina II,charge-blade,FALSE,80,100,40,40,90,0,0
+Kadachi Kaina III,charge-blade,FALSE,190,70,20,20,60,40,0
+Kadachi Soul I,charge-blade,FALSE,90,30,30,110,40,100,0
+Kadachi Soul II,charge-blade,FALSE,120,30,90,30,30,80,20
+Viper's Venom I,charge-blade,FALSE,90,30,30,110,40,100,0
+Viper's Venom II,charge-blade,FALSE,120,30,90,30,30,80,20
+Garon Strongarm I,charge-blade,FALSE,90,70,30,110,0,0,0
+Garon Strongarm II,charge-blade,FALSE,100,100,40,40,70,0,0
+Hate's Undying Flame,charge-blade,FALSE,90,100,40,40,80,0,0
+Odium,charge-blade,TRUE,200,70,20,20,50,40,0
+Odium+,charge-blade,TRUE,100,80,30,30,80,80,0
+Animus,charge-blade,TRUE,100,80,30,30,80,80,0
+Nether Candle,charge-blade,TRUE,100,80,30,30,80,80,0
+Grudge,charge-blade,TRUE,100,80,30,30,80,80,0
+Dragonbone Cutter I,charge-blade,FALSE,110,70,30,90,0,0,0
+Dragonbone Cutter II,charge-blade,FALSE,70,70,30,130,0,0,0
+Dragonbone Cutter III,charge-blade,FALSE,120,110,40,40,70,20,0
+Dragonseal Blade I,charge-blade,FALSE,170,70,20,20,80,40,0
+Dragonseal Blade II,charge-blade,FALSE,170,70,20,20,80,40,0
+Inescapable Karma,charge-blade,FALSE,160,30,30,60,50,40,30
+Magda Manus,charge-blade,FALSE,110,50,80,100,10,0,0
+Avenging Magda Manus,charge-blade,FALSE,210,30,40,90,30,0,0
+Magda Manus Reforged,charge-blade,FALSE,120,40,40,70,90,20,20
+Blacksteel Charger I,charge-blade,FALSE,150,110,40,40,10,0,0
+Blacksteel Charger II,charge-blade,FALSE,140,110,40,40,20,0,0
+Daora's Casca,charge-blade,FALSE,110,60,80,80,50,20,0
+Daora's Thwartoise,charge-blade,FALSE,90,60,80,80,70,20,0
+Daora's Worldbearer,charge-blade,FALSE,130,30,30,60,50,70,30
+Xeno Ra'atz,charge-blade,FALSE,130,30,60,80,40,60,0
+Tyrant's Charge Blade,charge-blade,FALSE,60,120,80,60,30,50,0
+Oppressor's Charge Blade,charge-blade,FALSE,50,120,80,60,40,50,0
+Fate's Curtain,charge-blade,FALSE,150,30,30,60,50,50,30
+Dante's Devil Sword,charge-blade,FALSE,40,50,50,80,180,0,0
+Dante's Devil Sword+,charge-blade,FALSE,30,80,30,30,80,150,0
+Empress Alma,charge-blade,FALSE,100,30,60,80,40,90,0
+"Empress Alma ""Blaze""",charge-blade,FALSE,100,30,60,80,40,90,0
+"Soulfire Brand ""Blaze""",charge-blade,FALSE,110,30,90,30,30,90,20
+"Empress Alma ""Ruin""",charge-blade,FALSE,100,30,60,80,40,90,0
+"Soulfire Brand ""Ruin""",charge-blade,FALSE,110,30,90,30,30,90,20
+"Empress Alma ""Styx""",charge-blade,FALSE,100,30,60,80,40,90,0
+"Soulfire Brand ""Styx""",charge-blade,FALSE,110,30,90,30,30,90,20
+Rajang Beastblade,charge-blade,FALSE,100,100,40,50,60,50,0
+Rajang Beastblade Ikazuchi,charge-blade,FALSE,90,100,40,50,70,50,0
+Demonlord Blade,charge-blade,FALSE,120,20,20,70,40,30,100
+Brimstren Drakeclaw,charge-blade,FALSE,130,20,20,70,40,30,90
+Stygian Maledicta,charge-blade,FALSE,100,20,20,70,40,30,120
+Lightbreak Charge Blade,charge-blade,TRUE,140,30,30,60,50,60,30
+Alatreon Edge,charge-blade,FALSE,120,20,20,70,40,30,100
+Alatreon Morphblade,charge-blade,FALSE,80,20,20,70,40,30,140
+Guild Palace Disc,charge-blade,FALSE,140,30,30,60,50,60,30
+Royal Star Shield,charge-blade,FALSE,140,30,30,60,50,40,50
+Gold Water Katana,long-sword,FALSE,50,60,20,150,90,30,0
+Gold Poison Katana,long-sword,FALSE,80,60,60,100,70,30,0
+Gold Paralysis Katana,long-sword,FALSE,110,30,60,80,40,80,0
+Thief Gold Katana,long-sword,FALSE,80,60,80,80,80,20,0
+Mire Gold Katana,long-sword,FALSE,170,100,30,30,40,30,0
+Spark Gold Katana,long-sword,FALSE,130,100,30,30,80,30,0
+Rage Gold Katana,long-sword,FALSE,100,120,40,50,90,0,0
+Lurk Gold Katana,long-sword,FALSE,110,30,60,80,40,80,0
+Flash Gold Katana,long-sword,FALSE,80,50,60,120,50,40,0
+Stream Gold Katana,long-sword,FALSE,220,20,20,20,30,90,0
+Decay Gold Katana,long-sword,FALSE,200,70,20,20,50,40,0
+Gyre Gold Katana,long-sword,FALSE,90,50,50,80,130,0,0
+Magma Gold Katana,long-sword,FALSE,120,120,40,50,70,0,0
+"Taroth Sword ""Thief""",long-sword,FALSE,80,60,80,80,80,20,0
+"Taroth Sword ""Mire""",long-sword,FALSE,170,100,30,30,40,30,0
+"Taroth Sword ""Spark""",long-sword,FALSE,130,100,30,30,80,30,0
+"Taroth Sword ""Rage""",long-sword,FALSE,100,120,40,50,90,0,0
+"Taroth Sword ""Lurk""",long-sword,FALSE,110,30,60,80,40,80,0
+"Taroth Sword ""Flash""",long-sword,FALSE,80,50,60,120,50,40,0
+"Taroth Sword ""Stream""",long-sword,FALSE,220,20,20,20,30,90,0
+"Taroth Sword ""Decay""",long-sword,FALSE,200,70,20,20,50,40,0
+"Taroth Sword ""Gyre""",long-sword,FALSE,90,50,50,80,130,0,0
+"Taroth Sword ""Magma""",long-sword,FALSE,120,120,40,50,70,0,0
+"Taroth Sword ""Water""",long-sword,FALSE,200,70,20,20,50,40,0
+"Taroth Sword ""Poison""",long-sword,FALSE,60,50,60,120,70,40,0
+"Taroth Sword ""Paralysis""",long-sword,FALSE,110,30,60,80,40,80,0
+"Taroth Sword ""Fire""",long-sword,FALSE,220,20,20,20,30,90,0
+"Kjárr Sword ""Spark""",long-sword,FALSE,130,100,30,30,80,30,0
+"Kjárr Sword ""Stream""",long-sword,FALSE,210,20,20,20,30,100,0
+"Kjárr Sword ""Decay""",long-sword,FALSE,190,70,20,20,60,40,0
+"Kjárr Sword ""Magma""",long-sword,FALSE,100,50,50,80,120,0,0
+"Kjárr Sword ""Water""",long-sword,FALSE,190,70,20,20,60,40,0
+"Kjárr Sword ""Fire""",long-sword,FALSE,220,20,20,20,30,90,0
+"Kjárr Sword ""Paralysis""",long-sword,FALSE,110,30,60,80,40,80,0
+Gold Water Katana (MR),long-sword,TRUE,60,60,20,150,90,20,0
+Gold Poison Katana (MR),long-sword,TRUE,90,60,60,100,60,30,0
+Gold Paralysis Katana (MR),long-sword,TRUE,120,30,60,80,40,70,0
+Thief Gold Katana (MR),long-sword,TRUE,90,60,80,80,70,20,0
+Mire Gold Katana (MR),long-sword,TRUE,170,100,30,30,40,30,0
+Spark Gold Katana (MR),long-sword,TRUE,140,100,30,30,70,30,0
+Rage Gold Katana (MR),long-sword,TRUE,110,120,40,50,80,0,0
+Lurk Gold Katana (MR),long-sword,TRUE,120,30,60,80,40,70,0
+Flash Gold Katana (MR),long-sword,TRUE,80,50,60,120,50,40,0
+Stream Gold Katana (MR),long-sword,TRUE,230,20,20,20,30,80,0
+Decay Gold Katana (MR),long-sword,TRUE,200,70,20,20,50,40,0
+Gyre Gold Katana (MR),long-sword,TRUE,100,50,50,80,120,0,0
+Magma Gold Katana (MR),long-sword,TRUE,130,120,40,50,60,0,0
+"Taroth Sword ""Thief"" (MR)",long-sword,TRUE,90,60,80,80,70,20,0
+"Taroth Sword ""Mire"" (MR)",long-sword,TRUE,170,100,30,30,40,30,0
+"Taroth Sword ""Spark"" (MR)",long-sword,TRUE,140,100,30,30,70,30,0
+"Taroth Sword ""Rage"" (MR)",long-sword,TRUE,110,120,40,50,80,0,0
+"Taroth Sword ""Lurk"" (MR)",long-sword,TRUE,120,30,60,80,40,70,0
+"Taroth Sword ""Flash"" (MR)",long-sword,TRUE,80,50,60,120,50,40,0
+"Taroth Sword ""Stream"" (MR)",long-sword,TRUE,230,20,20,20,30,80,0
+"Taroth Sword ""Decay"" (MR)",long-sword,TRUE,200,70,20,20,50,40,0
+"Taroth Sword ""Gyre"" (MR)",long-sword,TRUE,100,50,50,80,120,0,0
+"Taroth Sword ""Magma"" (MR)",long-sword,TRUE,130,120,40,50,60,0,0
+"Taroth Sword ""Water"" (MR)",long-sword,TRUE,200,70,20,20,50,40,0
+"Taroth Sword ""Poison"" (MR)",long-sword,TRUE,70,50,60,120,60,40,0
+"Taroth Sword ""Paralysis"" (MR)",long-sword,TRUE,120,30,60,80,40,70,0
+"Taroth Sword ""Fire"" (MR)",long-sword,TRUE,230,20,20,20,30,80,0
+"Kjárr Sword ""Spark"" (MR)",long-sword,TRUE,140,100,30,30,70,30,0
+"Kjárr Sword ""Stream"" (MR)",long-sword,TRUE,220,20,20,20,30,90,0
+"Kjárr Sword ""Decay"" (MR)",long-sword,TRUE,200,70,20,20,50,40,0
+"Kjárr Sword ""Magma"" (MR)",long-sword,TRUE,110,50,50,80,110,0,0
+"Kjárr Sword ""Water"" (MR)",long-sword,TRUE,200,70,20,20,50,40,0
+"Kjárr Sword ""Fire"" (MR)",long-sword,TRUE,230,20,20,20,30,80,0
+"Kjárr Sword ""Paralysis"" (MR)",long-sword,TRUE,120,30,60,80,40,70,0
+Gold Water Twinblades,dual-blades,FALSE,190,70,20,20,60,40,0
+Gold Ice Twinblades,dual-blades,FALSE,80,50,60,120,50,40,0
+Gold Poison Twinblades,dual-blades,FALSE,60,60,20,150,90,20,0
+Thief Gold Twinblades,dual-blades,FALSE,80,60,60,100,70,30,0
+Mire Gold Twinblades,dual-blades,FALSE,160,100,30,30,50,30,0
+Spark Gold Twinblades,dual-blades,FALSE,220,20,20,50,20,70,0
+Rage Gold Twinblades,dual-blades,FALSE,100,120,40,50,90,0,0
+Lurk Gold Twinblades,dual-blades,FALSE,110,30,60,80,40,80,0
+Flash Gold Twinblades,dual-blades,FALSE,80,50,60,120,50,40,0
+Claw Gold Twinblades,dual-blades,FALSE,40,120,80,60,50,50,0
+Horn Gold Twinblades,dual-blades,FALSE,90,50,60,120,60,20,0
+Erupter Gold Twinblades,dual-blades,FALSE,200,70,20,20,50,40,0
+Magma Gold Twinblades,dual-blades,FALSE,100,120,40,50,90,0,0
+"Taroth Daggers ""Thief""",dual-blades,FALSE,80,60,60,100,70,30,0
+"Taroth Daggers ""Mire""",dual-blades,FALSE,160,100,30,30,50,30,0
+"Taroth Daggers ""Spark""",dual-blades,FALSE,220,20,20,50,20,70,0
+"Taroth Daggers ""Rage""",dual-blades,FALSE,100,120,40,50,90,0,0
+"Taroth Daggers ""Lurk""",dual-blades,FALSE,110,30,60,80,40,80,0
+"Taroth Daggers ""Flash""",dual-blades,FALSE,80,50,60,120,50,40,0
+"Taroth Daggers ""Claw""",dual-blades,FALSE,40,120,80,60,50,50,0
+"Taroth Daggers ""Horn""",dual-blades,FALSE,90,50,60,120,60,20,0
+"Taroth Daggers ""Erupter""",dual-blades,FALSE,200,70,20,20,50,40,0
+"Taroth Daggers ""Magma""",dual-blades,FALSE,100,120,40,50,90,0,0
+"Taroth Daggers ""Water""",dual-blades,FALSE,190,70,20,20,60,40,0
+"Taroth Daggers ""Ice""",dual-blades,FALSE,50,50,60,120,80,40,0
+"Taroth Daggers ""Poison""",dual-blades,FALSE,40,50,60,120,90,40,0
+"Taroth Daggers ""Fire""",dual-blades,FALSE,220,20,20,20,30,90,0
+"Kjárr Daggers ""Spark""",dual-blades,FALSE,220,20,20,50,20,70,0
+"Kjárr Daggers ""Rage""",dual-blades,FALSE,80,50,50,80,140,0,0
+"Kjárr Daggers ""Magma""",dual-blades,FALSE,90,120,40,50,100,0,0
+"Kjárr Daggers ""Lurk""",dual-blades,FALSE,100,30,60,80,40,90,0
+"Kjárr Daggers ""Water""",dual-blades,FALSE,170,70,20,20,80,40,0
+"Kjárr Daggers ""Ice""",dual-blades,FALSE,40,50,60,120,90,40,0
+"Kjárr Daggers ""Dragon""",dual-blades,FALSE,40,50,60,120,90,40,0
+Gold Water Twinblades (MR),dual-blades,TRUE,200,70,20,20,50,40,0
+Gold Ice Twinblades (MR),dual-blades,TRUE,80,50,60,120,50,40,0
+Gold Poison Twinblades (MR),dual-blades,TRUE,60,60,20,150,90,20,0
+Thief Gold Twinblades (MR),dual-blades,TRUE,90,60,60,100,60,30,0
+Mire Gold Twinblades (MR),dual-blades,TRUE,170,100,30,30,40,30,0
+Spark Gold Twinblades (MR),dual-blades,TRUE,230,20,20,50,10,70,0
+Rage Gold Twinblades (MR),dual-blades,TRUE,110,120,40,50,80,0,0
+Lurk Gold Twinblades (MR),dual-blades,TRUE,120,30,60,80,40,70,0
+Flash Gold Twinblades (MR),dual-blades,TRUE,80,50,60,120,50,40,0
+Claw Gold Twinblades (MR),dual-blades,TRUE,50,120,80,60,40,50,0
+Horn Gold Twinblades (MR),dual-blades,TRUE,100,50,60,120,50,20,0
+Erupter Gold Twinblades (MR),dual-blades,TRUE,200,70,20,20,50,40,0
+Magma Gold Twinblades (MR),dual-blades,TRUE,110,120,40,50,80,0,0
+"Taroth Daggers ""Thief"" (MR)",dual-blades,TRUE,90,60,60,100,60,30,0
+"Taroth Daggers ""Mire"" (MR)",dual-blades,TRUE,170,100,30,30,40,30,0
+"Taroth Daggers ""Spark"" (MR)",dual-blades,TRUE,230,20,20,50,10,70,0
+"Taroth Daggers ""Rage"" (MR)",dual-blades,TRUE,110,120,40,50,80,0,0
+"Taroth Daggers ""Lurk"" (MR)",dual-blades,TRUE,120,30,60,80,40,70,0
+"Taroth Daggers ""Flash"" (MR)",dual-blades,TRUE,80,50,60,120,50,40,0
+"Taroth Daggers ""Claw"" (MR)",dual-blades,TRUE,50,120,80,60,40,50,0
+"Taroth Daggers ""Horn"" (MR)",dual-blades,TRUE,100,50,60,120,50,20,0
+"Taroth Daggers ""Erupter"" (MR)",dual-blades,TRUE,200,70,20,20,50,40,0
+"Taroth Daggers ""Magma"" (MR)",dual-blades,TRUE,110,120,40,50,80,0,0
+"Taroth Daggers ""Water"" (MR)",dual-blades,TRUE,200,70,20,20,50,40,0
+"Taroth Daggers ""Ice"" (MR)",dual-blades,TRUE,60,50,60,120,70,40,0
+"Taroth Daggers ""Poison"" (MR)",dual-blades,TRUE,50,50,60,120,80,40,0
+"Taroth Daggers ""Fire"" (MR)",dual-blades,TRUE,230,20,20,20,30,80,0
+"Kjárr Daggers ""Spark"" (MR)",dual-blades,TRUE,230,20,20,50,10,70,0
+"Kjárr Daggers ""Rage"" (MR)",dual-blades,TRUE,90,50,50,80,130,0,0
+"Kjárr Daggers ""Magma"" (MR)",dual-blades,TRUE,100,120,40,50,90,0,0
+"Kjárr Daggers ""Lurk"" (MR)",dual-blades,TRUE,110,30,60,80,40,80,0
+"Kjárr Daggers ""Water"" (MR)",dual-blades,TRUE,180,70,20,20,70,40,0
+"Kjárr Daggers ""Ice"" (MR)",dual-blades,TRUE,50,50,60,120,80,40,0
+"Kjárr Daggers ""Dragon"" (MR)",dual-blades,TRUE,50,50,60,120,80,40,0
+Gold Thunder Chopper,switch-axe,FALSE,110,20,20,140,110,0,0
+Gold Paralysis Chopper,switch-axe,FALSE,110,100,40,40,110,0,0
+Gold Sleep Chopper,switch-axe,FALSE,110,100,40,40,110,0,0
+Glutton Gold Chopper,switch-axe,FALSE,110,120,40,50,80,0,0
+Mire Gold Chopper,switch-axe,FALSE,90,120,40,50,100,0,0
+Mud Gold Chopper,switch-axe,FALSE,120,70,30,100,80,0,0
+Drifter Gold Chopper,switch-axe,FALSE,140,100,30,30,70,30,0
+Stream Gold Chopper,switch-axe,FALSE,90,100,40,40,130,0,0
+Decay Gold Chopper,switch-axe,FALSE,250,20,20,20,30,60,0
+King Gold Chopper,switch-axe,FALSE,90,60,80,80,70,20,0
+Horn Gold Chopper,switch-axe,FALSE,90,50,60,120,60,20,0
+Gyre Gold Chopper,switch-axe,FALSE,80,50,80,100,90,0,0
+Bomber Gold Chopper,switch-axe,FALSE,100,100,40,40,120,0,0
+"Taroth Axe ""Glutton""",switch-axe,FALSE,110,120,40,50,80,0,0
+"Taroth Axe ""Mire""",switch-axe,FALSE,90,120,40,50,100,0,0
+"Taroth Axe ""Mud""",switch-axe,FALSE,120,70,30,100,80,0,0
+"Taroth Axe ""Drifter""",switch-axe,FALSE,140,100,30,30,70,30,0
+"Taroth Axe ""Stream""",switch-axe,FALSE,90,100,40,40,130,0,0
+"Taroth Axe ""Decay""",switch-axe,FALSE,250,20,20,20,30,60,0
+"Taroth Axe ""King""",switch-axe,FALSE,90,60,80,80,70,20,0
+"Taroth Axe ""Horn""",switch-axe,FALSE,90,50,60,120,60,20,0
+"Taroth Axe ""Gyre""",switch-axe,FALSE,80,50,80,100,90,0,0
+"Taroth Axe ""Bomber""",switch-axe,FALSE,100,100,40,40,120,0,0
+"Taroth Axe ""Thunder""",switch-axe,FALSE,120,30,60,80,40,70,0
+"Taroth Axe ""Paralysis""",switch-axe,FALSE,110,100,40,40,110,0,0
+"Taroth Axe ""Sleep""",switch-axe,FALSE,60,50,60,120,70,40,0
+"Taroth Axe ""Water""",switch-axe,FALSE,70,60,60,100,80,30,0
+"Kjárr Axe ""Stream""",switch-axe,FALSE,110,30,60,80,40,80,0
+"Kjárr Axe ""Decay""",switch-axe,FALSE,220,20,20,20,30,90,0
+"Kjárr Axe ""King""",switch-axe,FALSE,80,60,60,100,70,30,0
+"Kjárr Axe ""Bomber""",switch-axe,FALSE,90,100,40,40,130,0,0
+"Kjárr Axe ""Thunder""",switch-axe,FALSE,100,30,60,80,40,90,0
+"Kjárr Axe ""Water""",switch-axe,FALSE,50,50,60,120,80,40,0
+"Kjárr Axe ""Paralysis""",switch-axe,FALSE,80,100,40,40,140,0,0
+Gold Thunder Chopper (MR),switch-axe,TRUE,110,20,20,150,100,0,0
+Gold Paralysis Chopper (MR),switch-axe,TRUE,110,100,40,40,110,0,0
+Gold Sleep Chopper (MR),switch-axe,TRUE,110,100,40,40,110,0,0
+Glutton Gold Chopper (MR),switch-axe,TRUE,120,120,40,50,70,0,0
+Mire Gold Chopper (MR),switch-axe,TRUE,100,120,40,50,90,0,0
+Mud Gold Chopper (MR),switch-axe,TRUE,130,70,30,100,70,0,0
+Drifter Gold Chopper (MR),switch-axe,TRUE,150,100,30,30,60,30,0
+Stream Gold Chopper (MR),switch-axe,TRUE,100,100,40,40,120,0,0
+Decay Gold Chopper (MR),switch-axe,TRUE,250,20,20,20,30,60,0
+King Gold Chopper (MR),switch-axe,TRUE,100,60,80,80,60,20,0
+Horn Gold Chopper (MR),switch-axe,TRUE,100,50,60,120,50,20,0
+Gyre Gold Chopper (MR),switch-axe,TRUE,90,50,80,100,80,0,0
+Bomber Gold Chopper (MR),switch-axe,TRUE,110,100,40,40,110,0,0
+"Taroth Axe ""Glutton"" (MR)",switch-axe,TRUE,120,120,40,50,70,0,0
+"Taroth Axe ""Mire"" (MR)",switch-axe,TRUE,100,120,40,50,90,0,0
+"Taroth Axe ""Mud"" (MR)",switch-axe,TRUE,130,70,30,100,70,0,0
+"Taroth Axe ""Drifter"" (MR)",switch-axe,TRUE,150,100,30,30,60,30,0
+"Taroth Axe ""Stream"" (MR)",switch-axe,TRUE,100,100,40,40,120,0,0
+"Taroth Axe ""Decay"" (MR)",switch-axe,TRUE,250,20,20,20,30,60,0
+"Taroth Axe ""King"" (MR)",switch-axe,TRUE,100,60,80,80,60,20,0
+"Taroth Axe ""Horn"" (MR)",switch-axe,TRUE,100,50,60,120,50,20,0
+"Taroth Axe ""Gyre"" (MR)",switch-axe,TRUE,90,50,80,100,80,0,0
+"Taroth Axe ""Bomber"" (MR)",switch-axe,TRUE,110,100,40,40,110,0,0
+"Taroth Axe ""Thunder"" (MR)",switch-axe,TRUE,130,30,60,80,40,60,0
+"Taroth Axe ""Paralysis"" (MR)",switch-axe,TRUE,110,100,40,40,110,0,0
+"Taroth Axe ""Sleep"" (MR)",switch-axe,TRUE,70,50,60,120,60,40,0
+"Taroth Axe ""Water"" (MR)",switch-axe,TRUE,80,60,60,100,70,30,0
+"Kjárr Axe ""Stream"" (MR)",switch-axe,TRUE,120,30,60,80,40,70,0
+"Kjárr Axe ""Decay"" (MR)",switch-axe,TRUE,230,20,20,20,30,80,0
+"Kjárr Axe ""King"" (MR)",switch-axe,TRUE,90,60,60,100,60,30,0
+"Kjárr Axe ""Bomber"" (MR)",switch-axe,TRUE,100,100,40,40,120,0,0
+"Kjárr Axe ""Thunder"" (MR)",switch-axe,TRUE,110,30,60,80,40,80,0
+"Kjárr Axe ""Water"" (MR)",switch-axe,TRUE,60,50,60,120,70,40,0
+"Kjárr Axe ""Paralysis"" (MR)",switch-axe,TRUE,90,100,40,40,130,0,0
+Gold Ice Cutter,charge-blade,FALSE,90,60,80,80,70,20,0
+Gold Thunder Cutter,charge-blade,FALSE,60,60,20,150,90,20,0
+Gold Sleep Cutter,charge-blade,FALSE,110,50,50,80,110,0,0
+Glutton Gold Cutter,charge-blade,FALSE,100,120,40,50,90,0,0
+Mire Gold Cutter,charge-blade,FALSE,100,60,60,100,50,30,0
+Spark Gold Cutter,charge-blade,FALSE,190,70,20,20,60,40,0
+Numb Gold Cutter,charge-blade,FALSE,110,110,40,40,80,20,0
+Claw Gold Cutter,charge-blade,FALSE,50,120,80,60,40,50,0
+Decay Gold Cutter,charge-blade,FALSE,200,70,20,20,50,40,0
+King Gold Cutter,charge-blade,FALSE,70,50,60,120,60,40,0
+Horn Gold Cutter,charge-blade,FALSE,90,50,60,120,60,20,0
+Crusher Gold Cutter,charge-blade,FALSE,110,110,40,40,80,20,0
+"Taroth Strongarm ""Glutton""",charge-blade,FALSE,100,120,40,50,90,0,0
+"Taroth Strongarm ""Mire""",charge-blade,FALSE,100,60,60,100,50,30,0
+"Taroth Strongarm ""Spark""",charge-blade,FALSE,190,70,20,20,60,40,0
+"Taroth Strongarm ""Numb""",charge-blade,FALSE,110,110,40,40,80,20,0
+"Taroth Strongarm ""Claw""",charge-blade,FALSE,50,120,80,60,40,50,0
+"Taroth Strongarm ""Decay""",charge-blade,FALSE,200,70,20,20,50,40,0
+"Taroth Strongarm ""King""",charge-blade,FALSE,70,50,60,120,60,40,0
+"Taroth Strongarm ""Horn""",charge-blade,FALSE,90,50,60,120,60,20,0
+"Taroth Strongarm ""Crusher""",charge-blade,FALSE,110,110,40,40,80,20,0
+"Taroth Strongarm ""Ice""",charge-blade,FALSE,60,50,60,120,70,40,0
+"Taroth Strongarm ""Thunder""",charge-blade,FALSE,70,50,60,120,60,40,0
+"Taroth Strongarm ""Sleep""",charge-blade,FALSE,70,50,60,120,60,40,0
+"Taroth Strongarm ""Water""",charge-blade,FALSE,210,20,20,20,30,100,0
+"Kjárr Strongarm ""Spark""",charge-blade,FALSE,160,70,20,20,90,40,0
+"Kjárr Strongarm ""Numb""",charge-blade,FALSE,180,70,20,20,70,40,0
+"Kjárr Strongarm ""Decay""",charge-blade,FALSE,180,70,20,20,70,40,0
+"Kjárr Strongarm ""King""",charge-blade,FALSE,60,50,60,120,70,40,0
+"Kjárr Strongarm ""Ice""",charge-blade,FALSE,40,50,60,120,90,40,0
+"Kjárr Strongarm ""Crusher""",charge-blade,FALSE,180,70,20,20,70,40,0
+"Kjárr Strongarm ""Water""",charge-blade,FALSE,210,20,20,20,30,100,0
+Gold Ice Cutter (MR),charge-blade,TRUE,100,60,80,80,60,20,0
+Gold Thunder Cutter (MR),charge-blade,TRUE,60,60,20,150,90,20,0
+Gold Sleep Cutter (MR),charge-blade,TRUE,110,50,50,80,110,0,0
+Glutton Gold Cutter (MR),charge-blade,TRUE,110,120,40,50,80,0,0
+Mire Gold Cutter (MR),charge-blade,TRUE,100,60,60,100,50,30,0
+Spark Gold Cutter (MR),charge-blade,TRUE,200,70,20,20,50,40,0
+Numb Gold Cutter (MR),charge-blade,TRUE,120,110,40,40,70,20,0
+Claw Gold Cutter (MR),charge-blade,TRUE,60,120,80,60,30,50,0
+Decay Gold Cutter (MR),charge-blade,TRUE,200,70,20,20,50,40,0
+King Gold Cutter (MR),charge-blade,TRUE,80,50,60,120,50,40,0
+Horn Gold Cutter (MR),charge-blade,TRUE,100,50,60,120,50,20,0
+Crusher Gold Cutter (MR),charge-blade,TRUE,120,110,40,40,70,20,0
+"Taroth Strongarm ""Glutton"" (MR)",charge-blade,TRUE,110,120,40,50,80,0,0
+"Taroth Strongarm ""Mire"" (MR)",charge-blade,TRUE,100,60,60,100,50,30,0
+"Taroth Strongarm ""Spark"" (MR)",charge-blade,TRUE,200,70,20,20,50,40,0
+"Taroth Strongarm ""Numb"" (MR)",charge-blade,TRUE,120,110,40,40,70,20,0
+"Taroth Strongarm ""Claw"" (MR)",charge-blade,TRUE,60,120,80,60,30,50,0
+"Taroth Strongarm ""Decay"" (MR)",charge-blade,TRUE,200,70,20,20,50,40,0
+"Taroth Strongarm ""King"" (MR)",charge-blade,TRUE,80,50,60,120,50,40,0
+"Taroth Strongarm ""Horn"" (MR)",charge-blade,TRUE,100,50,60,120,50,20,0
+"Taroth Strongarm ""Crusher"" (MR)",charge-blade,TRUE,120,110,40,40,70,20,0
+"Taroth Strongarm ""Ice"" (MR)",charge-blade,TRUE,70,50,60,120,60,40,0
+"Taroth Strongarm ""Thunder"" (MR)",charge-blade,TRUE,80,50,60,120,50,40,0
+"Taroth Strongarm ""Sleep"" (MR)",charge-blade,TRUE,80,50,60,120,50,40,0
+"Taroth Strongarm ""Water"" (MR)",charge-blade,TRUE,220,20,20,20,30,90,0
+"Kjárr Strongarm ""Spark"" (MR)",charge-blade,TRUE,170,70,20,20,80,40,0
+"Kjárr Strongarm ""Numb"" (MR)",charge-blade,TRUE,190,70,20,20,60,40,0
+"Kjárr Strongarm ""Decay"" (MR)",charge-blade,TRUE,190,70,20,20,60,40,0
+"Kjárr Strongarm ""King"" (MR)",charge-blade,TRUE,70,50,60,120,60,40,0
+"Kjárr Strongarm ""Ice"" (MR)",charge-blade,TRUE,50,50,60,120,80,40,0
+"Kjárr Strongarm ""Crusher"" (MR)",charge-blade,TRUE,190,70,20,20,60,40,0
+"Kjárr Strongarm ""Water"" (MR)",charge-blade,TRUE,220,20,20,20,30,90,0
+Safi's Hellblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Aquablade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Boltblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Frostblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Drakblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Bindblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Dreamblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Shatterblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Venomblade,long-sword,FALSE,100,50,50,50,60,90,0
+Safi's Hellclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Aquaclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Boltclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Frostclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Drakclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Bindclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Dreamclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Shatterclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Venomclaws,dual-blades,FALSE,100,50,50,50,60,90,0
+Safi's Hellaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Aquaaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Boltaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Frostaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Drakaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Bindaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Dreamaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Shatteraxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Venomaxe,switch-axe,FALSE,100,50,50,50,60,90,0
+Safi's Hellshield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Aquashield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Boltshield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Frostshield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Drakshield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Bindshield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Dreamshield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Shattershield,charge-blade,FALSE,100,50,50,50,60,90,0
+Safi's Venomshield,charge-blade,FALSE,100,50,50,50,60,90,0
+Dark Claw,long-sword,FALSE,120,20,20,70,40,30,100
+"Dark Claw ""Demise""",long-sword,FALSE,100,20,20,70,40,30,140
+Fatalis Sickle,long-sword,FALSE,150,20,20,70,40,30,70
+Fatalis Zaggespanon,long-sword,FALSE,150,20,20,70,40,30,70
+Fatalis Dual Blades,dual-blades,FALSE,140,20,20,70,40,30,80
+Fatalis Dual Skies,dual-blades,FALSE,140,20,20,70,40,30,80
+Fatalis End,switch-axe,FALSE,150,20,20,70,40,30,70
+True Fatalis End,switch-axe,FALSE,150,20,20,70,40,30,70
+Fatalis Charger,charge-blade,FALSE,150,20,20,70,40,30,70
+True Fatalis Charger,charge-blade,FALSE,150,20,20,70,40,30,70

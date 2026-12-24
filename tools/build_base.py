@@ -1,0 +1,209 @@
+"""source/ + progress.py → build/base.json (해금 순서·입수 경로 계산)"""
+import csv, json, os, re, collections, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from progress import *
+from terms import COND, PART, LOC_KO
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+R = lambda p: list(csv.DictReader(open(f'{ROOT}/source/{p}.csv', encoding='utf-8')))
+I = lambda v: int(v) if v not in ('', None) else 0
+norm = lambda s: re.sub(r'\s+', ' ', s).strip()
+ko = lambda p: {norm(x['name_en']): x['name_ko'] for x in R(p)}
+kI, kM, kA, kC, kD, kS, kSet, kBon, kL = [ko('ko_' + x) for x in ('item','monster','armor','charm','decoration','skill','armorset','armorset_bonus','location')]
+kW = {(norm(x['name_en']), x['weapon_type']): x['name_ko'] for x in R('ko_weapon')}
+issues = collections.defaultdict(list)
+def name(d, en, kind):
+    v = d.get(norm(en) if isinstance(en, str) else en, '')
+    if not v: issues['ko:' + kind].append(en if isinstance(en, str) else en[0])
+    return v or None
+mons = {x['name_en']: 'm' + x['id'] for x in R('monster_base')}
+large = {x['name_en'] for x in R('monster_base') if x['size'] == 'large'}
+loc = {}
+for i, x in enumerate(R('ko_location')): loc[x['name_en']] = dict(id=f'l{i+1}', en=x['name_en'], ko=x['name_ko'] or LOC_KO.get(x['name_en']), **({} if x['name_ko'] else {'nk': 1}))
+# ── 퀘스트
+qm = collections.defaultdict(list)
+for x in R('quest_monsters'): qm[x['base_id']].append(x)
+kq = {x['id']: x for x in R('ko_quest')}
+Q = {}; mord = {}
+DROP = {'50891','995x'}
+for x in R('quest_base'):
+    i = int(x['id']); cat, st, rk = x['category'], I(x['stars']), x['rank']
+    if cat in ('arena',): seg, o = None, None
+    elif i in ASSIGNED and cat == 'assigned': seg, o = ASSIGNED[i][:2]
+    elif i in SPECIAL: seg, o = SPECIAL[i]
+    else: seg, o = OPT.get((rk, st), (None, None))
+    c = {'assigned':'story','optional':'free','special':'special','event':'event','challenge':'challenge','arena':'arena'}[cat]
+    k = kq[x['id']]
+    goals = [dict(m=mons[m['monster_en']], n=I(m['quantity'])) for m in qm[x['id']] if m['is_objective'] == 'TRUE' and m['monster_en'] in mons]
+    others = [mons[m['monster_en']] for m in qm[x['id']] if m['is_objective'] != 'TRUE' and m['monster_en'] in mons]
+    q = dict(id='q' + x['id'], ko=k['name_ko'] or None, en=k['name_en'], cat=c, rank=rk, star=st, type=x['quest_type'], loc=loc[x['location_en']]['id'],
+             obj=k['objective_ko'] or None, objEn=k['objective_en'], goals=goals, others=others, seg=seg, ord=o, zenny=I(x['zenny']))
+    if k['note']: q['fixed'] = 1
+    if not k['name_ko']: issues['ko:quest'].append(k['name_en'])
+    if i in ASSIGNED and c == 'story': q['pre'] = ['q%d' % p for p in ASSIGNED[i][2]]
+    Q[q['id']] = q
+    if c in ('story', 'free') and o:
+        for m in qm[x['id']]:
+            if m['is_objective'] == 'TRUE':
+                key = (m['monster_en'], rk); mord[key] = min(mord.get(key, 999), o)
+mord.update(MON_ORD)
+for m, (a, b, c) in SMALL.items(): mord[(m,'LR')] = min(mord.get((m,'LR'),999),a); mord[(m,'HR')] = b; mord[(m,'MR')] = c
+for m in mons:
+    if m not in large and m not in SMALL: mord.setdefault((m,'LR'),10); mord.setdefault((m,'HR'),50); mord.setdefault((m,'MR'),102)
+# ── 소재 입수처
+src = collections.defaultdict(list); iord = {}
+def add(it, o, s):
+    src[it].append(s); 
+    if o is not None: iord[it] = min(iord.get(it, 999), o)
+miss = set()
+for x in R('monster_rewards'):
+    o = mord.get((x['base_name_en'], x['rank'])); c = x['condition_en']
+    if o is None: miss.add((x['base_name_en'], x['rank']))
+    if c not in COND: issues['cond'].append(c)
+    oo = max(o or 0, 150) if c.startswith('Guiding Lands') else o
+    if x['base_name_en'] in ("Kulve Taroth",) and x['rank'] == 'HR': oo = 82
+    add(x['item_en'], oo, ['m', mons[x['base_name_en']], x['rank'], COND.get(c, c), I(x['stack']), I(x['percentage'])])
+lg = collections.defaultdict(lambda: [set(), 0])
+for x in R('location_items'):
+    g = lg[(x['item'], x['base_name_en'], x['rank'])]; g[0].add(int(x['area'])); g[1] = max(g[1], I(x['percentage']))
+for (it, l, rk), (areas, p) in lg.items():
+    o = max(LOC[l], {'': 0, 'LR': 0, 'HR': 50, 'MR': 100}[rk]); add(it, o, ['l', loc[l]['id'], rk, sorted(areas), p])
+qg = {}
+for x in R('quest_rewards'):
+    k = (x['item_en'], x['base_id'], I(x['stack'])); qg[k] = max(qg.get(k, 0), I(x['percentage']))
+for (it, q, n), p in qg.items():
+    q = Q['q' + q]; add(it, q['ord'] + 1 if q['ord'] and q['cat'] in ('story','free','special') else None, ['q', q['id'], n, p])
+for x in R('item_base'):
+    if I(x['buy_price']): add(x['name_en'], 10, ['b', I(x['buy_price'])])
+combo = R('item_combination_list')
+for _ in range(3):
+    for x in combo:
+        parts = [p for p in (x['first'], x['second']) if p]
+        if all(p in iord for p in parts): iord[x['result']] = min(iord.get(x['result'], 999), max(iord[p] for p in parts))
+for x in combo: src[x['result']].append(['c', x['first'], x['second'], I(x['quantity'])])
+for it, (o, note) in MANUAL.items():
+    if not src[it]: add(it, o, ['t', note])
+if miss: issues['mon-ord'] = sorted(miss)
+items = {}
+def item(en):
+    if en not in items: items[en] = 'i%d' % (len(items) + 1)
+    return items[en]
+def craft(x):
+    return [[item(x[f'item{i}_name']), I(x[f'item{i}_qty'])] for i in range(1, 5) if x.get(f'item{i}_name')]
+def cord(x):
+    v = [iord.get(x[f'item{i}_name'], None) for i in range(1, 5) if x.get(f'item{i}_name')]
+    return None if (not v or None in v) else max(v)
+# ── 스킬
+skills = {}
+sl = collections.defaultdict(dict)
+for x in R('skill_levels'): sl[x['name_en']][int(x['level'])] = x['ko'] or x['en']
+for i, x in enumerate(R('skill_base')):
+    n = x['name_en']; skills[n] = dict(id=f's{i+1}', en=n, ko=name(kS, n, 'skill'), lv=[sl[n][l] for l in sorted(sl[n])], secret=I(x['secret']), max=len(sl[n]) - I(x['secret']))
+    if x['unlocks']: skills[n]['unlocks'] = x['unlocks']
+for s in skills.values():
+    if 'unlocks' in s: s['unlocks'] = skills[s['unlocks']]['id']
+S = lambda n: skills[n]['id']
+def sk(x, a='skill'):
+    return [[S(x[f'{a}{i}_name']), I(x[f'{a}{i}_level'])] for i in (1, 2) if x.get(f'{a}{i}_name')]
+bon = {}
+for i, x in enumerate(R('armorset_bonus_base')):
+    bon[x['name_en']] = dict(id=f'b{i+1}', en=x['name_en'], ko=name(kBon, x['name_en'], 'bonus'), eff=[[S(x[f'skill{j}_name']), I(x[f'skill{j}_required'])] for j in (1, 2) if x[f'skill{j}_name']])
+# ── 방어구
+ask = {norm(x['base_name_en']): x for x in R('armor_skills_ext')}; acr = {norm(x['base_name_en']): x for x in R('armor_craft_ext')}
+sets = []; p2s = {}
+for i, x in enumerate(R('armorset_base')):
+    s = dict(id=f'set{i+1}', en=x['name_en'], ko=name(kSet, x['name_en'], 'armorset'), rank=x['rank'], mon=mons.get(x['monster']), bonus=bon[x['bonus']]['id'] if x['bonus'] else None); sets.append(s)
+    for p in ('head','chest','arms','waist','legs'):
+        if x[p]: p2s[norm(x[p])] = s
+armor = []
+for x in R('armor_base'):
+    n = norm(x['name_en']); c = acr.get(n, {}); s = p2s.get(n)
+    a = dict(id='a' + x['id'], en=n, ko=name(kA, n, 'armor'), part=x['type'], rar=I(x['rarity']), set=s['id'] if s else None, rank=s['rank'] if s else None, bonus=s['bonus'] if s else None,
+             slots=[v for v in (I(x['slot_1']), I(x['slot_2']), I(x['slot_3'])) if v], sk=sk(ask.get(n, {})), df=[I(x['defense_base']), I(x['defense_max'])],
+             res=[I(x['defense_' + e]) for e in ('fire','water','thunder','ice','dragon')], craft=craft(c), ord=cord(c))
+    if x['gender'] != 'both': a['gender'] = x['gender']
+    armor.append(a)
+# ── 호석
+ccr = collections.defaultdict(list)
+for x in R('charm_craft'): ccr[x['base_name_en']].append(x)
+charm = []; co = {}
+cid = {x['name_en']: 'c' + x['id'] for x in R('charm_base')}
+for x in R('charm_base'):
+    cr = ccr.get(x['name_en'], []); rec = {t['type'].lower(): craft(t) for t in cr}
+    os_ = [cord(t) for t in cr if t['type'] == 'Create']; up = [cord(t) for t in cr if t['type'] == 'Upgrade']
+    o = min([v for v in os_ if v is not None], default=None)
+    if o is None and up and up[0] is not None and co.get(x['previous_en']) is not None: o = max(up[0], co[x['previous_en']])
+    co[x['name_en']] = o
+    charm.append(dict(id=cid[x['name_en']], en=x['name_en'], ko=name(kC, x['name_en'], 'charm'), prev=cid.get(x['previous_en']), rar=I(x['rarity']), sk=sk(x), craft=rec, ord=o))
+# ── 무기
+wcr = collections.defaultdict(list)
+for x in R('weapon_craft'): wcr[(x['base_name_en'], x['weapon_type'])].append(x)
+sh = collections.defaultdict(dict)
+for x in R('weapon_sharpness'): sh[(x['base_name_en'], x['weapon_type'])] = dict(v=[I(x[c]) for c in ('red','orange','yellow','green','blue','white','purple')], mx=x['maxed'] == 'TRUE')
+TY = {'long-sword':'ls','dual-blades':'db','switch-axe':'sa','charge-blade':'cb'}; ML = {'ls':3.3,'db':1.4,'sa':3.5,'cb':3.6}
+wid = {(x['name_en'], x['weapon_type']): 'w' + x['id'] for x in R('weapon_base')}
+weap = []; wo = {}
+rows = R('weapon_base'); bykey = {(x['name_en'], x['weapon_type']): x for x in rows}
+def word(k, seen=()):
+    if k in wo: return wo[k]
+    if k in seen: return None
+    cr = wcr.get(k, []); c = [cord(t) for t in cr if t['type'] == 'Create']; u = [cord(t) for t in cr if t['type'] == 'Upgrade']
+    o = min([v for v in c if v is not None], default=None)
+    pv = (bykey[k]['previous_en'], k[1])
+    if u and u[0] is not None and pv in bykey:
+        p = word(pv, seen + (k,))
+        if p is not None: o = min(o if o is not None else 999, max(p, u[0]))
+    wo[k] = o; return o
+for x in rows:
+    k = (x['name_en'], x['weapon_type']); t = TY[k[1]]
+    el = [[x[f'element{i}'].lower(), I(x[f'element{i}_attack'])] for i in (1, 2) if x[f'element{i}']]
+    w = dict(id=wid[k], en=k[0], ko=name(kW, (norm(k[0]), k[1]), 'weapon'), type=t, prev=wid.get((x['previous_en'], k[1])), rar=I(x['rarity']), atk=I(x['attack']), raw=round(I(x['attack']) / ML[t]),
+             aff=I(x['affinity']), df=I(x['defense']), el=el, hidden=x['element_hidden'] == 'TRUE', slots=[v for v in (I(x['slot_1']), I(x['slot_2']), I(x['slot_3'])) if v],
+             sharp=sh[k].get('v'), sharpMax=sh[k].get('mx', False), craft={z['type'].lower(): craft(z) for z in wcr.get(k, [])}, ord=word(k))
+    if x['phial']: w['phial'] = x['phial']; 
+    if x['phial_power']: w['phialPow'] = I(x['phial_power'])
+    if x['elderseal']: w['seal'] = x['elderseal']
+    if x['skill']:
+        if x['skill'] in bon: w['bonus'] = bon[x['skill']]['id']
+        elif x['skill'] in skills: w['skset'] = S(x['skill'])
+    if x['category']: w['cat'] = x['category']
+    weap.append(w)
+# ── 장식품
+deco = [dict(id='d' + x['id'], en=x['name_en'], ko=name(kD, x['name_en'], 'deco'), slot=I(x['slot']), rar=I(x['rarity']), sk=sk(x)) for x in R('decoration_base')]
+# ── 몬스터
+wk = collections.defaultdict(list)
+for x in R('monster_weaknesses'): wk[x['name_en']].append(dict(form=x['form'], alt=x['alt_description'], el=[I(x[e]) if x[e] else None for e in ('fire','water','thunder','ice','dragon')], st=[I(x[e]) if x[e] else None for e in ('poison','sleep','paralysis','blast','stun')]))
+hz = collections.defaultdict(list)
+def part(p):
+    m = re.match(r'^(.*?)(?: \((.*)\))?$', p); a, b = m.group(1), m.group(2)
+    if a not in PART: issues['part'].append(a)
+    if b and b not in PART: issues['part'].append(b)
+    return PART.get(a, a) + (f' ({PART.get(b, b)})' if b else '')
+for x in R('monster_hitzones'): hz[x['base_name_en']].append([part(x['hitzone_en'])] + [I(x[c]) for c in ('cut','impact','shot','fire','water','thunder','ice','dragon','ko')])
+ail = {x['base_name_en']: [c for c in x if c not in ('base_name_en',) and x[c]] for x in R('monster_ailments')}
+ailv = {x['base_name_en']: x for x in R('monster_ailments')}
+hab = collections.defaultdict(list)
+for x in R('monster_habitats'):
+    if x['map_en'] in loc: hab[x['base_name_en']].append(loc[x['map_en']]['id'])
+M = []
+for x in R('monster_base'):
+    n = x['name_en']; mm = dict(id=mons[n], en=n, ko=name(kM, n, 'monster'), large=n in large, ords={r: mord.get((n, r)) for r in ('LR','HR','MR') if mord.get((n, r)) and any(s[0]=='m' and s[1]==mons[n] and s[2]==r for v in src.values() for s in v)} if n in large else {})
+    if n in large: mm.update(weak=wk.get(n, []), hz=hz.get(n, []), ail={k: ailv[n][k] for k in ail.get(n, [])}, hab=hab.get(n, []), traps=[bool(x['pitfall_trap']), bool(x['shock_trap']), bool(x['vine_trap'])])
+    M.append(mm)
+base = {x['name_en']: x for x in R('item_base')}
+for n in list(src):  # 몬스터 소재는 제작에 안 쓰여도 수록
+    if any(s[0] == 'm' for s in src[n]): item(n)
+IT = []
+for n, i in list(items.items()):
+    ss = []
+    for s in src[n]:
+        if s[0] == 'c': s = ['c', kI.get(s[1]) or s[1], kI.get(s[2]) or s[2] if s[2] else '', s[3]]
+        ss.append(s)
+    IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(base.get(n, {}).get('rarity', '')), ord=iord.get(n), src=ss))
+out = dict(monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, locs=list(loc.values()))
+os.makedirs(f'{ROOT}/build', exist_ok=True)
+json.dump(out, open(f'{ROOT}/build/base.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({k: sorted(set(map(str, v))) for k, v in issues.items()}, open(f'{ROOT}/build/issues.json', 'w'), ensure_ascii=False, indent=1)
+print({k: len(v) for k, v in out.items()}, {k: (len(set(map(str, v)))) for k, v in issues.items()})
+for k in ('cond','part','mon-ord'): print(k, sorted(set(map(str, issues.get(k, [])))))
+print('no-ord armor', [a['en'] for a in armor if a['craft'] and a['ord'] is None and a['rank']][:80])
+print('no-ord weapon', [a['en'] for a in weap if a['craft'] and a['ord'] is None][:60])

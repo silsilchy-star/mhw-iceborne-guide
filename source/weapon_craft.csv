@@ -1,0 +1,762 @@
+base_name_en,weapon_type,type,item1_name,item1_qty,item2_name,item2_qty,item3_name,item3_qty,item4_name,item4_qty
+Defender Katana I,long-sword,Create,Iron Ore,1,,,,,,
+Defender Katana II,long-sword,Upgrade,Anjanath Scale,1,,,,,,
+Defender Katana III,long-sword,Upgrade,Commendation,1,,,,,,
+Defender Katana IV,long-sword,Upgrade,Pink Rathian Scale+,1,,,,,,
+Defender Katana V,long-sword,Upgrade,Immortal Dragonscale,1,,,,,,
+Iron Katana I,long-sword,Create,Iron Ore,1,,,,,,
+Iron Katana II,long-sword,Upgrade,Iron Ore,2,,,,,,
+Iron Katana III,long-sword,Upgrade,Earth Crystal,2,Machalite Ore,2,Iron Ore,5,,
+Iron Grace I,long-sword,Upgrade,Dragonite Ore,2,Machalite Ore,5,Monster Bone M,2,,
+Iron Grace II,long-sword,Upgrade,Monster Bone+,2,Dragonite Ore,5,Coral Crystal,2,Machalite Ore,10
+Iron Grace III,long-sword,Upgrade,Carbalite Ore,8,Dragonite Ore,5,Dragonvein Crystal,2,,
+Iron Gospel I,long-sword,Upgrade,Fucium Ore,8,Carbalite Ore,5,Dragonite Ore,10,Dragonvein Crystal,3
+Iron Gospel II,long-sword,Upgrade,Elder Dragon Blood,2,Fucium Ore,13,Carbalite Ore,20,Firecell Stone,1
+Iron Eschaton I,long-sword,Create,Eltalite Ore,6,Carbalite Ore,10,Firecell Stone,2,Purecrystal,1
+Iron Eschaton I,long-sword,Upgrade,Eltalite Ore,2,Carbalite Ore,4,Spiritvein Crystal,2,Gracium,1
+Iron Eschaton II,long-sword,Upgrade,Monster Slogbone,3,Eltalite Ore,4,Meldspar Ore,2,Bathycite Ore,2
+Iron Eschaton III,long-sword,Upgrade,Pure Dragon Blood,3,Eltalite Ore,6,Meldspar Ore,3,Purecrystal,1
+Daito Crow,long-sword,Upgrade,Garuga Shard,3,Garuga Silverpelt,4,Garuga Auricle,2,Fey Wyvern Gem,1
+Daito Wolf,long-sword,Upgrade,Scratched Shell,3,Garuga Fellwing,2,Fancy Beak,3,Large Wyvern Gem,1
+Usurper's Boltslicer,long-sword,Upgrade,Zinogre Hardclaw,3,Zinogre Deathly Shocker,2,Zinogre Cortex,5,Lightning Sac,3
+Usurper Boltslicer+,long-sword,Upgrade,Zinogre Hardhorn,3,Zinogre Electrofur+,4,Fulgurbug,5,Zinogre Skymerald,1
+Despot's Boltbreaker,long-sword,Upgrade,Spiritvein Solidbone,5,Zinogre Hardhorn,2,Zinogre Deathly Shocker,5,Large Elder Dragon Gem,1
+Nergal Reaver,long-sword,Upgrade,Nergigante Talon,3,Nergigante Regrowth Plate,4,Nergigante Tail,2,Nergigante Carapace,2
+Extermination's Edge,long-sword,Upgrade,Xeno'jiiva Horn,2,Nergigante Horn+,5,Nergigante Talon,5,Nergigante Gem,1
+Ruinous Extermination,long-sword,Upgrade,Annihilating Greathorn,3,Nergigante Hardclaw,4,Eternal Regrowth Plate,5,Large Elder Dragon Gem,1
+Flickering Glow I,long-sword,Upgrade,Tzitzi-Ya-Ku Claw,2,Tzitzi-Ya-Ku Photophore,1,Tzitzi-Ya-Ku Scale,3,,
+Flickering Glow II,long-sword,Upgrade,Legiana Tail Webbing,2,Tzitzi-Ya-Ku Claw,3,Tzitzi-Ya-Ku Photophore,2,Sharp Claw,3
+Dazzling Flash I,long-sword,Upgrade,Tzitzi-Ya-Ku Claw+,3,Tzitzi-Ya-Ku Photophore+,1,Tzitzi-Ya-Ku Scale+,5,Lightcrystal,1
+Dazzling Flash II,long-sword,Upgrade,Legiana Wing,2,Tzitzi-Ya-Ku Claw+,4,Tzitzi-Ya-Ku Photophore+,2,Piercing Claw,5
+Dazzling Flash III,long-sword,Upgrade,Daora Webbing,2,Tzitzi-Ya-Ku Claw+,5,Tzitzi-Ya-Ku Photophore+,3,Bird Wyvern Gem,1
+Blinding Blaze I,long-sword,Create,Tzitzi-Ya-Ku Hardclaw,3,Tzitzi-Ya-Ku Photomembrane,2,Tzitzi-Ya-Ku Shard,4,Fey Wyvern Gem,1
+Blinding Blaze I,long-sword,Upgrade,Tzitzi-Ya-Ku Hardclaw,1,Tzitzi-Ya-Ku Photomembrane,1,Tzitzi-Ya-Ku Shard,2,Tough Claw,2
+Blinding Blaze II,long-sword,Upgrade,Legiana Hardclaw,2,Tzitzi-Ya-Ku Hardclaw,2,Tzitzi-Ya-Ku Photomembrane,1,Purecrystal,1
+Ambertooth I,long-sword,Upgrade,Barioth Hardclaw,3,Barioth Cortex,4,Cryo Sac,4,Frozen Bone,3
+Ambertooth II,long-sword,Upgrade,Obsidian Icetalon,2,Amber Hardfang,3,Barioth Greatspike,3,Large Wyvern Gem,1
+Adularia Edge,long-sword,Create,Frostfang Ticket,3,Silverwhite Frostfang,3,Bergcrusher Claw,2,Large Wyvern Gem,1
+Adularia Edge,long-sword,Upgrade,Frostfang Ticket,2,Silverwhite Frostfang,3,Bergcrusher Claw,1,Gracium,5
+First Dance I,long-sword,Upgrade,Kulu-Ya-Ku Beak,1,Kulu-Ya-Ku Hide,2,Kulu-Ya-Ku Scale,3,,
+First Dance II,long-sword,Upgrade,Radobaan Scale,3,Kulu-Ya-Ku Beak,2,Kulu-Ya-Ku Plume,2,Boulder Bone,3
+First Dance III,long-sword,Upgrade,Odogaron Claw,2,Kulu-Ya-Ku Beak,2,Kulu-Ya-Ku Plume,4,Warped Bone,3
+Last Dance I,long-sword,Create,Kulu-Ya-Ku Beak+,4,Kulu-Ya-Ku Plume+,2,Kulu-Ya-Ku Scale+,6,Bird Wyvern Gem,1
+Last Dance I,long-sword,Upgrade,Kulu-Ya-Ku Beak+,3,Kulu-Ya-Ku Hide+,4,Kulu-Ya-Ku Scale+,6,,
+Last Dance II,long-sword,Upgrade,Odogaron Claw+,2,Kulu-Ya-Ku Beak+,4,Kulu-Ya-Ku Plume+,3,Brutal Bone,3
+Last Dance III,long-sword,Upgrade,Nergigante Talon,2,Kulu-Ya-Ku Beak+,5,Kulu-Ya-Ku Plume+,4,Bird Wyvern Gem,1
+Rafiq al-Nasr I,long-sword,Upgrade,Large Kulu-Ya-Ku Beak,1,Kulu-Ya-Ku Thickhide,2,Kulu-Ya-Ku Shard,3,Thick Bone,2
+Rafiq al-Nasr II,long-sword,Upgrade,Nargacuga Hardfang,2,Large Kulu-Ya-Ku Beak,2,Large Kulu-Ya-Ku Plume,3,Monster Slogbone,3
+Hidden Saber,long-sword,Upgrade,Nargacuga Hardfang,2,Nargacuga Shard,3,Nargacuga Tailspear,2,Meldspar Ore,1
+Hidden Saber+,long-sword,Upgrade,Fulgur Anjanath Hardfang,2,Nargacuga Cutwing+,3,Nargacuga Lash,2,Nargacuga Mantle,1
+Deepest Night,long-sword,Upgrade,Shadowpierce Fang,2,Nargacuga Cutwing+,4,Nargacuga Hardfang,4,Purecrystal,1
+Brazenridge I,long-sword,Upgrade,Uragaan Jaw,1,Uragaan Scale+,6,Uragaan Carapace,4,Uragaan Marrow,1
+Brazenridge II,long-sword,Upgrade,Teostra Carapace,4,Uragaan Jaw,2,Uragaan Scute,4,Uragaan Ruby,1
+Brazenreach I,long-sword,Upgrade,Uragaan Jaw+,1,Uragaan Shard,3,Uragaan Cortex,2,Meldspar Ore,2
+Brazenreach II,long-sword,Upgrade,Acidic Glavenus Hardfang,2,Uragaan Jaw+,1,Uragaan Scute+,2,Uragaan Pallium,1
+Glavenus Spada I,long-sword,Upgrade,Glavenus Hardfang,2,Glavenus Shard,4,Molten Bursa,2,Eltalite Ore,6
+Glavenus Spada II,long-sword,Upgrade,Ebony Odogaron Hardfang,2,Glavenus Hellshell,3,Glavenus Tailedge,2,Glavenus Mantle,1
+"Wyvern Blade ""Leaf""",long-sword,Create,Rathian Shell,5,Machalite Ore,10,Poison Sac,4,Rathian Plate,1
+"Wyvern Blade ""Leaf""",long-sword,Upgrade,Rathian Spike,3,Rathian Scale,5,Rathian Shell,4,,
+"Wyvern Blade ""Verde""",long-sword,Upgrade,Rathian Spike+,3,Rathian Scale+,5,Rathian Carapace,4,Rathian Plate,1
+"Wyvern Blade ""Holly""",long-sword,Upgrade,Elder Dragon Blood,3,Rathian Spike+,5,Pink Rathian Scale+,6,Rathian Ruby,1
+"Wyvern Blade ""Blossom""",long-sword,Upgrade,Rathian Surspike,3,Rathian Shard,5,Rathian Cortex,4,,
+"Wyvern Blade ""Blossom""+",long-sword,Upgrade,Monster Solidbone,5,Pink Rathian Shard,4,Pink Rathian Cortex,3,Rathian Mantle,1
+"Wyvern Blade ""Luna""",long-sword,Upgrade,Gold Rathian Surspike,3,Gold Rathian Shard,5,Gold Rathian Cortex,4,Rath Gleam,1
+"Wyvern Blade ""Fall""",long-sword,Upgrade,Rath Wingtalon,3,Rathalos Shell,2,Flame Sac,2,Rathalos Marrow,1
+"Wyvern Blade ""Blood""",long-sword,Upgrade,Rathalos Scale+,6,Rathalos Carapace,4,Rathalos Wing,2,Rathalos Plate,1
+"Wyvern Blade ""Azure""",long-sword,Upgrade,Azure Rathalos Scale+,6,Azure Rathalos Carapace,4,Azure Rathalos Wing,3,Rathalos Medulla,1
+"Wyvern Blade ""Indigo""",long-sword,Upgrade,Teostra Horn+,2,Azure Rathalos Scale+,8,Azure Rathalos Tail,3,Rathalos Ruby,1
+"Wyvern Blade ""Indigo""+",long-sword,Upgrade,Rathalos Shard,6,Rathalos Cortex,4,Rathalos Fellwing,2,Rath Wingtalon+,4
+"Wyvern Blade ""Empyrean""",long-sword,Upgrade,Azure Rathalos Shard,6,Azure Rathalos Cortex,4,Azure Rathalos Fellwing,3,Rathalos Mantle,1
+"Wyvern Blade ""Pale""",long-sword,Upgrade,Silver Rathalos Shard,8,Silver Rathalos Cortex,4,Silver Rathalos Lash,3,Rath Gleam,2
+Bone Shotel I,long-sword,Create,Monster Bone S,1,,,,,,
+Bone Shotel II,long-sword,Upgrade,Monster Bone S,2,,,,,,
+Bone Shotel III,long-sword,Upgrade,Monster Bone M,2,Ancient Bone,1,,,,
+Hard Bone Shotel I,long-sword,Upgrade,Monster Bone L,1,Monster Bone M,5,Boulder Bone,2,,
+Hard Bone Shotel II,long-sword,Upgrade,Monster Bone+,2,Monster Bone L,1,Sturdy Bone,4,,
+Hard Bone Shotel III,long-sword,Upgrade,Monster Keenbone,2,Monster Bone+,2,Quality Bone,2,,
+Bone Reaper I,long-sword,Upgrade,Monster Hardbone,4,Monster Keenbone,6,Quality Bone,10,,
+Bone Reaper II,long-sword,Upgrade,Elder Dragon Bone,4,Monster Hardbone,6,Quality Bone,20,Dragonbone Relic,1
+Grand Khopesh I,long-sword,Create,Thick Bone,6,Quality Bone,8,Monster Toughbone,4,Dragonbone Artifact,1
+Grand Khopesh I,long-sword,Upgrade,Thick Bone,2,Quality Bone,4,Monster Hardbone,4,Frozen Bone,1
+Grand Khopesh II,long-sword,Upgrade,Monster Solidbone,2,Monster Slogbone,3,Thick Bone,4,Monster Essence,2
+Grand Khopesh III,long-sword,Upgrade,Large Elder Dragon Bone,3,Monster Solidbone,4,Thick Bone,6,Dragonbone Artifact,1
+Icebrink,long-sword,Upgrade,Crystal Shard,4,Velkhana Hardclaw,2,Velkhana Lash,2,Purecrystal,1
+Reverent Elusarca,long-sword,Upgrade,Shara Ishvalda Tenderclaw,3,Velkhana Crownhorn,4,Velkhana Hardclaw,4,Velkhana Crystal,1
+Tigrine Edge,long-sword,Upgrade,Tigrex Hardclaw,3,Tigrex Shard,4,Monster Slogbone,3,Thick Bone,5
+Tigrine Edge+,long-sword,Upgrade,Blackcurl Stouthorn,1,Tigrex Hardfang,3,Tigrex Lash,2,Tigrex Mantle,1
+Tigrine Need,long-sword,Upgrade,Daora Hardclaw,2,Tigrex Hardfang,2,Tigrex Cortex,4,Pure Dragon Blood,5
+Tigerfang,long-sword,Upgrade,Brute Tigrex Hardclaw,3,Brute Tigrex Shard,5,Brute Tigrex Hardfang,2,Large Wyvern Gem,1
+Ravenbite,long-sword,Upgrade,Tempered Ebonjaw,5,Brute Tigrex Hardclaw,4,Brute Tigrex Hardfang,3,Tigrex Mantle,1
+Rookslayer Long Sword,long-sword,Upgrade,Bazelgeuse Talon,3,Bazelgeuse Scale+,5,Bazelgeuse Fuse,4,Firecell Stone,1
+Bazel Varga Rookslayer,long-sword,Upgrade,Xeno'jiiva Wing,3,Bazelgeuse Wing,4,Bazelgeuse Talon,4,Bazelgeuse Gem,1
+Rooksearer Long Sword,long-sword,Upgrade,Bazelgeuse Hardclaw,3,Bazelgeuse Shard,4,Distilled Blast Fluid,3,Meldspar Ore,5
+Bazel Prozio Rooksearer,long-sword,Upgrade,Shara Ishvalda Petalstone,2,Scorching Silverwing,4,Bazelgeuse Hardclaw,4,Bazelgeuse Mantle,1
+Blazing Shotel I,long-sword,Upgrade,Anjanath Fang,2,Anjanath Scale,3,Flame Sac,1,,
+Blazing Shotel II,long-sword,Upgrade,Rathalos Marrow,1,Anjanath Fang,4,Anjanath Nosebone,1,Anjanath Tail,1
+Anja Scimitar I,long-sword,Upgrade,Anjanath Fang+,4,Anjanath Scale+,5,Inferno Sac,3,Anjanath Plate,1
+Anja Scimitar II,long-sword,Upgrade,Rathalos Medulla,2,Anjanath Fang+,5,Anjanath Pelt+,4,Firecell Stone,1
+Anja Scimitar III,long-sword,Upgrade,Teostra Mane,2,Anjanath Fang+,6,Anjanath Nosebone+,2,Anjanath Gem,1
+Anja Direfang I,long-sword,Create,Anjanath Hardfang,2,Anjanath Lash,2,Anjanath Shard,6,Anjanath Mantle,1
+Anja Direfang I,long-sword,Upgrade,Anjanath Hardfang,1,Anjanath Shard,2,Conflagrant Sac,1,Eltalite Ore,3
+Anja Direfang II,long-sword,Upgrade,Azure Rathalos Cortex,2,Anjanath Fur,3,Heavy Anjanath Nosebone,2,Anjanath Lash,1
+Gnashing Fulgur I,long-sword,Upgrade,Fulgur Anjanath Hardfang,1,Fulgur Anjanath Shard,2,Monster Solidbone,3,Meldspar Ore,2
+Gnashing Fulgur II,long-sword,Upgrade,Fulgur Anjanath Thickfur,3,Heavy Fulgur Anjanath Nosebone,2,Fulgur Anjanath Lash,1,Lightning Sac,3
+Jyura Shotel I,long-sword,Upgrade,Jyuratodus Fin,1,Jyuratodus Shell,1,Jyuratodus Scale,3,Aqua Sac,1
+Jyura Shotel II,long-sword,Upgrade,Great Girros Hide,2,Jyuratodus Fin,3,Jyuratodus Shell,3,Gajau Skin,3
+Jyura Shotel III,long-sword,Upgrade,Monster Bone+,2,Jyuratodus Fang,4,Jyuratodus Shell,3,Gajau Whisker,3
+Dipterus I,long-sword,Create,Jyuratodus Fin+,3,Jyuratodus Carapace,3,Jyuratodus Scale+,6,Carbalite Ore,6
+Dipterus I,long-sword,Upgrade,Jyuratodus Fin+,2,Jyuratodus Carapace,2,Jyuratodus Scale+,3,Gajau Scale,5
+Dipterus II,long-sword,Upgrade,Monster Hardbone,3,Jyuratodus Fin+,4,Torrent Sac,3,Grand Gajau Whisker,3
+Dipterus III,long-sword,Upgrade,Elder Dragon Bone,2,Jyuratodus Fin+,6,Jyuratodus Fang+,5,Wyvern Gem,1
+Dipterus Varzea I,long-sword,Upgrade,Jyuratodus Grandfin,1,Jyuratodus Hardfang,1,Jyuratodus Shard,3,Gajau Thickhide,2
+Dipterus Varzea II,long-sword,Upgrade,Monster Slogbone,2,Jyuratodus Grandfin,2,Flood Sac,2,Steel Gajau Whisker,1
+Mammoth Longblade I,long-sword,Upgrade,Banbaro Great Horn,1,Banbaro Cortex,2,Banbaro Chine,2,Monster Toughbone,3
+Mammoth Longblade II,long-sword,Upgrade,Monster Solidbone,3,Banbaro Great Horn,3,Banbaro Lash,2,Dragonbone Artifact,1
+Hazak Grosser I,long-sword,Upgrade,Vaal Hazak Talon,4,Vaal Hazak Fang+,5,Deceased Scale,6,Vaal Hazak Membrane,4
+Hazak Grosser II,long-sword,Upgrade,Xeno'jiiva Veil,3,Vaal Hazak Talon,6,Vaal Hazak Tail,2,Vaal Hazak Gem,1
+Deathblade Vaal Grosser,long-sword,Upgrade,Vaal Hazak Hardclaw,3,Shadowpierce Fang,2,Deceased Shard,5,Deathweaver Membrane,3
+Acid Scimitar I,long-sword,Upgrade,Acidic Glavenus Hardfang,2,Acidic Glavenus Spineshell,2,Acidic Glavenus Tailedge,2,Honed Acidcryst,4
+Acid Scimitar II,long-sword,Upgrade,Vaal Hazak Hardclaw,2,Acidic Glavenus Hardfang,4,Acidic Glavenus Spineshell,3,Glavenus Mantle,1
+Pulsar Shotel I,long-sword,Upgrade,Tobi-Kadachi Claw,1,Tobi-Kadachi Scale,3,Tobi-Kadachi Pelt,2,,
+Pulsar Shotel II,long-sword,Upgrade,Tobi-Kadachi Electrode,2,Tobi-Kadachi Claw,3,Electro Sac,2,Coral Crystal,3
+Pulsar Shotel III,long-sword,Upgrade,Monster Bone+,2,Tobi-Kadachi Electrode,2,Tobi-Kadachi Membrane,2,Warped Bone,2
+Kadachi Fang I,long-sword,Upgrade,Tobi-Kadachi Claw+,3,Tobi-Kadachi Scale+,4,Tobi-Kadachi Pelt+,3,Dragonvein Crystal,3
+Kadachi Fang II,long-sword,Upgrade,Majestic Horn,2,Tobi-Kadachi Electrode+,2,Tobi-Kadachi Claw+,4,Thunder Sac,3
+Kadachi Fang III,long-sword,Upgrade,Nergigante Talon,2,Tobi-Kadachi Electrode+,4,Tobi-Kadachi Claw+,6,Wyvern Gem,1
+Kadachi Daito I,long-sword,Create,Tobi-Kadachi Hardclaw,2,Tobi-Kadachi Cathode,2,Tobi-Kadachi Shard,6,Large Wyvern Gem,1
+Kadachi Daito I,long-sword,Upgrade,Tobi-Kadachi Hardclaw,1,Tobi-Kadachi Shard,2,Tobi-Kadachi Thickfur,2,Lightning Sac,1
+Kadachi Daito II,long-sword,Upgrade,Hard Odogaron Sinew,2,Tobi-Kadachi Cathode,2,Tobi-Kadachi Hardclaw,2,Tobi-Kadachi Membrane+,2
+Crimson Viperfang I,long-sword,Upgrade,Viper Tobi-Kadachi Hardclaw,1,Viper Tobi-Kadachi Shard,2,Viper Tobi-Kadachi Thickfur,2,Ultraplegia Sac,1
+Crimson Viperfang II,long-sword,Upgrade,Acidic Glavenus Spineshell,2,Viper Tobi-Kadachi Thorn,2,Viper Tobi-Kadachi Hardclaw,2,Viper Tobi-Kadachi Membrane+,2
+Glacial Shotel I,long-sword,Upgrade,Legiana Claw,3,Legiana Scale,4,Frost Sac,2,,
+Glacial Shotel II,long-sword,Upgrade,Paolumu Wing,4,Legiana Claw,4,Legiana Tail Webbing,3,Legiana Plate,1
+Stealer,long-sword,Upgrade,Legiana Claw+,3,Legiana Scale+,5,Legiana Wing,3,Freezer Sac,2
+Legia Stealer,long-sword,Upgrade,Daora Claw+,2,Legiana Claw+,5,Legiana Hide+,3,Legiana Gem,1
+Legia Stealer+,long-sword,Upgrade,Legiana Hardclaw,2,Legiana Shard,3,Legiana Tail Webbing+,2,Frozen Bone,4
+Hoarcry Stealer,long-sword,Upgrade,Obsidian Icetalon,2,Rimed Hide,5,Stark Wing,2,Cryo Sac,4
+Apsara Glacia,long-sword,Upgrade,Velkhana Hardclaw,2,Obsidian Icetalon,4,Stark Wing,2,Legiana Mantle,1
+Dark Shotel I,long-sword,Upgrade,Hornetaur Shell,3,Hornetaur Wing,2,Monster Fluid,2,,
+Dark Shotel II,long-sword,Upgrade,Odogaron Fang,2,Hornetaur Shell,5,Hornetaur Wing,4,Hornetaur Head,2
+Dark Scimitar I,long-sword,Create,Hornetaur Razorwing,2,Girros Shard,4,Monster Broth,3,Novacrystal,1
+Dark Scimitar I,long-sword,Upgrade,Hornetaur Carapace,5,Hornetaur Innerwing,4,Monster Broth,2,Dragonvein Crystal,3
+Dark Scimitar II,long-sword,Upgrade,Azure Rathalos Wing,2,Hornetaur Carapace,5,Hornetaur Innerwing,4,Novacrystal,1
+Dark Scimitar III,long-sword,Upgrade,Vaal Hazak Fang+,3,Hornetaur Carapace,8,Hornetaur Innerwing,6,Wyvern Gem,1
+Abyss Piercer I,long-sword,Upgrade,Hornetaur Razorwing,2,Tough Claw,1,Monster Essence,2,Spiritvein Crystal,3
+Abyss Piercer II,long-sword,Upgrade,Odogaron Hardclaw,2,Hornetaur Razorwing,3,Monster Essence,3,Dragonbone Artifact,1
+Brachydios Scimitar I,long-sword,Upgrade,Brachydios Crown,2,Brachydios Cortex,4,Glowing Slime,3,Meldspar Ore,3
+Brachydios Scimitar II,long-sword,Upgrade,Azure Rathalos Fellwing,2,Brachydios Pounder+,3,Brachydios Lash,2,Glowing Slime,5
+Dragonbone Stabber I,long-sword,Create,Warped Bone,5,Coral Bone,5,Boulder Bone,5,Ancient Bone,5
+Dragonbone Stabber II,long-sword,Upgrade,Monster Bone+,6,Monster Bone L,8,Sturdy Bone,8,,
+Dragonbone Stabber III,long-sword,Upgrade,Elder Dragon Bone,10,Brutal Bone,4,Dragonbone Relic,2,Wyvern Gem,1
+Dragonseal Aldblade I,long-sword,Upgrade,Monster Solidbone,3,Monster Slogbone,4,Thick Bone,6,Dragonbone Artifact,1
+Dragonseal Aldblade II,long-sword,Upgrade,Large Elder Dragon Bone,6,Monster Solidbone,4,Lavasioth Grandfin,2,Large Wyvern Gem,1
+Radiant Flow,long-sword,Upgrade,Shara Ishvalda Tenderclaw,4,Shara Ishvalda Tenderscale,6,Shara Ishvalda Tenderplate,2,Shara Ishvalda Gem,1
+Magda Facultas I,long-sword,Upgrade,Zorah Magdaros Heat Scale,4,Zorah Magdaros Carapace,8,Zorah Magdaros Magma,4,Zorah Magdaros Gem,1
+Magda Facultas II,long-sword,Upgrade,Xeno'jiiva Shell,4,Zorah Magdaros Ridge,2,Zorah Magdaros Pleura,2,Firecell Stone,3
+Magdaros Volcansword,long-sword,Upgrade,Elder Dragonvein Bone,3,Dragonvein Solidbone,5,Heavy Dragonvein Bone,6,Large Elder Dragon Gem,1
+Hydra Tornaria,long-sword,Upgrade,Namielle Hardclaw,4,Namielle Finehide,5,Namielle Whisker,2,Purecrystal,1
+Black Tornaria,long-sword,Upgrade,Shara Ishvalda Tenderclaw,2,Namielle Whisker,4,Namielle Lash,2,Large Elder Dragon Gem,1
+Blacksteel Long Sword I,long-sword,Create,Dragonvein Crystal,10,Earth Crystal,10,Coral Crystal,10,Lightcrystal,1
+Blacksteel Long Sword II,long-sword,Upgrade,Firecell Stone,1,Fucium Ore,5,Carbalite Ore,10,Wyvern Gem,1
+Imperial Saber,long-sword,Upgrade,Teostra Claw+,2,Teostra Mane,2,Teostra Carapace,5,Teostra Powder,4
+Imperial Shimmer,long-sword,Upgrade,Xeno'jiiva Soulscale,5,Teostra Horn+,5,Teostra Claw+,2,Teostra Gem,1
+Imperial Flickerflame,long-sword,Upgrade,Teostra Hardhorn,5,Fire Dragon Hardclaw,4,Teostra Mane+,4,Large Elder Dragon Gem,1
+Xeno Cypher,long-sword,Upgrade,Xeno'jiiva Claw,4,Xeno'jiiva Shell,6,Xeno'jiiva Tail,2,Xeno'jiiva Gem,1
+Supremacy Blade,long-sword,Create,Hunter King Coin,5,Rathalos Coin,4,Gama Coin,4,Novacrystal,1
+Divine Slasher,long-sword,Upgrade,Ace Hunter Coin,5,Brute Coin,4,Flying Coin,4,Wyvern Gem,2
+Hellish Slasher,long-sword,Upgrade,Hero King Coin,1,Glavenus Coin,2,Nargacuga Coin,2,Banbaro Coin,2
+"Reaver ""Cruelty""",long-sword,Create,Deviljho Scale,6,Deviljho Talon,2,Deviljho Tallfang,3,Deviljho Saliva,2
+"Reaver ""Calamity""",long-sword,Upgrade,Elder Dragon Blood,5,Deviljho Scalp,2,Deviljho Tallfang,5,Deviljho Gem,1
+Consummate Katana,long-sword,Upgrade,Vile Fang,3,Deviljho Ripper,2,Black Blood,3,Deviljho Crook,1
+Azure Star Blade,long-sword,Create,Azure Star Shard,3,Great Jagras Claw,4,Monster Bone M,4,Lightcrystal,1
+"Azure Star ""Dragon Dance""",long-sword,Upgrade,Azure Stargem,2,Dodogama Talon,4,Rathalos Ruby,1,Novacrystal,1
+Empress Sword,long-sword,Create,Lunastra Scale+,4,Lunastra Horn,3,Lunastra Mane,3,Lunastra Gem,1
+"Empress Sword ""Blaze""",long-sword,Upgrade,Research Commission Ticket,1,Lunastra Horn,2,Teostra Horn+,3,Bazelgeuse Gem,1
+"Soulfire Lash ""Blaze""",long-sword,Upgrade,Lunastra Shard,4,Lunastra Hardhorn,4,Lunastra Mane+,4,Large Elder Dragon Gem,1
+"Empress Sword ""Ruin""",long-sword,Upgrade,Research Commission Ticket,1,Lunastra Wing,3,Nergigante Horn+,3,Nergigante Gem,1
+"Soulfire Lash ""Ruin""",long-sword,Upgrade,Lunastra Shard,4,Annihilating Greathorn,3,Eternal Regrowth Plate,3,Large Elder Dragon Gem,1
+"Empress Sword ""Styx""",long-sword,Upgrade,Research Commission Ticket,1,Lunastra Tail,2,Xeno'jiiva Horn,3,Xeno'jiiva Gem,1
+"Soulfire Lash ""Styx""",long-sword,Upgrade,Lunastra Shard,4,Lunastra Lash,2,Elder Spiritvein Bone,5,Large Elder Dragon Gem,1
+Demon Halberd,long-sword,Create,Rajang Hardhorn,1,Rajang Hardclaw,1,Rajang Hardfang,2,Rajang Wildpelt,2
+Great Demon Halberd,long-sword,Upgrade,Tempered Glimmerpelt,3,Rajang Hardhorn,3,Rajang Hardfang,7,Gold Rajang Pelt+,3
+Demonlord Halberd,long-sword,Create,Ghoulish Gold Gorer,3,Rajang Apoplexy,2,Gold Rajang Pelt+,5,Rajang Heart,1
+Brimstren Drakebone,long-sword,Create,Stygian Zinogre Hardhorn,1,Stygian Zinogre Hardclaw,1,Stygian Zinogre Dragonlocks,2,Stygian Zinogre Dragonhold,2
+Stygian Gula,long-sword,Upgrade,Tempered Dragonhold,3,Stygian Zinogre Hardhorn,2,Stygian Zinogre Hardclaw,5,Stygian Zinogre Skymerald,1
+Lightbreak Edge,long-sword,Create,Brach Obliterator,3,Brach Warhead,1,Indestructible Ebonshell,4,Immortal Reactor,1
+Mad Scavenger Pickaxe,long-sword,Create,Pickaxe Ticket,2,Fine Brachydios Ebonshell,5,Eltalite Ore,15,Meldspar Ore,5
+Demon Scavenger Pickaxe,long-sword,Upgrade,Pickaxe Ticket,1,Wasteland Crystal,5,Twilight Crystal,3,Guiding Forest Dragonbone,1
+Guild Palace Rapier,long-sword,Create,Fest Ticket,2,Amber Hardfang,2,Gracium,5,Purecrystal,1
+Royal Captain Rapier,long-sword,Upgrade,Hero King Coin,1,Namielle Hardclaw,3,Large Elder Dragon Bone,5,Pure Dragon Blood,3
+Defender Chainsaws I,dual-blades,Create,Iron Ore,1,,,,,,
+Defender Chainsaws II,dual-blades,Upgrade,Anjanath Scale,1,,,,,,
+Defender Chainsaws III,dual-blades,Upgrade,Commendation,1,,,,,,
+Defender Chainsaws IV,dual-blades,Upgrade,Pink Rathian Scale+,1,,,,,,
+Defender Chainsaws V,dual-blades,Upgrade,Immortal Dragonscale,1,,,,,,
+Matched Slicers I,dual-blades,Create,Iron Ore,1,,,,,,
+Matched Slicers II,dual-blades,Upgrade,Iron Ore,2,,,,,,
+Matched Slicers III,dual-blades,Upgrade,Earth Crystal,2,Machalite Ore,2,Iron Ore,5,,
+Dual Slicers I,dual-blades,Upgrade,Dragonite Ore,2,Machalite Ore,5,Monster Bone M,2,,
+Dual Slicers II,dual-blades,Upgrade,Monster Bone+,2,Dragonite Ore,5,Coral Crystal,2,Machalite Ore,10
+Dual Slicers III,dual-blades,Upgrade,Carbalite Ore,8,Dragonite Ore,5,Dragonvein Crystal,2,,
+Chrome Slicers I,dual-blades,Upgrade,Fucium Ore,8,Carbalite Ore,5,Dragonite Ore,10,Dragonvein Crystal,3
+Chrome Slicers II,dual-blades,Upgrade,Elder Dragon Blood,2,Fucium Ore,13,Carbalite Ore,20,Firecell Stone,1
+Chrome Cross I,dual-blades,Create,Eltalite Ore,6,Carbalite Ore,10,Firecell Stone,2,Purecrystal,1
+Chrome Cross I,dual-blades,Upgrade,Eltalite Ore,2,Carbalite Ore,4,Spiritvein Crystal,2,Gracium,1
+Chrome Cross II,dual-blades,Upgrade,Monster Slogbone,3,Eltalite Ore,4,Meldspar Ore,2,Bathycite Ore,2
+Chrome Cross III,dual-blades,Upgrade,Pure Dragon Blood,3,Eltalite Ore,6,Meldspar Ore,3,Purecrystal,1
+Usurper's Fulgur,dual-blades,Upgrade,Zinogre Hardclaw,3,Zinogre Deathly Shocker,2,Zinogre Cortex,5,Lightning Sac,3
+Usurper's Fulgur+,dual-blades,Upgrade,Zinogre Hardhorn,3,Zinogre Electrofur+,4,Fulgurbug,5,Zinogre Skymerald,1
+Despot's Blitz,dual-blades,Upgrade,Spiritvein Solidbone,5,Zinogre Hardhorn,2,Zinogre Deathly Shocker,5,Large Elder Dragon Gem,1
+Nergal Gouge,dual-blades,Upgrade,Nergigante Talon,3,Nergigante Regrowth Plate,4,Nergigante Tail,2,Nergigante Carapace,2
+Decimation Claws,dual-blades,Upgrade,Xeno'jiiva Horn,2,Nergigante Horn+,5,Nergigante Talon,5,Nergigante Gem,1
+Ruinous Decimation,dual-blades,Upgrade,Annihilating Greathorn,3,Nergigante Hardclaw,4,Eternal Regrowth Plate,5,Large Elder Dragon Gem,1
+Luminous Daggers I,dual-blades,Upgrade,Tzitzi-Ya-Ku Claw,2,Tzitzi-Ya-Ku Photophore,1,Tzitzi-Ya-Ku Scale,3,,
+Luminous Daggers II,dual-blades,Upgrade,Legiana Tail Webbing,2,Tzitzi-Ya-Ku Claw,3,Tzitzi-Ya-Ku Photophore,2,Sharp Claw,3
+Dual Destroyers I,dual-blades,Create,Tzitzi-Ya-Ku Photophore+,3,Tzitzi-Ya-Ku Scale+,6,Tzitzi-Ya-Ku Claw+,5,Novacrystal,1
+Dual Destroyers I,dual-blades,Upgrade,Tzitzi-Ya-Ku Claw+,3,Tzitzi-Ya-Ku Photophore+,1,Tzitzi-Ya-Ku Scale+,5,Lightcrystal,1
+Dual Destroyers II,dual-blades,Upgrade,Legiana Wing,2,Tzitzi-Ya-Ku Claw+,4,Tzitzi-Ya-Ku Photophore+,2,Piercing Claw,5
+Dual Destroyers III,dual-blades,Upgrade,Daora Webbing,2,Tzitzi-Ya-Ku Claw+,5,Tzitzi-Ya-Ku Photophore+,3,Bird Wyvern Gem,1
+Cross Destroyers I,dual-blades,Upgrade,Tzitzi-Ya-Ku Hardclaw,1,Tzitzi-Ya-Ku Photomembrane,1,Tzitzi-Ya-Ku Shard,2,Tough Claw,2
+Cross Destroyers II,dual-blades,Upgrade,Legiana Hardclaw,2,Tzitzi-Ya-Ku Hardclaw,2,Tzitzi-Ya-Ku Photomembrane,1,Purecrystal,1
+Hidden Tomahawk I,dual-blades,Upgrade,Nargacuga Hardfang,2,Nargacuga Shard,3,Nargacuga Tailspear,2,Meldspar Ore,1
+Hidden Tomahawk II,dual-blades,Upgrade,Fulgur Anjanath Hardfang,2,Nargacuga Cutwing+,3,Nargacuga Lash,2,Nargacuga Mantle,1
+Rookslayer Handaxes,dual-blades,Upgrade,Bazelgeuse Talon,3,Bazelgeuse Scale+,5,Bazelgeuse Fuse,4,Firecell Stone,1
+Bazelhawk Rookslayer,dual-blades,Upgrade,Xeno'jiiva Wing,3,Bazelgeuse Wing,4,Bazelgeuse Talon,4,Bazelgeuse Gem,1
+Blazing Warhawks,dual-blades,Upgrade,Bazelgeuse Hardclaw,3,Bazelgeuse Shard,4,Distilled Blast Fluid,3,Meldspar Ore,5
+Bazel Bombers,dual-blades,Upgrade,Shara Ishvalda Petalstone,2,Scorching Silverwing,4,Bazelgeuse Hardclaw,4,Bazelgeuse Mantle,1
+Freeze Daggers I,dual-blades,Upgrade,Legiana Claw,3,Legiana Scale,4,Frost Sac,2,Coral Crystal,3
+Freeze Daggers II,dual-blades,Upgrade,Carbalite Ore,5,Legiana Tail Webbing,2,Legiana Webbing,3,Shamos Scale+,5
+Freeze Chain I,dual-blades,Upgrade,Fucium Ore,5,Legiana Scale+,5,Legiana Wing,3,Freezer Sac,3
+Freeze Chain II,dual-blades,Upgrade,Elder Dragon Blood,3,Legiana Claw+,5,Legiana Hide+,3,Wyvern Gem,1
+Blizzarioths,dual-blades,Upgrade,Barioth Hardclaw,3,Barioth Cortex,4,Cryo Sac,4,Frozen Bone,3
+Blizzarioths+,dual-blades,Upgrade,Obsidian Icetalon,2,Amber Hardfang,3,Barioth Greatspike,3,Large Wyvern Gem,1
+Mountain Blizzarioths,dual-blades,Upgrade,Velkhana Hardclaw,2,Barioth Hardclaw,4,Amber Hardfang,2,Large Elder Dragon Bone,5
+Bergel Vetra,dual-blades,Create,Frostfang Ticket,3,Silverwhite Frostfang,3,Bergcrusher Claw,2,Large Wyvern Gem,1
+Bergel Vetra,dual-blades,Upgrade,Frostfang Ticket,2,Silverwhite Frostfang,3,Bergcrusher Claw,1,Gracium,5
+Rending Beaks I,dual-blades,Upgrade,Kulu-Ya-Ku Beak,1,Kulu-Ya-Ku Hide,2,Kulu-Ya-Ku Scale,3,,
+Rending Beaks II,dual-blades,Upgrade,Radobaan Scale,3,Kulu-Ya-Ku Beak,2,Kulu-Ya-Ku Plume,2,Boulder Bone,3
+Rending Beaks III,dual-blades,Upgrade,Odogaron Claw,2,Kulu-Ya-Ku Beak,2,Kulu-Ya-Ku Plume,4,Warped Bone,3
+Arcanaria I,dual-blades,Upgrade,Kulu-Ya-Ku Beak+,3,Kulu-Ya-Ku Hide+,4,Kulu-Ya-Ku Scale+,6,,
+Arcanaria II,dual-blades,Upgrade,Odogaron Claw+,2,Kulu-Ya-Ku Beak+,4,Kulu-Ya-Ku Plume+,3,Brutal Bone,3
+Arcanaria III,dual-blades,Upgrade,Nergigante Talon,2,Kulu-Ya-Ku Beak+,5,Kulu-Ya-Ku Plume+,4,Bird Wyvern Gem,1
+Asefar al-Nasr I,dual-blades,Create,Large Kulu-Ya-Ku Beak,2,Kulu-Ya-Ku Thickhide,4,Kulu-Ya-Ku Shard,5,Fey Wyvern Gem,1
+Asefar al-Nasr I,dual-blades,Upgrade,Large Kulu-Ya-Ku Beak,1,Kulu-Ya-Ku Thickhide,2,Kulu-Ya-Ku Shard,3,Thick Bone,2
+Asefar al-Nasr II,dual-blades,Upgrade,Nargacuga Hardfang,2,Large Kulu-Ya-Ku Beak,2,Large Kulu-Ya-Ku Plume,3,Monster Slogbone,3
+Rex Chain I,dual-blades,Upgrade,Tigrex Hardclaw,3,Tigrex Shard,4,Monster Slogbone,3,Thick Bone,5
+Rex Chain II,dual-blades,Upgrade,Blackcurl Stouthorn,1,Tigrex Hardfang,3,Tigrex Lash,2,Tigrex Mantle,1
+Accursed Chain,dual-blades,Upgrade,Brute Tigrex Hardclaw,3,Brute Tigrex Shard,5,Brute Tigrex Hardfang,2,Large Wyvern Gem,1
+Twin Flames,dual-blades,Upgrade,Rathalos Shard,4,Rathian Shard,4,Rath Wingtalon+,3,Conflagrant Sac,4
+Wyvern Lovers,dual-blades,Upgrade,Azure Rathalos Shard,4,Pink Rathian Shard,4,Azure Rathalos Lash,2,Large Wyvern Gem,1
+Wyvern Strife,dual-blades,Upgrade,Silver Rathalos Shard,4,Gold Rathian Shard,4,Silver Rathalos Lash,2,Rath Gleam,2
+Sworn Rapiers,dual-blades,Upgrade,Dragonite Ore,3,Machalite Ore,5,Earth Crystal,6,Lightcrystal,1
+Sworn Rapiers+,dual-blades,Upgrade,Carbalite Ore,5,Dragonvein Crystal,4,Coral Crystal,8,Commendation,2
+Holy Sabers,dual-blades,Upgrade,High Commendation,3,Dragonvein Crystal,6,Wyvern Gem,2,Novacrystal,2
+Guild Knight Sabers,dual-blades,Upgrade,Banbaro Great Horn,2,Eltalite Ore,8,Spiritvein Crystal,6,Gracium,4
+Master Sabers,dual-blades,Upgrade,Obsidian Icetalon,3,Meldspar Ore,6,Bathycite Ore,4,Purecrystal,1
+Holy Guild Knight,dual-blades,Upgrade,Conqueror's Seal,3,Large Elder Dragon Bone,3,Pure Dragon Blood,4,Large Wyvern Gem,1
+Bone Hatchets I,dual-blades,Create,Monster Bone S,1,,,,,,
+Bone Hatchets II,dual-blades,Upgrade,Monster Bone S,2,,,,,,
+Bone Hatchets III,dual-blades,Upgrade,Monster Bone M,2,Ancient Bone,1,,,,
+Wild Hatchets I,dual-blades,Upgrade,Monster Bone L,1,Monster Bone M,5,Boulder Bone,2,,
+Wild Hatchets II,dual-blades,Upgrade,Monster Bone+,2,Monster Bone L,1,Sturdy Bone,4,,
+Wild Hatchets III,dual-blades,Upgrade,Monster Keenbone,2,Monster Bone+,2,Quality Bone,2,,
+Strong Hatchets I,dual-blades,Upgrade,Monster Hardbone,4,Monster Keenbone,6,Quality Bone,10,,
+Strong Hatchets II,dual-blades,Upgrade,Elder Dragon Bone,4,Monster Hardbone,6,Quality Bone,20,Dragonbone Relic,1
+Hulking Choppers I,dual-blades,Create,Thick Bone,6,Quality Bone,8,Monster Toughbone,4,Dragonbone Artifact,1
+Hulking Choppers I,dual-blades,Upgrade,Thick Bone,2,Quality Bone,4,Monster Hardbone,4,Frozen Bone,1
+Hulking Choppers II,dual-blades,Upgrade,Monster Solidbone,2,Monster Slogbone,3,Thick Bone,4,Monster Essence,2
+Hulking Choppers III,dual-blades,Upgrade,Large Elder Dragon Bone,3,Monster Solidbone,4,Thick Bone,6,Dragonbone Artifact,1
+Icefeather,dual-blades,Upgrade,Crystal Shard,4,Velkhana Hardclaw,2,Velkhana Lash,2,Purecrystal,1
+Untouched Hel,dual-blades,Upgrade,Shara Ishvalda Tenderclaw,3,Velkhana Crownhorn,4,Velkhana Hardclaw,4,Velkhana Crystal,1
+Blazing Hatchets I,dual-blades,Upgrade,Anjanath Fang,2,Anjanath Scale,3,Flame Sac,1,,
+Blazing Hatchets II,dual-blades,Upgrade,Rathalos Marrow,1,Anjanath Fang,4,Anjanath Nosebone,1,Anjanath Tail,1
+Anja Cyclone I,dual-blades,Upgrade,Anjanath Fang+,4,Anjanath Scale+,5,Inferno Sac,3,Anjanath Plate,1
+Anja Cyclone II,dual-blades,Upgrade,Rathalos Medulla,2,Anjanath Fang+,5,Anjanath Pelt+,4,Firecell Stone,1
+Anja Cyclone III,dual-blades,Upgrade,Teostra Mane,2,Anjanath Fang+,6,Anjanath Nosebone+,2,Anjanath Gem,1
+Anja Twinrippers I,dual-blades,Create,Anjanath Hardfang,2,Anjanath Lash,2,Anjanath Shard,6,Anjanath Mantle,1
+Anja Twinrippers I,dual-blades,Upgrade,Anjanath Hardfang,1,Anjanath Shard,2,Conflagrant Sac,1,Eltalite Ore,3
+Anja Twinrippers II,dual-blades,Upgrade,Azure Rathalos Cortex,2,Anjanath Fur,3,Heavy Anjanath Nosebone,2,Anjanath Lash,1
+Fulguring Tornado I,dual-blades,Upgrade,Fulgur Anjanath Hardfang,1,Fulgur Anjanath Shard,2,Monster Solidbone,3,Meldspar Ore,2
+Fulguring Tornado II,dual-blades,Upgrade,Fulgur Anjanath Thickfur,3,Heavy Fulgur Anjanath Nosebone,2,Fulgur Anjanath Lash,1,Lightning Sac,3
+Diablos Hatchets I,dual-blades,Upgrade,Twisted Horn,1,Diablos Fang,2,Diablos Shell,4,Monster Bone+,3
+Diablos Hatchets II,dual-blades,Upgrade,Monster Keenbone,4,Diablos Ridge,4,Diablos Tailcase,2,Diablos Marrow,1
+Diablos Clubs I,dual-blades,Create,Majestic Horn,4,Diablos Carapace,8,Blos Medulla,1,Wyvern Gem,1
+Diablos Clubs I,dual-blades,Upgrade,Majestic Horn,3,Diablos Carapace,6,Diablos Ridge+,5,Blos Medulla,1
+Diablos Clubs II,dual-blades,Upgrade,Nergigante Horn+,2,Black Spiral Horn+,3,Black Diablos Carapace,4,Wyvern Gem,1
+Diablos Clubs III,dual-blades,Upgrade,Twisted Stouthorn,3,Diablos Cortex,6,Diablos Chine,5,Monster Slogbone,3
+Thanatos Mauls,dual-blades,Upgrade,Blackcurl Stouthorn,3,Black Diablos Cortex,3,Monster Solidbone,3,Large Wyvern Gem,1
+Sulfurteinn Ortho,dual-blades,Upgrade,Acidic Glavenus Hardfang,2,Acidic Glavenus Spineshell,2,Acidic Glavenus Tailedge,2,Honed Acidcryst,4
+The Stripping Shears,dual-blades,Upgrade,Vaal Hazak Hardclaw,2,Acidic Glavenus Hardfang,4,Acidic Glavenus Spineshell,3,Glavenus Mantle,1
+Mammoth Direbones I,dual-blades,Upgrade,Banbaro Great Horn,1,Banbaro Cortex,2,Banbaro Chine,2,Monster Toughbone,3
+Mammoth Direbones II,dual-blades,Upgrade,Monster Solidbone,3,Banbaro Great Horn,3,Banbaro Lash,2,Dragonbone Artifact,1
+Madness Pangas I,dual-blades,Upgrade,Jyuratodus Fin,1,Jyuratodus Shell,1,Jyuratodus Scale,3,Aqua Sac,1
+Madness Pangas II,dual-blades,Upgrade,Great Girros Hide,2,Jyuratodus Fin,3,Jyuratodus Shell,3,Gajau Skin,3
+Madness Pangas III,dual-blades,Upgrade,Monster Bone+,2,Jyuratodus Fang,4,Jyuratodus Shell,3,Gajau Whisker,3
+Jyura Hatchets I,dual-blades,Create,Jyuratodus Fin+,3,Jyuratodus Carapace,4,Jyuratodus Scale+,5,Carbalite Ore,5
+Jyura Hatchets I,dual-blades,Upgrade,Jyuratodus Fin+,2,Jyuratodus Carapace,2,Jyuratodus Scale+,3,Gajau Scale,5
+Jyura Hatchets II,dual-blades,Upgrade,Monster Hardbone,3,Jyuratodus Fin+,4,Torrent Sac,3,Grand Gajau Whisker,3
+Jyura Hatchets III,dual-blades,Upgrade,Elder Dragon Bone,2,Jyuratodus Fin+,6,Jyuratodus Fang+,5,Wyvern Gem,1
+Jyura Keenblades I,dual-blades,Upgrade,Jyuratodus Grandfin,1,Jyuratodus Hardfang,1,Jyuratodus Shard,3,Gajau Thickhide,2
+Jyura Keenblades II,dual-blades,Upgrade,Monster Slogbone,2,Jyuratodus Grandfin,2,Flood Sac,2,Steel Gajau Whisker,1
+Raven Tessen,dual-blades,Upgrade,Garuga Shard,3,Garuga Silverpelt,4,Garuga Auricle,2,Fey Wyvern Gem,1
+Wolf Tessen,dual-blades,Upgrade,Scratched Shell,3,Garuga Fellwing,2,Fancy Beak,3,Large Wyvern Gem,1
+Beo Hatchets I,dual-blades,Create,Beotodus Grandfin,2,Beotodus Hardhorn,2,Beotodus Shard,6,Frozen Bone,3
+Beo Hatchets I,dual-blades,Upgrade,Beotodus Grandfin,1,Beotodus Hardhorn,1,Beotodus Shard,3,Frozen Bone,1
+Beo Hatchets II,dual-blades,Upgrade,Rimed Hide,2,Beotodus Grandfin,2,Cryo Sac,2,Large Wyvern Gem,1
+Lava Cyclone I,dual-blades,Upgrade,Lavasioth Fin+,2,Lavasioth Fang+,2,Lavasioth Scale+,4,,
+Lava Cyclone II,dual-blades,Upgrade,Teostra Mane,2,Lavasioth Fin+,3,Lavasioth Fang+,3,Wyvern Gem,1
+Shattering Flames I,dual-blades,Upgrade,Lavasioth Grandfin,1,Lavasioth Hardfang,2,Lavasioth Shard,3,Barnos Hardclaw,2
+Shattering Flames II,dual-blades,Upgrade,Azure Rathalos Cortex,2,Lavasioth Grandfin,2,Lavasioth Hardfang,2,Monster Solidbone,3
+Smoldering Cities,dual-blades,Upgrade,Glavenus Hardfang,2,Glavenus Shard,4,Molten Bursa,2,Eltalite Ore,6
+Smoldering Cities+,dual-blades,Upgrade,Ebony Odogaron Hardfang,2,Glavenus Hellshell,3,Glavenus Tailedge,2,Glavenus Mantle,1
+Smoldering Kingdoms,dual-blades,Upgrade,Fire Dragon Hardclaw,2,Glavenus Hardfang,5,Glavenus Hellshell,4,Pure Dragon Blood,3
+Taurus Pangas I,dual-blades,Upgrade,Hornetaur Shell,3,Hornetaur Wing,2,Monster Fluid,2,,
+Taurus Pangas II,dual-blades,Upgrade,Odogaron Fang,2,Hornetaur Shell,5,Hornetaur Wing,4,Hornetaur Head,2
+Dark Ripper I,dual-blades,Create,Hornetaur Razorwing,2,Girros Shard,4,Monster Broth,3,Novacrystal,1
+Dark Ripper I,dual-blades,Upgrade,Hornetaur Carapace,5,Hornetaur Innerwing,4,Monster Broth,2,Dragonvein Crystal,3
+Dark Ripper II,dual-blades,Upgrade,Azure Rathalos Wing,2,Hornetaur Carapace,5,Hornetaur Innerwing,4,Novacrystal,1
+Dark Ripper III,dual-blades,Upgrade,Vaal Hazak Fang+,3,Hornetaur Carapace,8,Hornetaur Innerwing,6,Wyvern Gem,1
+Abyss Eaters I,dual-blades,Upgrade,Hornetaur Razorwing,2,Tough Claw,1,Monster Essence,2,Spiritvein Crystal,3
+Abyss Eaters II,dual-blades,Upgrade,Odogaron Hardclaw,2,Hornetaur Razorwing,3,Monster Essence,3,Dragonbone Artifact,1
+Brachydios Blasters I,dual-blades,Upgrade,Brachydios Crown,2,Brachydios Cortex,4,Glowing Slime,3,Meldspar Ore,3
+Brachydios Blasters II,dual-blades,Upgrade,Azure Rathalos Fellwing,2,Brachydios Pounder+,3,Brachydios Lash,2,Glowing Slime,5
+Pulsar Hatchets I,dual-blades,Upgrade,Tobi-Kadachi Claw,1,Tobi-Kadachi Scale,3,Tobi-Kadachi Pelt,2,,
+Pulsar Hatchets II,dual-blades,Upgrade,Tobi-Kadachi Electrode,2,Tobi-Kadachi Claw,3,Electro Sac,2,Coral Crystal,3
+Pulsar Hatchets III,dual-blades,Upgrade,Monster Bone+,2,Tobi-Kadachi Electrode,2,Tobi-Kadachi Membrane,2,Warped Bone,2
+Kadachi Claws I,dual-blades,Upgrade,Tobi-Kadachi Claw+,3,Tobi-Kadachi Scale+,4,Tobi-Kadachi Pelt+,3,Dragonvein Crystal,3
+Kadachi Claws II,dual-blades,Upgrade,Majestic Horn,2,Tobi-Kadachi Electrode+,2,Tobi-Kadachi Claw+,4,Thunder Sac,3
+Kadachi Claws III,dual-blades,Upgrade,Nergigante Talon,2,Tobi-Kadachi Electrode+,4,Tobi-Kadachi Claw+,6,Wyvern Gem,1
+Kadachi Greathawks I,dual-blades,Create,Tobi-Kadachi Hardclaw,2,Tobi-Kadachi Cathode,2,Tobi-Kadachi Shard,6,Large Wyvern Gem,1
+Kadachi Greathawks I,dual-blades,Upgrade,Tobi-Kadachi Hardclaw,1,Tobi-Kadachi Shard,2,Tobi-Kadachi Thickfur,2,Lightning Sac,1
+Kadachi Greathawks II,dual-blades,Upgrade,Hard Odogaron Sinew,2,Tobi-Kadachi Cathode,2,Tobi-Kadachi Hardclaw,2,Tobi-Kadachi Membrane+,2
+Crimson Viperclaws I,dual-blades,Upgrade,Viper Tobi-Kadachi Hardclaw,1,Viper Tobi-Kadachi Shard,2,Viper Tobi-Kadachi Thickfur,2,Deadly Poison Sac,1
+Crimson Viperclaws II,dual-blades,Upgrade,Acidic Glavenus Spineshell,2,Viper Tobi-Kadachi Thorn,2,Viper Tobi-Kadachi Hardclaw,2,Viper Tobi-Kadachi Membrane+,2
+Garon Hatchets I,dual-blades,Upgrade,Odogaron Claw,2,Odogaron Scale,4,Odogaron Fang,2,,
+Garon Hatchets II,dual-blades,Upgrade,Quality Bone,5,Odogaron Claw,2,Odogaron Tail,2,Odogaron Plate,1
+Blood-drinker Chainblade,dual-blades,Create,Odogaron Shard,3,Dragonbone Artifact,1,Odogaron Scale+,8,Wyvern Gem,1
+Blood-drinker Chainblade,dual-blades,Upgrade,Odogaron Claw+,4,Odogaron Scale+,8,Odogaron Fang+,3,Dragonbone Relic,1
+Sin,dual-blades,Upgrade,Teostra Claw+,2,Odogaron Claw+,6,Odogaron Fang+,5,Odogaron Gem,1
+Sin+,dual-blades,Upgrade,Odogaron Hardclaw,2,Odogaron Shard,3,Odogaron Hardfang,2,Monster Slogbone,3
+Crime,dual-blades,Upgrade,Acidic Glavenus Tailedge,2,Odogaron Hardclaw,4,Odogaron Lash,2,Odogaron Mantle,1
+Nether Chainblades,dual-blades,Upgrade,Ebony Odogaron Hardclaw,3,Ebony Odogaron Shard,5,Ebony Odogaron Hardfang,2,Dragonbone Artifact,1
+Death Row,dual-blades,Upgrade,Namielle Hardclaw,2,Ebony Odogaron Hardclaw,4,Ebony Odogaron Lash,2,Ebony Odogaron Mantle,1
+Dragonbone Twinblades I,dual-blades,Create,Warped Bone,5,Coral Bone,5,Boulder Bone,5,Ancient Bone,5
+Dragonbone Twinblades II,dual-blades,Upgrade,Monster Bone+,6,Monster Bone L,8,Sturdy Bone,8,,
+Enduring Schism,dual-blades,Upgrade,Elder Dragon Bone,10,Brutal Bone,4,Dragonbone Relic,2,Wyvern Gem,1
+Enduring Sacrifice,dual-blades,Upgrade,Monster Solidbone,3,Monster Slogbone,4,Thick Bone,6,Dragonbone Artifact,1
+Enduring Surrender,dual-blades,Upgrade,Large Elder Dragon Bone,6,Monster Solidbone,4,Lavasioth Grandfin,2,Large Wyvern Gem,1
+Boundless Farsight,dual-blades,Upgrade,Shara Ishvalda Tenderclaw,4,Shara Ishvalda Tenderscale,6,Shara Ishvalda Tenderplate,2,Shara Ishvalda Gem,1
+Kirin Bolts,dual-blades,Upgrade,Kirin Thunderhorn,3,Kirin Hide,3,Kirin Tail,1,Lightcrystal,1
+Kirin Bolts+,dual-blades,Upgrade,Kirin Azure Horn,4,Kirin Hide+,5,Kirin Mane,4,Dragonvein Crystal,5
+Monarch,dual-blades,Upgrade,Xeno'jiiva Shell,4,Kirin Azure Horn,6,Kirin Thundertail,3,Novacrystal,2
+Wunderkirins,dual-blades,Upgrade,Kirin Azure Horn+,3,Kirin Finehide,4,Kirin Silvermane,3,Purecrystal,1
+Magda Ungulae I,dual-blades,Upgrade,Zorah Magdaros Heat Scale,4,Zorah Magdaros Carapace,8,Zorah Magdaros Magma,4,Zorah Magdaros Gem,1
+Magda Ungulae II,dual-blades,Upgrade,Xeno'jiiva Shell,4,Zorah Magdaros Ridge,2,Zorah Magdaros Pleura,2,Firecell Stone,3
+Magdaros Volcancross,dual-blades,Upgrade,Elder Dragonvein Bone,3,Dragonvein Solidbone,5,Heavy Dragonvein Bone,6,Large Elder Dragon Gem,1
+Blacksteel Twins I,dual-blades,Create,Dragonvein Crystal,10,Earth Crystal,10,Coral Crystal,10,Lightcrystal,1
+Blacksteel Twins II,dual-blades,Upgrade,Firecell Stone,1,Fucium Ore,5,Carbalite Ore,10,Wyvern Gem,1
+Twin Nails,dual-blades,Upgrade,Daora Claw+,2,Teostra Claw+,2,Firecell Stone,2,Wyvern Gem,1
+Fire and Ice,dual-blades,Upgrade,Xeno'jiiva Claw,2,Teostra Horn+,3,Daora Horn+,3,Novacrystal,2
+Blizzard and Blaze,dual-blades,Upgrade,Daora Hardclaw,3,Fire Dragon Hardclaw,3,Purecrystal,2,Large Elder Dragon Gem,1
+Xeno Raqs,dual-blades,Upgrade,Xeno'jiiva Claw,4,Xeno'jiiva Shell,6,Xeno'jiiva Tail,2,Xeno'jiiva Gem,1
+Wrath & Rancor,dual-blades,Create,Deviljho Scale,6,Deviljho Talon,2,Deviljho Tallfang,3,Deviljho Saliva,2
+Wrathful Predation,dual-blades,Upgrade,Elder Dragon Blood,5,Deviljho Scalp,2,Deviljho Tallfang,5,Deviljho Gem,1
+Consummate Pair,dual-blades,Upgrade,Vile Fang,3,Deviljho Ripper,2,Black Blood,3,Deviljho Crook,1
+Empress Daggers,dual-blades,Create,Lunastra Scale+,4,Lunastra Horn,3,Lunastra Mane,3,Lunastra Gem,1
+"Empress Daggers ""Blaze""",dual-blades,Upgrade,Research Commission Ticket,1,Lunastra Horn,2,Teostra Horn+,3,Bazelgeuse Gem,1
+"Soulfire Fangs ""Blaze""",dual-blades,Upgrade,Lunastra Shard,4,Lunastra Hardhorn,4,Lunastra Mane+,4,Large Elder Dragon Gem,1
+"Empress Daggers ""Ruin""",dual-blades,Upgrade,Research Commission Ticket,1,Lunastra Wing,3,Nergigante Horn+,3,Nergigante Gem,1
+"Soulfire Fangs ""Ruin""",dual-blades,Upgrade,Lunastra Shard,4,Annihilating Greathorn,3,Eternal Regrowth Plate,3,Large Elder Dragon Gem,1
+"Empress Daggers ""Styx""",dual-blades,Upgrade,Research Commission Ticket,1,Lunastra Tail,2,Xeno'jiiva Horn,3,Xeno'jiiva Gem,1
+"Soulfire Fangs ""Styx""",dual-blades,Upgrade,Lunastra Shard,4,Lunastra Lash,2,Elder Spiritvein Bone,5,Large Elder Dragon Gem,1
+Downy Crake Brooms,dual-blades,Create,Downy Crake Ticket,1,Paolumu Pelt,3,Sturdy Bone,5,Sleep Sac,2
+Downy Crake Love,dual-blades,Upgrade,Downy Crake Ticket,2,Paolumu Pelt+,3,Coma Sac,3,High Commendation,1
+Downy Paradise,dual-blades,Upgrade,Research Commission Ticket+,2,Paolumu Thickfur,3,Torpor Sac,4,Conqueror's Seal,1
+Zireael,dual-blades,Create,Ancient Leshen Skull,1,Ancient Leshen Claw,8,Ancient Leshen Antlers,3,Novacrystal,2
+Zireael+,dual-blades,Upgrade,Unity Symbol,1,Leshen Skull,1,Namielle Hardclaw,2,Purecrystal,2
+Suzuka Takamaru,dual-blades,Create,Rajang Hardhorn,1,Rajang Hardclaw,1,Rajang Hardfang,2,Rajang Wildpelt,2
+Suzuka Otakemaru,dual-blades,Upgrade,Tempered Glimmerpelt,3,Rajang Hardhorn,3,Rajang Hardfang,7,Gold Rajang Pelt+,3
+Demonlord Hellfists,dual-blades,Create,Ghoulish Gold Gorer,3,Rajang Apoplexy,2,Gold Rajang Pelt+,5,Rajang Heart,1
+Drakespirit Hellclaws,dual-blades,Create,Stygian Zinogre Hardhorn,1,Stygian Zinogre Hardclaw,1,Stygian Zinogre Dragonlocks,2,Stygian Zinogre Dragonhold,2
+Stygian Bloodclaws,dual-blades,Upgrade,Tempered Dragonhold,3,Stygian Zinogre Hardhorn,2,Stygian Zinogre Hardclaw,5,Stygian Zinogre Skymerald,1
+Lightbreak Twins,dual-blades,Create,Brach Obliterator,3,Brach Warhead,1,Indestructible Ebonshell,4,Immortal Reactor,1
+Alatreon Dual Blades,dual-blades,Create,Alatreon Mantle,3,Skyswayer,1,Alatreon Riptalon,3,Large Elder Dragon Gem,1
+Alatreon Madness,dual-blades,Upgrade,Alatreon Direwing,1,Skyswayer,2,Alatreon Riptalon,2,Azure Dragonsphire,1
+Whetfish Sabers,dual-blades,Create,Whetfish Ticket,1,Jyuratodus Shard,2,Jyuratodus Grandfin,1,Eltalite Ore,5
+Whetfish Sabers+,dual-blades,Upgrade,Whetfish Ticket,1,Namielle Whisker,3,Flood Sac,3,Conqueror's Seal,1
+Guild Palace Sabers,dual-blades,Create,Fest Ticket,2,Amber Hardfang,2,Gracium,5,Purecrystal,1
+Royal Savior Daggers,dual-blades,Upgrade,Hero King Coin,1,Namielle Hardclaw,3,Large Elder Dragon Bone,5,Pure Dragon Blood,3
+Defender Switch Axe I,switch-axe,Create,Iron Ore,1,,,,,,
+Defender Switch Axe II,switch-axe,Upgrade,Anjanath Scale,1,,,,,,
+Defender Switch Axe III,switch-axe,Upgrade,Commendation,1,,,,,,
+Defender Switch Axe IV,switch-axe,Upgrade,Pink Rathian Scale+,1,,,,,,
+Defender Switch Axe V,switch-axe,Upgrade,Immortal Dragonscale,1,,,,,,
+Proto Iron Axe I,switch-axe,Create,Iron Ore,1,,,,,,
+Proto Iron Axe II,switch-axe,Upgrade,Iron Ore,2,,,,,,
+Proto Iron Axe III,switch-axe,Upgrade,Earth Crystal,2,Machalite Ore,2,Iron Ore,5,,
+Improved Steel Axe I,switch-axe,Upgrade,Dragonite Ore,2,Machalite Ore,5,Monster Bone M,2,,
+Improved Steel Axe II,switch-axe,Upgrade,Monster Bone+,2,Dragonite Ore,5,Coral Crystal,2,Machalite Ore,10
+Improved Steel Axe III,switch-axe,Upgrade,Carbalite Ore,8,Dragonite Ore,5,Dragonvein Crystal,2,,
+Perfected Alloy Axe I,switch-axe,Upgrade,Fucium Ore,8,Carbalite Ore,5,Dragonite Ore,10,Dragonvein Crystal,3
+Perfected Alloy Axe II,switch-axe,Upgrade,Elder Dragon Blood,2,Fucium Ore,13,Carbalite Ore,20,Firecell Stone,1
+Chrome Machina I,switch-axe,Create,Eltalite Ore,6,Carbalite Ore,10,Firecell Stone,2,Purecrystal,1
+Chrome Machina I,switch-axe,Upgrade,Eltalite Ore,2,Carbalite Ore,4,Spiritvein Crystal,2,Gracium,1
+Chrome Machina II,switch-axe,Upgrade,Monster Slogbone,3,Eltalite Ore,4,Meldspar Ore,2,Bathycite Ore,2
+Chrome Machina III,switch-axe,Upgrade,Pure Dragon Blood,3,Eltalite Ore,6,Meldspar Ore,3,Purecrystal,1
+Blackwing Switch Axe I,switch-axe,Upgrade,Garuga Shard,3,Garuga Silverpelt,4,Garuga Auricle,2,Fey Wyvern Gem,1
+Blackwing Switch Axe II,switch-axe,Upgrade,Scratched Shell,3,Garuga Fellwing,2,Fancy Beak,3,Large Wyvern Gem,1
+Nergal Gash,switch-axe,Upgrade,Nergigante Talon,3,Nergigante Regrowth Plate,4,Nergigante Tail,2,Nergigante Carapace,2
+Dying Light,switch-axe,Upgrade,Xeno'jiiva Horn,2,Nergigante Horn+,5,Nergigante Talon,5,Nergigante Gem,1
+Ruinous Light,switch-axe,Upgrade,Annihilating Greathorn,3,Nergigante Hardclaw,4,Eternal Regrowth Plate,5,Large Elder Dragon Gem,1
+Glacial Axe I,switch-axe,Upgrade,Legiana Claw,3,Legiana Scale,4,Frost Sac,2,,
+Glacial Axe II,switch-axe,Upgrade,Paolumu Wing,4,Legiana Claw,4,Legiana Tail Webbing,3,Legiana Plate,1
+Frostreaver,switch-axe,Upgrade,Legiana Claw+,3,Legiana Scale+,5,Legiana Wing,3,Freezer Sac,2
+Legia Frostreaver,switch-axe,Upgrade,Daora Claw+,2,Legiana Claw+,5,Legiana Hide+,3,Legiana Gem,1
+Legia Frostreaver+,switch-axe,Upgrade,Legiana Hardclaw,2,Legiana Shard,3,Legiana Tail Webbing+,2,Frozen Bone,4
+Hoarcry Frostreaver,switch-axe,Upgrade,Obsidian Icetalon,2,Rimed Hide,5,Stark Wing,2,Cryo Sac,4
+Hector Glacia,switch-axe,Upgrade,Velkhana Hardclaw,2,Obsidian Icetalon,4,Stark Wing,2,Legiana Mantle,1
+Thunder Axe I,switch-axe,Upgrade,Dragonite Ore,5,Tobi-Kadachi Electrode,1,Tobi-Kadachi Claw,2,Electro Sac,1
+Thunder Axe II,switch-axe,Upgrade,Monster Bone+,2,Tobi-Kadachi Electrode,2,Tobi-Kadachi Membrane,2,Coral Crystal,3
+Lightning Chopper I,switch-axe,Create,Thunder Sac,4,Carbalite Ore,7,Tobi-Kadachi Scale+,3,Lightcrystal,1
+Lightning Chopper I,switch-axe,Upgrade,Carbalite Ore,5,Tobi-Kadachi Scale+,4,Tobi-Kadachi Pelt+,3,Vespoid Innerwing,3
+Lightning Chopper II,switch-axe,Upgrade,Fucium Ore,5,Tobi-Kadachi Electrode+,2,Tobi-Kadachi Membrane,4,Thunder Sac,3
+Lightning Chopper III,switch-axe,Upgrade,Elder Dragon Blood,3,Tobi-Kadachi Electrode+,4,Tobi-Kadachi Claw+,6,Wyvern Gem,1
+Lightning Chopper IV,switch-axe,Upgrade,Tobi-Kadachi Hardclaw,1,Tobi-Kadachi Shard,2,Tobi-Kadachi Thickfur,2,Lightning Sac,1
+Thundercleave I,switch-axe,Upgrade,Zinogre Hardclaw,3,Zinogre Deathly Shocker,2,Zinogre Cortex,5,Lightning Sac,3
+Thundercleave II,switch-axe,Upgrade,Zinogre Hardhorn,3,Zinogre Electrofur+,4,Fulgurbug,5,Zinogre Skymerald,1
+Hidden Axe,switch-axe,Upgrade,Nargacuga Hardfang,2,Nargacuga Shard,3,Nargacuga Tailspear,2,Meldspar Ore,1
+Hidden Axe+,switch-axe,Upgrade,Fulgur Anjanath Hardfang,2,Nargacuga Cutwing+,3,Nargacuga Lash,2,Nargacuga Mantle,1
+Night's Crescent,switch-axe,Upgrade,Shadowpierce Fang,2,Nargacuga Cutwing+,4,Nargacuga Hardfang,4,Purecrystal,1
+Datura Garden I,switch-axe,Create,Pukei-Pukei Shard,6,Pukei-Pukei Fellwing,4,Deadly Poison Sac,4,Fey Wyvern Gem,1
+Datura Garden I,switch-axe,Upgrade,Pukei-Pukei Shard,3,Pukei-Pukei Fellwing,2,Deadly Poison Sac,2,Monster Toughbone,2
+Datura Garden II,switch-axe,Upgrade,Monster Slogbone,3,Rathian Surspike,2,Large Pukei-Pukei Sac,1,Pukei-Pukei Lash,1
+Deep Lagoon I,switch-axe,Upgrade,Coral Pukei-Pukei Shard,3,Coral Pukei-Pukei Fellwing,2,Flood Sac,2,Bathycite Ore,2
+Deep Lagoon II,switch-axe,Upgrade,Acidic Glavenus Hardfang,2,Monster Solidbone,3,Large Coral Pukei-Pukei Sac,1,Coral Pukei-Pukei Lash,1
+Motor Chopper I,switch-axe,Upgrade,Uragaan Jaw,1,Uragaan Scale+,6,Uragaan Carapace,4,Uragaan Marrow,1
+Motor Chopper II,switch-axe,Upgrade,Teostra Carapace,4,Uragaan Jaw,2,Uragaan Scute,4,Uragaan Ruby,1
+Gigan Motor I,switch-axe,Upgrade,Uragaan Jaw+,1,Uragaan Shard,3,Uragaan Cortex,2,Meldspar Ore,2
+Gigan Motor II,switch-axe,Upgrade,Acidic Glavenus Hardfang,2,Uragaan Jaw+,1,Uragaan Scute+,2,Uragaan Pallium,1
+Rex Raider I,switch-axe,Upgrade,Tigrex Hardclaw,3,Tigrex Shard,4,Monster Slogbone,3,Thick Bone,5
+Rex Raider II,switch-axe,Upgrade,Blackcurl Stouthorn,1,Tigrex Hardfang,3,Tigrex Lash,2,Tigrex Mantle,1
+Accursed Raider,switch-axe,Upgrade,Brute Tigrex Hardclaw,3,Brute Tigrex Shard,5,Brute Tigrex Hardfang,2,Large Wyvern Gem,1
+Jagras Axe I,switch-axe,Upgrade,Great Jagras Claw,1,Great Jagras Hide,1,Great Jagras Scale,3,Sharp Claw,1
+Jagras Axe II,switch-axe,Upgrade,Great Jagras Claw,2,Great Jagras Mane,2,Coral Bone,2,Tzitzi-Ya-Ku Claw,3
+Jagras Axe III,switch-axe,Upgrade,Monster Bone+,3,Great Jagras Scale,5,Great Jagras Claw,3,Great Jagras Mane,3
+Jagras Raider I,switch-axe,Create,Great Jagras Scale+,8,Great Jagras Claw+,6,Great Jagras Mane,8,Novacrystal,1
+Jagras Raider I,switch-axe,Upgrade,Great Jagras Scale+,6,Great Jagras Claw+,4,Great Jagras Mane,6,Piercing Claw,5
+Jagras Raider II,switch-axe,Upgrade,Monster Hardbone,4,Great Jagras Claw+,6,Jagras Hide+,6,Tzitzi-Ya-Ku Claw+,5
+Jagras Raider III,switch-axe,Upgrade,Vaal Hazak Talon,2,Great Jagras Claw+,8,Great Jagras Hide+,6,Novacrystal,1
+Saber's Bite I,switch-axe,Upgrade,Great Jagras Shard,2,Great Jagras Hardclaw,1,Great Jagras Mane+,2,Jagras Shard,2
+Saber's Bite II,switch-axe,Upgrade,Monster Slogbone,3,Great Jagras Hardclaw,3,Great Jagras Thickhide,3,Tough Claw,3
+Amber Slash,switch-axe,Upgrade,Barioth Hardclaw,3,Barioth Cortex,4,Cryo Sac,4,Frozen Bone,3
+Amber Slash+,switch-axe,Upgrade,Obsidian Icetalon,2,Amber Hardfang,3,Barioth Greatspike,3,Large Wyvern Gem,1
+Amber Hoarfrost,switch-axe,Upgrade,Velkhana Hardclaw,2,Barioth Hardclaw,4,Amber Hardfang,2,Large Elder Dragon Bone,5
+Moonstone Hoarfrost,switch-axe,Create,Frostfang Ticket,3,Silverwhite Frostfang,3,Bergcrusher Claw,2,Large Wyvern Gem,1
+Moonstone Hoarfrost,switch-axe,Upgrade,Frostfang Ticket,2,Silverwhite Frostfang,3,Bergcrusher Claw,1,Gracium,5
+Bazel Raider I,switch-axe,Upgrade,Bazelgeuse Talon,3,Bazelgeuse Scale+,5,Bazelgeuse Fuse,4,Firecell Stone,1
+Bazel Raider II,switch-axe,Upgrade,Teostra Powder,3,Bazelgeuse Wing,4,Bazelgeuse Talon,4,Bazelgeuse Gem,1
+Bazelheart,switch-axe,Upgrade,Bazelgeuse Hardclaw,3,Bazelgeuse Shard,4,Distilled Blast Fluid,3,Meldspar Ore,5
+Rathalos Axe I,switch-axe,Upgrade,Rathalos Scale,1,Rathalos Webbing,2,Flame Sac,2,Rathalos Marrow,1
+Rathalos Axe II,switch-axe,Upgrade,Rathalos Scale,6,Rathalos Tail,2,Rathalos Plate,1,Inferno Sac,3
+Rathbringer Axe I,switch-axe,Create,Rathalos Shard,2,Conflagrant Sac,3,Rathalos Scale+,6,Wyvern Gem,1
+Rathbringer Axe I,switch-axe,Upgrade,Rathalos Scale+,6,Rathalos Carapace,4,Rathalos Wing,2,Rathalos Medulla,1
+Rathbringer Axe II,switch-axe,Upgrade,Azure Rathalos Scale+,6,Azure Rathalos Carapace,4,Azure Rathalos Wing,3,Rathalos Ruby,1
+Rathbringer Axe III,switch-axe,Upgrade,Rathalos Shard,6,Rathalos Cortex,4,Rathalos Fellwing,2,Rath Wingtalon+,4
+Azure Rathbringer,switch-axe,Upgrade,Azure Rathalos Shard,6,Azure Rathalos Cortex,4,Azure Rathalos Fellwing,3,Rathalos Mantle,1
+Silver Rathbringer,switch-axe,Upgrade,Silver Rathalos Shard,8,Silver Rathalos Cortex,4,Silver Rathalos Lash,3,Rath Gleam,2
+Dragonmaiden Axe,switch-axe,Upgrade,Rathian Surspike,3,Rathian Shard,5,Rathian Cortex,4,,
+Dragonmaiden Axe+,switch-axe,Upgrade,Monster Solidbone,5,Pink Rathian Shard,4,Pink Rathian Cortex,3,Rathian Mantle,1
+Golden Crescent,switch-axe,Upgrade,Gold Rathian Surspike,3,Gold Rathian Shard,5,Gold Rathian Cortex,4,Rath Gleam,1
+Bone Axe I,switch-axe,Create,Monster Bone S,1,,,,,,
+Bone Axe II,switch-axe,Upgrade,Monster Bone S,2,,,,,,
+Bone Axe III,switch-axe,Upgrade,Monster Bone M,2,Ancient Bone,1,,,,
+Bone Smasher I,switch-axe,Upgrade,Monster Bone L,1,Monster Bone M,5,Boulder Bone,2,,
+Bone Smasher II,switch-axe,Upgrade,Monster Bone+,2,Monster Bone L,1,Sturdy Bone,4,,
+Bone Smasher III,switch-axe,Upgrade,Monster Keenbone,2,Monster Bone+,2,Quality Bone,2,,
+Power Smasher I,switch-axe,Upgrade,Monster Hardbone,4,Monster Keenbone,6,Quality Bone,10,,
+Power Smasher II,switch-axe,Upgrade,Elder Dragon Bone,4,Monster Hardbone,6,Quality Bone,20,Dragonbone Relic,1
+Mighty Gear I,switch-axe,Create,Thick Bone,6,Quality Bone,8,Monster Toughbone,4,Dragonbone Artifact,1
+Mighty Gear I,switch-axe,Upgrade,Thick Bone,2,Quality Bone,4,Monster Hardbone,4,Frozen Bone,1
+Mighty Gear II,switch-axe,Upgrade,Monster Solidbone,2,Monster Slogbone,3,Thick Bone,4,Monster Essence,2
+Mighty Gear III,switch-axe,Upgrade,Large Elder Dragon Bone,3,Monster Solidbone,4,Thick Bone,6,Dragonbone Artifact,1
+Icerood,switch-axe,Upgrade,Crystal Shard,4,Velkhana Hardclaw,2,Velkhana Lash,2,Purecrystal,1
+Wicked Niddoq,switch-axe,Upgrade,Shara Ishvalda Tenderclaw,3,Velkhana Crownhorn,4,Velkhana Hardclaw,4,Velkhana Crystal,1
+Hazak Demios I,switch-axe,Upgrade,Vaal Hazak Talon,4,Vaal Hazak Fang+,5,Deceased Scale,6,Vaal Hazak Membrane,4
+Hazak Demios II,switch-axe,Upgrade,Xeno'jiiva Veil,3,Vaal Hazak Talon,6,Vaal Hazak Tail,2,Vaal Hazak Gem,1
+Deathedge Vaal Demios,switch-axe,Upgrade,Vaal Hazak Hardclaw,3,Shadowpierce Fang,2,Deceased Shard,5,Deathweaver Membrane,3
+Acid Smasher I,switch-axe,Upgrade,Acidic Glavenus Hardfang,2,Acidic Glavenus Spineshell,2,Acidic Glavenus Tailedge,2,Honed Acidcryst,4
+Acid Smasher II,switch-axe,Upgrade,Vaal Hazak Hardclaw,2,Acidic Glavenus Hardfang,4,Acidic Glavenus Spineshell,3,Glavenus Mantle,1
+Madness Axe I,switch-axe,Upgrade,Jyuratodus Fin,1,Jyuratodus Shell,1,Jyuratodus Scale,3,Aqua Sac,1
+Madness Axe II,switch-axe,Upgrade,Great Girros Hide,2,Jyuratodus Fin,3,Jyuratodus Shell,3,Gajau Skin,3
+Madness Axe III,switch-axe,Upgrade,Monster Bone+,2,Jyuratodus Fang,4,Jyuratodus Shell,3,Gajau Whisker,3
+Jyura Drought I,switch-axe,Create,Jyuratodus Fin+,3,Jyuratodus Carapace,4,Jyuratodus Scale+,5,Carbalite Ore,5
+Jyura Drought I,switch-axe,Upgrade,Jyuratodus Fin+,2,Jyuratodus Carapace,2,Jyuratodus Scale+,3,Gajau Scale,5
+Jyura Drought II,switch-axe,Upgrade,Monster Hardbone,3,Jyuratodus Fin+,4,Torrent Sac,3,Grand Gajau Whisker,3
+Jyura Drought III,switch-axe,Upgrade,Elder Dragon Bone,2,Jyuratodus Fin+,6,Jyuratodus Fang+,5,Wyvern Gem,1
+Jyura Cataclysm I,switch-axe,Upgrade,Jyuratodus Grandfin,1,Jyuratodus Hardfang,1,Jyuratodus Shard,3,Gajau Thickhide,2
+Jyura Cataclysm II,switch-axe,Upgrade,Monster Slogbone,2,Jyuratodus Grandfin,2,Flood Sac,2,Steel Gajau Whisker,1
+Mammoth Halberd I,switch-axe,Upgrade,Banbaro Great Horn,1,Banbaro Cortex,2,Banbaro Chine,2,Monster Toughbone,3
+Mammoth Halberd II,switch-axe,Upgrade,Monster Solidbone,3,Banbaro Great Horn,3,Banbaro Lash,2,Dragonbone Artifact,1
+Lumu Axe I,switch-axe,Upgrade,Paolumu Shell,1,Paolumu Scale,3,Paolumu Pelt,2,,
+Lumu Axe II,switch-axe,Upgrade,Diablos Shell,3,Paolumu Shell,3,Paolumu Webbing,2,Shamos Scale,5
+Lumu Smasher I,switch-axe,Upgrade,Paolumu Carapace+,3,Paolumu Scale+,5,Paolumu Pelt+,4,Shamos Scale+,5
+Lumu Smasher II,switch-axe,Upgrade,Blos Medulla,2,Paolumu Carapace+,4,Paolumu Wing,3,Novacrystal,1
+Lumu Smasher III,switch-axe,Upgrade,Elder Dragon Bone,3,Paolumu Carapace+,5,Paolumu Scale+,7,Wyvern Gem,1
+Mechanical Lumu I,switch-axe,Create,Paolumu Fellwing,3,Paolumu Cortex,2,Paolumu Thickfur,5,Fey Wyvern Gem,1
+Mechanical Lumu I,switch-axe,Upgrade,Paolumu Fellwing,1,Paolumu Cortex,1,Paolumu Thickfur,3,Shamos Shard,2
+Mechanical Lumu II,switch-axe,Upgrade,Rimed Hide,2,Paolumu Shard,3,Paolumu Cortex,2,Meldspar Ore,5
+Nyx Smasher I,switch-axe,Upgrade,Nightshade Paolumu Thickfur,3,Paolumu Cortex,2,Nightshade Paolumu Fellwing,2,Torpor Sac,1
+Nyx Smasher II,switch-axe,Upgrade,Black Diablos Chine,2,Nightshade Paolumu Shard,5,Nightshade Paolumu Fellwing,3,Large Wyvern Gem,1
+Glavenus Smasher I,switch-axe,Upgrade,Glavenus Hardfang,2,Glavenus Shard,4,Molten Bursa,2,Eltalite Ore,6
+Glavenus Smasher II,switch-axe,Upgrade,Ebony Odogaron Hardfang,2,Glavenus Hellshell,3,Glavenus Tailedge,2,Glavenus Mantle,1
+Carapace Axe I,switch-axe,Upgrade,Barroth Claw,1,Barroth Shell,3,Barroth Ridge,2,,
+Carapace Axe II,switch-axe,Upgrade,Dragonite Ore,3,Barroth Claw,2,Barroth Tail,1,Kestodon Shell,3
+Carapace Axe III,switch-axe,Upgrade,Diablos Shell,3,Barroth Claw,4,Barroth Scalp,2,Monster Bone+,3
+Barroth Grinder I,switch-axe,Upgrade,Barroth Claw+,2,Barroth Carapace,3,Barroth Ridge+,2,Kestodon Carapace,5
+Barroth Grinder II,switch-axe,Upgrade,Diablos Carapace,3,Barroth Claw+,4,Barroth Carapace,3,Gastodon Carapace,5
+Barroth Grinder III,switch-axe,Upgrade,Nergigante Horn+,1,Barroth Claw+,5,Barroth Ridge+,5,Wyvern Gem,1
+Barroth Dozer I,switch-axe,Create,Barroth Hardclaw,2,Barroth Crown,2,Barroth Chine,4,Large Wyvern Gem,1
+Barroth Dozer I,switch-axe,Upgrade,Barroth Hardclaw,1,Barroth Cortex,2,Barroth Chine,2,Kestodon Husk,2
+Barroth Dozer II,switch-axe,Upgrade,Diablos Cortex,2,Barroth Hardclaw,2,Barroth Crown,1,Monster Slogbone,3
+Dios Smasher I,switch-axe,Upgrade,Brachydios Crown,2,Brachydios Cortex,4,Glowing Slime,3,Meldspar Ore,3
+Dios Smasher II,switch-axe,Upgrade,Azure Rathalos Fellwing,2,Brachydios Pounder+,3,Brachydios Lash,2,Glowing Slime,5
+Diablos Axe I,switch-axe,Upgrade,Twisted Horn,1,Diablos Fang,2,Diablos Shell,4,Monster Bone+,3
+Diablos Axe II,switch-axe,Upgrade,Monster Keenbone,4,Diablos Ridge,4,Diablos Tailcase,2,Diablos Marrow,1
+Axe Semper Tyrannis,switch-axe,Upgrade,Majestic Horn,3,Diablos Carapace,6,Diablos Ridge+,5,Blos Medulla,1
+Axe of Thanatos,switch-axe,Upgrade,Black Spiral Horn+,1,Black Diablos Ridge+,2,Black Diablos Carapace,4,Wyvern Gem,1
+Axe of Demons,switch-axe,Upgrade,Xeno'jiiva Tail,2,Black Spiral Horn+,3,Black Diablos Carapace,6,Dragonbone Relic,2
+Axe of Demons+,switch-axe,Upgrade,Twisted Stouthorn,3,Diablos Cortex,6,Diablos Chine,5,Monster Slogbone,3
+Axe of Hades,switch-axe,Upgrade,Blackcurl Stouthorn,3,Black Diablos Cortex,3,Monster Solidbone,3,Large Wyvern Gem,1
+Flammenbeil,switch-axe,Upgrade,Anjanath Fang,3,Anjanath Scale,3,Anjanath Pelt,2,Flame Sac,2
+Flammenbeil+,switch-axe,Upgrade,Anjanath Fang+,4,Anjanath Scale+,5,Inferno Sac,3,Anjanath Plate,1
+Gnashing Flammenbeil,switch-axe,Upgrade,Vaal Hazak Fang+,5,Anjanath Pelt+,4,Anjanath Nosebone+,2,Anjanath Gem,1
+Gnashing Flammenbeil+,switch-axe,Create,Anjanath Hardfang,2,Anjanath Lash,2,Anjanath Shard,6,Anjanath Mantle,1
+Gnashing Flammenbeil+,switch-axe,Upgrade,Anjanath Hardfang,1,Anjanath Shard,2,Conflagrant Sac,1,Eltalite Ore,3
+Lohenbeil,switch-axe,Upgrade,Azure Rathalos Cortex,2,Anjanath Fur,3,Heavy Anjanath Nosebone,2,Anjanath Lash,1
+Donnerbeil,switch-axe,Upgrade,Fulgur Anjanath Hardfang,1,Fulgur Anjanath Shard,2,Monster Solidbone,3,Meldspar Ore,2
+Donnerbeil+,switch-axe,Upgrade,Fulgur Anjanath Thickfur,3,Heavy Fulgur Anjanath Nosebone,2,Fulgur Anjanath Lash,1,Lightning Sac,3
+Fulguration's Bite,switch-axe,Upgrade,Kirin Silvermane,2,Fulgur Anjanath Hardfang,3,Fulgur Anjanath Thickfur,5,Fulgur Anjanath Mantle,1
+Dragonbone Slicer I,switch-axe,Create,Warped Bone,5,Coral Bone,5,Boulder Bone,5,Ancient Bone,5
+Dragonbone Slicer II,switch-axe,Upgrade,Monster Bone+,6,Monster Bone L,8,Sturdy Bone,8,,
+Dragonbone Slicer III,switch-axe,Upgrade,Elder Dragon Bone,10,Brutal Bone,4,Dragonbone Relic,2,Wyvern Gem,1
+Dragonseal Axe I,switch-axe,Upgrade,Monster Solidbone,3,Monster Slogbone,4,Thick Bone,6,Dragonbone Artifact,1
+Dragonseal Axe II,switch-axe,Upgrade,Large Elder Dragon Bone,6,Monster Solidbone,4,Lavasioth Grandfin,2,Large Wyvern Gem,1
+Evanescent Glow,switch-axe,Upgrade,Shara Ishvalda Tenderclaw,4,Shara Ishvalda Tenderscale,6,Shara Ishvalda Tenderplate,2,Shara Ishvalda Gem,1
+Peal,switch-axe,Upgrade,Kirin Thunderhorn,3,Kirin Hide,3,Kirin Tail,1,Lightcrystal,1
+Peal+,switch-axe,Upgrade,Kirin Azure Horn,4,Kirin Hide+,5,Kirin Mane,4,Dragonvein Crystal,5
+Kirin Thunderpeal,switch-axe,Upgrade,Xeno'jiiva Shell,4,Kirin Azure Horn,6,Kirin Thundertail,3,Novacrystal,2
+Archbeast Kirin,switch-axe,Upgrade,Kirin Azure Horn+,3,Kirin Finehide,4,Kirin Silvermane,3,Purecrystal,1
+Hydra Strobila,switch-axe,Upgrade,Namielle Hardclaw,4,Namielle Finehide,5,Namielle Whisker,2,Purecrystal,1
+Black Strobila,switch-axe,Upgrade,Shara Ishvalda Tenderclaw,2,Namielle Whisker,4,Namielle Lash,2,Large Elder Dragon Gem,1
+Blacksteel Switch Axe I,switch-axe,Create,Dragonvein Crystal,10,Earth Crystal,10,Coral Crystal,10,Lightcrystal,1
+Blacksteel Switch Axe II,switch-axe,Upgrade,Firecell Stone,1,Fucium Ore,5,Carbalite Ore,10,Wyvern Gem,1
+Teostra's Arx,switch-axe,Upgrade,Teostra Claw+,2,Teostra Mane,2,Teostra Carapace,5,Teostra Powder,4
+Teostra's Castle,switch-axe,Upgrade,Xeno'jiiva Soulscale,5,Teostra Horn+,5,Teostra Claw+,2,Teostra Gem,1
+Teostra's Hellebarde,switch-axe,Upgrade,Teostra Hardhorn,5,Fire Dragon Hardclaw,4,Teostra Mane+,4,Large Elder Dragon Gem,1
+Xeno Martshu,switch-axe,Upgrade,Xeno'jiiva Claw,4,Xeno'jiiva Shell,6,Xeno'jiiva Tail,2,Xeno'jiiva Gem,1
+Tyrannos,switch-axe,Create,Deviljho Scale,6,Deviljho Talon,2,Deviljho Tallfang,3,Deviljho Saliva,2
+Terror Tyrannos,switch-axe,Upgrade,Elder Dragon Blood,5,Deviljho Scalp,2,Deviljho Tallfang,5,Deviljho Gem,1
+Saligia Vileaxe,switch-axe,Upgrade,Vile Fang,3,Deviljho Ripper,2,Black Blood,3,Deviljho Crook,1
+Empress Axe,switch-axe,Create,Lunastra Scale+,4,Lunastra Horn,3,Lunastra Mane,3,Lunastra Gem,1
+"Empress Axe ""Blaze""",switch-axe,Upgrade,Research Commission Ticket,1,Lunastra Horn,2,Teostra Horn+,3,Bazelgeuse Gem,1
+"Soulfire Scourge ""Blaze""",switch-axe,Upgrade,Lunastra Shard,4,Lunastra Hardhorn,4,Lunastra Mane+,4,Large Elder Dragon Gem,1
+"Empress Axe ""Ruin""",switch-axe,Upgrade,Research Commission Ticket,1,Lunastra Wing,3,Nergigante Horn+,3,Nergigante Gem,1
+"Soulfire Scourge ""Ruin""",switch-axe,Upgrade,Lunastra Shard,4,Annihilating Greathorn,3,Eternal Regrowth Plate,3,Large Elder Dragon Gem,1
+"Empress Axe ""Styx""",switch-axe,Upgrade,Research Commission Ticket,1,Lunastra Tail,2,Xeno'jiiva Horn,3,Xeno'jiiva Gem,1
+"Soulfire Scourge ""Styx""",switch-axe,Upgrade,Lunastra Shard,4,Lunastra Lash,2,Elder Spiritvein Bone,5,Large Elder Dragon Gem,1
+Undying Axe,switch-axe,Create,Rajang Hardhorn,1,Rajang Hardclaw,1,Rajang Hardfang,2,Rajang Wildpelt,2
+Undying Light,switch-axe,Upgrade,Tempered Glimmerpelt,3,Rajang Hardhorn,3,Rajang Hardfang,7,Gold Rajang Pelt+,3
+Demonlord Edge,switch-axe,Create,Ghoulish Gold Gorer,3,Rajang Apoplexy,2,Gold Rajang Pelt+,5,Rajang Heart,1
+Infernal Cleave-axe,switch-axe,Create,Stygian Zinogre Hardhorn,1,Stygian Zinogre Hardclaw,1,Stygian Zinogre Dragonlocks,2,Stygian Zinogre Dragonhold,2
+Infernal Cleave-axe+,switch-axe,Upgrade,Tempered Dragonhold,3,Stygian Zinogre Hardhorn,2,Stygian Zinogre Hardclaw,5,Stygian Zinogre Skymerald,1
+Lightbreak Axe,switch-axe,Create,Brach Obliterator,3,Brach Warhead,1,Indestructible Ebonshell,4,Immortal Reactor,1
+Dark Switch Axe,switch-axe,Create,Alatreon Mantle,3,Skyswayer,1,Alatreon Riptalon,3,Large Elder Dragon Gem,1
+Black Harvest,switch-axe,Upgrade,Alatreon Direwing,1,Skyswayer,2,Alatreon Riptalon,2,Azure Dragonsphire,1
+Guild Palace Cleaver,switch-axe,Create,Fest Ticket,2,Amber Hardfang,2,Gracium,5,Purecrystal,1
+Royal Titan Axe,switch-axe,Upgrade,Hero King Coin,1,Namielle Hardclaw,3,Large Elder Dragon Bone,5,Pure Dragon Blood,3
+Defender Shield I,charge-blade,Create,Iron Ore,1,,,,,,
+Defender Shield II,charge-blade,Upgrade,Anjanath Scale,1,,,,,,
+Defender Shield III,charge-blade,Upgrade,Commendation,1,,,,,,
+Defender Shield IV,charge-blade,Upgrade,Pink Rathian Scale+,1,,,,,,
+Defender Shield V,charge-blade,Upgrade,Immortal Dragonscale,1,,,,,,
+Proto Commission Axe I,charge-blade,Create,Iron Ore,1,,,,,,
+Proto Commission Axe II,charge-blade,Upgrade,Iron Ore,2,,,,,,
+Proto Commission Axe III,charge-blade,Upgrade,Earth Crystal,2,Machalite Ore,2,Iron Ore,5,,
+Elite Commission Axe I,charge-blade,Upgrade,Dragonite Ore,2,Machalite Ore,5,Monster Bone M,2,,
+Elite Commission Axe II,charge-blade,Upgrade,Monster Bone+,2,Dragonite Ore,5,Coral Crystal,2,Machalite Ore,10
+Elite Commission Axe III,charge-blade,Upgrade,Carbalite Ore,8,Dragonite Ore,5,Dragonvein Crystal,2,,
+Chrome Guardian I,charge-blade,Upgrade,Fucium Ore,8,Carbalite Ore,5,Dragonite Ore,10,Dragonvein Crystal,3
+Chrome Guardian II,charge-blade,Upgrade,Elder Dragon Blood,2,Fucium Ore,13,Carbalite Ore,20,Firecell Stone,1
+Chrome Fortress I,charge-blade,Create,Eltalite Ore,6,Carbalite Ore,10,Firecell Stone,2,Purecrystal,1
+Chrome Fortress I,charge-blade,Upgrade,Eltalite Ore,2,Carbalite Ore,4,Spiritvein Crystal,2,Gracium,1
+Chrome Fortress II,charge-blade,Upgrade,Monster Slogbone,3,Eltalite Ore,4,Meldspar Ore,2,Bathycite Ore,2
+Chrome Fortress III,charge-blade,Upgrade,Pure Dragon Blood,3,Eltalite Ore,6,Meldspar Ore,3,Purecrystal,1
+Usurper's Lightning,charge-blade,Upgrade,Zinogre Hardclaw,3,Zinogre Deathly Shocker,2,Zinogre Cortex,5,Lightning Sac,3
+Usurper's Lightning+,charge-blade,Upgrade,Zinogre Hardhorn,3,Zinogre Electrofur+,4,Fulgurbug,5,Zinogre Skymerald,1
+Despot's Thundergale,charge-blade,Upgrade,Spiritvein Solidbone,5,Zinogre Hardhorn,2,Zinogre Deathly Shocker,5,Large Elder Dragon Gem,1
+Nergal Lacerator,charge-blade,Upgrade,Nergigante Talon,3,Nergigante Regrowth Plate,4,Nergigante Tail,2,Nergigante Carapace,2
+Devastation's Thorns,charge-blade,Upgrade,Xeno'jiiva Horn,2,Nergigante Horn+,5,Nergigante Talon,5,Nergigante Gem,1
+Ruinous Devastation,charge-blade,Upgrade,Annihilating Greathorn,3,Nergigante Hardclaw,4,Eternal Regrowth Plate,5,Large Elder Dragon Gem,1
+Rathsblade I,charge-blade,Upgrade,Rathalos Scale,1,Rathalos Webbing,2,Flame Sac,2,Rathalos Marrow,1
+Rathsblade II,charge-blade,Upgrade,Rathalos Scale,6,Rathalos Tail,2,Rathalos Plate,1,Inferno Sac,1
+Axelion Blade,charge-blade,Upgrade,Rathalos Scale+,6,Rathalos Carapace,4,Rathalos Wing,2,Rathalos Medulla,1
+Halberion Blade,charge-blade,Upgrade,Azure Rathalos Scale+,6,Azure Rathalos Carapace,4,Azure Rathalos Wing,3,Rathalos Ruby,1
+Halberion Blade+,charge-blade,Upgrade,Rathalos Shard,6,Rathalos Cortex,4,Rathalos Fellwing,2,Rath Wingtalon+,4
+Azure Soulbrand,charge-blade,Upgrade,Azure Rathalos Shard,6,Azure Rathalos Cortex,4,Azure Rathalos Fellwing,3,Rathalos Mantle,1
+Hellsire Blade,charge-blade,Upgrade,Silver Rathalos Shard,8,Silver Rathalos Cortex,4,Silver Rathalos Lash,3,Rath Gleam,2
+Mudslide Blade I,charge-blade,Upgrade,Jyuratodus Fin,1,Jyuratodus Shell,1,Jyuratodus Scale,3,Aqua Sac,1
+Mudslide Blade II,charge-blade,Upgrade,Great Girros Hide,2,Jyuratodus Fin,3,Jyuratodus Shell,3,Gajau Skin,3
+Mudslide Blade III,charge-blade,Upgrade,Monster Bone+,2,Jyuratodus Fang,4,Jyuratodus Shell,3,Gajau Whisker,3
+Jyura Depth I,charge-blade,Create,Jyuratodus Fang+,3,Jyuratodus Fin+,3,Torrent Sac,2,Wyvern Gem,1
+Jyura Depth I,charge-blade,Upgrade,Jyuratodus Fin+,2,Jyuratodus Carapace,2,Jyuratodus Scale+,3,Gajau Scale,5
+Jyura Depth II,charge-blade,Upgrade,Monster Hardbone,3,Jyuratodus Fin+,4,Torrent Sac,3,Grand Gajau Whisker,3
+Jyura Depth III,charge-blade,Upgrade,Elder Dragon Bone,2,Jyuratodus Fin+,6,Jyuratodus Fang+,5,Wyvern Gem,1
+Deep Terroir I,charge-blade,Upgrade,Jyuratodus Grandfin,1,Jyuratodus Hardfang,1,Jyuratodus Shard,3,Gajau Thickhide,2
+Deep Terroir II,charge-blade,Upgrade,Monster Slogbone,2,Jyuratodus Grandfin,2,Flood Sac,2,Steel Gajau Whisker,1
+Hidden Guardian I,charge-blade,Upgrade,Nargacuga Hardfang,2,Nargacuga Shard,3,Nargacuga Tailspear,2,Meldspar Ore,1
+Hidden Guardian II,charge-blade,Upgrade,Fulgur Anjanath Hardfang,2,Nargacuga Cutwing+,3,Nargacuga Lash,2,Nargacuga Mantle,1
+Deep Schnegel I,charge-blade,Create,Beotodus Grandfin,2,Beotodus Hardhorn,2,Beotodus Shard,6,Frozen Bone,3
+Deep Schnegel I,charge-blade,Upgrade,Beotodus Grandfin,1,Beotodus Hardhorn,1,Beotodus Shard,3,Frozen Bone,1
+Deep Schnegel II,charge-blade,Upgrade,Rimed Hide,2,Beotodus Grandfin,2,Cryo Sac,2,Large Wyvern Gem,1
+Everfrost Blade I,charge-blade,Upgrade,Legiana Claw,3,Legiana Scale,4,Frost Sac,2,Coral Crystal,3
+Everfrost Blade II,charge-blade,Upgrade,Carbalite Ore,5,Legiana Tail Webbing,2,Legiana Webbing,3,Shamos Scale+,5
+Gigafrost I,charge-blade,Upgrade,Fucium Ore,5,Legiana Scale+,5,Legiana Wing,3,Freezer Sac,3
+Gigafrost II,charge-blade,Upgrade,Elder Dragon Blood,3,Legiana Claw+,5,Legiana Hide+,3,Wyvern Gem,1
+Gigafrost III,charge-blade,Upgrade,Gracium,2,Eltalite Ore,4,Cryo Sac,1,Wulg Thickfur,3
+Weissritter,charge-blade,Upgrade,Barioth Hardclaw,3,Barioth Cortex,4,Cryo Sac,4,Frozen Bone,3
+Weissritter+,charge-blade,Upgrade,Obsidian Icetalon,2,Amber Hardfang,3,Barioth Greatspike,3,Large Wyvern Gem,1
+Elder Wolf Fang,charge-blade,Upgrade,Velkhana Hardclaw,2,Barioth Hardclaw,4,Amber Hardfang,2,Large Elder Dragon Bone,5
+Raging Wolf Fang,charge-blade,Create,Frostfang Ticket,3,Silverwhite Frostfang,3,Bergcrusher Claw,2,Large Wyvern Gem,1
+Raging Wolf Fang,charge-blade,Upgrade,Frostfang Ticket,2,Silverwhite Frostfang,3,Bergcrusher Claw,1,Gracium,5
+Dear Lutemis,charge-blade,Create,Rathian Shell,5,Machalite Ore,10,Poison Sac,3,Rathian Plate,1
+Dear Lutemis,charge-blade,Upgrade,Rathian Spike,3,Rathian Scale,5,Rathian Shell,4,,
+Dear Lutemia,charge-blade,Upgrade,Rathian Spike+,3,Rathian Scale+,5,Rathian Carapace,4,Rathian Plate,1
+Dear Hecatel,charge-blade,Upgrade,Rathian Spike+,4,Pink Rathian Scale+,5,Pink Rathian Carapace,4,Wyvern Gem,1
+Dear Hecatelia,charge-blade,Upgrade,Elder Dragon Blood,3,Rathian Spike+,5,Pink Rathian Scale+,6,Rathian Ruby,1
+Dear Rose,charge-blade,Upgrade,Rathian Surspike,3,Rathian Shard,5,Rathian Cortex,4,,
+Dear Rosetta,charge-blade,Upgrade,Monster Solidbone,5,Pink Rathian Shard,4,Pink Rathian Cortex,3,Rathian Mantle,1
+Luna Eostre,charge-blade,Upgrade,Gold Rathian Surspike,3,Gold Rathian Shard,5,Gold Rathian Cortex,4,Rath Gleam,1
+Bone Strongarm I,charge-blade,Create,Monster Bone S,1,,,,,,
+Bone Strongarm II,charge-blade,Upgrade,Monster Bone S,2,,,,,,
+Bone Strongarm III,charge-blade,Upgrade,Monster Bone M,2,Ancient Bone,1,,,,
+Hard Bone Strongarm I,charge-blade,Upgrade,Monster Bone L,1,Monster Bone M,5,Boulder Bone,2,,
+Hard Bone Strongarm II,charge-blade,Upgrade,Monster Bone+,2,Monster Bone L,1,Sturdy Bone,4,,
+Hard Bone Strongarm III,charge-blade,Upgrade,Monster Keenbone,2,Monster Bone+,2,Quality Bone,2,,
+Mighty Strongarm I,charge-blade,Upgrade,Monster Hardbone,4,Monster Keenbone,6,Quality Bone,10,,
+Mighty Strongarm II,charge-blade,Upgrade,Elder Dragon Bone,4,Monster Hardbone,6,Quality Bone,20,Dragonbone Relic,1
+Wild Force I,charge-blade,Create,Thick Bone,6,Quality Bone,8,Monster Toughbone,4,Dragonbone Artifact,1
+Wild Force I,charge-blade,Upgrade,Thick Bone,2,Quality Bone,4,Monster Hardbone,4,Frozen Bone,1
+Wild Force II,charge-blade,Upgrade,Monster Solidbone,2,Monster Slogbone,3,Thick Bone,4,Monster Essence,2
+Wild Force III,charge-blade,Upgrade,Large Elder Dragon Bone,3,Monster Solidbone,4,Thick Bone,6,Dragonbone Artifact,1
+Ice Guardian,charge-blade,Upgrade,Crystal Shard,4,Velkhana Hardclaw,2,Velkhana Lash,2,Purecrystal,1
+Regal Daruq,charge-blade,Upgrade,Shara Ishvalda Tenderclaw,3,Velkhana Crownhorn,4,Velkhana Hardclaw,4,Velkhana Crystal,1
+Diablos Wall I,charge-blade,Upgrade,Twisted Horn,1,Diablos Fang,2,Diablos Shell,4,Monster Bone+,3
+Diablos Wall II,charge-blade,Upgrade,Monster Keenbone,4,Diablos Ridge,4,Diablos Tailcase,2,Diablos Marrow,1
+Diablos Tyrannis I,charge-blade,Create,Diablos Cortex,3,Dragonbone Artifact,1,Majestic Horn,3,Wyvern Gem,1
+Diablos Tyrannis I,charge-blade,Upgrade,Majestic Horn,3,Diablos Carapace,6,Diablos Ridge+,5,Blos Medulla,1
+Diablos Tyrannis II,charge-blade,Upgrade,Nergigante Horn+,2,Black Spiral Horn+,3,Black Diablos Carapace,4,Wyvern Gem,1
+Diablos Tyrannis III,charge-blade,Upgrade,Twisted Stouthorn,3,Diablos Cortex,6,Diablos Chine,5,Monster Slogbone,3
+Thanatos Force,charge-blade,Upgrade,Blackcurl Stouthorn,3,Black Diablos Cortex,3,Monster Solidbone,3,Large Wyvern Gem,1
+Sulfurteinn Machmar,charge-blade,Upgrade,Acidic Glavenus Hardfang,2,Acidic Glavenus Spineshell,2,Acidic Glavenus Tailedge,2,Honed Acidcryst,4
+The Melting Grasp,charge-blade,Upgrade,Vaal Hazak Hardclaw,2,Acidic Glavenus Hardfang,4,Acidic Glavenus Spineshell,3,Glavenus Mantle,1
+Jagras Strongarm I,charge-blade,Upgrade,Great Jagras Claw,1,Great Jagras Hide,1,Great Jagras Scale,3,Sharp Claw,1
+Jagras Strongarm II,charge-blade,Upgrade,Great Jagras Claw,2,Great Jagras Mane,2,Coral Bone,2,Tzitzi-Ya-Ku Claw,3
+Jagras Strongarm III,charge-blade,Upgrade,Monster Bone+,3,Great Jagras Scale,5,Great Jagras Claw,3,Great Jagras Mane,3
+Jagras Escudo I,charge-blade,Upgrade,Great Jagras Scale+,6,Great Jagras Claw+,4,Great Jagras Mane,6,Piercing Claw,5
+Jagras Escudo II,charge-blade,Upgrade,Monster Hardbone,4,Great Jagras Claw+,6,Jagras Hide+,6,Tzitzi-Ya-Ku Claw+,5
+Jagras Escudo III,charge-blade,Upgrade,Vaal Hazak Talon,2,Great Jagras Claw+,8,Great Jagras Hide+,6,Novacrystal,1
+Saber's Maw I,charge-blade,Create,Great Jagras Shard,4,Great Jagras Hardclaw,2,Great Jagras Mane+,3,Fey Wyvern Gem,1
+Saber's Maw I,charge-blade,Upgrade,Great Jagras Shard,2,Great Jagras Hardclaw,1,Great Jagras Mane+,2,Jagras Shard,2
+Saber's Maw II,charge-blade,Upgrade,Monster Slogbone,3,Great Jagras Hardclaw,3,Great Jagras Thickhide,3,Tough Claw,3
+Scorching Demander,charge-blade,Upgrade,Glavenus Hardfang,2,Glavenus Shard,4,Molten Bursa,2,Eltalite Ore,6
+Scorching Demander+,charge-blade,Upgrade,Ebony Odogaron Hardfang,2,Glavenus Hellshell,3,Glavenus Tailedge,2,Glavenus Mantle,1
+Glavenus Bardred,charge-blade,Upgrade,Fire Dragon Hardclaw,2,Glavenus Hardfang,5,Glavenus Hellshell,4,Pure Dragon Blood,3
+Gama Silt I,charge-blade,Upgrade,Dodogama Talon,4,Dodogama Scale+,6,Dodogama Hide+,4,,
+Gama Silt II,charge-blade,Upgrade,Fire Dragon Scale+,4,Dodogama Jaw,4,Dodogama Tail,3,Wyvern Gem,1
+Gama Escudo I,charge-blade,Create,Dodogama Hardclaw,4,Dodogama Mandible,2,Dodogama Shard,6,Dragonbone Artifact,1
+Gama Escudo I,charge-blade,Upgrade,Dodogama Hardclaw,2,Dodogama Shard,3,Dodogama Thickhide,2,Gastodon Husk,2
+Gama Escudo II,charge-blade,Upgrade,Fine Brachydios Ebonshell,2,Dodogama Mandible,2,Dodogama Lash,1,Monster Slogbone,5
+Rex Arms I,charge-blade,Upgrade,Tigrex Hardclaw,3,Tigrex Shard,4,Monster Slogbone,3,Thick Bone,5
+Rex Arms II,charge-blade,Upgrade,Blackcurl Stouthorn,1,Tigrex Hardfang,3,Tigrex Lash,2,Tigrex Mantle,1
+Accursed Arms,charge-blade,Upgrade,Brute Tigrex Hardclaw,3,Brute Tigrex Shard,5,Brute Tigrex Hardfang,2,Large Wyvern Gem,1
+Girros Strongarm I,charge-blade,Upgrade,Great Girros Fang,1,Great Girros Scale,3,Girros Fang,3,,
+Girros Strongarm II,charge-blade,Upgrade,Diablos Fang,2,Great Girros Fang,3,Great Girros Hood,2,Paralysis Sac,2
+Girros Nadja I,charge-blade,Create,Great Girros Hood+,3,Great Girros Fang+,5,Omniplegia Sac,6,Quality Bone,5
+Girros Nadja I,charge-blade,Upgrade,Great Girros Fang+,3,Great Girros Scale+,5,Great Girros Tail,2,Girros Scale+,6
+Girros Nadja II,charge-blade,Upgrade,Blos Medulla,1,Great Girros Fang+,4,Great Girros Hood+,2,Omniplegia Sac,4
+Girros Nadja III,charge-blade,Upgrade,Vaal Hazak Fang+,2,Great Girros Fang+,5,Great Girros Hood+,3,Bird Wyvern Gem,1
+Naaga Ghadab I,charge-blade,Upgrade,Great Girros Hardfang,2,Great Girros Lash,1,Ultraplegia Sac,2,Tough Claw,2
+Naaga Ghadab II,charge-blade,Upgrade,Odogaron Hardfang,2,Great Girros Shard,4,Great Girros Hardhood,2,Fey Wyvern Gem,1
+Dios Strongarm,charge-blade,Upgrade,Brachydios Crown,2,Brachydios Cortex,4,Glowing Slime,3,Meldspar Ore,3
+Volatile Blade,charge-blade,Upgrade,Distilled Blast Fluid,3,Brachydios Crown,3,Fine Brachydios Ebonshell,4,Brachydios Pallium,1
+Hazak Aspida I,charge-blade,Upgrade,Vaal Hazak Talon,4,Vaal Hazak Fang+,5,Deceased Scale,6,Vaal Hazak Membrane,4
+Hazak Aspida II,charge-blade,Upgrade,Xeno'jiiva Veil,3,Vaal Hazak Talon,6,Vaal Hazak Tail,2,Vaal Hazak Gem,1
+Deathaxe Vaal Aspida,charge-blade,Upgrade,Vaal Hazak Hardclaw,3,Shadowpierce Fang,2,Deceased Shard,5,Deathweaver Membrane,3
+Hydros Kardia,charge-blade,Upgrade,Namielle Hardclaw,4,Namielle Finehide,5,Namielle Whisker,2,Purecrystal,1
+Pulsar Strongarm I,charge-blade,Upgrade,Tobi-Kadachi Claw,1,Tobi-Kadachi Scale,3,Tobi-Kadachi Pelt,2,,
+Pulsar Strongarm II,charge-blade,Upgrade,Tobi-Kadachi Electrode,2,Tobi-Kadachi Claw,3,Electro Sac,2,Coral Crystal,3
+Pulsar Strongarm III,charge-blade,Upgrade,Monster Bone+,2,Tobi-Kadachi Electrode,2,Tobi-Kadachi Membrane,2,Warped Bone,2
+Kadachi Kaina I,charge-blade,Upgrade,Tobi-Kadachi Claw+,3,Tobi-Kadachi Scale+,4,Tobi-Kadachi Pelt+,3,Dragonvein Crystal,3
+Kadachi Kaina II,charge-blade,Upgrade,Majestic Horn,2,Tobi-Kadachi Electrode+,2,Tobi-Kadachi Claw+,4,Thunder Sac,3
+Kadachi Kaina III,charge-blade,Upgrade,Nergigante Talon,2,Tobi-Kadachi Electrode+,4,Tobi-Kadachi Claw+,6,Wyvern Gem,1
+Kadachi Soul I,charge-blade,Create,Tobi-Kadachi Hardclaw,2,Tobi-Kadachi Cathode,2,Tobi-Kadachi Shard,6,Large Wyvern Gem,1
+Kadachi Soul I,charge-blade,Upgrade,Tobi-Kadachi Hardclaw,1,Tobi-Kadachi Shard,2,Tobi-Kadachi Thickfur,2,Lightning Sac,1
+Kadachi Soul II,charge-blade,Upgrade,Hard Odogaron Sinew,2,Tobi-Kadachi Cathode,2,Tobi-Kadachi Hardclaw,2,Tobi-Kadachi Membrane+,2
+Viper's Venom I,charge-blade,Upgrade,Viper Tobi-Kadachi Hardclaw,1,Viper Tobi-Kadachi Shard,2,Viper Tobi-Kadachi Thickfur,2,Deadly Poison Sac,1
+Viper's Venom II,charge-blade,Upgrade,Acidic Glavenus Spineshell,2,Viper Tobi-Kadachi Thorn,2,Viper Tobi-Kadachi Hardclaw,2,Viper Tobi-Kadachi Membrane+,2
+Garon Strongarm I,charge-blade,Upgrade,Odogaron Claw,2,Odogaron Scale,4,Odogaron Fang,2,,
+Garon Strongarm II,charge-blade,Upgrade,Quality Bone,5,Odogaron Claw,2,Odogaron Tail,2,Odogaron Plate,1
+Hate's Undying Flame,charge-blade,Create,Odogaron Shard,3,Dragonbone Artifact,1,Odogaron Scale+,8,Wyvern Gem,1
+Hate's Undying Flame,charge-blade,Upgrade,Odogaron Claw+,4,Odogaron Scale+,8,Odogaron Fang+,3,Dragonbone Relic,1
+Odium,charge-blade,Upgrade,Teostra Claw+,2,Odogaron Claw+,6,Odogaron Fang+,5,Odogaron Gem,1
+Odium+,charge-blade,Upgrade,Odogaron Hardclaw,2,Odogaron Shard,3,Odogaron Hardfang,2,Monster Slogbone,3
+Animus,charge-blade,Upgrade,Acidic Glavenus Tailedge,2,Odogaron Hardclaw,4,Odogaron Lash,2,Odogaron Mantle,1
+Nether Candle,charge-blade,Upgrade,Ebony Odogaron Hardclaw,3,Ebony Odogaron Shard,5,Ebony Odogaron Hardfang,2,Dragonbone Artifact,1
+Grudge,charge-blade,Upgrade,Namielle Hardclaw,2,Ebony Odogaron Hardclaw,4,Ebony Odogaron Lash,2,Ebony Odogaron Mantle,1
+Dragonbone Cutter I,charge-blade,Create,Warped Bone,5,Coral Bone,5,Boulder Bone,5,Ancient Bone,5
+Dragonbone Cutter II,charge-blade,Upgrade,Monster Bone+,6,Monster Bone L,8,Sturdy Bone,8,,
+Dragonbone Cutter III,charge-blade,Upgrade,Elder Dragon Bone,10,Brutal Bone,4,Dragonbone Relic,2,Wyvern Gem,1
+Dragonseal Blade I,charge-blade,Upgrade,Monster Solidbone,3,Monster Slogbone,4,Thick Bone,6,Dragonbone Artifact,1
+Dragonseal Blade II,charge-blade,Upgrade,Large Elder Dragon Bone,6,Monster Solidbone,4,Lavasioth Grandfin,2,Large Wyvern Gem,1
+Inescapable Karma,charge-blade,Upgrade,Shara Ishvalda Tenderclaw,4,Shara Ishvalda Tenderscale,6,Shara Ishvalda Tenderplate,2,Shara Ishvalda Gem,1
+Magda Manus,charge-blade,Upgrade,Zorah Magdaros Heat Scale,4,Zorah Magdaros Carapace,8,Zorah Magdaros Magma,4,Zorah Magdaros Gem,1
+Avenging Magda Manus,charge-blade,Upgrade,Xeno'jiiva Shell,4,Zorah Magdaros Ridge,2,Zorah Magdaros Pleura,2,Firecell Stone,3
+Magda Manus Reforged,charge-blade,Upgrade,Elder Dragonvein Bone,3,Dragonvein Solidbone,5,Heavy Dragonvein Bone,6,Large Elder Dragon Gem,1
+Blacksteel Charger I,charge-blade,Create,Dragonvein Crystal,10,Earth Crystal,10,Coral Crystal,10,Lightcrystal,1
+Blacksteel Charger II,charge-blade,Upgrade,Firecell Stone,1,Fucium Ore,5,Carbalite Ore,10,Wyvern Gem,1
+Daora's Casca,charge-blade,Upgrade,Daora Claw+,3,Daora Webbing,4,Nergigante Carapace,5,Daora Tail,2
+Daora's Thwartoise,charge-blade,Upgrade,Xeno'jiiva Wing,2,Daora Horn+,5,Daora Claw+,4,Daora Gem,1
+Daora's Worldbearer,charge-blade,Upgrade,Daora Hardhorn,5,Daora Hardclaw,4,Daora Shard,5,Large Elder Dragon Gem,1
+Xeno Ra'atz,charge-blade,Upgrade,Xeno'jiiva Claw,4,Xeno'jiiva Shell,6,Xeno'jiiva Tail,2,Xeno'jiiva Gem,1
+Tyrant's Charge Blade,charge-blade,Create,Deviljho Scale,6,Deviljho Talon,2,Deviljho Tallfang,3,Deviljho Saliva,2
+Oppressor's Charge Blade,charge-blade,Upgrade,Elder Dragon Blood,5,Deviljho Scalp,2,Deviljho Tallfang,5,Deviljho Gem,1
+Fate's Curtain,charge-blade,Upgrade,Vile Fang,3,Deviljho Ripper,2,Black Blood,3,Deviljho Crook,1
+Dante's Devil Sword,charge-blade,Create,Red Orb,2,Anjanath Gem,1,Odogaron Gem,1,Teostra Mane,4
+Dante's Devil Sword+,charge-blade,Upgrade,Unity Symbol,1,Fire Dragon Hardclaw,3,Zinogre Hardhorn,2,Large Elder Dragon Gem,1
+Empress Alma,charge-blade,Create,Lunastra Scale+,4,Lunastra Horn,3,Lunastra Mane,3,Lunastra Gem,1
+"Empress Alma ""Blaze""",charge-blade,Upgrade,Research Commission Ticket,1,Lunastra Horn,2,Teostra Horn+,3,Bazelgeuse Gem,1
+"Soulfire Brand ""Blaze""",charge-blade,Upgrade,Lunastra Shard,4,Lunastra Hardhorn,4,Lunastra Mane+,4,Large Elder Dragon Gem,1
+"Empress Alma ""Ruin""",charge-blade,Upgrade,Research Commission Ticket,1,Lunastra Wing,3,Nergigante Horn+,3,Nergigante Gem,1
+"Soulfire Brand ""Ruin""",charge-blade,Upgrade,Lunastra Shard,4,Annihilating Greathorn,3,Eternal Regrowth Plate,3,Large Elder Dragon Gem,1
+"Empress Alma ""Styx""",charge-blade,Upgrade,Research Commission Ticket,1,Lunastra Tail,2,Xeno'jiiva Horn,3,Xeno'jiiva Gem,1
+"Soulfire Brand ""Styx""",charge-blade,Upgrade,Lunastra Shard,4,Lunastra Lash,2,Elder Spiritvein Bone,5,Large Elder Dragon Gem,1
+Rajang Beastblade,charge-blade,Create,Rajang Hardhorn,1,Rajang Hardclaw,1,Rajang Hardfang,2,Rajang Wildpelt,2
+Rajang Beastblade Ikazuchi,charge-blade,Upgrade,Tempered Glimmerpelt,3,Rajang Hardhorn,3,Rajang Hardfang,7,Gold Rajang Pelt+,3
+Demonlord Blade,charge-blade,Create,Ghoulish Gold Gorer,3,Rajang Apoplexy,2,Gold Rajang Pelt+,5,Rajang Heart,1
+Brimstren Drakeclaw,charge-blade,Create,Stygian Zinogre Hardhorn,1,Stygian Zinogre Hardclaw,1,Stygian Zinogre Dragonlocks,2,Stygian Zinogre Dragonhold,2
+Stygian Maledicta,charge-blade,Upgrade,Tempered Dragonhold,3,Stygian Zinogre Hardhorn,2,Stygian Zinogre Hardclaw,5,Stygian Zinogre Skymerald,1
+Lightbreak Charge Blade,charge-blade,Create,Brach Obliterator,3,Brach Warhead,1,Indestructible Ebonshell,4,Immortal Reactor,1
+Alatreon Edge,charge-blade,Create,Alatreon Mantle,3,Skyswayer,1,Alatreon Riptalon,3,Large Elder Dragon Gem,1
+Alatreon Morphblade,charge-blade,Upgrade,Alatreon Direwing,1,Skyswayer,2,Alatreon Riptalon,2,Azure Dragonsphire,1
+Guild Palace Disc,charge-blade,Create,Fest Ticket,2,Amber Hardfang,2,Gracium,5,Purecrystal,1
+Royal Star Shield,charge-blade,Upgrade,Hero King Coin,1,Namielle Hardclaw,3,Large Elder Dragon Bone,5,Pure Dragon Blood,3
+Dark Claw,long-sword,Create,Large Elder Dragon Gem,1,Alatreon Mantle,3,Alatreon Riptalon,3,Skyswayer,1
+"Dark Claw ""Demise""",long-sword,Upgrade,Alatreon Riptalon,2,Alatreon Direwing,1,Skyswayer,2,Azure Dragonsphire,1
+Fatalis Sickle,long-sword,Create,Fatalis Shard,3,Fatalis Pectus,1,Fatalis Hardhorn,1,Fatalis Evil Eye,1
+Fatalis Zaggespanon,long-sword,Upgrade,Large Elder Dragon Gem,1,Fatalis Pectus,2,Fatalis Hardhorn,2,Fatalis Evil Eye,1
+Fatalis Dual Blades,dual-blades,Create,Fatalis Shard,3,Fatalis Pectus,1,Fatalis Hardhorn,1,Fatalis Evil Eye,1
+Fatalis Dual Skies,dual-blades,Upgrade,Large Elder Dragon Gem,1,Fatalis Pectus,2,Fatalis Hardhorn,2,Fatalis Evil Eye,1
+Fatalis End,switch-axe,Create,Fatalis Shard,3,Fatalis Pectus,1,Fatalis Hardhorn,1,Fatalis Evil Eye,1
+True Fatalis End,switch-axe,Upgrade,Large Elder Dragon Gem,1,Fatalis Pectus,2,Fatalis Hardhorn,2,Fatalis Evil Eye,1
+Fatalis Charger,charge-blade,Create,Fatalis Shard,3,Fatalis Pectus,1,Fatalis Hardhorn,1,Fatalis Evil Eye,1
+True Fatalis Charger,charge-blade,Upgrade,Large Elder Dragon Gem,1,Fatalis Pectus,2,Fatalis Hardhorn,2,Fatalis Evil Eye,1

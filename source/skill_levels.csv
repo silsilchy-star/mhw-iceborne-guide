@@ -1,0 +1,419 @@
+name_en,level,ko,en
+Poison Resistance,1,독 데미지를 받는 횟수가 줄어든다.,Reduces the number of times you take poison damage.
+Poison Resistance,2,독 데미지를 받는 횟수가 매우 줄어든다.,Greatly reduces the number of times you take poison damage.
+Poison Resistance,3,독 상태가 되지 않는다.,Prevents poison.
+Paralysis Resistance,1,마비 상태의 시간을 30％ 줄인다.,Reduces the duration of paralysis by 30%.
+Paralysis Resistance,2,마비 상태의 시간을 60％ 줄인다.,Reduces the duration of paralysis by 60%.
+Paralysis Resistance,3,마비 상태가 되지 않는다.,Prevents paralysis.
+Sleep Resistance,1,수면 상태의 시간을 30％ 줄인다.,Reduces the duration of sleep by 30%.
+Sleep Resistance,2,수면 상태의 시간을 60％ 줄인다.,Reduces the duration of sleep by 60%.
+Sleep Resistance,3,수면 상태가 되지 않는다.,Prevents sleep.
+Stun Resistance,1,기절 상태의 시간을 60％ 줄인다.,Reduces the duration of stun by 60%.
+Stun Resistance,2,기절 상태의 시간을 90％ 줄인다.,Reduces the duration of stun by 90%.
+Stun Resistance,3,기절 상태가 되지 않는다.,Prevents stun.
+Muck Resistance,1,이동 속도와 회피 행동 제한이 줄어든다.,Reduces limits on movement speed and evasion.
+Blast Resistance,1,"폭파까지의 시간이 연장되고, 폭파 데미지가 줄어든다.",Delays blastblight and reduces blast damage.
+Blast Resistance,2,"폭파까지의 시간이 더욱 연장되고, 폭파 데미지가 크게 줄어든다.",Greatly delays blastblight and greatly reduces blast damage.
+Blast Resistance,3,폭파 피해를 받지 않는다.,Prevents blastblight.
+Bleeding Resistance,1,열상 상태에 의한 데미지를 줄인다.,Reduces damage while bleeding.
+Bleeding Resistance,2,열상 상태에 의한 데미지를 크게 줄인다.,Greatly reduces damage while bleeding.
+Bleeding Resistance,3,열상 상태가 되지 않는다.,Prevents bleeding.
+Iron Skin,1,방어력 DOWN 상태의 시간을 50％ 줄인다.,Reduces the duration of Defense Down by 50%.
+Iron Skin,2,방어력 DOWN 상태의 시간을 75％ 줄인다.,Reduces the duration of Defense Down by 75%.
+Iron Skin,3,방어력 DOWN 상태가 되지 않는다.,Prevents Defense Down.
+Earplugs,1,포효【소】의 영향이 조금 줄어든다.,Slightly reduces the effects of weak monster roars.
+Earplugs,2,포효【소】의 영향이 줄어든다.,Reduces the effects of weak monster roars.
+Earplugs,3,포효【소】를 무효화한다.,Nullifies weak monster roars.
+Earplugs,4,포효【소】를 무효화하고 포효【대】의 영향이 줄어든다.,Nullifies weak monster roars and reduces the effects of strong monster roars.
+Earplugs,5,포효【소】【대】를 무효화한다.,Nullifies weak and strong monster roars.
+Windproof,1,풍압【소】를 조금 줄인다.,Slightly reduces the effects of minor wind pressure.
+Windproof,2,풍압【소】를 줄인다.,Reduces the effects of minor wind pressure.
+Windproof,3,풍압【소】를 무효화한다.,Negates minor wind pressure.
+Windproof,4,풍압【소】를 무효화하고 풍압【대】를 줄인다.,Negates minor wind pressure and reduces the effects of major wind pressure.
+Windproof,5,풍압【소】【대】를 무효화한다.,Negates minor and major wind pressure.
+Tremor Resistance,1,진동【소】를 무효화한다.,Nullifies minor ground tremors.
+Tremor Resistance,2,진동【소】를 무효화하고 진동【대】의 영향이 줄어든다.,Nullifies minor ground tremors and reduces the effects of major ground tremors.
+Tremor Resistance,3,진동【소】【대】를 무효화한다.,Nullifies minor and major ground tremors.
+Dungmaster,1,슬링어 거름탄의 도망치게 만드는 효과가 상승한다.,Makes slinger dung pods more effective at making monsters run away.
+Effluvial Expert,1,독기의 안개를 무효화하고 산성에 의한 데미지를 줄인다.,Nullifies damage from effluvia and reduces damage from acids.
+Heat Guard,1,열에 의한 데미지를 무효화한다.,Nullifies heat damage.
+Attack Boost,1,기초 공격력＋3,Attack +3
+Attack Boost,2,기초 공격력＋6,Attack +6
+Attack Boost,3,기초 공격력＋9,Attack +9
+Attack Boost,4,"기초 공격력＋12, 회심률＋5％",Attack +12 Affinity +5%
+Attack Boost,5,"기초 공격력＋15, 회심률＋5％",Attack +15 Affinity +5%
+Attack Boost,6,"기초 공격력＋18, 회심률＋5％",Attack +18 Affinity +5%
+Attack Boost,7,"기초 공격력＋21, 회심률＋5％",Attack +21 Affinity +5%
+Defense Boost,1,방어력＋5,Defense +5
+Defense Boost,2,방어력＋10,Defense +10
+Defense Boost,3,"방어력이 1.05배가 되고, 방어력＋10",Defense +5% Bonus: +10
+Defense Boost,4,"방어력이 1.05배가 되고, 방어력＋20, 모든 속성 내성치＋3",Defense +5% Bonus: +20 All Elemental Resistances +3
+Defense Boost,5,"방어력이 1.08배가 되고, 방어력＋20, 모든 속성 내성치＋3",Defense +8% Bonus: +20 All Elemental Resistances +3
+Defense Boost,6,"방어력이 1.08배가 되고, 방어력＋35, 모든 속성 내성치＋5",Defense +8% Bonus: +35 All Elemental Resistances +5
+Defense Boost,7,"방어력이 1.1배가 되고, 방어력＋35, 모든 속성 내성치＋5",Defense +10% Bonus: +35 All Elemental Resistances +5
+Health Boost,1,체력＋15,Health +15
+Health Boost,2,체력＋30,Health +30
+Health Boost,3,체력＋50,Health +50
+Recovery Up,1,회복량 1.1배,Recovery +10%
+Recovery Up,2,회복량 1.2배,Recovery +20%
+Recovery Up,3,회복량 1.3배,Recovery +30%
+Recovery Speed,1,붉은 게이지의 자동 회복 속도 2배,Doubles the speed at which you heal recoverable damage.
+Recovery Speed,2,붉은 게이지의 자동 회복 속도 3배,Triples the speed at which you heal recoverable damage.
+Recovery Speed,3,붉은 게이지의 자동 회복 속도 4배,Quadruples the speed at which you heal recoverable damage.
+Fire Resistance,1,불 내성＋6,Fire resistance +6
+Fire Resistance,2,불 내성＋12,Fire resistance +12
+Fire Resistance,3,"불 내성＋20, 방어력＋10",Fire resistance +20 Defense +10
+Water Resistance,1,물 내성＋6,Water resistance +6
+Water Resistance,2,물 내성＋12,Water resistance +12
+Water Resistance,3,"물 내성＋20, 방어력＋10",Water resistance +20 Defense +10
+Ice Resistance,1,얼음 내성＋6,Ice resistance +6
+Ice Resistance,2,얼음 내성＋12,Ice resistance +12
+Ice Resistance,3,"얼음 내성＋20, 방어력＋10",Ice resistance +20 Defense +10
+Thunder Resistance,1,번개 내성＋6,Thunder resistance +6
+Thunder Resistance,2,번개 내성＋12,Thunder resistance +12
+Thunder Resistance,3,"번개 내성＋20, 방어력＋10",Thunder resistance +20 Defense +10
+Dragon Resistance,1,용 내성＋6,Dragon resistance +6
+Dragon Resistance,2,용 내성＋12,Dragon resistance +12
+Dragon Resistance,3,"용 내성＋20, 방어력＋10",Dragon resistance +20 Defense +10
+Blight Resistance,1,모든 속성 피해의 효과 시간을 50％ 줄인다.,Reduces the duration of all elemental blights by 50%.
+Blight Resistance,2,모든 속성 피해의 효과 시간을 75％ 줄인다.,Reduces the duration of all elemental blights by 75%.
+Blight Resistance,3,모든 속성 피해를 무효화한다.,Nullifies all elemental blights.
+Fire Attack,1,불속성 공격치＋30,Fire attack +30
+Fire Attack,2,불속성 공격치＋60,Fire attack +60
+Fire Attack,3,불속성 공격치＋100,Fire attack +100
+Fire Attack,4,"불속성 공격치가 1.05배가 되고, 불속성 공격치에＋100",Fire attack +5% Bonus: +100
+Fire Attack,5,"불속성 공격치가 1.1배가 되고, 불속성 공격치에＋100",Fire attack +10% Bonus: +100
+Fire Attack,6,"불속성 공격치가 1.2배가 되고, 불속성 공격치에＋100",Fire attack +20% Bonus: +100
+Water Attack,1,물속성 공격치＋30,Water attack +30
+Water Attack,2,물속성 공격치＋60,Water attack +60
+Water Attack,3,물속성 공격치＋100,Water attack +100
+Water Attack,4,"물속성 공격치가 1.05배가 되고, 물속성 공격치에＋100",Water attack +5% Bonus: +100
+Water Attack,5,"물속성 공격치가 1.1배가 되고, 물속성 공격치에＋100",Water attack +10% Bonus: +100
+Water Attack,6,"물속성 공격치가 1.2배가 되고, 물속성 공격치에＋100",Water attack +20% Bonus: +100
+Ice Attack,1,얼음속성 공격치＋30,Ice attack +30
+Ice Attack,2,얼음속성 공격치＋60,Ice attack +60
+Ice Attack,3,얼음속성 공격치＋100,Ice attack +100
+Ice Attack,4,얼음속성 공격치가 1.05배가 되고 얼음속성 공격치에＋100,Ice attack +5% Bonus: +100
+Ice Attack,5,얼음속성 공격치가 1.1배가 되고 얼음속성 공격치에＋100,Ice attack +10% Bonus: +100
+Ice Attack,6,얼음속성 공격치가 1.2배가 되고 얼음속성 공격치에＋100,Ice attack +20% Bonus: +100
+Thunder Attack,1,번개속성 공격치＋30,Thunder attack +30
+Thunder Attack,2,번개속성 공격치＋60,Thunder attack +60
+Thunder Attack,3,번개속성 공격치＋100,Thunder attack +100
+Thunder Attack,4,번개속성 공격치가 1.05배가 되고 번개속성 공격치에＋100,Thunder attack +5% Bonus: +100
+Thunder Attack,5,번개속성 공격치가 1.1배가 되고 번개속성 공격치에＋100,Thunder attack +10% Bonus: +100
+Thunder Attack,6,번개속성 공격치가 1.2배가 되고 번개속성 공격치에＋100,Thunder attack +20% Bonus: +100
+Dragon Attack,1,용속성 공격치＋30,Dragon attack +30
+Dragon Attack,2,용속성 공격치＋60,Dragon attack +60
+Dragon Attack,3,용속성 공격치＋100,Dragon attack +100
+Dragon Attack,4,용속성 공격치가 1.05배가 되고 용속성 공격치에＋100,Dragon attack +5% Bonus: +100
+Dragon Attack,5,용속성 공격치가 1.1배가 되고 용속성 공격치에＋100,Dragon attack +10% Bonus: +100
+Dragon Attack,6,용속성 공격치가 1.2배가 되고 용속성 공격치에＋100,Dragon attack +20% Bonus: +100
+Poison Attack,1,독의 축적치가 1.05배가 되고 독의 축적치에＋10,Poison buildup +5% Bonus: +10
+Poison Attack,2,독의 축적치가 1.1배가 되고 독의 축적치에＋10,Poison buildup +10% Bonus: +10
+Poison Attack,3,독의 축적치가 1.2배가 되고 독의 축적치에＋10,Poison buildup +20% Bonus: +10
+Poison Attack,4,독의 축적치가 1.3배가 되고 독의 축적치에＋10,Poison buildup +30% Bonus: +10
+Paralysis Attack,1,마비의 축적치가 1.05배가 되고 마비의 축적치에＋10,Paralysis buildup +5% Bonus: +10
+Paralysis Attack,2,마비의 축적치가 1.1배가 되고 마비의 축적치에＋10,Paralysis buildup +10% Bonus: +10
+Paralysis Attack,3,마비의 축적치가 1.2배가 되고 마비의 축적치에＋10,Paralysis buildup +20% Bonus: +10
+Paralysis Attack,4,마비의 축적치가 1.3배가 되고 마비의 축적치에＋10,Paralysis buildup +30% Bonus: +10
+Sleep Attack,1,수면의 축적치가 1.05배가 되고 수면의 축적치에＋10,Sleep buildup +5% Bonus: +10
+Sleep Attack,2,수면의 축적치가 1.1배가 되고 수면의 축적치에＋10,Sleep buildup +10% Bonus: +10
+Sleep Attack,3,수면의 축적치가 1.2배가 되고 수면의 축적치에＋10,Sleep buildup +20% Bonus: +10
+Sleep Attack,4,수면의 축적치가 1.3배가 되고 수면의 축적치에＋10,Sleep buildup +30% Bonus: +10
+Blast Attack,1,폭파의 축적치가 1.05배가 되고 폭파의 축적치에＋10,Blast buildup +5% Bonus: +10
+Blast Attack,2,폭파의 축적치가 1.1배가 되고 폭파의 축적치에＋10,Blast buildup +10% Bonus: +10
+Blast Attack,3,폭파의 축적치가 1.2배가 되고 폭파의 축적치에＋10,Blast buildup +20% Bonus: +10
+Blast Attack,4,폭파의 축적치가 1.3배가 되고 폭파의 축적치에＋10,Blast buildup +30% Bonus: +10
+Normal Shots,1,"통상탄, 통상화살의 위력 UP",Increases the power of normal ammo and normal arrows.
+Normal Shots,2,"통상탄, 통상화살의 위력 추가 UP",Greatly increases the power of normal ammo and normal arrows.
+Piercing Shots,1,"관통탄, 용화살의 위력 UP",Increases the power of piercing ammo and Dragon Piercer.
+Piercing Shots,2,"관통탄, 용화살의 위력 추가 UP",Greatly increases the power of piercing ammo and Dragon Piercer.
+Spread/Power Shots,1,"산탄, 강사, 용의 천천시의 위력 UP","Increases the power of spread ammo, power shot arrows, and Thousand Dragons."
+Spread/Power Shots,2,"산탄, 강사, 용의 천천시의 위력이 추가 UP","Greatly increases the power of spread ammo, power shot arrows, and Thousand Dragons."
+Free Elem/Ammo Up,1,숨은 속성의 1/3을 이끌어낸다. /일부 탄의 장전 수 증가.,Draws out 33% of hidden element and expands clip size for some ammo.
+Free Elem/Ammo Up,2,숨은 속성의 2/3를 이끌어낸다. /여러 탄의 장전 수 증가.,Draws out 66% of hidden element and expands clip size for many ammo.
+Free Elem/Ammo Up,3,숨은 속성을 100％ 이끌어낸다. /거의 모든 탄의 장전 수 증가.,Draws out 100% of hidden element and expands clip size for most ammo.
+Critical Eye,1,회심률+5%,Affinity +5%
+Critical Eye,2,회심률+10%,Affinity +10%
+Critical Eye,3,회심률+15％,Affinity +15%
+Critical Eye,4,회심률+20％,Affinity +20%
+Critical Eye,5,회심률+25％,Affinity +25%
+Critical Eye,6,회심률+30％,Affinity +30%
+Critical Eye,7,회심률+40％,Affinity +40%
+Critical Boost,1,회심 공격 시의 데미지 배율을 1.3배로 강화한다.,Increases damage dealt by critical hits to 30%.
+Critical Boost,2,회심 공격 시의 데미지 배율을 1.35배로 강화한다.,Increases damage dealt by critical hits to 35%.
+Critical Boost,3,회심 공격 시의 데미지 배율을 1.4배로 강화한다.,Increases damage dealt by critical hits to 40%.
+Weakness Exploit,1,"유효 부위 공격 시, 회심률＋10％ 상처가 난 경우＋5% 추가","Attacks that hit weak spots have 10% increased affinity, with an extra 5% on wounded parts."
+Weakness Exploit,2,"유효 부위 공격 시, 회심률＋15％ 상처가 난 경우＋15% 추가","Attacks that hit weak spots have 15% increased affinity, with an extra 15% on wounded parts."
+Weakness Exploit,3,"유효 부위 공격 시, 회심률＋30％ 상처가 난 경우＋20% 추가","Attacks that hit weak spots have 30% increased affinity, with an extra 20% on wounded parts."
+Focus,1,게이지 상승률 5％ UP 모으기 시간 5％ 단축,Increases gauge fill rate by 5% and reduces charge times by 5%.
+Focus,2,게이지 상승률 10％ UP 모으기 시간 10％ 단축,Increases gauge fill rate by 10% and reduces charge times by 10%.
+Focus,3,게이지 상승률 20％ UP 모으기 시간 15％ 단축,Increases gauge fill rate by 20% and reduces charge times by 15%.
+Power Prolonger,1,강화 시간을 조금 연장.,Slightly increases the duration weapons are powered up.
+Power Prolonger,2,강화 시간을 연장.,Increases the duration weapons are powered up.
+Power Prolonger,3,강화 시간을 크게 연장.,Greatly increases the duration weapons are powered up.
+Handicraft,1,무기의 예리도＋10,Weapon sharpness +10
+Handicraft,2,무기의 예리도＋20,Weapon sharpness +20
+Handicraft,3,무기의 예리도＋30,Weapon sharpness +30
+Handicraft,4,무기의 예리도＋40,Weapon sharpness +40
+Handicraft,5,무기의 예리도＋50,Weapon sharpness +50
+Critical Draw,1,무기 발도 공격의 회심률＋30％,Draw attack affinity +30%
+Critical Draw,2,무기 발도 공격의 회심률＋60％,Draw attack affinity +60%
+Critical Draw,3,무기 발도 공격의 회심률＋100％,Draw attack affinity +100%
+Partbreaker,1,부위에 대한 축적 데미지 1.1배,Part damage +10%
+Partbreaker,2,부위에 대한 축적 데미지 1.2배,Part damage +20%
+Partbreaker,3,부위에 대한 축적 데미지 1.3배,Part damage +30%
+Slugger,1,기절 위력 1.2배,Stun power +20%
+Slugger,2,기절 위력 1.3배,Stun power +30%
+Slugger,3,기절 위력 1.4배,Stun power +40%
+Slugger,4,기절 위력 1.5배,Stun power +50%
+Slugger,5,기절 위력 1.6배,Stun power +60%
+Stamina Thief,1,기력 감소 위력 1.2배,Exhaust power +20%
+Stamina Thief,2,기력 감소 위력 1.3배,Exhaust power +30%
+Stamina Thief,3,기력 감소 위력 1.4배,Exhaust power +40%
+Stamina Thief,4,기력 감소 위력 1.5배,Exhaust power +50%
+Stamina Thief,5,기력 감소 위력 1.6배,Exhaust power +60%
+Master Mounter,1,"몬스터에 탑승하기 쉬워지고, 탄 상태에서 성공하기 쉬워진다.",Makes it easier to mount monsters and down mounted monsters.
+Airborne,1,점프 공격의 위력 1.3배,Jumping attack power +30%
+Latent Power,1,"스킬 발동 중, 회심률＋10％ 스태미나 소비량 30％ 감소","While active, increases affinity by 10% and reduces stamina depletion by 30%."
+Latent Power,2,"스킬 발동 중, 회심률＋20％ 스태미나 소비량 30％ 감소","While active, increases affinity by 20% and reduces stamina depletion by 30%."
+Latent Power,3,"스킬 발동 중, 회심률＋30％ 스태미나 소비량 50％ 감소","While active, increases affinity by 30% and reduces stamina depletion by 50%."
+Latent Power,4,"스킬 발동 중, 회심률＋40％ 스태미나 소비량 50％ 감소","While active, increases affinity by 40% and reduces stamina depletion by 50%."
+Latent Power,5,스킬 발동 중에 회심률＋50％ 스태미나 소비량 50％ 감소,"While active, increases affinity by 50% and reduces stamina depletion by 50%."
+Latent Power,6,"스킬 발동 중, 회심률+50％ 스태미나 소비량 50％ 감소 효과가 발동되기 쉬워진다.","While active, increases affinity by 50%, reduces stamina depletion by 50%. Triggers easier."
+Latent Power,7,"스킬 발동 중, 회심률+60％ 스태미나 소비량 50％ 감소 효과가 발동되기 쉬워진다.","While active, increases affinity by 60%, reduces stamina depletion by 50%. Triggers easier."
+Agitator,1,"스킬 발동 중, 기초 공격력＋4 회심률＋5％","While active, grants attack +4 and increases affinity by 5%."
+Agitator,2,"스킬 발동 중, 기초 공격력＋8 회심률＋5％","While active, grants attack +8 and increases affinity by 5%."
+Agitator,3,"스킬 발동 중, 기초 공격력＋12 회심률＋7％","While active, grants attack +12 and increases affinity by 7%."
+Agitator,4,"스킬 발동 중, 기초 공격력＋16 회심률＋7％","While active, grants attack +16 and increases affinity by 7%."
+Agitator,5,"스킬 발동 중, 기초 공격력＋20 회심률＋10％","While active, grants attack +20 and increases affinity by 10%."
+Agitator,6,"스킬 발동 중, 기초 공격력＋24 회심률＋15％","While active, grants attack +24 and increases affinity by 15%."
+Agitator,7,"스킬 발동 중, 기초 공격력＋28 회심률＋20％","While active, grants attack +28 and increases affinity by 20%."
+Peak Performance,1,"스킬 발동 중, 기초 공격력＋5","While active, grants attack +5."
+Peak Performance,2,"스킬 발동 중, 기초 공격력＋10","While active, grants attack +10."
+Peak Performance,3,"스킬 발동 중, 기초 공격력＋20","While active, grants attack +20."
+Heroics,1,"스킬 발동 중, 방어력＋50","While active, increases defense by 50 points."
+Heroics,2,"스킬 발동 중, 공격력 1.05배 방어력＋50","While active, increases attack power by 5% and increases defense by 50 points."
+Heroics,3,"스킬 발동 중, 공격력 1.05배 방어력＋100","While active, increases attack power by 5% and increases defense by 100 points."
+Heroics,4,"스킬 발동 중, 공격력 1.1배 방어력＋100","While active, increases attack power by 10% and increases defense by 100 points."
+Heroics,5,"스킬 발동 중, 공격력 1.15배 방어력＋100","While active, increases attack power by 15% and increases defense by 100 points."
+Heroics,6,"스킬 발동 중, 공격력 1.25배 방어력+150","While active, increases attack power by 25% and increases defense by 150 points."
+Heroics,7,"스킬 발동 중, 공격력 1.4배 방어력+150","While active, increases attack power by 40% and increases defense by 150 points."
+Fortify,1,"1회마다 공격력 1.1배, 방어력 1.15배",Increases attack by 10% and defense by 15% with each use.
+Resentment,1,"스킬 발동 중, 기초 공격력＋5","While active, grants attack +5."
+Resentment,2,"스킬 발동 중, 기초 공격력＋10","While active, grants attack +10."
+Resentment,3,"스킬 발동 중, 기초 공격력＋15","While active, grants attack +15."
+Resentment,4,"스킬 발동 중, 기초 공격력＋20","While active, grants attack +20."
+Resentment,5,"스킬 발동 중, 기초 공격력＋25","While active, grants attack +25."
+Resuscitate,1,"스킬 발동 중, 회피 시 무적 시간 크게 연장, 스태미나 소비량 감소.","While active, greatly improves evasion invulnerability time and reduces stamina depletion."
+Horn Maestro,1,수렵피리의 선율 효과 시간 연장 체력 회복량 상승률 UP,Extends melody effect duration and increases health recovery.
+Horn Maestro,2,수렵피리의 선율 효과 시간 추가 연장,Greatly increases the effect duration of hunting horn melodies.
+Capacity Boost,1,장전 수＋1,Loading capacity +1
+Special Ammo Boost,1,"보우건의 특수탄과 활의 용화살, 용의 천천시의 위력이 1.1배","Increases the power of bowgun special ammo, Dragon Piercer, and Thousand Dragons by 10%."
+Special Ammo Boost,2,"보우건의 특수탄과 활의 용화살, 용의 천천시의 위력이 1.2배","Increases the power of bowgun special ammo, Dragon Piercer, and Thousand Dragons by 20%."
+Artillery,1,대상의 공격 위력 1.1배 용격포의 냉각 시간이 15％ 감소,Increases power of each attack by 10% and reduces Wyvern's Fire cooldown by 15%.
+Artillery,2,대상의 공격 위력 1.2배 용격포의 냉각 시간이 30％ 감소,Increases power of each attack by 20% and reduces Wyvern's Fire cooldown by 30%.
+Artillery,3,대상의 공격 위력 1.3배 용격포의 냉각 시간이 50％감소,Increases power of each attack by 30% and reduces Wyvern's Fire cooldown by 50%.
+Artillery,4,대상의 공격 위력 1.4배 용격포의 냉각 시간이 60％감소,Increases power of each attack by 40% and reduces Wyvern's Fire cooldown by 60%.
+Artillery,5,대상의 공격 위력 1.5배 용격포의 냉각 시간이 70％감소,Increases power of each attack by 50% and reduces Wyvern's Fire cooldown by 70%.
+Heavy Artillery,1,위력 1.5배,Firepower +50%
+Heavy Artillery,2,위력 2.0배,Firepower +100%
+Marathon Runner,1,지속 스태미나 소비량 15％ 감소,Reduces continuous stamina depletion by 15%.
+Marathon Runner,2,지속 스태미나 소비량 30％ 감소,Reduces continuous stamina depletion by 30%.
+Marathon Runner,3,지속 스태미나 소비량 50％ 감소,Reduces continuous stamina depletion by 50%.
+Constitution,1,고정 스태미나 소비량 10％ 감소,Reduces fixed stamina depletion by 10%.
+Constitution,2,고정 스태미나 소비량 20％ 감소,Reduces fixed stamina depletion by 20%.
+Constitution,3,고정 스태미나 소비량 30％ 감소,Reduces fixed stamina depletion by 30%.
+Constitution,4,고정 스태미나 소비량 40％ 감소,Reduces fixed stamina depletion by 40%.
+Constitution,5,고정 스태미나 소비량 50％ 감소,Reduces fixed stamina depletion by 50%.
+Leap of Faith,1,스킬 발동 가능.,Enables Leap of Faith.
+Stamina Surge,1,회복 속도 1.1배,Stamina recovery speed +10%
+Stamina Surge,2,회복 속도 1.2배,Stamina recovery speed +20%
+Stamina Surge,3,회복 속도 1.3배,Stamina recovery speed +30%
+Hunger Resistance,1,감소까지의 시간을 50％ 연장.,Extends the time until your stamina cap decreases by 50%.
+Hunger Resistance,2,감소까지의 시간을 100％ 연장.,Extends the time until your stamina cap decreases by 100%.
+Hunger Resistance,3,스태미나 최대치의 감소를 무효화.,Prevents your stamina cap from decreasing.
+Evade Window,1,무적 시간이 아주 조금 연장.,Very slightly increases invulnerability window.
+Evade Window,2,무적 시간이 조금 연장.,Slightly increases invulnerability window.
+Evade Window,3,무적 시간이 연장.,Increases invulnerability window.
+Evade Window,4,무적 시간이 크게 연장.,Greatly increases invulnerability window.
+Evade Window,5,무적 시간이 매우 크게 연장.,Massively increases invulnerability window.
+Evade Extender,1,회피 거리가 조금 연장.,Slightly extends evasion distance.
+Evade Extender,2,회피 거리가 연장.,Extends evasion distance.
+Evade Extender,3,회피 거리가 크게 연장.,Greatly extends evasion distance.
+Guard,1,공격의 위력을 조금 감소.,Very slightly decreases the impact of attacks.
+Guard,2,공격의 위력을 조금 감소. 스태미나 소비량을 15％ 감소.,Slightly decreases the impact of attacks and reduces stamina depletion by 15%.
+Guard,3,공격의 위력을 크게 감소. 스태미나 소비량을 15％ 감소.,Greatly decreases the impact of attacks and reduces stamina depletion by 15%.
+Guard,4,공격의 위력을 크게 감소. 스태미나 소비량을 30％ 감소.,Greatly decreases the impact of attacks and reduces stamina depletion by 30%.
+Guard,5,공격의 위력을 매우 크게 감소. 스태미나 소비량을 50％ 감소.,Massively decreases the impact of attacks and reduces stamina depletion by 50%.
+Quick Sheath,1,속도가 조금 상승한다.,Slightly increases sheathing speed.
+Quick Sheath,2,속도가 상승한다.,Moderately increases sheathing speed.
+Quick Sheath,3,속도가 많이 상승한다.,Greatly increases sheathing speed.
+Wide-Range,1,효과의 1/3을 주위 동료에게도 준다.,Items affect nearby allies with 33% of their efficacy.
+Wide-Range,2,효과의 1/3을 넓은 범위의 동료에게도 준다.,Items affect nearby allies in a wider radius with 33% of their efficacy.
+Wide-Range,3,효과의 2/3를 넓은 범위의 동료에게도 준다.,Items affect nearby allies in a wider radius at 66% of their efficacy.
+Wide-Range,4,효과의 2/3를 꽤 넓은 범위의 동료에게도 준다.,Items affect nearby allies in a much wider radius with 66% of their efficacy.
+Wide-Range,5,동일한 효과를 꽤 넓은 범위의 동료에게도 준다.,Items affect nearby allies in a much wider radius with full efficacy.
+Item Prolonger,1,효과 시간 1.1배,Item effect duration +10%
+Item Prolonger,2,효과 시간 1.25배,Item effect duration +25%
+Item Prolonger,3,효과 시간 1.5배,Item effect duration +50%
+Free Meal,1,효과 발동 확률 25％,Activates 25% of the time.
+Free Meal,2,효과 발동 확률 50％,Activates 50% of the time.
+Free Meal,3,효과 발동 확률 75％,Activates 75% of the time.
+Speed Eating,1,속도가 조금 상승한다.,Slightly increases item use speed.
+Speed Eating,2,속도가 상승한다.,Moderately increases item use speed.
+Speed Eating,3,속도가 많이 상승한다.,Greatly increases item use speed.
+Speed Sharpening,1,연마 동작을 1회 생략.,Removes one cycle from the sharpening process.
+Speed Sharpening,2,연마 동작을 2회 생략.,Removes two cycles from the sharpening process.
+Speed Sharpening,3,연마 동작을 3회 생략.,Removes three cycles from the sharpening process.
+Bombardier,1,위력 1.1배,Explosive power +10%
+Bombardier,2,위력 1.2배,Explosive power +20%
+Bombardier,3,위력 1.3배,Explosive power +30%
+Bombardier,4,위력 1.4배,Explosive power +40%
+Bombardier,5,위력 1.5배,Explosive power +50%
+Mushroomancer,1,푸른버섯과 독광대버섯을 먹을 수 있게 된다.,Lets you digest blue mushrooms and toadstools.
+Mushroomancer,2,추가로 니트로버섯과 마비버섯을 먹을 수 있게 된다.,Additionally lets you digest nitroshrooms and parashrooms.
+Mushroomancer,3,"추가로 만드라고라, 도깨비 니트로버섯, 두근두근버섯을 먹을 수 있다.","Additionally lets you digest mandragoras, devil's blight, and exciteshrooms."
+Master Fisher,1,생선을 낚아올릴 수 있는 타이밍이 늘어난다. 대어를 낚을 확률이 높아진다.,"Increases the time window for reeling in fish, and makes it easier to catch large fish."
+Pro Transporter,1,"운반 시 이동 속도 상승, 착지 시 리액션 감소.",Increases movement speed while transporting and reduces downtime on landings.
+Master Gatherer,1,"채집 행동 시, 속도가 상승하고 움츠리지 않는다.",Speeds up gathering and prevents knockbacks while gathering.
+Honey Hunter,1,벌꿀 취득 수＋1,One extra honey per gather.
+Carving Pro,1,갈무리 중에 움츠리지 않음.,Prevents knockback while carving.
+Divine Blessing,1,"효과 발동 시, 데미지를 15％ 감소한다.","While active, reduces damage taken by 15%."
+Divine Blessing,2,"효과 발동 시, 데미지를 30％ 감소한다.","While active, reduces damage taken by 30%."
+Divine Blessing,3,"효과 발동 시, 데미지를 50％ 감소한다.","While active, reduces damage taken by 50%."
+Divine Blessing,4,"효과 발동 시, 데미지를 60％ 감소한다.","While active, reduces damage taken by 60%."
+Divine Blessing,5,"효과 발동 시, 데미지를 60％ 감소한다. 효과가 발동되기 쉬워진다.","While active, reduces damage taken by 60%. Skill becomes easier to activate as well."
+Palico Rally,1,동반자의 공격력과 방어력이 1.05배,Increases Palico attack power and defense by 5%.
+Palico Rally,2,동반자의 공격력과 방어력이 1.1배,Increases Palico attack power and defense by 10%.
+Palico Rally,3,동반자의 공격력과 방어력이 1.15배,Increases Palico attack power and defense by 15%.
+Palico Rally,4,동반자의 공격력과 방어력이 1.2배,Increases Palico attack power and defense by 20%.
+Palico Rally,5,동반자의 공격력과 방어력이 1.25배,Increases Palico attack power and defense by 25%.
+Botanist,1,풀 계열 소비 아이템의 취득 수＋1,One extra consumable herb item per gather.
+Botanist,2,"추가로 열매, 종자 계열 소비 아이템의 취득 수＋1","One extra consumable herb, fruit, nut, or seed item per gather."
+Botanist,3,추가로 곤충 소비 아이템의 취득 수＋1,"One extra consumable herb, fruit, nut, seed, or insect item per gather."
+Botanist,4,추가로 버섯 소비 아이템의 취득 수＋1,"One extra consumable herb, fruit, nut, seed, insect, or mushroom item per gather."
+Geologist,1,뼈 채취 포인트의 채취 횟수＋1,Allows you to gather one extra time from bonepiles.
+Geologist,2,추가로 특산품 채취 포인트의 채취 횟수＋1,Allows you to gather one extra time from bonepiles and special item gathering points.
+Geologist,3,추가로 광석 채굴 포인트의 채취 횟수＋1,"Allows you to gather one extra time from bonepiles, gathering points, and mining outcrops."
+Maximum Might,1,"효과 발동 시, 회심률＋10％","While active, increases affinity by 10%."
+Maximum Might,2,"효과 발동 시, 회심률＋20％","While active, increases affinity by 20%."
+Maximum Might,3,"효과 발동 시, 회심률＋30％","While active, increases affinity by 30%."
+Maximum Might,4,효과 발동 시 회심률+40％,"While active, increases affinity by 40%."
+Maximum Might,5,스태미나 게이지가 가득 찬 상태를 유지하는 동안 회심률 +40%,Increases affinity by 40% as soon as the stamina gauge is full.
+Slinger Capacity,1,지면이나 식물 등에서 취득하는 탄의 장전 수가 조금 증가한다.,Increases the loading capacity for slinger ammo collected from the ground or plants.
+Slinger Capacity,2,그리고 몬스터가 떨어뜨리는 일부 탄의 장전 수도 조금 증가한다.,"In addition, increases the loading capacity for some slinger ammo dropped by monsters."
+Slinger Capacity,3,그리고 몬스터가 떨어뜨리는 모든 탄의 장전 수가 조금 증가한다.,"In addition, increases the loading capacity for all slinger ammo dropped by monsters."
+Slinger Capacity,4,지면이나 식물 등에서 취득하는 탄의 장전 수가 조금 증가한다.,Increases the loading capacity for slinger ammo collected from the ground or plants even more.
+Slinger Capacity,5,모든 탄의 장전 수가 더욱 증가한다.,Increases the loading capacity for all slinger ammo.
+Stealth,1,은신 성공 확률이 조금 증가한다.,Makes it slightly easier for monsters to lose sight of you.
+Stealth,2,은신 성공 확률이 증가한다.,Makes it moderately easier for monsters to lose sight of you.
+Stealth,3,은신 성공 확률이 많이 증가한다.,Makes it much easier for monsters to lose sight of you.
+Flinch Free,1,움츠리기 무효화. 조충곤 진액 효과의 일부 효과 상승.,Prevents knockbacks. Increases some Kinsect extract effects.
+Flinch Free,2,움츠리기 무효화. 엉덩방아를 움츠리기로 감소시킨다. 조충곤 진액 효과의 일부 효과 상승.,Prevents knockbacks. Tripping is reduced to a knockback. Increases some Kinsect extract effects.
+Flinch Free,3,"움츠리기, 엉덩방아 무효화. 조충곤 진액 효과의 일부 효과 상승.",Prevents knockbacks and tripping. Increases some Kinsect extract effects.
+Scoutfly Range Up,1,반응 거리 확장,Expands your scoutflies' detection range.
+Speed Crawler,1,앉아서 이동 속도가 빨라진다.,Increases movement speed while crouching.
+Jump Master,1,점프 중에는 움츠리지 않게 된다.,Negates knockback during jumps.
+Survival Expert,1,체력을 50 추가 회복한다.,Interactables restore an additional 50 health.
+Survival Expert,2,체력을 80 추가 회복한다.,Interactables restore an additional 80 health.
+Survival Expert,3,체력을 100 추가 회복한다.,Interactables restore an additional 100 health.
+Aquatic/Polar Mobility,1,이동 속도 감소 없음.,Prevents lowered movement speed.
+Aquatic/Polar Mobility,2,이동 속도 감소 없음. 회피 성능 향상.,Increases your evade window and prevents lowered movement speed.
+Aquatic/Polar Mobility,3,이동 속도 감소 없음. 회피 성능 상당히 향상.,Greatly increases evade window and prevents lowered movement speed.
+Cliffhanger,1,스태미나 소비량 50％ 감소,Reduces stamina depletion while climbing by 50%.
+Blindsider,1,섬광탄의 범위 확대.,Increases the range of Flash Pods.
+Scholar,1,대형 몬스터의 조사 및 연구가 진행하기 쉬워진다.,Speeds up progress on research levels and special investigations.
+Entomologist,1,사체가 남는 확률이 높아진다.,Increases the chances of a corpse being left behind.
+Entomologist,2,사체가 남는 확률이 꽤 높아진다.,Greatly increases the chances of a corpse being left behind.
+Entomologist,3,반드시 사체가 남는다.,Makes it so corpses will always be left behind.
+Effluvia Resistance,1,독기의 침식을 억제한다.,Reduces effluvial buildup.
+Effluvia Resistance,2,독기의 침식을 상당량 억제한다.,Greatly reduces effluvial buildup.
+Effluvia Resistance,3,독기의 침식 상태를 무효화한다.,Prevents effluvial buildup.
+Scenthound,1,흔적 취득 시 게이지 상승량 1.5배,Increases gauge fill rate by 50%.
+Forager's Luck,1,발생 확률 UP,Increases the likelihood of rare gathering points respawning.
+Detector,1,생태 MAP에 마킹,Marks rare sites on the wildlife map.
+Tool Specialist,1,재사용 시간 10％ 단축,Shortens time until reuse by 10%.
+Tool Specialist,2,재사용 시간 20％ 단축,Shortens time until reuse by 20%.
+Tool Specialist,3,재사용 시간 30% 단축,Shortens time until reuse by 30%.
+Tool Specialist,4,재사용 시간 40％ 단축,Shortens time until reuse by 40%.
+Tool Specialist,5,재사용 시간 50％ 단축,Shortens time until reuse by 50%.
+Affinity Sliding,1,스킬 발동 가능.,Increases affinity by 30% for a short time after sliding.
+Intimidator,1,들켜도 전투 상태가 될 확률이 낮다.,Discourages monsters from engaging you even if you've been spotted.
+Intimidator,2,들켜도 전투 상태가 될 확률이 매우 낮다.,Highly discourages monsters from engaging you even if you've been spotted.
+Intimidator,3,들켜도 전투 상태가 되지 않는다.,Prevents monsters from engaging you even if you've been spotted.
+Hasten Recovery,1,지속적으로 몬스터에게 공격을 성공시키면 체력이 회복된다. 무기 종류에 따라 회복량이 달라진다.,Regenerates your health as you continually attack a monster. Recovery varies by weapon.
+Super Recovery,1,체력의 자동 회복이 게이지의 최대치까지 지속된다.,Allows recovery to exceed the red portion of the health gauge.
+Poison Duration Up,1,몬스터에 부여하는 독의 효과 시간을 늘린다.,Extends the duration of your poison's effect on monsters.
+Adrenaline,1,체력이 40％ 이하가 되면 일정 시간 스태미나 소비량이 감소한다.,Temporarily reduces stamina depletion when health is at 40% or lower.
+Stamina Cap Up,1,스태미나의 한계치가 증가한다.,Increases stamina cap.
+Critical Element,1,"공격으로 회심이 발생했을 때 주는 속성 데미지(불, 물, 번개, 얼음, 용)가 높아진다.","Increases elemental damage (fire, water, thunder, ice, dragon) when landing critical hits."
+Mind's Eye/Ballistics,1,공격이 튕겨 나가지 않는다. /탄과 화살이 최대 위력이 되기까지의 거리가 짧아진다.,Prevents attacks from being deflected. Also shortens the distance before ammo and arrows reach maximum power.
+Bludgeoner,1,예리도가 나쁠수록 공격력 상승. /원거리 무기의 근접공격 위력과 기절시킬 확률이 매우 크게 상승,Raises attack as your weapon loses sharpness. Also boosts ranged weapon melee attacks and odds of stunning.
+Non-elemental Boost,1,장비 중인 무속성 무기를 강화한다.,Powers up non-elemental weapons you have equipped.
+Capture Master,1,포획으로 받는 보수의 수가 높은 확률로 늘어난다.(퀘스트 도중에는 효과를 얻을 수 없음),High chance of increased capture rewards. (No effect when joining mid-quest.)
+Guard Up,1,평소에는 가드 할 수 없는 공격도 가드 할 수 있게 된다.,Allows you to guard against ordinarily unblockable attacks.
+Guts,1,체력이 일정량 이상 남아 있을 때 체력을 초과하는 데미지를 받아도 한 번만 힘이 다하지 않고 버틴다.,"Above a certain health threshold, you withstand an attack that would normally cart you (once only)."
+Master's Touch,1,회심 발생 시 예리도가 소모되지 않는다.,Prevents your weapon from losing sharpness during critical hits.
+Nullify Wind Pressure,1,모든 풍압을 무효화한다.,Negates all wind pressure.
+Razor Sharp/Spare Shot,1,예리도 소모를 절반으로 억제한다. /가끔 보우건의 탄과 활의 병을 소모하지 않고 발사할 수 있다.,"Halves sharpness loss. For bows and bowguns, shots have a chance not to expend coatings or ammo."
+Critical Status,1,"공격으로 회심이 발생했을 때 주는 상태 이상치(마비, 독, 수면, 폭파)가 높아진다.","Increases abnormal status effect damage (paralysis, poison, sleep, blast) when landing critical hits."
+Great Luck,1,퀘스트 클리어로 받는 보수의 수가 높은 확률로 늘어난다.(퀘스트 도중에는 효과를 얻을 수 없음),High chance of increased quest rewards. (No effect when joining mid-quest.)
+Carving Master,1,갈무리 횟수가 1회 증가한다. (퀘스트 도중에는 효과를 얻을 수 없음),Lets you carve one additional time. (No effect when joining mid-quest.)
+Good Luck,1,퀘스트 클리어로 받는 보수의 수가 늘어날 확률이 높아진다.(퀘스트 도중에는 효과를 얻을 수 없음),Good chance of increased quest rewards. (No effect when joining mid-quest.)
+Bow Charge Plus,1,활의 모으기 단계가 1단계 증가한다.,Increases max bow charge level by one.
+Punishing Draw,1,무기 발도 공격 기절을 유발하는 힘이 추가 및 강화되며 공격력도 약간 오른다.,Adds a stun effect to draw attacks and slightly increases attack power.
+Protective Polish,1,"무기를 연마하면, 일정 시간 동안 예리도가 떨어지지 않는다.",Weapon sharpness does not decrease for a set time after sharpening.
+BBQ Master,1,잘 익은 고기를 알맞게 구울 확률이 높아진다.,Makes it easier to cook well-done steaks.
+Blast Functionality,1,폭파병을 장착할 수 있게 된다.,Lets you use blast coating.
+Elderseal Boost,1,용봉력을 한 단계 강화한다.,Boosts Elderseal one level.
+Para Functionality,1,마비병을 장착할 수 있게 된다.,Lets you use paralysis coating.
+Poison Functionality,1,독병을 장착할 수 있게 된다.,Lets you use poison coating.
+Sleep Functionality,1,수면병을 장착할 수 있게 된다.,Lets you use sleep coating.
+Elemental Airborne,1,점프 공격의 속성 데미지 UP,Elemental damage increased for jumping attacks.
+True Razor Sharp/Spare Shot,1,예리도 소모를 매우 억제한다. /보우건의 탄과 활의 병을 소모하지 않고 발사할 확률이 높아진다.,Greatly reduces sharpness loss. Bows and bowguns have a chance not to expend coatings or ammo.
+Offensive Guard,1,"스킬 발동 중, 공격력 1.05배","While active, increases attack power by 5%."
+Offensive Guard,2,"스킬 발동 중, 공격력 1.1배","While active, increases attack power by 10%."
+Offensive Guard,3,"스킬 발동 중, 공격력 1.15배","While active, increases attack power by 15%."
+Coalescence,1,"스킬 발동 중, 기초 공격력+12 속성치에 +30 상태 이상 축적치를 1.05배","While active, grants attack +12, element attack power +30, and status buildup +5%."
+Coalescence,2,"스킬 발동 중, 기초 공격력+15 속성치에 +60 상태 이상 축적치를 1.1배","While active, grants attack +15, element attack power +60, and status buildup +10%."
+Coalescence,3,"스킬 발동 중, 기초 공격력+18 속성치에 +90 상태 이상 축적치를 1.15배","While active, grants attack +18, element attack power +90, and status buildup +15%."
+Frostcraft,1,"납도 중에 점점 냉기가 서려 공격력이 높아진다. 근접공격을 맞히거나 화살, 탄을 쏠 때마다 냉기가 사라진다.","An aura of frost builds when your weapon is sheathed, raising attack. Wanes each melee hit or shot fired."
+Element Acceleration,1,몬스터에 계속 공격을 맞히면 일정 시간 속성해방/장전 확장 Lv2가 발동 하고 속성 공격력도 조금 상승한다.,Continually attacking a monster activates Free Element/Ammo Up Lv2 and increases elemental damage.
+True Element Acceleration,1,몬스터에 계속 공격을 맞히면 일정 시간 속성해방/장전 확장 Lv3가 발동하고 속성 공격력도 상승한다.,Continually attacking a monster activates Free Element/Ammo Up Lv3 and increases elemental damage.
+Gaia's Veil,1,"의상을 착용하는 동안에는 내진 LV3, 풍압 내성 LV3, 귀마개 LV3, 움찔 무효 효과를 얻는다.","While wearing a mantle, gain Windproof Lv3, Earplugs Lv3, Tremor Res Lv3, and Flinch Free."
+True Gaia's Veil,1,"의상을 착용하는 동안에는 내진 LV3, 귀마개 LV5, 풍압 완전 무효, 움찔 무효 효과를 얻는다.","While wearing a mantle, gain Tremor Resistance Lv3, Earplugs Lv5, max Windproof, and Flinch Free."
+Dragonvein Awakening,1,"발도 중, 속성, 상태 이상치, 회심률이 상승한다. 공격 시 데미지를 받지만, 계속 공격하면 자동 회복 효과를 얻는다.","Elem., abnormal status, & affinity up with weapon drawn. Take damage when attacking, but can be recovered by continually attacking."
+True Dragonvein Awakening,1,"발도 중에 얻는 공격 성능이 더욱 상승한다. 공격 시 데미지를 받지만, 계속 공격하면 자동 회복 효과를 얻는다.","Enhances attacks even more with weapon drawn. Take damage when attacking, but can be recovered by continually attacking."
+Free Meal Secret,1,만족감 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Free Meal skill.
+Maximum Might Secret,1,혼신 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Maximum Might skill.
+Bombardier Secret,1,보머 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Bombardier skill.
+Slugger Secret,1,KO술 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Slugger skill.
+Agitator Secret,1,도전자 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Agitator skill.
+Artillery Secret,1,포술 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Artillery skill.
+Stamina Thief Secret,1,스태미나 탈취 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Stamina Thief skill.
+Tool Specialist Secret,1,정비 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Tool Specialist skill.
+Latent Power Secret,1,힘의 해방 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Latent Power skill.
+Divine Blessing Secret,1,정령의 가호 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Divine Blessing skill.
+Slinger Ammo Secret,1,슬링어 장전 수 UP 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Slinger Capacity skill.
+Heroics Secret,1,재난대처능력 스킬 레벨 상한이 잠금 해제된다.,Raises the maximum level of the Heroics skill.
+True Critical Status,1,"공격으로 회심이 발생했을 때 주는 상태 이상치(마비, 독, 수면, 폭파)가 매우 높아진다.","Greatly increases status effect damage (paralysis, poison, sleep, blast) when landing critical hits."
+True Critical Element,1,"공격으로 회심이 발생했을 때 주는 속성 데미지(불, 물, 번개, 얼음, 용)가 매우 높아진다.","Greatly increases elemental damage (fire, water, thunder, ice, dragon) when landing critical hits."
+Joy's Gift,1,【만복 특집】특별 보수 발생 확률이 상승한다. （퀘스트 도중에는 효과를 얻을 수 없음）,Increases odds of getting special Holiday Joy rewards. (No effect when joining mid-quest.)
+Joy's Gratitude,1,【만복 특집】특별 보수 발생 확률이 크게 상승한다. （퀘스트 도중에는 효과를 얻을 수 없음）,Greatly increases odds of getting special Holiday Joy rewards. (No effect when joining mid-quest.)
+Gratitude's Gift,1,【대감사 특집】특별 보수 발생 확률이 상승한다. （퀘스트 도중에는 효과를 얻을 수 없음）,Increases odds of getting special Grand Appreciation rewards. (No effect when joining mid-quest.)
+Gratitude's Blessing,1,【대감사 특집】특별 보수 발생 확률이 크게 상승한다. （퀘스트 도중에는 효과를 얻을 수 없음）,Greatly increases odds of getting special Grand Appreciation rewards. (No effect when joining mid-quest.)
+Full Bloom's Gift,1,【만개 특집】특별 보수 발생 확률이 상승한다. (퀘스트 도중에는 효과를 얻을 수 없음),Increases odds of getting special Full Bloom rewards. (No effect when joining mid-quest.)
+Full Bloom Gratitude,1,【만개 특집】특별 보수 발생 확률이 크게 상승한다. (퀘스트 도중에는 효과를 얻을 수 없음),Greatly increases odds of getting special Full Bloom rewards. (No effect when joining mid-quest.)
+Element Conversion,1,방어 스테이터스의 속성 내성치가 높을수록 장비하고 있는 무기의 속성치가 상승한다.,Equipped weapon's elemental power increases as your armor's elemental resistance increases.
+All Elemental Resistance,1,모든 속성의 내성치 1.2배,Increases all elemental resistances +20%.
+Clutch Claw Boost,1,,"Clutch claw weapon attacks wound monsters easier, and have a better chance of dropping slinger ammo."
+Inheritance,1,,Removes the skill level cap for the skill secrets.
+Transcendance,1,,Grants True Razor Sharp/Spare Shot. Health/Stamina +100 at the start of a quest or after fainting. (Effect doesn't stack.)
+Fun Fright's Gift,1,,Increases odds of getting special Fun Fright rewards. (No effect when joining mid-quest.)
+Fun Fright's Gratitude,1,,Greatly increases odds of getting special Fun Fright rewards. (No effect when joining mid-quest.)
+Sizzling Gift,1,,Increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)
+Sizzling Gratitude,1,,Greatly increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)
+Coldproof,1,,Nullifies the effects of cold weather.
+Provoker,1,,Increases the attention drawn when attacking a monster.
+Safe Landing,1,,Allows you to quickly recover from heavy attacks that blow you back when you have your weapon unsheathed.

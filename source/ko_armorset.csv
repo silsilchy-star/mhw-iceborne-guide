@@ -1,0 +1,344 @@
+name_en,name_ko
+Leather,레더
+Chainmail,체인
+Hunter's,헌터
+Bone,본
+Vespoid,랑고
+Kestodon,케스토
+Gajau,가쟈우
+Jagras,쟈그라스
+Kulu,쿠루루
+Alloy,얼로이
+Pukei,푸케푸케
+Barroth,보로스
+Jyura,쥬라
+Kadachi,카가치
+High Metal,하이메탈
+King Beetle,킹비트
+Shamos,샤무
+Hornetaur,타로스
+Anja,쟈나프
+Rathian,레이아
+Tzitzi,치치
+Lumu,우르무
+Girros,기르오스
+Baan,발킨
+Ingot,잉곳
+Death Stench,데스기어
+Brigade,브리게이드
+Legiana,기에나
+Odogaron,가론
+Rathalos,레우스
+Diablos,디아블로
+Kirin,키린
+Blossom,블로섬
+Diver,다이버
+Harvest,하베스트
+Orion,오리온
+Gala Suit,풀드레스
+Butterfly,파피옴
+Leather α,레더α
+Leather β,레더β
+Chainmail α,체인α
+Chainmail β,체인β
+Hunter's α,헌터α
+Hunter's β,헌터β
+Bone α,본α
+Bone β,본β
+Alloy α,얼로이α
+Alloy β,얼로이β
+King Beetle α,킹비트α
+King Beetle β,킹비트β
+Vespoid α,랑고α
+Vespoid β,랑고β
+Hornetaur α,타로스α
+Hornetaur β,타로스β
+Mosswine Mask α,모스페이크α
+Kestodon α,케스토α
+Kestodon β,케스토β
+Gajau α,가쟈우α
+Gajau β,가쟈우β
+Shamos α,샤무α
+Shamos β,샤무β
+Jagras α,쟈그라스α
+Jagras β,쟈그라스β
+Kulu α,쿠루루α
+Kulu β,쿠루루β
+Tzitzi α,치치α
+Tzitzi β,치치β
+Girros α,기르오스α
+Girros β,기르오스β
+Pukei α,푸케푸케α
+Pukei β,푸케푸케β
+Barroth α,보로스α
+Barroth β,보로스β
+Anja α,쟈나프α
+Anja β,쟈나프β
+Jyura α,쥬라α
+Jyura β,쥬라β
+Kadachi α,카가치α
+Kadachi β,카가치β
+Lumu α,우르무α
+Lumu β,우르무β
+Rathian α,레이아α
+Rathian β,레이아β
+Rath Heart α,리오하트α
+Rath Heart β,리오하트β
+Baan α,발킨α
+Baan β,발킨β
+Gastodon α,가스토α
+Gastodon β,가스토β
+Barnos α,바르노스α
+Barnos β,바르노스β
+Dodogama α,가마루α
+Dodogama β,가마루β
+Zorah α,조라마그나α
+Zorah β,조라마그나β
+High Metal α,하이메탈α
+High Metal β,하이메탈β
+Ingot α,잉곳α
+Ingot β,잉곳β
+Brigade α,브리게이드α
+Brigade β,브리게이드β
+Faux Felyne α,아이루페이크α
+Strategist α,지략의안경α
+Lavasioth α,라바α
+Lavasioth β,라바β
+Legiana α,기에나α
+Legiana β,기에나β
+Odogaron α,가론α
+Odogaron β,가론β
+Rathalos α,레우스α
+Rathalos β,레우스β
+Rath Soul α,리오소울α
+Rath Soul β,리오소울β
+Diablos α,디아블로α
+Diablos β,디아블로β
+Diablos Nero α,디아네로α
+Diablos Nero β,디아네로β
+Uragaan α,간킨α
+Uragaan β,간킨β
+Bazel α,바젤α
+Bazel β,바젤β
+Damascus α,다마스크α
+Damascus β,다마스크β
+Dober α,도베르α
+Dober β,도베르β
+Death Stench α,데스기어α
+Death Stench β,데스기어β
+Skull α,스컬α
+Nergigante α,오그α
+Nergigante β,오그β
+Teostra α,카이저α
+Teostra β,카이저β
+Kushala α,크샤나α
+Kushala β,크샤나β
+Vaal Hazak α,우르즈α
+Vaal Hazak β,우르즈β
+Kirin α,키린α
+Kirin β,키린β
+Xeno'jiiva α,제노라지α
+Xeno'jiiva β,제노라지β
+Guild Cross α,길드크로스α
+Guild Cross β,길드크로스β
+Dragonking α,용왕의 척안α
+Commission α,시커α
+Commission β,시커β
+Deviljho α,반기스α
+Deviljho β,반기스β
+Kulve Taroth α,맘가이라α
+Kulve Taroth β,맘가이라β
+Lunastra α,엠프리스α
+Lunastra β,엠프리스β
+Blossom α,블로섬α
+Diver α,다이버α
+Harvest α,하베스트α
+Orion α,오리온α
+Gala Suit α,풀드레스α
+Butterfly α,파피옴α
+Butterfly β,파피옴β
+Vaal Hazak γ,우르즈γ
+Kirin γ,키린γ
+Teostra γ,카이저γ
+Kushala γ,크샤나γ
+Nergigante γ,오그γ
+Zorah γ,조라마그나γ
+Xeno'jiiva γ,제노라지γ
+Lunastra γ,엠프리스γ
+Kulve Taroth γ,맘가이라γ
+Azure Starlord α,파란별 장군α
+Dante α,단테α
+Drachen α,용기사α
+Sealed Eyepatch α,봉인의 안대α
+Shadow Shades α,섀도우아이α
+Kulu-Ya-Ku Head α,쿠루루페이크α
+Wiggler Head α,흔들흔들 페이크α
+Bone α+,EX본α
+Bone β+,EX본β
+Alloy α+,EX얼로이α
+Alloy β+,EX얼로이β
+Vespoid α+,EX랑고α
+Vespoid β+,EX랑고β
+Hornetaur α+,EX타로스α
+Hornetaur β+,EX타로스β
+Kestodon α+,EX케스토α
+Kestodon β+,EX케스토β
+Gajau α+,EX가쟈우α
+Gajau β+,EX가쟈우β
+Shamos α+,EX샤무α
+Shamos β+,EX샤무β
+Gastodon α+,EX가스토α
+Gastodon β+,EX가스토β
+Barnos α+,EX바르노스α
+Barnos β+,EX바르노스β
+Wulg α+,EX우르그α
+Wulg β+,EX우르그β
+Cortos α+,EX코르토스α
+Cortos β+,EX코르토스β
+Jagras α+,EX쟈그라스α
+Jagras β+,EX쟈그라스β
+Tzitzi α+,EX치치α
+Tzitzi β+,EX치치β
+Girros α+,EX기르오스α
+Girros β+,EX기르오스β
+Dodogama α+,EX가마루α
+Dodogama β+,EX가마루β
+Kulu α+,EX쿠루루α
+Kulu β+,EX쿠루루β
+Pukei α+,EX푸케푸케α
+Pukei β+,EX푸케푸케β
+Coral Pukei α+,EX푸케라그나α
+Coral Pukei β+,EX푸케라그나β
+Barroth α+,EX보로스α
+Barroth β+,EX보로스β
+Jyura α+,EX쥬라α
+Jyura β+,EX쥬라β
+Beo α+,EX브란α
+Beo β+,EX브란β
+Kadachi α+,EX카가치α
+Kadachi β+,EX카가치β
+Viper Kadachi α+,EX베니카가치α
+Viper Kadachi β+,EX베니카가치β
+High Metal α+,EX하이메탈α
+High Metal β+,EX하이메탈β
+Banbaro α+,EX버프바로α
+Banbaro β+,EX버프바로β
+Anja α+,EX쟈나프α
+Anja β+,EX쟈나프β
+Fulgur Anja α+,EX쟈나르α
+Fulgur Anja β+,EX쟈나르β
+Rathian α+,EX레이아α
+Rathian β+,EX레이아β
+Rath Heart α+,EX리오하트α
+Rath Heart β+,EX리오하트β
+Lumu α+,EX우르무α
+Lumu β+,EX우르무β
+Lumu Phantasm α+,EX우르무메어α
+Lumu Phantasm β+,EX우르무메어β
+Baan α+,EX발킨α
+Baan β+,EX발킨β
+Artian α+,EX아티어α
+Artian β+,EX아티어β
+Clockwork α+,EX아크로크α
+Clockwork β+,EX아크로크β
+Ingot α+,EX잉곳α
+Ingot β+,EX잉곳β
+Barioth α+,EX벨리오α
+Barioth β+,EX벨리오β
+Rathalos α+,EX레우스α
+Rathalos β+,EX레우스β
+Rath Soul α+,EX리오소울α
+Rath Soul β+,EX리오소울β
+Diablos α+,EX디아블로α
+Diablos β+,EX디아블로β
+Diablos Nero α+,EX디아네로α
+Diablos Nero β+,EX디아네로β
+Legiana α+,EX기에나α
+Legiana β+,EX기에나β
+Shrieking Legia α+,EX브리나α
+Shrieking Legia β+,EX브리나β
+Odogaron α+,EX가론α
+Odogaron β+,EX가론β
+Death Garon α+,EX데스가론α
+Death Garon β+,EX데스가론β
+Lavasioth α+,EX라바α
+Lavasioth β+,EX라바β
+Uragaan α+,EX간킨α
+Uragaan β+,EX간킨β
+Nargacuga α+,EX나르가α
+Nargacuga β+,EX나르가β
+Glavenus α+,EX디노α
+Glavenus β+,EX디노β
+Acidic Glavenus α+,EX디노이에로α
+Acidic Glavenus β+,EX디노이에로β
+Brachydios α+,EX브라키α
+Brachydios β+,EX브라키β
+Tigrex α+,EX렉스α
+Tigrex β+,EX렉스β
+Brute Tigrex α+,EX렉스로어α
+Brute Tigrex β+,EX렉스로어β
+Black Belt α+,EX검은띠α
+Black Belt β+,EX검은띠β
+Dober α+,EX도베르α
+Dober β+,EX도베르β
+Damascus α+,EX다마스크α
+Damascus β+,EX다마스크β
+Seething Bazel α+,EX프라이드α
+Seething Bazel β+,EX프라이드β
+Savage Jho α+,EX그리드α
+Savage Jho β+,EX그리드β
+Velkhana α+,EX라비나α
+Velkhana β+,EX라비나β
+Blackveil Hazak α+,EX바르퍼α
+Blackveil Hazak β+,EX바르퍼β
+Teostra α+,EX카이저α
+Teostra β+,EX카이저β
+Kushala α+,EX크샤나α
+Kushala β+,EX크샤나β
+Kirin α+,EX키린α
+Kirin β+,EX키린β
+Namielle α+,EX텐터클α
+Namielle β+,EX텐터클β
+Guild Palace α+,EX길드팰리스α
+Guild Palace β+,EX길드팰리스β
+Shara Ishvalda α+,EX안가루다α
+Shara Ishvalda β+,EX안가루다β
+Zorah α+,EX조라마그나α
+Zorah β+,EX조라마그나β
+Yian Garuga α+,EX가루루가α
+Yian Garuga β+,EX가루루가β
+Zinogre α+,EX진오우α
+Zinogre β+,EX진오우β
+Golden Lune α+,EX골드루나α
+Golden Lune β+,EX골드루나β
+Silver Sol α+,EX실버솔α
+Silver Sol β+,EX실버솔β
+Lunastra α+,EX엠프리스α
+Lunastra β+,EX엠프리스β
+Ruiner Nergi α+,EX조크α
+Ruiner Nergi β+,EX조크β
+Guildwork α+,EX길드워크α
+Guildwork β+,EX길드워크β
+Rajang α+,EX금빛α
+Rajang β+,EX금빛β
+Furious Rajang α+,EX제천α
+Furious Rajang β+,EX제천β
+Stygian Zin α+,EX극오우α
+Stygian Zin β+,EX극오우β
+Safi'jiiva α+,EX용문α
+Safi'jiiva β+,EX용문β
+Raging Brachy α+,EX브라키움α
+Raging Brachy β+,EX브라키움β
+Frostfang Barioth α+,EX오르문그α
+Frostfang Barioth β+,EX오르문그β
+Alatreon α+,EX에스카드라α
+Alatreon β+,EX에스카드라β
+Kulve Taroth α+,EX맘가이라α
+Kulve Taroth β+,EX맘가이라β
+Oolong α+,EX우론α
+Astral α+,EX아스트라α
+Rose α+,EX로제α
+Pearlspring α+,EX은천원숭이α
+Duffel Penguin Mask α+,EX껴입기펭귄페이크α
+Sealed Dragon Cloth α+,EX봉인의 용해포α
+Wyverian Ears α+,EX용인족의 귀α

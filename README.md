@@ -1,0 +1,30 @@
+# 사냥 수첩 — 몬스터헌터 월드 → 아이스본
+
+태도·쌍검·슬래시액스·차지액스로 월드 첫 사냥부터 아이스본 최종 도전까지, 지금 만들 수 있는 장비와 발동 스킬, 다음 사냥을 보여 주는 한국어 공략 수첩입니다.
+
+팬이 만든 비공식 자료입니다. 몬스터헌터의 명칭과 게임 자료의 권리는 CAPCOM에 있습니다.
+
+## 자료와 권리
+
+- 장비·스킬·소재·육질·퀘스트: [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (MIT, 2021-03-04 판). 라이선스: `source/LICENSE-MHWorldData`
+- 그림: 이 저장소에서 새로 그린 SVG 도형
+- 전투 요령, 파밍 추천, 구간 구분, 임무 순서: 편집부 정리
+
+## 검증 기준
+
+- 세팅에는 기준 퀘스트보다 먼저 열리는 장비만 씁니다.
+- 세팅은 계산식으로 고른 결과이며 실제 사냥 시간을 잰 순위가 아닙니다.
+- 확인하지 못한 한국어명, 이벤트 배포 상태, 참가 조건은 화면에 ‘미확인’으로 표시합니다.
+- 완료 기록은 브라우저의 `mhw-iceborne-guide.v1`에만 저장하며 공유 주소에 넣지 않습니다.
+
+## 만들고 검사하기
+
+```bash
+python3 tools/build_base.py
+node tools/solve.mjs
+python3 tools/build_site.py
+node tests/validate.mjs
+node tests/browser.cjs
+```
+
+`docs/`가 그대로 배포되는 정적 사이트입니다. 서버나 빌드 도구 없이 열립니다.
