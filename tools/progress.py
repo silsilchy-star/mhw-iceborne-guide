@@ -1,4 +1,4 @@
-"""진행 순서 편집표. ord = 해금 순서값(작을수록 먼저). 임무 명칭·대상은 source/에서 읽는다."""
+"""진행 순서 편집표. ord = 해금 순서값(작을수록 먼저). 임무 명칭, 대상은 source/에서 읽는다."""
 # 임무ID: (구간, ord, 선행(모두 필요), 비고)
 ASSIGNED = {
 101:('W01',10,[]),102:('W01',11,[101]),103:('W01',12,[102]),201:('W01',13,[103]),
@@ -17,7 +17,7 @@ ASSIGNED = {
 1601:('I05',142,[1502,1503,1504]),1602:('I05',143,[1601]),
 1606:('I06',151,[1602]),1603:('I06',152,[1606]),1604:('I06',153,[1603]),1605:('I06',154,[1604]),
 }
-# 특별 임무·집회 콘텐츠: 주 스토리의 필수 관문이 아니다
+# 특별 임무, 집회 콘텐츠: 주 스토리의 필수 관문이 아니다
 SPECIAL = {
 50601:('W05',55),50701:('W05',55),50801:('W06',62),50802:('W06',62),50803:('W06',63),50905:('W08',83),50906:('W08',84),50910:('W08',84),
 50901:('W08',82),50902:('W08',82),
@@ -34,11 +34,11 @@ MON_ORD = {('Bazelgeuse','HR'):54,('Deviljho','HR'):55,('Lunastra','HR'):62,('Ku
 SMALL = {'Kestodon':(11,50,102),'Jagras':(10,50,102),'Shamos':(32,50,111),'Girros':(33,50,111),'Raphinos':(33,50,111),'Hornetaur':(33,50,111),'Barnos':(53,53,111),'Gastodon':(53,53,111)}
 LOC = {'Ancient Forest':10,'Wildspire Waste':20,'Coral Highlands':32,'Rotten Vale':33,"Elder's Recess":53}
 # 원자료에 입수처 행이 없는 소재: 분류만 편집 정리. (ord, 안내, 확정여부)
-GL='인도하는 땅에서 채광·뼈 채집 또는 사냥 (지대별 상세는 확인 필요)'
+GL='인도하는 땅에서 채굴, 뼈 채집 또는 사냥 (지대별 상세 미확인)'
 MANUAL = {}
 for n in ['Jagras Shard','Shamos Shard','Girros Shard','Hornetaur Razorwing','Vespoid Razorwing','Gajau Thickhide','Steel Gajau Whisker','Barnos Hardclaw','Gastodon Husk']:
     MANUAL[n]=(102 if n in('Jagras Shard','Vespoid Razorwing','Gajau Thickhide','Steel Gajau Whisker') else 111,'마스터 랭크 소형 몬스터 갈무리 (원자료에 확률 없음)')
 for n in ['Afflicted Frenzybone','Coral Crimsonbone','Cracked Crystal','Decayed Crystal','Deepsea Crystal','Distorted Crystal','Effluvial Crystal','Effluvial Frenzybone','Forest Crystal','Guiding Effluvial Crystal','Guiding Forest Crystal','Guiding Forest Dragonbone','Guiding Reef Crystal','Guiding Reef Dragonbone','Guiding Rime Crystal','Guiding Rotted Dragonbone','Guiding Tundra Dragonbone','Guiding Wasteland Crystal','Guiding Wasteland Dragonbone','Malformed Frenzybone','Mossy Greatbone','Pale Crystal','Prosperous Crystal','Reef Crystal','Rime Crystal','Serene Crystal','Tempered Cragbone','Tundra Icebone','Twilight Crystal','Vivid Crimsonbone','Wasteland Cragbone','Wasteland Crystal','Weathered Cragbone','Woodland Greatbone']:
     MANUAL[n]=(158 if n.startswith('Guiding') else 155,GL)
 for n in ['Kulve Taroth Golden Nugget+','Kulve Taroth Golden Scale+','Kulve Taroth Golden Shell+','Kulve Taroth Golden Spiralhorn+','Kulve Taroth Golden Tailshell+','Golden Dragonsphire']:
-    MANUAL[n]=(166,'마스터 랭크 맘-타로트 「끝없는 황금시대」 보상 (확률 미확인)')
+    MANUAL[n]=(166,'마스터 랭크 맘-타로트 「끝없는 황금시대」 보수 (확률 미확인)')

@@ -77,7 +77,7 @@ for x in R('monster_rewards'):
     if c not in COND: issues['cond'].append(c)
     oo = max(o or 0, 150) if c.startswith('Guiding Lands') else o
     if x['base_name_en'] in ("Kulve Taroth",) and x['rank'] == 'HR': oo = 82
-    add(x['item_en'], oo, ['m', mons[x['base_name_en']], x['rank'], COND.get(c, c), I(x['stack']), I(x['percentage'])])
+    add(x['item_en'], oo, ['m', mons[x['base_name_en']], x['rank'], COND.get(c, c).replace('특별조사', '긴급임무') if x['base_name_en'].startswith('Safi') else COND.get(c, c), I(x['stack']), I(x['percentage'])])
 lg = collections.defaultdict(lambda: [set(), 0])
 for x in R('location_items'):
     g = lg[(x['item'], x['base_name_en'], x['rank'])]; g[0].add(int(x['area'])); g[1] = max(g[1], I(x['percentage']))
