@@ -1,0 +1,736 @@
+{
+ "_checked": "2026-12-24",
+ "_source": [
+  "https://game.capcom.com/world/kr/schedule-master.html",
+  "https://game.capcom.com/world/kr/schedule.html"
+ ],
+ "q51605": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67832": {
+  "st": "on",
+  "req": "MR 18 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67836": {
+  "st": "on",
+  "req": "MR 18 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61801": {
+  "st": "on",
+  "req": "MR 3 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66801": {
+  "st": "on",
+  "req": "MR 2 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66804": {
+  "st": "on",
+  "req": "MR 1 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66803": {
+  "st": "on",
+  "req": "MR 4 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61805": {
+  "st": "on",
+  "req": "MR 4 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61811": {
+  "st": "on",
+  "req": "MR 3 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67826": {
+  "st": "on",
+  "req": "MR 2 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67822": {
+  "st": "on",
+  "req": "MR 2 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67823": {
+  "st": "on",
+  "req": "MR 1 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66805": {
+  "st": "on",
+  "req": "MR 4 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66806": {
+  "st": "on",
+  "req": "MR 6 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q64801": {
+  "st": "on",
+  "req": "MR 6 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61803": {
+  "st": "on",
+  "req": "MR 6 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61809": {
+  "st": "on",
+  "req": "MR 6 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67827": {
+  "st": "on",
+  "req": "MR 3 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67828": {
+  "st": "on",
+  "req": "MR 3 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66809": {
+  "st": "on",
+  "req": "MR 7 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66811": {
+  "st": "on",
+  "req": "MR 9 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61802": {
+  "st": "on",
+  "req": "MR 9 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61813": {
+  "st": "on",
+  "req": "MR 7 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66834": {
+  "st": "on",
+  "req": "MR 9 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67829": {
+  "st": "on",
+  "req": "MR 7 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66812": {
+  "st": "on",
+  "req": "MR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66814": {
+  "st": "on",
+  "req": "MR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61806": {
+  "st": "on",
+  "req": "MR 17 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61812": {
+  "st": "on",
+  "req": "MR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66815": {
+  "st": "on",
+  "req": "MR 19 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66816": {
+  "st": "on",
+  "req": "MR 21 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66817": {
+  "st": "on",
+  "req": "MR 21 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67801": {
+  "st": "on",
+  "req": "MR 20 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61807": {
+  "st": "on",
+  "req": "MR 20 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67821": {
+  "st": "on",
+  "req": "MR 18 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66818": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66821": {
+  "st": "on",
+  "req": "MR 70 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66822": {
+  "st": "on",
+  "req": "MR 70 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66825": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61808": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q61814": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66826": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66827": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66828": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66829": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66831": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66832": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66835": {
+  "st": "on",
+  "req": "조건 없음",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66836": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67817": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67818": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67805": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67806": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67807": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67819": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67814": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67815": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67816": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67811": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67808": {
+  "st": "on",
+  "req": "MR 100 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67804": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67809": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67810": {
+  "st": "on",
+  "req": "MR 24 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67830": {
+  "st": "on",
+  "req": "MR 23 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q63142": {
+  "st": "on",
+  "req": "MR 23 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67835": {
+  "st": "on",
+  "req": "MR 23 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67834": {
+  "st": "on",
+  "req": "MR 23 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67837": {
+  "st": "on",
+  "req": "MR 23 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67839": {
+  "st": "on",
+  "req": "MR 23 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67840": {
+  "st": "on",
+  "req": "MR 23 이상",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67105": {
+  "st": "on",
+  "req": "HR 4 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67102": {
+  "st": "on",
+  "req": "HR 6 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67101": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67103": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67603": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67605": {
+  "st": "on",
+  "req": "HR 14 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67606": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67607": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67610": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61101": {
+  "st": "on",
+  "req": "조건 없음",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66101": {
+  "st": "on",
+  "req": "조건 없음",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61103": {
+  "st": "on",
+  "req": "HR 4 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61104": {
+  "st": "on",
+  "req": "HR 4 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66102": {
+  "st": "on",
+  "req": "HR 6 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61105": {
+  "st": "on",
+  "req": "HR 8 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q64101": {
+  "st": "on",
+  "req": "HR 8 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66104": {
+  "st": "on",
+  "req": "HR 8 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66105": {
+  "st": "on",
+  "req": "HR 8 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61601": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61605": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62608": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q65601": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q65602": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q65603": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q65604": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q65605": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61603": {
+  "st": "on",
+  "req": "HR 12 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61604": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66601": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66603": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66604": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66605": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66606": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61606": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q61607": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62504": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62505": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62506": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62511": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62606": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62607": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q62609": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q65606": {
+  "st": "on",
+  "req": "HR 30 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q65607": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66607": {
+  "st": "on",
+  "req": "HR 30 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66609": {
+  "st": "on",
+  "req": "HR 30 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q66610": {
+  "st": "on",
+  "req": "HR 50 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63009": {
+  "st": "on",
+  "req": "HR 3 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63037": {
+  "st": "on",
+  "req": "HR 12 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63038": {
+  "st": "on",
+  "req": "HR 12 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63039": {
+  "st": "on",
+  "req": "HR 12 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63034": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63035": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63036": {
+  "st": "on",
+  "req": "HR 13 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63003": {
+  "st": "on",
+  "req": "HR 4 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63002": {
+  "st": "on",
+  "req": "HR 5 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63033": {
+  "st": "on",
+  "req": "HR 11 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63104": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63105": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63106": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63108": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63110": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63130": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63101": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63102": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63103": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63107": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63109": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63131": {
+  "st": "on",
+  "req": "HR 16 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63051": {
+  "st": "on",
+  "req": "HR 15 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q63052": {
+  "st": "on",
+  "req": "HR 15 이상",
+  "src": "https://game.capcom.com/world/kr/schedule.html"
+ },
+ "q67608": {
+  "st": "end",
+  "d": "2021-12-02 (UTC) 종료, 재배포 예정 없음",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q66833": {
+  "st": "rot",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67824": {
+  "st": "end",
+  "d": "2021-12-02 (UTC) 종료, 재배포 예정 없음",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67825": {
+  "st": "end",
+  "d": "2021-12-02 (UTC) 종료, 재배포 예정 없음",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ },
+ "q67831": {
+  "st": "end",
+  "d": "2021-12-02 (UTC) 종료, 재배포 예정 없음",
+  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+ }
+}

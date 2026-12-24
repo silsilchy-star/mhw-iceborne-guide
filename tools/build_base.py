@@ -11,18 +11,30 @@ ko = lambda p: {norm(x['name_en']): x['name_ko'] for x in R(p)}
 kI, kM, kA, kC, kD, kS, kSet, kBon, kL = [ko('ko_' + x) for x in ('item','monster','armor','charm','decoration','skill','armorset','armorset_bonus','location')]
 kW = {(norm(x['name_en']), x['weapon_type']): x['name_ko'] for x in R('ko_weapon')}
 issues = collections.defaultdict(list)
+# 원자료에 빠진 한국어명을 공개 한국어 목록에서 보완 (source/ko_extra.json)
+XK = json.load(open(f'{ROOT}/source/ko_extra.json', encoding='utf-8'))
+for kind, d in (('item', kI), ('monster', kM), ('armor', kA), ('deco', kD), ('skill', kS), ('armorset', kSet), ('bonus', kBon)):
+    for en, v in XK.get(kind, {}).items(): d[norm(en)] = d.get(norm(en)) or v
+# 호석은 같은 계열의 낮은 단계 이름에서 단계 번호만 바꿔 보완
+def charm_name(en):
+    m = re.match(r'(.+) (V|IV|III|II)$', en)
+    for low in ('IV', 'III', 'II', 'I') if m else ():
+        z = re.match(r'(.*?)(IV|III|II|I|Ⅳ|Ⅲ|Ⅱ|Ⅰ)$', kC.get(f'{m[1]} {low}') or '')
+        if z: return z[1] + ({'V':'Ⅴ','IV':'Ⅳ','III':'Ⅲ','II':'Ⅱ'}[m[2]] if z[2] in 'ⅣⅢⅡⅠ' else m[2])
 def name(d, en, kind):
     v = d.get(norm(en) if isinstance(en, str) else en, '')
+    if not v: v = charm_name(norm(en)) if kind == 'charm' else XK['weapon'].get(en[0]) if kind == 'weapon' else None
     if not v: issues['ko:' + kind].append(en if isinstance(en, str) else en[0])
     return v or None
 mons = {x['name_en']: 'm' + x['id'] for x in R('monster_base')}
 large = {x['name_en'] for x in R('monster_base') if x['size'] == 'large'}
 loc = {}
-for i, x in enumerate(R('ko_location')): loc[x['name_en']] = dict(id=f'l{i+1}', en=x['name_en'], ko=x['name_ko'] or LOC_KO.get(x['name_en']), **({} if x['name_ko'] else {'nk': 1}))
+for i, x in enumerate(R('ko_location')): loc[x['name_en']] = dict(id=f'l{i+1}', en=x['name_en'], ko=x['name_ko'] or XK['location'].get(x['name_en']) or LOC_KO.get(x['name_en']), **({} if x['name_ko'] or x['name_en'] in XK['location'] else {'nk': 1}))
 # ── 퀘스트
 qm = collections.defaultdict(list)
 for x in R('quest_monsters'): qm[x['base_id']].append(x)
 kq = {x['id']: x for x in R('ko_quest')}
+for x in kq.values(): x['name_ko'] = x['name_ko'] or XK['quest'].get(x['name_en'], '')
 Q = {}; mord = {}
 DROP = {'50891','995x'}
 for x in R('quest_base'):

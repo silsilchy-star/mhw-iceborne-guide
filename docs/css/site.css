@@ -91,3 +91,13 @@ input[type=number]{width:100%;height:48px;border:2px solid var(--line);border-ra
 .mat li>b,.mat li>small{flex:none;white-space:nowrap}
 @media(min-width:1024px){.goal{padding-block:24px 18px}.goal .stack>*+*{margin-top:8px}}
 @media(max-width:760px){th,td{padding-inline:3px}}
+
+/* 굵은 윤곽과 색 카드 */
+[data-w=ls]{--wf:#F6A084}[data-w=db]{--wf:#8FD0C8}[data-w=sa]{--wf:#F3CF76}[data-w=cb]{--wf:#CBB6E8}
+.top{border-bottom:2px solid var(--ink)}.nav a[aria-current]{background:var(--ink)}
+.ttl{font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:800;letter-spacing:-.035em}mark{color:inherit;background:linear-gradient(transparent 68%,#FFCB45 68% 92%,transparent 92%);padding-inline:4px}
+#q,.goal,.hero{box-shadow:4px 4px 0 var(--ink)}.goal,.hero{border:2px solid var(--ink)}
+.wsel button{background:var(--wf);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink);border-radius:6px}.wsel button .ic{color:var(--ink);--paper:var(--wf)}.wsel button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);box-shadow:none;transform:translate(2px,2px)}.wsel button[aria-pressed=true] .ic{color:var(--wf);--paper:var(--ink)}
+.sketch{background:#26302E repeating-linear-gradient(45deg,transparent 0 5px,#ffffff0b 5px 6px);border:0;clip-path:polygon(3% 4%,97% 0,100% 95%,92% 100%,0 96%);--paper:#26302E}.sketch .mi,.sketch>.ic{color:#FFE9B0}
+.goal::before{left:20px}.wrap>.goal{margin-top:20px}
+@media(max-width:760px){.nav{background:var(--paper)}#q{box-shadow:2px 2px 0 var(--ink)}.wsel button{box-shadow:2px 2px 0 var(--ink)}}
