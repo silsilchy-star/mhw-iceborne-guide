@@ -1,4 +1,4 @@
-// 전부 이 수첩을 위해 그린 도형이다. 게임 이미지는 쓰지 않는다.
+// 게임 이미지가 없으면 기존 수첩 도형을 표시한다.
 (function () {
   var s = function (p, o) { o = o || {}; return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" class="ic ' + (o.c || '') + '" fill="none" stroke="currentColor" stroke-width="' + (o.w || 3) + '" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
   var f = 'fill="currentColor" stroke="none"';
@@ -31,5 +31,16 @@
     setup: '<path d="M8 41L34 10M30 8l11-1-1 11M7 33l8 8M18 20L8 8"/>', hunt: '<path d="M9 6h26a4 4 0 014 4v32H13a4 4 0 01-4-4z"/><path d="M16 17l3 3 5-6M28 17h5M16 30l3 3 5-6M28 30h5"/>', farm: '<path d="M24 5l5 12 13 1-10 8 3 13-11-7-11 7 3-13L6 18l13-1z"/>',
     item: '<path d="M16 6h16M18 6v9L9 33c-2 5 1 9 6 9h18c5 0 8-4 6-9l-9-18V6"/><path d="M13 29h22"/>', star: '<path d="M24 5l6 12 13 2-10 9 3 14-12-7-12 7 3-14L5 19l13-2z" ' + f + '/>', walk: '<path d="M10 38c6-1 6-8 12-9s7-7 6-11"/><path d="M28 6c6 0 9 4 9 8 0 5-9 13-9 13s-9-8-9-13c0-4 3-8 9-8z"/>', link: '<path d="M20 28l8-8M17 21l-6 6a7 7 0 0010 10l6-6M31 27l6-6a7 7 0 00-10-10l-6 6"/>'
   };
-  window.IC = { w: function (t, c) { return s(W[t], { c: c }); }, p: function (k, c, w) { return s(P[k] || P.item, { c: c, w: w }); }, m: function (m) { var k = !m.large ? 'small' : cls[m.en] || 'elder'; return '<span class="mi k-' + k + '">' + s(K[k]) + '</span>'; }, cls: function (m) { return !m.large ? 'small' : cls[m.en] || 'elder'; } };
+  var art = window.HuntArt;
+  function tile(id, fallback) {
+    var a = art && art.ids[id];
+    if (!a) return fallback;
+    var n = a[1];
+    return '<i class="ic tile" aria-hidden="true"><img alt="" draggable="false" src="art/' + a[0] + '.webp" style="left:-' + (n % 8 * 100) + '%;top:-' + (Math.floor(n / 8) * 100) + '%">' + fallback + '</i>';
+  }
+  document.addEventListener('error', function (e) {
+    var el = e.target;
+    if (el && el.matches && el.matches('.tile > img')) el.parentNode.classList.add('missing');
+  }, true);
+  window.IC = { w: function (t, c) { return tile(art && art.reps[t], s(W[t], { c: c })); }, weapon: function (x) { return tile(x.id, s(W[x.type])); }, p: function (k, c, w) { return s(P[k] || P.item, { c: c, w: w }); }, m: function (m) { var k = !m.large ? 'small' : cls[m.en] || 'elder'; return '<span class="mi k-' + k + '">' + tile(m.id, s(K[k])) + '</span>'; }, cls: function (m) { return !m.large ? 'small' : cls[m.en] || 'elder'; } };
 })();

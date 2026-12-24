@@ -9,7 +9,8 @@
 - 장비·스킬·소재·육질·퀘스트: [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (MIT, 2021-03-04 판). 라이선스: `source/LICENSE-MHWorldData`
 - 원자료에 없던 한국어 이름: [Kiranico 한국어판](https://mhworld.kiranico.com/ko) 목록과 대조 (`source/ko_extra.json`)
 - 이벤트 배포 구분과 참가 조건: [CAPCOM 이벤트 일정표](https://game.capcom.com/world/kr/schedule-master.html), 2026-12-24 확인 (`source/event_status.json`)
-- 그림: 이 저장소에서 새로 그린 SVG 도형
+- 무기와 몬스터 이미지 © CAPCOM. [Kiranico 무기](https://mhworld.kiranico.com/ko/weapons?type=3) 및 [몬스터](https://mhworld.kiranico.com/ko/monsters)에서 대조한 아이콘을 로컬 WebP로 제공. UI와 대체 표시는 자체 SVG 사용.
+- docs/js/art.js 각 항목은 시트 이름, 8열 기준 0부터 시작하는 위치, 원본 식별자 순서. https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래 무기는 images/wp/icon/{식별자}.png, 몬스터는 mhw/icon/{식별자}.png. 무기군별 한국어 이름과 레어도를 함께 비교. 케스토돈은 수컷 대표 이미지 사용.
 - 전투 요령, 파밍 추천, 구간 구분, 임무 순서: 편집부 정리
 
 ## 검증 기준
