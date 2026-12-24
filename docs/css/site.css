@@ -232,3 +232,26 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .inspect[aria-expanded=true] .forge-view{width:100%}
 .goal .btn:hover:not(:disabled){color:#201e16;background:#ffebb6}
 @media(max-width:760px){.goal .stack>*+*{margin-top:0}}
+
+/* 상대 고르기와 전체 구성 */
+.foes h2 small{font-size:14px;font-weight:400}
+.foe-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:12px 0}
+.foe-row button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.3;text-align:center;min-height:44px}
+.foe-row .mi{width:64px;height:64px}.foe-row b{font-weight:600}.foe-row small{font-size:12px;color:var(--accent);font-weight:700}
+.foe-row button:hover{background:#e6f1df}.foe-row [aria-pressed=true]{background:var(--night);color:#ffe6ae;border-color:var(--night)}.foe-row [aria-pressed=true] small{color:var(--mint)}
+.sec h2{font-size:26px}
+.arsenal .tabs small{opacity:.8;font-weight:400}
+#afind{width:100%;height:48px;border:1px solid #857f70;border-radius:6px;padding:0 12px;background:#fff;color:var(--ink);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:14px}.chips [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.al{list-style:none;margin:0;padding:0}.al li{border-top:1px solid var(--line)}
+.bd,.it{display:grid;grid-template-columns:64px minmax(0,1fr) 120px;gap:12px;align-items:center;width:100%;padding:12px 4px;text-align:left;color:var(--ink)}
+.bd{background:none;border:0}.bd:hover{background:#e6f1df}.bd[aria-pressed=true]{background:#fff3cd;box-shadow:inset 4px 0 0 var(--accent);padding-left:12px}
+.bd>.tile,.bd>.ic{width:64px;height:64px}.bt{display:grid;gap:3px;min-width:0;line-height:1.45}.bt>b{font-size:17px}.bt small{font-size:14px}.tg{display:flex;flex-wrap:wrap;gap:4px}
+.it{grid-template-columns:minmax(150px,230px) minmax(0,1fr) auto auto}.it .lk{text-align:left}.it .btn{font-size:14px;white-space:nowrap}
+.pc{display:flex;align-items:center;gap:8px;justify-content:flex-end}.pw{display:block;width:72px;height:8px;background:var(--line);border-radius:2px;overflow:hidden}.pw i{display:block;height:100%;background:var(--ok)}.pn{min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+.foe-row{display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.foe-row button{flex:0 0 96px;scroll-snap-align:start}
+.bd{grid-template-columns:52px minmax(0,1fr);gap:4px 10px}.bd>.tile,.bd>.ic{width:52px;height:52px}.bd .pc{grid-column:2;justify-content:flex-start}
+.it{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.it .bt{grid-column:1/-1;grid-row:2}.it .btn{grid-column:1/-1}
+}
+.bt>.badge{justify-self:start}.sec,.arsenal{scroll-margin-top:84px}.arsenal .chips+.sub{margin-bottom:8px}

@@ -15,6 +15,7 @@
 
 ## 검증 기준
 
+- 구간에 나오는 모든 대형 몬스터를 상대로 고를 수 있고, 추천 장비와 전체 구성(세팅 조합·무기·방어구 세트·호석·장식품)을 나눠 보여 줍니다.
 - 세팅에는 기준 퀘스트보다 먼저 열리는 장비만 씁니다.
 - 세팅은 계산식으로 고른 결과이며 실제 사냥 시간을 잰 순위가 아닙니다.
 - 확인하지 못한 한국어명, 이벤트 배포 상태, 참가 조건은 화면에 ‘미확인’으로 표시합니다.
@@ -25,6 +26,7 @@
 ```bash
 python3 tools/build_base.py
 node tools/solve.mjs
+node tools/solve_all.mjs   # 상대별 전체 조합, 4코어에서 15분 안팎
 python3 tools/build_site.py
 node tests/validate.mjs
 node tests/browser.cjs

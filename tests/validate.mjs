@@ -30,4 +30,19 @@ const zin = qn('땅을 차고 달을 날다')[0]; T('진오우거 이벤트 M★
 T('검수용 시작 무기 4종', [['ls', '철도Ⅰ'], ['db', '트윈대거Ⅰ'], ['sa', '철제시험작검부Ⅰ'], ['cb', '조사단시험작순부Ⅰ']].map(([t, k]) => !D.weapons.some(w => w.type === t && w.ko === k) && k));
 T('확인 안 된 이벤트가 배포 중으로 표시되지 않음', D.quests.map(q => q.ev && q.ev.st === 'on' && !q.ev.src && q.id));
 T('무기 파생 순환', D.weapons.map(w => { let x = w, k = 0; while (x && k++ < 40) x = ix[x.prev]; return k > 39 && w.en; }));
+// ── 상대별 전체 구성
+const B = { window: {} }; for (const t of ['ls', 'db', 'sa', 'cb']) vm.runInNewContext(fs.readFileSync(new URL(`../docs/js/builds-${t}.js`, import.meta.url), 'utf8'), B); await import('../docs/js/concepts.js'); await import('../docs/js/engine.js'); const ENG = MHWEngine(D), all = [];
+for (const p of D.pairs) for (const t of ['ls', 'db', 'sa', 'cb']) for (const r of B.window.MHWB[t][p.seg + p.m] || []) all.push({ id: [t, p.seg, ix[p.m].en, r[0][0]].join('-'), t, p, vs: r[0], w: ix[r[1]], arm: r[2].map(x => ix[x]), c: ix[r[3]], d: r[4], pw: r[5] });
+const foes = new Set(D.quests.filter(q => ['story', 'free', 'special'].includes(q.cat) && q.seg && q.ord).flatMap(q => q.goals.filter(x => ix[x.m].large && ix[x.m].hz.length).map(x => q.seg + x.m)));
+T('구간의 모든 대형 몬스터를 고를 수 있음', [...foes].map(k => !D.pairs.some(p => p.seg + p.m === k) && k)); T('구간마다 이번 목표 하나', seg.map(s => D.pairs.filter(p => p.seg === s && p.main).length !== 1 && s));
+T('상대마다 네 무기 조합 4개 이상', D.pairs.flatMap(p => ['ls', 'db', 'sa', 'cb'].map(t => (B.window.MHWB[t][p.seg + p.m] || []).length + (p.main ? 3 : 0) < 4 && t + p.seg + ix[p.m].en)));
+T('조합 부위·무기군', all.map(b => (b.w?.type !== b.t || b.arm.map(a => a?.part).join() !== 'head,chest,arms,waist,legs') && b.id));
+T('조합에 미래 장비 없음', all.flatMap(b => [b.w, ...b.arm, b.c].map(x => x && !(x.ord < b.p.T) && b.id + ':' + x.en)));
+T('월드 조합에 마스터 장비 없음', all.filter(b => b.p.seg[0] === 'W').map(b => (b.w.rar >= 9 || b.arm.some(a => a.rank === 'MR')) && b.id));
+T('조합 장식품 슬롯', all.flatMap(b => { const u = {}; return b.d.map(([gi, i, d]) => { const k = gi + '.' + i, z = [b.w, ...b.arm][gi]?.slots[i], r = u[k] || !(z >= ix[d].slot) || b.p.T < 50; u[k] = 1; return r && b.id; }); }));
+const cnt = b => { const s = SkillCalc.compute({ weapon: b.w, armor: b.arm, charm: b.c, decos: b.d.map(x => ix[x[2]]) }, db).skills; return n => s.find(x => ix[x.id].en === n)?.lv || 0; };
+T('이름과 실제 스킬·무기 일치', all.flatMap(b => { const s = cnt(b); return b.vs.map(v => (v === 'ear' && s('Earplugs') < 3 || v === 'part' && s('Partbreaker') < 2 || v === 'guard' && s('Guard') < 2 || v === 'evade' && s('Evade Window') < 2 && s('Evade Extender') < 2 || v === 'bare' && b.d.length || /^mono/.test(v) && new Set(b.arm.map(a => a.set)).size > 1 || /^(el|st)/.test(v) && !b.w.el.some(e => e[0] === v.slice(2)) || v === 'fast' !== b.w.en.startsWith('Defender')) && b.id + ':' + v); }));
+T('같은 상대에 중복 조합 없음', (() => { const u = {}; return all.map(b => { const k = [b.t, b.p.seg, b.p.m, b.w.id, b.arm.map(a => a.id), b.c?.id, JSON.stringify(b.d)].join(); const r = u[k]; u[k] = 1; return r && b.id; }); })());
+T('화력 추정값 재계산 일치', all.filter((b, i) => i % 7 === 0).map(b => Math.abs(ENG.estimate(b.w, b.arm, b.c, b.d.map(x => ix[x[2]]), ENG.targetOf(b.p.m), b.p.T >= 100) - b.pw) > .02 && b.id));
+console.log('상대', D.pairs.length, '· 조합', all.length, '· 상대당 무기별 평균', (all.length / D.pairs.length / 4).toFixed(1));
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);

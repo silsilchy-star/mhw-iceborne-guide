@@ -18,10 +18,17 @@ W = {k: {**v, 'focus': [sid[f] for f in v['focus']]} for k, v in E.W.items()}
 tips = {t: {s: E.tip(t, s) for s in E.STAGE} for t in E.W}
 farm = [dict(goal=a, seg=s, w=w, q=q, get=g, why=y, stop=st, alt=al) for a, s, w, q, g, y, st, al in E.FARM]
 field = [dict(seg=a, id=i, after=q, t=t, d=d) for a, i, q, t, d in E.FIELD]
+VR = json.load(open(f'{ROOT}/build/variants.json'))
+pairs = [{k: r[k] for k in ('seg', 'm', 'q', 'T', 'main')} for r in VR if r['type'] == 'ls']
 lo = [dict(id='-'.join((l['type'], l['stage'], l['v'])), w=l['type'], seg=l['stage'], v=l['v'], label=l['label'] if not (l['fallback'] and l['v'] == 'alt') else '대체 무기', q=l['quest'], T=l['T'], mon=l['target'], weapon=l['w'], armor=l['arm'], charm=l['charm'], decos=l['decos']) for l in L]
 ver = ev.get('_checked')
-out = dict(meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, loadouts=lo, **b)
+out = dict(meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')
+for n in ('engine', 'concepts'): shutil.copy(f'{ROOT}/tools/{n}.js', f'{ROOT}/docs/js/{n}.js')
+for t in ('ls', 'db', 'sa', 'cb'):
+    o = {r['seg'] + r['m']: [[x['v'], x['w'], x['a'], x['c'], x['d'], x['p']] for x in r['rows']] for r in VR if r['type'] == t}
+    open(f'{ROOT}/docs/js/builds-{t}.js', 'w', encoding='utf-8').write(f'(window.MHWB=window.MHWB||{{}}).{t}=' + json.dumps(o, separators=(',', ':')) + ';\n')
+    print('builds', t, sum(map(len, o.values())), '개', os.path.getsize(f'{ROOT}/docs/js/builds-{t}.js') // 1024, 'KB')
 print('data.js', os.path.getsize(f'{ROOT}/docs/js/data.js') // 1024, 'KB', len(lo), 'loadouts')
