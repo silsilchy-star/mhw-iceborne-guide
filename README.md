@@ -9,7 +9,7 @@
 - 장비·스킬·소재·육질·퀘스트: [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (MIT, 2021-03-04 판). 라이선스: `source/LICENSE-MHWorldData`
 - 원자료에 없던 한국어 이름: [Kiranico 한국어판](https://mhworld.kiranico.com/ko) 목록과 대조 (`source/ko_extra.json`)
 - 이벤트 배포 구분과 참가 조건: [CAPCOM 이벤트 일정표](https://game.capcom.com/world/kr/schedule-master.html), 2026-12-24 확인 (`source/event_status.json`)
-- 무기와 몬스터 이미지 © CAPCOM. [Kiranico 무기](https://mhworld.kiranico.com/ko/weapons?type=3) 및 [몬스터](https://mhworld.kiranico.com/ko/monsters)에서 대조한 아이콘을 로컬 WebP로 제공. UI와 대체 표시는 자체 SVG 사용.
+- 무기와 몬스터 이미지 © CAPCOM. [Kiranico 무기](https://mhworld.kiranico.com/ko/weapons?type=3) 및 [몬스터](https://mhworld.kiranico.com/ko/monsters)에서 대조한 아이콘을 로컬 WebP로 제공. 일부 이미지 로딩 오류 시 자체 SVG를 대체 표시로 사용.
 - docs/js/art.js 각 항목은 시트 이름, 8열 기준 0부터 시작하는 위치, 원본 식별자 순서. https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래 무기는 images/wp/icon/{식별자}.png, 몬스터는 mhw/icon/{식별자}.png. 무기군별 한국어 이름과 레어도를 함께 비교. 케스토돈은 수컷 대표 이미지 사용.
 - 전투 요령, 파밍 추천, 구간 구분, 임무 순서: 편집부 정리
 
@@ -31,3 +31,9 @@ node tests/browser.cjs
 ```
 
 `docs/`가 그대로 배포되는 정적 사이트입니다. 서버나 빌드 도구 없이 열립니다.
+
+## 추가 이미지
+- 방어구와 소재, 장식품, 퀘스트는 [Kiranico](https://mhworld.kiranico.com/ko/)의 한국어 이름과 대조했다. © CAPCOM. 이미지가 없는 방어구 11개는 해당 부위의 등급 아이콘을 쓴다. 세트 대표 이미지는 상의 또는 첫 부위다.
+- 호석, 스킬 및 메뉴에는 [MHWorldDatabase](https://github.com/gatheringhallstudios/MHWorldDatabase/tree/1c7b972f29161e618c2019f260958e02bcdb2cf4/app/src/main/res)의 아이콘을 변환해 사용했다. MIT 고지는 docs/licenses/MHWorldDatabase.txt에 있다. 호석은 레어도별, 스킬은 MHWorldData의 색상별로 구분한다. 확인과 방향 기호는 글자다.
+- docs/js/guide-art.js는 항목 ID를 시트 이름과 8열 기준 인덱스에 연결한다. source/guide-art.json은 각 칸의 출처다. PNG는 https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래의 경로이고 나머지는 Android 리소스 이름 및 적용한 색상이다.
+- 밀라 태도 2종은 Kiranico의 제작 화면 이미지를 사용했다. 카서스체인은 [Fextralife](https://monsterhunterworld.wiki.fextralife.com/Accursed+Chain)의 렉스체인 계통 이미지로 대체했다. 이 세 항목은 guide-art.js가 art.js보다 우선한다.

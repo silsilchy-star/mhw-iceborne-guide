@@ -33,7 +33,7 @@
   };
   var art = window.HuntArt;
   function tile(id, fallback) {
-    var a = art && art.ids[id];
+    var a = (window.GuideArt && window.GuideArt[id]) || (art && art.ids[id]);
     if (!a) return fallback;
     var n = a[1];
     return '<i class="ic tile" aria-hidden="true"><img alt="" draggable="false" src="art/' + a[0] + '.webp" style="left:-' + (n % 8 * 100) + '%;top:-' + (Math.floor(n / 8) * 100) + '%">' + fallback + '</i>';
@@ -42,5 +42,15 @@
     var el = e.target;
     if (el && el.matches && el.matches('.tile > img')) el.parentNode.classList.add('missing');
   }, true);
-  window.IC = { w: function (t, c) { return tile(art && art.reps[t], s(W[t], { c: c })); }, weapon: function (x) { return tile(x.id, s(W[x.type])); }, p: function (k, c, w) { return s(P[k] || P.item, { c: c, w: w }); }, m: function (m) { var k = !m.large ? 'small' : cls[m.en] || 'elder'; return '<span class="mi k-' + k + '">' + tile(m.id, s(K[k])) + '</span>'; }, cls: function (m) { return !m.large ? 'small' : cls[m.en] || 'elder'; } };
+  function entry(x) {
+    if (!x) return '';
+    var id = x.id || x;
+    return tile(id, '');
+  }
+  function symbol(k) {
+    var signs = {left:'‹', right:'›', down:'⌄', up:'↑', check:'✓'};
+    if (signs[k]) return '<b class="ic guide-sign" aria-hidden="true">' + signs[k] + '</b>';
+    return tile(k, s(P[k] || P.item));
+  }
+  window.IC = { entry: entry, w: function (t, c) { return tile(art && art.reps[t], s(W[t], { c: c })); }, weapon: function (x) { return tile(x.id, s(W[x.type])); }, p: symbol, m: function (m) { var k = !m.large ? 'small' : cls[m.en] || 'elder'; return '<span class="mi k-' + k + '">' + tile(m.id, s(K[k])) + '</span>'; }, cls: function (m) { return !m.large ? 'small' : cls[m.en] || 'elder'; } };
 })();
