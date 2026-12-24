@@ -37,3 +37,6 @@ node tests/browser.cjs
 - 호석, 스킬 및 메뉴에는 [MHWorldDatabase](https://github.com/gatheringhallstudios/MHWorldDatabase/tree/1c7b972f29161e618c2019f260958e02bcdb2cf4/app/src/main/res)의 아이콘을 변환해 사용했다. MIT 고지는 docs/licenses/MHWorldDatabase.txt에 있다. 호석은 레어도별, 스킬은 MHWorldData의 색상별로 구분한다. 확인과 방향 기호는 글자다.
 - docs/js/guide-art.js는 항목 ID를 시트 이름과 8열 기준 인덱스에 연결한다. source/guide-art.json은 각 칸의 출처다. PNG는 https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래의 경로이고 나머지는 Android 리소스 이름 및 적용한 색상이다.
 - 밀라 태도 2종은 Kiranico의 제작 화면 이미지를 사용했다. 카서스체인은 [Fextralife](https://monsterhunterworld.wiki.fextralife.com/Accursed+Chain)의 렉스체인 계통 이미지로 대체했다. 이 세 항목은 guide-art.js가 art.js보다 우선한다.
+
+무기 선택 화면은 Kiranico 제작 미리보기를 확대하고 밝기를 조정했다. 원본은 https://cdn.kiranico.net/file/kiranico/mhworld-web/images/wp/factory/ 아래 swo/VLuKIGB.jpg, sou/2lFb7CY7.jpg, saxe/GeUDXUq9.jpg, caxe/o2T0Sz.jpg이다. © CAPCOM.
+추천 세팅 및 첫 화면의 무기 133종은 같은 제작 미리보기를 사용한다. docs/js/forge.js에서 무기 ID별 시트와 3열 기준 위치를 조회한다. 원본 경로는 docs/js/art.js의 무기 식별자에 .jpg를 붙여 확인할 수 있다.
