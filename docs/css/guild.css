@@ -67,7 +67,7 @@ main>.wrap{padding-top:20px}
 .guild-panel>h3{font-size:18px;margin:22px 0 8px}
 .guild-panel .nextbar{flex-direction:column;align-items:stretch;gap:10px;padding:16px}
 .guild-panel .nextbar h2{font-size:20px}
-.guild-panel .progress-action{font-size:17px;min-height:48px}
+.guild-panel .progress-action{font-size:18px;min-height:48px}
 .guild-panel .nextcontent{padding:8px 12px}
 .recent-entry{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:10px;min-height:58px;text-align:left;border:0;border-top:1px solid var(--line);padding:5px 8px;background:var(--paper);font-weight:650}
 .recent-entry>span:not(:first-child){grid-column:2}.recent-entry b{grid-column:3;font-size:22px;color:var(--accent)}
@@ -77,17 +77,17 @@ main>.wrap{padding-top:20px}
   .top .bar{gap:8px}.top .nav a{padding-inline:6px}.top .nav .lg,.top .brand small,.top .nav .ic,.top kbd{display:none}
   .top #q{padding-right:6px}.guild-open{padding-inline:8px}
 }
-@media(min-width:761px) and (max-width:930px){.top .nav a{font-size:13px;padding-inline:5px}.guild-open svg,.top .brand small,.top .brand #logo{display:none}}
+@media(min-width:761px) and (max-width:930px){.top .nav a{font-size:14px;padding-inline:5px}.guild-open svg,.top .brand small,.top .brand #logo{display:none}}
 @media(max-width:760px){
-  .top .bar{gap:8px;padding-inline:10px}.top .brand{gap:5px}.guild-open{padding:4px 9px;font-size:14px}.guild-open svg{width:16px}
+  .top .bar{gap:8px;padding-inline:10px}.top .brand{gap:5px}.guild-open{padding:4px 9px;font-size:15px}.guild-open svg{width:16px}
   .top .nav{background:#152923;border-top:1px solid #bb9d64;box-shadow:0 -3px 10px #10212224}
   .nav a,.nav button{min-height:54px}.nav a[aria-current]{box-shadow:inset 0 3px var(--guide)}
   main>.wrap{padding-top:12px}.nextbar{padding:16px}.nextcontent{padding:8px 14px 14px}
   .brief{padding:18px}.nstep .mission-text{flex:1 1 145px}.quarry{width:64px;height:64px}
   .nstep>.row{width:100%}.nstep>.row>.btn{flex:auto}
-  .top #q{font-size:16px;padding-right:5px}
+  .top #q{font-size:17px;padding-right:5px}
 }
-@media(max-width:510px){.top .brand #logo,.guild-open svg{display:none}.top .brand b{font-size:16px}.top .bar{gap:6px}.guild-open{padding-inline:7px}}
+@media(max-width:510px){.top .brand #logo,.guild-open svg{display:none}.top .brand b{font-size:17px}.top .bar{gap:6px}.guild-open{padding-inline:7px}}
 @media(hover:hover){
   .nav a:hover,.nav button:hover,.wsel button:hover{color:#edffbf;background-color:#35543d}
   .quarry:hover,.btn:hover:not(:disabled),.sq:hover:not(:disabled),.recent-entry:hover{outline:2px solid #699354;outline-offset:1px}
@@ -105,7 +105,7 @@ main>.wrap{padding-top:20px}
 .top .nav{flex:none}
 .guild-panel #sheet-t{margin-bottom:14px}
 .quarry{background:radial-gradient(#fff7de,#d1bf96)}
-@media(min-width:1221px){.top .nav a{padding-inline:6px}.top .bar{gap:10px}.top .brand small{font-size:11px}}
+@media(min-width:1221px){.top .nav a{padding-inline:6px}.top .bar{gap:10px}.top .brand small{font-size:13px}}
 @media(min-width:761px){.lobby .brief{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px}.lobby .brief .row{max-width:360px;justify-content:flex-end}}
 @media(min-width:761px) and (max-width:980px){.lobby .brief .row{max-width:200px}.lobby .brief .btn{width:100%}}
 @media(max-width:760px){.top .brand small{display:none}.top #qres{position:fixed;top:60px;left:8px;right:8px;width:auto;max-height:60dvh}}
