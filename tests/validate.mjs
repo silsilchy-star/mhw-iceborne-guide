@@ -99,6 +99,15 @@ T('추천 장식품 퀘스트와 랭크', ['q61606','q61607','q66835','q67815'].
 T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323') && f.seg[0] === 'I04') || rkq('q1323') !== 1012]);
 T('강적 공략 문체', Object.values(D.boss.info).flatMap(i => [i.key,...(i.how || [])].filter(s => !/(니다|십시오)\.$/.test(s))));
 { const c = { window: {} }; vm.runInNewContext(fs.readFileSync(new URL('../docs/js/maps.js', import.meta.url), 'utf8'), c); const M = c.window.MHWMAP, F = Object.fromEntries(M.fields.map(f => [f.id, f])), mon = Object.fromEntries(D.monsters.map(m => [m.id, m])), it = Object.fromEntries(D.items.map(i => [i.id, i])), CATS = ['camp', 'plant', 'herb', 'nut', 'mush', 'bug', 'honey', 'web', 'ammo', 'ore', 'bone', 'spec', 'life', 'fish', 'etc'];
+  vm.runInNewContext(fs.readFileSync(new URL('../docs/js/map-art.js', import.meta.url), 'utf8'), c);
+  const art = c.window.MapArt, exists = id => fs.existsSync(new URL('../docs/art/map/' + id + '.webp', import.meta.url));
+  T('월드맵 필드 아이콘과 표식 파일', [...M.fields.map(f => !exists(f.id) && f.id), !exists('markers')]);
+  T('월드맵 층별 이미지와 좌표', M.fields.flatMap(f => f.layers.map(l => {
+    const k = f.id + '-' + l.id, b = art.layers[k];
+    return (!exists(k) || !b || !b.every(Number.isFinite) || b[2] <= 0 || b[3] <= 0) && k;
+  })));
+  T('채집물 아이콘 할당', M.items.map(([name]) => (!Number.isInteger(art.icons[name]) || art.icons[name] < 0 || art.icons[name] >= 120) && name));
+
   T('월드맵: 필드 7곳과 층', ['l1:3', 'l2:3', 'l3:3', 'l4:3', 'l5:2', 'l12:2', 'l14:3'].filter(x => F[x.split(':')[0]]?.layers.length !== +x.split(':')[1]));
   T('월드맵: 지점이 지도 안에 있고 구역과 소재가 있음', M.fields.flatMap(f => f.layers.flatMap(l => l.pts.filter(p => !CATS.includes(p[0]) || !l.z[p[3]] || p[1] < l.box[0] - 90 || p[1] > l.box[0] + l.box[2] + 90 || p[2] < l.box[1] - 90 || p[2] > l.box[1] + l.box[3] + 90 || p[4].some(i => !M.items[i])).map(p => [f.id, l.id, ...p]))));
   T('월드맵: 고유 소재 지점은 구역 목록과 일치(불일치 1% 이하)', (() => { let n = 0, b = 0; for (const f of M.fields) for (const l of f.layers) for (const p of l.pts) if (p[4].length === 1) { n++; const g = f.gather[p[3]] || {}; if (!Object.values(g).flat().includes(p[4][0])) b++; } return b / n > .01 ? [b, n] : []; })());

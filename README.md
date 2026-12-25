@@ -58,7 +58,8 @@ node tests/browser.cjs
 
 ## 월드맵
 - `source/maps.json`은 필드 7곳의 지형 윤곽, 구역, 채집 지점, 캠프, 구역별 채집 목록과 인도하는 땅의 지대 Lv별 출현표다. `tools/build_maps.py`가 이름과 서식 구역을 합쳐 `docs/js/maps.js`를 만든다. 화면은 `docs/js/map.js`다.
-- 게임 지도 이미지는 © CAPCOM이고 재사용 조건을 확인할 수 없어 저장소에 넣지 않는다. 지형은 게임 지도의 배치를 대조해 단순한 도형으로 새로 그렸고, 구역 경계는 대략적인 위치다.
+- 지도 이미지 © CAPCOM. Game8의 층별 지도 16장과 [GameWith](https://gamewith.jp/mhw/166852)의 인도하는 땅 3장을 WebP로 변환했다. 구역 선택과 위치 표시는 기존 좌표계를 유지하며 이미지 로드 실패 시 기존 약도를 사용한다. 인도하는 땅 지도에 인쇄된 채집 기호는 표식 필터와 별개다.
+- 필드 및 캠프 아이콘은 MHWorldDatabase, 채집물 및 환경생물 아이콘은 Kiranico 자료를 사용했다. 일부 항목은 같은 분류의 대표 그림이다. 원본 URL, 층별 좌표 보정과 아이콘 대응표는 source/map-art.json에 있다.
 - 구역별 채집물: [Game8](https://game8.jp/mhw)의 필드별 채집표와 MHWorldData. 몬스터 이동 구역: MHWorldData(월드 본편). 인도하는 땅: [출현 몬스터](https://game8.jp/mhw/292844), [지대 Lv](https://game8.jp/mhw/290800), [채집 지점](https://gamewith.jp/mhw/article/show/10998).
 - 환경생물의 한국어 이름과 조건: 인벤 [환경생물 57종](https://www.inven.co.kr/board/mhf/3749/1833), [희귀 환경생물 가이드](https://www.inven.co.kr/webzine/news/?news=234289&site=mhf). 슬링어 탄: 인벤 [슬링어 설명](https://www.inven.co.kr/board/mhf/3749/3574).
 - 독기의 골짜기와 바다 건너 극한지는 Game8 구역별 지도에서 지점의 위치와 종류까지 확인했다. 지점마다 나오는 소재는 구역 목록의 후보로 표시한다. 두 필드의 슬링어 탄 위치와 인도하는 땅 빙설 지대의 채집 위치는 미확인이다. 육산호의 대지 14번 구역은 지도에서 위치를 확인하지 못해 목록으로만 제공한다.

@@ -51,7 +51,7 @@
   function symbol(k) {
     var signs = {left:'‹', right:'›', down:'⌄', up:'↑', check:'✓'};
     if (signs[k]) return '<b class="ic guide-sign" aria-hidden="true">' + signs[k] + '</b>';
-    return tile(k, s(P[k] || P.item));
+    return tile(k === "map" ? "walk" : k, s(P[k] || P.item));
   }
   // 무기는 개별 외형 대신 종류 아이콘을 쓰고 레어도로 색을 구분한다
   var RC = ['', '#d9d9d2', '#d9d9d2', '#b9cf6b', '#7dbb62', '#74c7b8', '#6f8fe0', '#b48be0', '#e8954a', '#e07a8f', '#5fc3ea', '#f0b93a', '#f4e08a'];
