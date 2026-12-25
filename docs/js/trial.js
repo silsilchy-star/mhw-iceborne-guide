@@ -43,12 +43,12 @@ root.HuntTrial=function(D,engine){
   const loss=100-pct(r.hits[1][1]);
   return '<details class="card trial"><summary>사냥 조건별 화력 비교 <small>계산값</small></summary>'+
    '<p><b>'+label+'</b> / '+(r.jewels?'장식품 없이 사냥하면 '+(loss===0?'화력 지수가 거의 같습니다.':'화력 지수가 약 '+Math.abs(loss)+'% '+(loss>0?'낮아집니다.':'높아집니다.')):'장식품이 없어도 구성할 수 있습니다.')+'</p>'+
-   '<table><caption>추천 장식품을 모두 갖추고 약점을 60% 맞혔을 때를 100으로 표시합니다.</caption><thead><tr><th>약점 명중률</th><th>30%</th><th>60%</th><th>90%</th></tr></thead><tbody>'+row('추천 구성',full)+(r.jewels?row('장식품 없음',r.hits[1]):'')+(have&&r.jewels?row('내 장식품',r.hits[2]):'')+'</tbody></table>'+
-   (r.limited?'<p>육질 구분이 한 종류뿐인 '+r.limited+'종은 명중률에 따른 차이를 계산할 수 없어 같은 값을 적용했습니다.</p>':'')+
+   '<table><caption><b>100</b> = 추천 장식품을 모두 갖추고 약점을 60% 맞혔을 때</caption><thead><tr><th>약점 명중률</th><th>30%</th><th>60%</th><th>90%</th></tr></thead><tbody>'+row('추천 구성',full)+(r.jewels?row('장식품 없음',r.hits[1]):'')+(have&&r.jewels?row('내 장식품',r.hits[2]):'')+'</tbody></table>'+
+   (r.limited?'<p class="s sub">'+r.limited+'종은 육질 구분이 한 종류뿐이라 명중률과 관계없이 같은 값을 적용합니다.</p>':'')+
    '<p><b>방어구 기본 방어력 '+r.defense+'</b> / 내성 '+['불','물','번개','얼음','용'].map((n,i)=>n+' '+r.res[i]).join(' / ')+'</p>'+
    '<p>추천 구성의 생존 스킬 / '+(r.trans?'흑룡의 전설 세트 효과를 확인하십시오. ':'')+['체력 증강','정령의 가호','기절 내성'].map((n,i)=>n+' Lv'+r.survival[i]).join(', ')+'</p>'+
    '<p>무기 운용 / '+r.comfort.map(x=>x[0]+' Lv'+x[1]).join(', ')+'<br>멀티 플레이 / 움찔 감소 Lv'+r.party+' (Lv0은 미발동)</p>'+
-   '<details><summary>계산 기준과 한계</summary><p>한 세팅 안에서 조건에 따른 변화만 비교합니다. 절단 육질 45 이상을 약점으로 구분하고 각 부위의 물리와 속성 육질을 함께 사용합니다. 상처가 없는 상태를 가정합니다. 알바트리온은 불 활성 상태만 반영합니다. 범용 세팅은 처음 장비한 무기를 유지합니다.</p><p>대표 공격 한 번의 기댓값입니다. 공격 기회, 병 적중 수, 동료의 공격과 실제 사냥 시간은 측정하지 않았습니다. 방어력과 내성은 스킬과 강화 적용 전의 합계입니다.</p><a class="lk" href="trial-report.html">전체 세팅 검사 결과와 근거 보기</a></details></details>';
+   '<details><summary>계산 기준과 한계</summary><p><b>대표 공격 한 번의 기댓값</b>을 같은 세팅 안에서만 비교합니다.</p><ul class="pt"><li><b>약점</b>: 절단 육질 45 이상. 부위별 물리와 속성 육질을 함께 사용</li><li><b>가정</b>: 상처가 없는 상태. 알바트리온은 불 활성 상태만 반영</li><li><b>무기</b>: 범용 세팅은 처음 장비한 무기 유지</li><li><b>측정하지 않은 항목</b>: 공격 기회, 병 적중 수, 동료의 공격, 실제 사냥 시간</li><li><b>방어력과 내성</b>: 스킬과 강화 적용 전의 합계</li></ul><a class="lk" href="trial-report.html">전체 세팅 검사 결과와 근거 보기</a></details></details>';
  }
  return {evaluate,panel};
 };

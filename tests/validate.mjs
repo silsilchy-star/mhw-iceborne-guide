@@ -101,7 +101,9 @@ T('역전 진오우거 이벤트 MR 24', [ix.q66835.rk?.[0] !== 1024 || ix.q6683
 T('맘-타로트, 무페토-지바 보수 구별', ['q50901','q66833','q51605'].map(id => !D.farm.some(f => f.q.includes(id) && !f.alt.length) && id));
 T('추천 장식품 퀘스트와 랭크', ['q61606','q61607','q66835','q67815'].map((id,i) => (!D.farm.some(f => f.goal === 'deco' && [...f.q,...f.alt].includes(id)) || rkq(id) !== [50,50,1024,1100][i]) && id));
 T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323') && f.seg[0] === 'I04') || rkq('q1323') !== 1012]);
-T('강적 공략 문체', Object.values(D.boss.info).flatMap(i => [i.key,...(i.how || [])].filter(s => !/(니다|십시오)\.$/.test(s))));
+// 설명문: 첫 줄은 핵심 한 문장, 다음 줄부터는 마침표 없는 짧은 목록
+{ const all = [...D.stages.map(s => s.why), ...D.farm.map(f => f.why), ...Object.values(D.boss.info).map(i => i.key)], items = [...all.flatMap(t => t.split('\n').slice(1)), ...D.stages.flatMap(s => [...s.tip.split('\n'), ...s.note]), ...Object.values(D.tips).flatMap(w => Object.values(w).flatMap(t => t.split('\n'))), ...Object.values(D.boss.info).flatMap(i => i.how || [])];
+  T('설명문 첫 줄은 핵심 문장', all.map(t => t.split('\n')[0]).filter(s => !/(니다|십시오)\.( \(.+\))?$/.test(s) || s.length > 75)); T('설명문 목록은 마침표 없는 짧은 항목', items.filter(s => /[.]$/.test(s) || s.length > 125 || (s.match(/\*\*/g) || []).length % 2)); }
 { const c = { window: {} }; vm.runInNewContext(fs.readFileSync(new URL('../docs/js/maps.js', import.meta.url), 'utf8'), c); const M = c.window.MHWMAP, F = Object.fromEntries(M.fields.map(f => [f.id, f])), mon = Object.fromEntries(D.monsters.map(m => [m.id, m])), it = Object.fromEntries(D.items.map(i => [i.id, i])), CATS = ['camp', 'plant', 'herb', 'nut', 'mush', 'bug', 'honey', 'web', 'ammo', 'ore', 'bone', 'spec', 'life', 'fish', 'etc'];
   vm.runInNewContext(fs.readFileSync(new URL('../docs/js/map-art.js', import.meta.url), 'utf8'), c);
   const art = c.window.MapArt, exists = id => fs.existsSync(new URL('../docs/art/map/' + id + '.webp', import.meta.url));
