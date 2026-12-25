@@ -349,7 +349,7 @@ function progressInput() {
 function nextCard() {
   var g = guideNext(mem), rank = [mem.hr && 'HR ' + mem.hr, mem.mr && 'MR ' + mem.mr].filter(Boolean).join(' / ');
   var edit = rank || g.last;
-  var h = '<section class="card nextgoal" aria-label="내 다음 목표"><div class="nextbar"><div><h2>다음 목표</h2>' +
+  var h = '<div role="region" class="card nextgoal" aria-label="내 다음 목표"><div class="nextbar"><div><h2>다음 목표</h2>' +
     '<p>' + (rank ? E(rank) : 'HR/MR과 마지막 완료 임무를 입력하면 다음 사냥을 안내합니다.') + '</p></div>' +
     '<button type="button" class="progress-action" data-s="x-rank" aria-haspopup="dialog" aria-controls="sheet">' +
     '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 5l3 3M18 3l3 3-11 11-4 1 1-4z"/></svg>' +
@@ -364,7 +364,8 @@ function nextCard() {
   if (!g.estimate && g.quests.length > 1) h += '<p class="s">같은 단계에 남은 임무 ' + g.quests.length + '건입니다. 수주 조건을 충족한 임무부터 모두 완료하십시오.</p>';
   g.quests.forEach(function (q) {
     var r = q.rk[0], low = met(r) === false, gate = q.gate && q.gate[0];
-    h += '<div class="nstep"><div><small class="sub">' + gameOf(q.seg) + ' / ' + star(q) + ' / ' + rkTx(r) + ' 이상</small>' +
+    var target = q.goals.find(function (goal) { return X[goal.m] && X[goal.m].large; });
+    h += '<div class="nstep">' + (target ? '<button type="button" class="quarry" data-s="' + target.m + '" aria-label="' + E(nm(target.m)) + ' 몬스터 정보">' + IC.m(X[target.m]) + '</button>' : '') + '<div class="mission-text"><small class="sub">' + gameOf(q.seg) + ' / ' + star(q) + ' / ' + rkTx(r) + ' 이상</small>' +
       '<h3><button class="lk" data-s="' + q.id + '">' + N(q) + '</button></h3><p>' + E(goalTx(q)) + ' / ' + N(q.loc) + '</p>' +
       (gate ? '<p class="s">조건　' + E(gate) + '</p>' : '') +
       (low ? '<p class="s neg">' + (CAP[r] ? rkTx(r) + '까지 랭크를 올리십시오.' : '필요 랭크보다 낮습니다. 현재 랭크와 진행 기록을 확인하십시오.') + '</p>' : '') +
@@ -381,7 +382,7 @@ function nextCard() {
       '</div><button class="btn" data-s="' + extra.id + '">특별 임무 상세</button></div>';
     h += '<p class="s"><a href="#hunt-I07">특별 임무</a> / <a href="#hunt-I08">최종 도전</a></p>';
   }
-  return h + '</div></section>';
+  return h + '</div></div>';
 }
 function pageHunt() { var s = ST[SI[V.seg]], qs = D.quests.filter(function (q) { return q.seg === V.seg; }), story = qs.filter(function (q) { return q.cat === 'story'; }).sort(function (a, b) { return a.ord - b.ord || a.id.localeCompare(b.id); }), sp = qs.filter(function (q) { return q.cat === 'special'; }), fr = qs.filter(function (q) { return q.cat === 'free'; }), ev = qs.filter(function (q) { return q.cat === 'event' || q.cat === 'challenge'; }), groups = [], byR = function (a, b) { return (a.rk ? a.rk[0] : 9999) - (b.rk ? b.rk[0] : 9999) || (a.ord || 999) - (b.ord || 999); }; fr.sort(byR); ev.sort(byR); sp.sort(byR);
   story.forEach(function (q) { var g = groups[groups.length - 1]; if (g && g[0].ord === q.ord) g.push(q); else groups.push([q]); }); var dn = story.filter(function (q) { return mem.done[q.id]; }).length, ff = D.field.filter(function (f) { return f.seg === V.seg; });
@@ -429,12 +430,26 @@ function uniAbout() { return '<section class="card" id="about-uni"><h2>범용 �
 function pageAbout() { var is = D.meta.issues, lab = { 'ko:quest': '퀘스트', 'ko:weapon': '무기', 'ko:armor': '방어구', 'ko:armorset': '방어구 세트', 'ko:skill': '스킬', 'ko:charm': '호석', 'ko:item': '소재', 'ko:monster': '몬스터', 'ko:bonus': '시리즈 스킬', 'ko:deco': '장식품' };
   return '<div class="wrap stack"><h1>검증 기준</h1>' + uniAbout() + '<section class="card stack"><h2>사용한 자료</h2><p>장비, 스킬, 소재 확률, 육질, 퀘스트 이름은 게임에서 추출한 공개 자료 <a href="https://github.com/gatheringhallstudios/MHWorldData" rel="noopener">MHWorldData</a>(MIT, 2021-03-04 판)를 사용합니다. 원자료에 없던 한국어 이름은 <a href="https://mhworld.kiranico.com/ko" rel="noopener">Kiranico 한국어판</a>과, 이벤트 퀘스트의 배포 여부와 수주/참가 조건은 <a href="https://game.capcom.com/world/kr/schedule-master.html" rel="noopener">CAPCOM 이벤트 일정표</a>(2026-12-24 확인)와 대조했습니다. 일부 최고 단계 호석 이름은 낮은 단계 이름에서 번호만 바꿔 표기했습니다. 전투 요령과 파밍 추천은 편집부가 작성했습니다.</p><h2>랭크 기준</h2><p>퀘스트가 해금되는 HR과 MR은 Game8의 퀘스트 표를 기준으로 하며 GameWith의 임무 순서와 대조했습니다. 이벤트 퀘스트는 CAPCOM 일정표의 수주/참가 조건을 따릅니다. 장비의 랭크는 소재를 처음 입수할 수 있는 퀘스트로 계산했으므로, 탐색이나 조사 퀘스트에서 더 일찍 입수할 수도 있습니다. 커뮤니티 자료의 목록과 신뢰도는 <a href="#rank-src">랭크 순서</a>에 있습니다.</p><h2>세팅 선정 기준</h2><p>각 구간의 기준 퀘스트를 수주하기 전까지 해금되고, 소재도 그 퀘스트의 랭크 안에서 입수할 수 있는 장비만 후보로 삼습니다. 몬스터의 육질, 회심률, 예리도, 속성, 무기별 보조 스킬을 점수로 합산하며, 가중치는 무기마다 다릅니다. 실제 사냥 시간을 측정한 결과가 아니므로 「최강」을 의미하지 않습니다.</p><p>전체 구성에는 구간에 나오는 대형 몬스터마다 회심, 물리, 속성, 상태 이상, 회피, 가드, 귀마개, 부위 파괴, 한 세트, 장식품 없음 등의 방향으로 구성한 세팅을 표시합니다. 이름에 해당하는 스킬이 발동하지 않는 세팅은 제외합니다. 무기나 세트를 직접 선택하면 같은 계산식으로 바로 조합합니다. 화력 지수는 모션 하나를 가정한 추정값입니다.</p><p>감정 무기, 각성 무기, 이벤트 전용 장비, 성별 전용 장비는 후보에서 제외합니다.</p><h2>미확인 정보</h2><ul class="s">' + Object.keys(is).map(function (k) { return '<li>– ' + (lab[k] || k) + ' 한국어명 ' + is[k].length + '건: 영어 이름으로 표시</li>'; }).join('') + '<li>– 이벤트 배포 상태' + (D.meta.eventChecked ? ' 일부' : '와 참가 조건') + '</li><li>– 인도하는 땅의 지대별 채집 상세와 마스터 소형 몬스터 확률</li><li>– 가디언 방어구 수치</li><li>– 일부 임무의 정확한 HR/MR 조건</li><li>– 이벤트 퀘스트 3건의 ★ 수: 「광산 파괴자」, 「상처도 두려워하지 않을 때」, 「힘과 기술」은 CAPCOM 일정표가 게임 자료보다 1단계 낮게 표기합니다</li><li>– 은신 복장과 치유의 연통의 해금 조건. 해외 공략마다 설명이 달라 이름만 표기합니다</li></ul></section><section class="card stack"><h2>내 기록</h2><p>완료 기록과 장식품 수량은 이 브라우저에만 저장되며, 공유 주소에는 포함되지 않습니다.</p><p class="row"><button class="btn" data-s="x-rank">HR/MR 입력</button><button class="btn" data-a="reset">내 기록 삭제</button></p></section></div>'; }
 // ── 상세 창
+// 최근 본 항목은 현재 탭에서만 유지한다.
+var recentEntries = [];
+function guildPanel() {
+  var seg = mem.stage, w = V.w || mem.weapon;
+  return '<div class="guild-panel"><h2 id="sheet-t">내 사냥 수첩</h2>' + nextCard() +
+    '<h3>내 진행 구간</h3><p>' + gameOf(seg) + ' / ' + E(ST[SI[seg]].t) + '</p><div class="row">' +
+    '<a class="btn" href="#hunt-' + seg + '">사냥 진행</a>' +
+    (w ? '<a class="btn" href="#setup-' + w + '-' + seg + '-basic">' + E(D.W[w].ko) + ' 세팅</a>' : '') +
+    '<a class="btn" href="#farm-all-' + seg + '">파밍</a></div>' +
+    '<h3>최근 본 항목</h3>' + (recentEntries.length ? recentEntries.map(function (id) {
+      return '<button type="button" class="recent-entry" data-s="' + id + '">' + IC.entry(id) + '<span>' + N(id) + '</span><b aria-hidden="true">›</b></button>';
+    }).join('') : '<p class="sub s">장비, 몬스터, 퀘스트 등의 상세 정보를 열면 여기에 최대 5개까지 표시됩니다.</p>') + '</div>';
+}
 function sheetHtml(id, ctx) { var x = X[id], h = ''; var head = function (t, s) { var a = window.GuideArt && window.GuideArt[id];
     var generic = a && a[0] === 'ui0' && /^a[0-9]/.test(id);
     var note = /^w[0-9]/.test(id) ? '무기 종류 아이콘 / 색은 레어도' : generic ? '부위 대표 아이콘' : /^c[0-9]/.test(id) ? '호석 등급 아이콘' : '';
     var pic = IC.entry(id);
     var preview = pic ? '<button type="button" class="inspect" aria-expanded="false" data-a="inspect" aria-label="' + E(nm(x)) + ' 이미지 확대">' + pic + '<span>＋ 확대</span></button>' : '';
     return '<h2 id="sheet-t">' + t + '</h2>' + preview + (note ? '<small class="sub">' + note + '</small>' : '') + (s ? '<p class="sub s">' + s + '</p>' : ''); }, p, l;
+  if (id === 'x-guild') return guildPanel();
   if (/^x-same-/.test(id)) { p = X[id.slice(7)]; return head('같은 몬스터의 다른 퀘스트', '완료 기록은 퀘스트마다 따로 저장됩니다.') + '<ul class="mat">' + same(p).sort(function (a, b) { return (a.ord || 999) - (b.ord || 999); }).map(function (q) { return '<li><span>' + li(q.id, star(q) + ' ' + N(q)) + '<br><small class="sub">' + CAT[q.cat] + ' / ' + E(goalTx(q)) + ' / ' + N(q.loc) + '</small></span></li>'; }).join('') + '</ul>'; }
   if (id === 'x-rank') return head('내 진행도', '월드는 HR, 아이스본은 MR을 입력하십시오. 랭크만 입력하면 임무 완료 기록은 바뀌지 않습니다.') + '<label for="i-hr">HR<input id="i-hr" type="number" min="1" max="999" inputmode="numeric" value="' + (mem.hr || '') + '"></label><label for="i-mr">MR<input id="i-mr" type="number" min="1" max="999" inputmode="numeric" value="' + (mem.mr || '') + '"></label>' + progressInput() + '<button class="btn pri" data-a="saverank">저장</button>';
   if (/^x-deco-/.test(id)) { l = X[id.slice(7)]; if (!l) return head('세팅을 찾을 수 없습니다'); p = {}; l.decos.forEach(function (d) { p[d[2]] = (p[d[2]] || 0) + 1; }); return head('내 장식품', '이 세팅에 사용하는 장식품만 표시합니다. 보유 수량을 입력하면 부족한 스킬을 계산합니다.') + '<ul class="mat">' + Object.keys(p).map(function (d) { return '<li><span>' + N(d) + '<br><small class="sub">필요 ' + p[d] + '개</small></span><span class="step"><button type="button" data-a="dec" data-d="' + d + '" aria-label="' + E(nm(d)) + ' 줄이기">−</button><b aria-live="polite">' + (mem.decos[d] || 0) + '</b><button type="button" data-a="inc" data-d="' + d + '" aria-label="' + E(nm(d)) + ' 늘리기">＋</button></span></li>'; }).join('') + '</ul>'; }
@@ -461,7 +476,9 @@ function alts(x, l) { var b = build(l), m0 = mapLv(calc(b, true)), foc = {}; D.W
   return '<h3>다른 방어구로 교체했을 때의 변화</h3><ul class="mat">' + c.map(function (y) { return '<li><span>' + li(y[0].id) + ' <small class="sub">방어력 ' + (y[0].df[1] - x.df[1] >= 0 ? '+' : '−') + Math.abs(y[0].df[1] - x.df[1]) + '</small><br><small>' + dhtml(delta(m0, y[2])) + '</small></span></li>'; }).join('') + '</ul><p class="s sub">슬롯에 맞지 않는 장식품은 제외한 결과입니다.</p>'; }
 function ref(p) { return '<p class="s"><a href="https://mhworld.kiranico.com/ko/' + p + '" target="_blank" rel="noopener">Kiranico에서 확인 (새 탭)</a></p>'; }
 var opener = null, ctxId = null, sheetOn = false;
-function openSheet(id) { var el = $('#sheet'); $('.sheet-b').innerHTML = sheetHtml(id, ctxId); $('.sheet-b').scrollTop = 0; el.hidden = false; $('#sheet section').style.transform = ''; if (!sheetOn) { sheetOn = true; document.body.style.overflow = 'hidden'; ['main', '.top', '.searchbar', '.foot'].forEach(function (s) { $(s).inert = true; }); } $('#sheet section').focus({ preventScroll: true }); }
+function openSheet(id) {
+  if (X[id] && nm(id) && /^[a-z]+[0-9]+$/.test(id)) recentEntries = [id].concat(recentEntries.filter(function (k) { return k !== id; })).slice(0, 5);
+  var el = $('#sheet'); $('.sheet-b').innerHTML = sheetHtml(id, ctxId); $('.sheet-b').scrollTop = 0; el.hidden = false; $('#sheet section').style.transform = ''; if (!sheetOn) { sheetOn = true; document.body.style.overflow = 'hidden'; ['main', '.top', '.searchbar', '.foot'].forEach(function (s) { $(s).inert = true; }); } $('#sheet section').focus({ preventScroll: true }); }
 function closeSheet() { if (!sheetOn) return; sheetOn = false; $('#sheet').hidden = true; document.body.style.overflow = ''; ['main', '.top', '.searchbar', '.foot'].forEach(function (s) { $(s).inert = false; }); if (opener) { var t = document.contains(opener) ? opener : $('[data-s="' + (opener.dataset || {}).s + '"]', $('#main')) || ($('#q') === opener ? opener : null); if (t) t.focus({ preventScroll: true }); } opener = null; }
 // 창 안에서 옮겨 다니면 기록이 쌓이고, 닫으면 한 번에 돌아간다
 function show(id, from, ctx) { if (!sheetOn) { opener = from || document.activeElement; ctxId = ctx || null; } var d = ((history.state || {}).d || 0) + 1; history.pushState({ d: d }, '', url({ sheet: id })); V.sheet = id; openSheet(id); }
@@ -510,7 +527,7 @@ document.addEventListener('click', function (e) { if (!qr.hidden && !e.target.cl
     case 'prep': (function () { var o = { page: 'setup', seg: d.seg, v: 'basic', sheet: null }; if (sheetOn) { V.sheet = null; closeSheet(); } location.hash = url(o); scrollTo(0, 0); })(); break;
     case 'usedeco': mem.useDeco = !mem.useDeco; save(); render(true); break;
     case 'inc': case 'dec': mem.decos[d.d] = Math.max(0, Math.min(20, (mem.decos[d.d] || 0) + (d.a === 'inc' ? 1 : -1))); save(); t.parentNode.querySelector('b').textContent = mem.decos[d.d]; render(true); break;
-    case 'done': if (mem.done[d.q]) delete mem.done[d.q]; else mem.done[d.q] = 1; save(); render(true); break; case 'field': if (mem.field[d.q]) delete mem.field[d.q]; else mem.field[d.q] = 1; save(); render(true); break;
+    case 'done': if (mem.done[d.q]) delete mem.done[d.q]; else mem.done[d.q] = 1; save(); render(true); break; case 'field': if (mem.field[d.q]) delete mem.field[d.q]; else mem.field[d.q] = 1; save(); render(true); if (V.sheet === 'x-guild') openSheet(V.sheet); break;
     case 'toggle': ui.open[d.q] = !ui.open[d.q]; render(true); break; case 'goal': go({ goal: d.g }); break; case 'top': scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); break;
     case 'start': mem.started = true; mem.stage = 'W01'; V.seg = 'W01'; save(); render(); $('.wsel button').focus(); break; case 'resume': ui.resume = true; render(true); $('#rq').focus(); break;
     case 'rtab': go({ rt: d.v }); break; case 'ssort': ui.ssort = d.v; render(true); break; case 'sw': ui.sw = d.v; render(true); break;
@@ -520,7 +537,7 @@ document.addEventListener('click', function (e) { if (!qr.hidden && !e.target.cl
       if (!hrInput.reportValidity() || !mrInput.reportValidity()) break;
       if (lastQuest && lastQuest.cat === 'story') mem.done[lastQuest.id] = 1;
       ['hr', 'mr'].forEach(function (k) { var v = parseInt($('#i-' + k).value, 10); mem[k] = v > 0 && v < 1000 ? v : null; }); Object.keys(X).forEach(function (k) { if (/-r[HM]R\d+-/.test(k)) delete X[k]; }); save(); dismiss(); setTimeout(function () { render(true); }, 60); break;
-    case 'reset': if (!d.sure) { t.dataset.sure = 1; t.textContent = '한 번 더 누르면 모든 기록이 삭제됩니다'; break; } try { localStorage.removeItem(KEY); } catch (x) {} for (var k in fresh) mem[k] = JSON.parse(JSON.stringify(fresh[k])); V.w = null; V.seg = null; ui.open = {}; lastBase = null; scrolls = {}; if (location.hash === '#setup') route(); else location.hash = '#setup'; toast('내 기록을 삭제했습니다.'); break; } });
+    case 'reset': if (!d.sure) { t.dataset.sure = 1; t.textContent = '한 번 더 누르면 모든 기록이 삭제됩니다'; break; } try { localStorage.removeItem(KEY); } catch (x) {} recentEntries = []; for (var k in fresh) mem[k] = JSON.parse(JSON.stringify(fresh[k])); V.w = null; V.seg = null; ui.open = {}; lastBase = null; scrolls = {}; if (location.hash === '#setup') route(); else location.hash = '#setup'; toast('내 기록을 삭제했습니다.'); break; } });
 document.addEventListener('change', function (e) { var t = e.target; if (t.id === 'seg') go({ seg: t.value, v: 'basic' }); if (t.id === 'f-all') { ui.farmAll = t.value === '1'; render(true); } if (t.id === 'f-cat') { ui.cat = t.value; render(true); } if (t.id === 'f-ib') { mem.ib = t.value === '' ? null : t.value === '1'; save(); render(true); } if (t.id === 'f-pf') { mem.platform = t.value === '공통' ? '' : t.value; save(); } if (t.dataset.c) { if (t.checked) mem.done[t.dataset.c] = 1; else delete mem.done[t.dataset.c]; save(); render(true); } });
 document.addEventListener('input', function (e) { if (e.target.id === 'afind') { AT.find = e.target.value; $('#abody').innerHTML = lists(pairOf(V.seg, V.m), curL).body; return; } if (e.target.id === 'rq') $('#rr').innerHTML = resumeHits(e.target.value); });
 document.addEventListener('toggle', function (e) { if (e.target.dataset && e.target.dataset.k) ui.open[e.target.dataset.k] = e.target.open; }, true);
