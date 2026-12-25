@@ -38,6 +38,7 @@ node tools/solve_boss.mjs   # 강적별 전용 세팅, 1분 안팎. 근거와 �
 node tools/solve_universal.mjs   # 구간별 범용 세팅, 12분 안팎. --comm이면 국내 추천만 다시 계산
 python3 tools/adoption.py   # 공략 채택률
 python3 tools/build_site.py
+python3 tools/build_maps.py   # 월드맵 자료(docs/js/maps.js). build_site.py 다음에 실행
 node tests/validate.mjs
 node tests/browser.cjs
 ```
@@ -54,3 +55,12 @@ node tests/browser.cjs
 
 무기 선택 화면은 Kiranico 제작 미리보기를 확대하고 밝기를 조정했다. 원본은 https://cdn.kiranico.net/file/kiranico/mhworld-web/images/wp/factory/ 아래 swo/VLuKIGB.jpg, sou/2lFb7CY7.jpg, saxe/GeUDXUq9.jpg, caxe/o2T0Sz.jpg이다. © CAPCOM.
 추천 세팅 및 첫 화면의 무기 133종은 같은 제작 미리보기를 사용한다. docs/js/forge.js에서 무기 ID별 시트와 3열 기준 위치를 조회한다. 원본 경로는 docs/js/art.js의 무기 식별자에 .jpg를 붙여 확인할 수 있다.
+
+## 월드맵
+- `source/maps.json`은 필드 7곳의 지형 윤곽, 구역, 채집 지점, 캠프, 구역별 채집 목록과 인도하는 땅의 지대 Lv별 출현표다. `tools/build_maps.py`가 이름과 서식 구역을 합쳐 `docs/js/maps.js`를 만든다. 화면은 `docs/js/map.js`다.
+- 게임 지도 이미지는 © CAPCOM이고 재사용 조건을 확인할 수 없어 저장소에 넣지 않는다. 지형은 게임 지도의 배치를 대조해 단순한 도형으로 새로 그렸고, 구역 경계는 대략적인 위치다.
+- 구역별 채집물: [Game8](https://game8.jp/mhw)의 필드별 채집표와 MHWorldData. 몬스터 이동 구역: MHWorldData(월드 본편). 인도하는 땅: [출현 몬스터](https://game8.jp/mhw/292844), [지대 Lv](https://game8.jp/mhw/290800), [채집 지점](https://gamewith.jp/mhw/article/show/10998).
+- 환경생물의 한국어 이름과 조건: 인벤 [환경생물 57종](https://www.inven.co.kr/board/mhf/3749/1833), [희귀 환경생물 가이드](https://www.inven.co.kr/webzine/news/?news=234289&site=mhf). 슬링어 탄: 인벤 [슬링어 설명](https://www.inven.co.kr/board/mhf/3749/3574).
+- 독기의 골짜기와 바다 건너 극한지는 구역별 목록만 확인했다. 정확한 지점과 빙설 지대의 채집 위치는 미확인이다. 육산호의 대지 14번 구역은 지도에서 위치를 확인하지 못해 목록으로만 제공한다.
+- 개밋둑의 황야 쿠루루야크의 이동 구역은 원자료 표기 「2～,11,12」를 2번부터 12번까지로 읽었다.
+- 수집 기록은 `mhw-iceborne-guide.v1`의 `map`에 저장한다.
