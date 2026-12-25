@@ -55,8 +55,11 @@ T('임무 랭크가 선행 임무보다 낮아지지 않음', story.flatMap(q =>
 T('등급과 랭크 종류 일치', D.quests.map(q => q.rk && (q.rank === 'MR') !== (q.rk[0] > 1000) && q.id + q.ko));
 T('구간 첫 랭크가 뒤로 갈수록 낮아지지 않음', (() => { const f = seg.map(s => Math.min(...D.quests.filter(q => q.seg === s && ['story', 'special'].includes(q.cat)).map(q => q.rk[0]))); return f.map((v, i) => i && f[i - 1] > v && seg[i]); })());
 T('장비마다 랭크 있음', [...D.weapons, ...D.armor, ...D.charms].map(x => x.ord != null && !(x.rk && x.rk[0] > 0) && x.en));
+{ T('특별 임무 강적마다 선행 임무 안내', ['m138','m139','m140','m142','m143','m144','m146'].filter(m => !D.boss.gate[m]));
+  T('선행 임무 순서: 라잔 → 진오우거 아종 → 무페토 정찰 → 알바트리온, 흑룡', [['q51601','q51602'],['q51603','q51601'],['q51604','q51603'],['q51605','q51604'],['q51611','q51604'],['q67803','q67802']].filter(([a, b]) => !(ix[a].pre || []).includes(b)).map(x => x.join())); T('흑룡 준비 세팅은 MR 100 기준', D.uni.filter(u => u.band === 'U6' && u.R !== 1100).map(u => u.id));
+  T('인도하는 땅 고레벨 호석 랭크', ['Challenger Charm V', 'Attack Charm V'].filter(n => { const c = D.charms.find(x => x.en === n); return c && c.rk[0] < 1070; })); }
 T('조합에 랭크가 모자란 장비 없음', all.flatMap(b => [b.w, ...b.arm, b.c].map(x => x && x.rk[0] > b.p.R && b.id + ':' + x.en)));
-T('추천에 랭크가 모자란 장비 없음', D.loadouts.filter(l => l.v !== 'final').flatMap(l => [l.weapon, ...l.armor, l.charm].map(i => i && ix[i].rk[0] > rkq(l.q) && l.id + ':' + ix[i].en)));
+T('추천에 랭크가 모자란 장비 없음', D.loadouts.filter(l => l.v !== 'final').flatMap(l => [l.weapon, ...l.armor, l.charm].map(i => i && ix[i].rk[0] > (l.id.split('-')[1] === 'I08' ? 1100 : rkq(l.q)) && l.id + ':' + ix[i].en)));
 T('나나 장비는 HR 16, 금화룡 장비는 MR 70부터', [D.armor.find(a => a.en === 'Empress Mail β').rk[0] !== 16, !D.sets.filter(s => ix[s.mon]?.en === 'Gold Rathian').some(s => D.armor.some(a => a.set === s.id && a.rk?.[0] >= 1070))]);
 T('커뮤니티 자료 형식·주소', D.community.src.map(s => (!/^[ABCD]$/.test(s.g) || !/^https:/.test(s.u) || !s.why || !s.d) && s.t)); T('커뮤니티 자료 참조', [...D.community.steps.flatMap(s => [s.q && !ix[s.q] && s.t, ...s.u.map(u => !D.community.src.some(x => x.u === u) && s.t + u)]), ...D.community.sets.flatMap(s => s.ids.map(i => !ix[i] && i))]);
 { const fs = await import('fs'), app = fs.readFileSync(new URL('../docs/js/app.js', import.meta.url), 'utf8').split('\n').filter(l => !l.trim().startsWith('//')), con = fs.readFileSync(new URL('../docs/js/concepts.js', import.meta.url), 'utf8').split('\n').filter(l => !l.trim().startsWith('//')), htm = fs.readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8').split('\n');

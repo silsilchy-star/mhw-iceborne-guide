@@ -16,7 +16,7 @@ const mean = a => a.reduce((t, x) => t + x, 0) / a.length;
 function run(type) { const out = [], last = {};
   for (const [id, mk, segs] of BANDS) {
     const all = V.filter(r => r.type === type), first = all.filter(r => r.seg === (mk === 'END' ? 'I08' : mk)), fin = mk === 'END';
-    const T0 = Math.min(...first.map(r => r.T)), T = fin ? 900 : T0, RK = fin ? 9999 : Math.min(...first.filter(r => r.T === T0).map(r => QR[r.q]));
+    const T0 = Math.min(...first.map(r => r.T)), T = fin ? 900 : T0, RK = fin ? 9999 : id === 'U6' ? 1100 : Math.min(...first.filter(r => r.T === T0).map(r => QR[r.q]));
     // 흑룡 준비와 이후 구간은 인도하는 땅부터 만나는 몬스터 전체를 상대로 삼고, 전용 세팅도 같은 시점의 장비로 다시 계산한다
     const late = id === 'U6' || id === 'U7', foes = {}; for (const r of all) if (!RAID.includes(r.m) && (late ? ['I06', 'I07', 'I08'] : segs).includes(r.seg) && (late || r.T >= T0)) (foes[r.m] ??= []).push(r);
     const ms = Object.keys(foes), tgs = ms.map(m => E.targetOf(m)), avgTg = a => ({ cut: mean(a.map(t => t.cut)), el: [0, 1, 2, 3, 4].map(i => mean(a.map(t => t.el[i]))) }), tg = avgTg(tgs), mr = T >= 100, W = i => D.weapons.find(x => x.id === i);

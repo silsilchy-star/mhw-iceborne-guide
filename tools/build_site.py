@@ -9,6 +9,7 @@ ev = json.load(open(f'{ROOT}/source/event_status.json')) if os.path.exists(f'{RO
 Q = {q['id']: q for q in b['quests']}
 for i, (t, src, ) in E.GATE.items():
     Q[f'q{i}']['gate'] = [t, src]
+for i, p in E.SPRE.items(): Q[f'q{i}']['pre'] = [f'q{x}' for x in p]
 for q in b['quests']:
     if q['cat'] in ('event', 'challenge'): q['ev'] = ev.get(q['id'], {'st': 'check'})
     if q['cat'] == 'arena': q['ev'] = {'st': 'check'}
@@ -24,7 +25,7 @@ lo = [dict(id='-'.join((l['type'], l['stage'], l['v'])), w=l['type'], seg=l['sta
 ver = ev.get('_checked')
 com = json.load(open(f'{ROOT}/source/community.json'))
 uni = json.load(open(f'{ROOT}/build/universal.json')); ad = f'{ROOT}/source/adoption.json'; adopt = json.load(open(ad)) if os.path.exists(ad) else {}
-bs = json.load(open(f'{ROOT}/source/boss.json')); br = json.load(open(f'{ROOT}/build/boss.json')); boss = dict(info={m: {**i, 'need': [[sid[n], z] for n, z in i['need']], 'rec': [sid[n] for n in i.get('rec', [])]} for m, i in bs['info'].items()}, bands=bs['bands'], rows=br)
+bs = json.load(open(f'{ROOT}/source/boss.json')); br = json.load(open(f'{ROOT}/build/boss.json')); boss = dict(info={m: {**i, 'need': [[sid[n], z] for n, z in i['need']], 'rec': [sid[n] for n in i.get('rec', [])]} for m, i in bs['info'].items()}, gate=bs['gate'], bands=bs['bands'], rows=br)
 out = dict(community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')

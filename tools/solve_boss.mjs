@@ -6,10 +6,10 @@ const SEG = { U1: 'W02 W03 W04 W05', U2: 'W06 W07 W08 I01', U3: 'I02 I03', U4: '
 const pick = (k, f, n) => { const x = D[k].find(f); if (!x) throw new Error('이름을 찾지 못함: ' + n); return x; }, bare = d => (d.ko || '').replace(/【.*/, '');
 const lv = (w, arm, c, de) => { const s = E.skillsOf(w, arm, c, de); return n => s[E.sid[n]] || 0; };
 export function pairOfBand(b, m) { const s = SEG[b].split(' '); return V.filter(r => r.type === 'ls' && r.m === m && s.includes(r.seg)).sort((x, y) => x.T - y.T)[0]; }
-function when(b, m, p) { return b === 'U7' ? [900, 9999] : b === 'U6' ? [m === 'm144' ? 170 : 180, 1024] : [p.T, p.R]; } // 흑룡 준비의 무기와 방어구는 알바트리온 이후까지 포함
+function when(b, m, p) { return b === 'U7' ? [900, 9999] : b === 'U6' ? [m === 'm144' ? 170 : 180, 1100] : [p.T, p.R]; } // 흑룡 준비의 무기와 방어구는 알바트리온 이후까지 포함
 function run(type) { const out = [];
   for (const b in B.bands) for (const m of B.bands[b]) { const p = pairOfBand(b, m); if (!p) throw new Error('상대가 계산 목록에 없다: ' + b + m); const [T, RK] = when(b, m, p), I = B.info[m], t0 = E.targetOf(m), tg = m === 'm48' && T < 150 ? { ...t0, el: [0, 0, 0, 0, 0] } : t0, id = `${type}-${b}-${m}`;
-    const row = (v, w, a, c, d, o = {}) => out.push({ id: id + '-' + (out.filter(x => x.id.startsWith(id + '-')).length + 1), band: b, m, seg: p.seg, q: p.q, T, R: RK, w: type, v, weapon: w, armor: a, charm: c, decos: d, ...o });
+    const row = (v, w, a, c, d, o = {}) => out.push({ id: id + '-' + (out.filter(x => x.id.startsWith(id + '-')).length + 1), band: b, m, seg: p.seg, q: p.q, T, R: v === 'src' ? Math.max(RK, ...[w, ...a, c].map(i => X[i].rk?.[0] || 0)) : RK, w: type, v, weapon: w, armor: a, charm: c, decos: d, ...o });
     for (const s of B.sets.filter(s => s.w === type && s.m === m && s.bands.includes(b))) { const w = pick('weapons', x => x.type === type && x.ko === s.weapon, s.weapon), a = s.armor.map(n => pick('armor', x => x.ko === n, n)), c = pick('charms', x => x.ko === s.charm, s.charm), g = [w, ...a], de = [];
       s.decos.forEach((l, i) => l.forEach((n, j) => { if (!n) return; const d = pick('decos', x => bare(x) === n, n); if (!(g[i].slots[j] >= d.slot)) throw new Error('슬롯이 맞지 않음: ' + id + ' ' + (g[i].ko) + ' ' + j + ' ' + n); de.push([g[i].id, j, d.id]); }));
       row('src', w.id, a.map(x => x.id), c.id, de, { name: s.name, t: s.t, src: s.src, tool: s.tool, ev: [w, ...a, c].filter(x => x.ord == null).map(x => x.id) }); }

@@ -3,6 +3,15 @@ import json, re, collections
 from progress import OPT
 CLS = {'LR': 1, 'HR': 11, 'MR': 1001}
 SMALL_LOC = {'l14': 1024}
+# 인도하는 땅의 지대 레벨 상한과 랭크: Lv1~4 MR 24, Lv5 MR 50, Lv6 MR 70, Lv7 MR 100 (https://game8.jp/mhw/290800)
+LV = {1: 1024, 2: 1024, 3: 1024, 4: 1024, 5: 1050, 6: 1070, 7: 1100}
+# 몬스터가 나오는 가장 낮은 지대 레벨 (일반 개체, 역전 개체). 0은 나오지 않음 (https://game8.jp/mhw/292844)
+GL = {'Anjanath': (1, 5), 'Fulgur Anjanath': (2, 5), 'Velkhana': (5, 7), 'Savage Deviljho': (5, 7), 'Yian Garuga': (3, 0), 'Scarred Yian Garuga': (0, 6), 'Blackveil Vaal Hazak': (5, 7), 'Lavasioth': (1, 4), 'Uragaan': (2, 5),
+'Odogaron': (2, 5), 'Ebony Odogaron': (3, 6), 'Kirin': (5, 7), 'Kushala Daora': (5, 7), 'Kulu-Ya-Ku': (1, 0), 'Zinogre': (2, 6), 'Stygian Zinogre': (3, 7), 'Tzitzi-Ya-Ku': (1, 0), 'Diablos': (2, 5), 'Black Diablos': (3, 6),
+'Tigrex': (2, 6), 'Brute Tigrex': (6, 7), 'Glavenus': (2, 6), 'Acidic Glavenus': (3, 6), 'Teostra': (5, 7), 'Great Girros': (1, 0), 'Great Jagras': (1, 0), 'Dodogama': (1, 0), 'Tobi-Kadachi': (1, 4), 'Viper Tobi-Kadachi': (1, 5),
+'Lunastra': (5, 7), 'Nargacuga': (2, 6), 'Ruiner Nergigante': (5, 7), 'Namielle': (5, 7), 'Paolumu': (1, 4), 'Nightshade Paolumu': (1, 5), 'Seething Bazelgeuse': (4, 7), 'Banbaro': (1, 4), 'Pukei-Pukei': (1, 4), 'Coral Pukei-Pukei': (1, 5),
+'Brachydios': (2, 6), 'Barioth': (2, 6), 'Barroth': (1, 4), 'Rajang': (3, 7), 'Radobaan': (1, 4), 'Rathian': (1, 5), 'Pink Rathian': (2, 5), 'Gold Rathian': (6, 7), 'Rathalos': (2, 5), 'Azure Rathalos': (3, 6), 'Silver Rathalos': (6, 7),
+'Legiana': (2, 5), 'Shrieking Legiana': (3, 6)}
 enc = lambda r, n: n + (1000 if r == 'MR' else 0)
 def apply(b, src, ev):
     """b의 퀘스트에 rk=[값, 근거], 아이템 기반으로 무기·방어구·호석에 rk=[값, 지대레벨조건]을 붙인다."""
@@ -20,6 +29,8 @@ def apply(b, src, ev):
             if q['cat'] in cats and q['id'] in qr and q.get('rank'):
                 for g in q['goals']: new[g['m'], q['rank']] = min(new[g['m'], q['rank']], qr[q['id']])
         for k, v in new.items(): mon.setdefault(k, v)
+    en = {m['id']: m['en'] for m in b['monsters']}; miss = {s[1] for i in b['items'] for s in i['src'] if s[0] == 'm' and s[3].startswith('인도하는 땅') and en[s[1]] not in GL}
+    if miss: print('지대 레벨을 모르는 몬스터', sorted(en[m] for m in miss))
     # 소재: 가장 먼저 얻을 수 있는 랭크. 역전 개체에서만 나오면 지대 레벨 조건 표시
     it = {}
     for i in b['items']:
@@ -27,7 +38,9 @@ def apply(b, src, ev):
         for s in i['src']:
             if s[0] == 'm':
                 v = max(mon.get((s[1], s[2]), CLS[s[2]]), CLS[s[2]]); gl = s[3].startswith('인도하는 땅')
-                o.append((max(v, 1024) if gl else v, int('역전' in s[3])))
+                tp = '역전' in s[3]; lvl = GL.get(en[s[1]], (1, 4))[tp] if gl else 0
+                if gl and not lvl: continue
+                o.append((max(1024 if en[s[1]] in GL else v, LV[lvl]) if gl else v, int(tp)))
             elif s[0] == 'q' and s[1] in qr: o.append((qr[s[1]], 0))
             elif s[0] == 'l': o.append((SMALL_LOC.get(s[1], CLS.get(s[2] or 'LR', 1)), 0))
             elif s[0] == 'b': o.append((1, 0))

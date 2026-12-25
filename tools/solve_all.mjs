@@ -7,12 +7,15 @@ const MAIN = {}; for (const l of BASE) if (l.v === 'basic') MAIN[l.stage] = l;
 // 이벤트에서만 만나는 핵심 몬스터도 상대 목록에 넣는다: 맘-타로트, 고대 레셴, 상처 입은 얀가루루가, 얼음 칼날을 찬 벨리오로스
 const EVM = ['m48', 'm52', 'm134', 'm145'], BI = JSON.parse(fs.readFileSync(R + 'source/boss.json')).info;
 export function pairs() { const o = []; for (const sg in MAIN) { const seen = {}; for (const q of D.quests) if (q.seg === sg && q.ord) for (const g of q.goals) { if (!['story', 'free', 'special'].includes(q.cat) && !(EVM.includes(g.m) && q.goals.length === 1 && q.rk)) continue; if (!X[g.m].large || !X[g.m].hz.length) continue; const c = seen[g.m]; const rk = z => (z.cat === 'story' ? 0 : 1) + (/^특수 격투장/.test(z.ko || '') ? 4 : 0) + (z.cat !== 'story' && z.goals.length > 1 ? 2 : 0); if (!c || q.ord < c.ord || q.ord === c.ord && rk(q) < rk(c)) seen[g.m] = q; }
-  const mt = MAIN[sg].target; for (const m in seen) o.push({ seg: sg, m, q: m === mt ? MAIN[sg].quest : seen[m].id, T: m === mt ? MAIN[sg].T : seen[m].ord, main: m === mt }); } for (const p of o) p.R = QR[p.q]; return o; }
+  const mt = MAIN[sg].target; for (const m in seen) o.push({ seg: sg, m, q: m === mt ? MAIN[sg].quest : seen[m].id, T: m === mt ? MAIN[sg].T : seen[m].ord, main: m === mt }); } for (const p of o) p.R = p.seg === 'I08' ? 1100 : QR[p.q]; return o; }
 const QR = Object.fromEntries(D.quests.map(q => [q.id, q.rk?.[0] ?? 9999]));
 const STN = ['poison', 'sleep', 'paralysis', 'blast'], SKN = { poison: 'Poison Attack', sleep: 'Sleep Attack', paralysis: 'Paralysis Attack', blast: 'Blast Attack' };
 export function tgOf(p) { const en = X[p.m].en; const t = target(en, en === 'Alatreon' ? '불 활성' : null); return en === 'Alatreon' ? { ...t, el: t.el.map(x => x * 2.5) } : t; }
 // 이름에 걸맞은 스킬이 실제로 발동할 때만 그 이름을 쓴다
 const KEYSK = { crit: [['Critical Eye', 3], ['Weakness Exploit', 2]], sharp: [['Handicraft', 3], ['Razor Sharp/Spare Shot', 1], ["Master's Touch", 1], ['Protective Polish', 1]], evade: [['Evade Window', 2], ['Evade Extender', 2]], guard: [['Guard', 2]], ear: [['Earplugs', 3]], part: [['Partbreaker', 2]] };
+// 전에 계산한 결과는 그 시점에 만들 수 있는 장비로만 되어 있을 때 다시 쓴다
+const GR = {}; for (const k of ['weapons', 'armor', 'charms']) for (const x of D[k]) GR[x.id] = x.rk?.[0] || 0;
+const fit = (p, rows) => rows && rows.every(r => [r.w, ...r.a, r.c].every(i => (GR[i] || 0) <= p.R)) ? rows : null;
 function run(p, type) { const tg = tgOf(p), T = p.T, R = p.R, can = x => x.ord != null && x.ord < T && (!x.rk || x.rk[0] <= R), mon = X[p.m], out = [], need = mon.en === 'Alatreon'; let base = null; const W = D.weapons.filter(w => w.type === type && can(w)); const used = new Set();
   const ele = w => w.el.find(e => EL.includes(e[0])); const eff = k => w => { const e = ele(w); return e && !w.hidden && tg.el[EL.indexOf(e[0])] >= 10 && tg.el[EL.indexOf(e[0])] >= k * Math.max(...tg.el); };
   const ok = w => !def(w) && (!need || !w.hidden && ele(w)?.[0] === 'ice'); // 불 활성으로 시작하므로 얼음속성만
@@ -38,7 +41,7 @@ function monoSets(T) { return msc[T] ??= D.sets.map(s => ({ id: s.id, rank: s.ra
 if (isMainThread) { const only = /^[WI]\d/.test(process.argv[2] || '') ? process.argv[2] : ''; let P = pairs().filter(p => !only || p.seg === only);  const res = [], t0 = Date.now(); let i = 0, done = 0;
   // --reuse: 구간·몬스터·해금 시점이 같은 상대는 기존 결과를 쓴다. 장비 해금 순서가 바뀌었으면 쓰지 않는다
   const old = {}; if (process.argv.includes('--reuse')) for (const r of JSON.parse(fs.readFileSync(R + 'build/variants.json'))) old[[r.seg, r.m, r.T, r.R, r.main, r.type]] = r.rows;
-  const jobs = P.flatMap(p => ['ls', 'db', 'sa', 'cb'].map(t => [p, t])); const redo = (process.argv.find(x => x.startsWith('--redo=')) || '').slice(7).split(','); const todo = jobs.map((_, k) => k).filter(k => { const [p, t] = jobs[k], r = !redo.includes(p.m) && old[[p.seg, p.m, p.T, p.R, p.main, t]]; if (r) res[k] = { ...p, type: t, rows: r }; return !r; }); console.log('계산', todo.length, '재사용', jobs.length - todo.length);
+  const jobs = P.flatMap(p => ['ls', 'db', 'sa', 'cb'].map(t => [p, t])); const redo = (process.argv.find(x => x.startsWith('--redo=')) || '').slice(7).split(','); const todo = jobs.map((_, k) => k).filter(k => { const [p, t] = jobs[k], r = !redo.includes(p.m) && fit(p, old[[p.seg, p.m, p.T, p.R, p.main, t]]); if (r) res[k] = { ...p, type: t, rows: r }; return !r; }); console.log('계산', todo.length, '재사용', jobs.length - todo.length);
   await Promise.all([0, 1, 2, 3].map(() => new Promise((yes, no) => { const w = new Worker(new URL(import.meta.url)); const nx = () => { if (i >= todo.length) { w.terminate(); return yes(); } const k = todo[i++]; w.postMessage([k, ...jobs[k]]); }; w.on('message', ([k, rows]) => { res[k] = { ...jobs[k][0], type: jobs[k][1], rows }; if (++done % 40 === 0) console.log(done + '/' + jobs.length, Math.round((Date.now() - t0) / 1000) + 's'); nx(); }); w.on('error', no); nx(); })));
   fs.writeFileSync(R + 'build/variants' + (only ? '-' + only : '') + '.json', JSON.stringify(res)); console.log('pairs', P.length, 'rows', res.reduce((t, r) => t + r.rows.length, 0), Math.round((Date.now() - t0) / 1000) + 's'); }
 else parentPort.on('message', ([k, p, t]) => parentPort.postMessage([k, run(p, t)]));
