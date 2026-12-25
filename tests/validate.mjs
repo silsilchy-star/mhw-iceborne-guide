@@ -89,4 +89,10 @@ T('커뮤니티 자료 형식·주소', D.community.src.map(s => (!/^[ABCD]$/.te
   T('강적: 장식품 슬롯', Z.flatMap(r => { const u = {}; return r.decos.map(([g, i, d]) => { const k = g + '.' + i, z = u[k] || ![r.weapon, ...r.armor].includes(g) || !(ix[g].slots[i] >= ix[d].slot); u[k] = 1; return z && r.id + k; }); }));
   T('강적: 이용자 공략에 출처 있음', Z.map(r => r.v === 'src' && (!r.src?.length || r.src.some(s => !/^https:/.test(s[1]))) && r.id)); T('강적: 범용 세팅의 비교 대상에서 제외', D.uni.map(u => u.fit.some(f => ["Safi'jiiva", 'Alatreon', 'Kulve Taroth', 'Fatalis'].includes(en(f[0]))) && u.id)); }
 console.log('상대', D.pairs.length, '· 조합', all.length, '· 상대당 무기별 평균', (all.length / D.pairs.length / 4).toFixed(1));
+// 보수와 수주 조건 회귀 검사
+T('역전 진오우거 이벤트 MR 24', [ix.q66835.rk?.[0] !== 1024 || ix.q66835.ev?.req !== 'MR 24 이상']);
+T('맘-타로트, 무페토-지바 보수 구별', ['q50901','q66833','q51605'].map(id => !D.farm.some(f => f.q.includes(id) && !f.alt.length) && id));
+T('추천 장식품 퀘스트와 랭크', ['q61606','q61607','q66835','q67815'].map((id,i) => (!D.farm.some(f => f.goal === 'deco' && [...f.q,...f.alt].includes(id)) || rkq(id) !== [50,50,1024,1100][i]) && id));
+T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323') && f.seg[0] === 'I04') || rkq('q1323') !== 1012]);
+T('강적 공략 문체', Object.values(D.boss.info).flatMap(i => [i.key,...(i.how || [])].filter(s => !/(니다|십시오)\.$/.test(s))));
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);

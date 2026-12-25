@@ -1,5 +1,5 @@
 {
-"_note": "퀘스트가 열리는 헌터 랭크(HR)·마스터 랭크(MR). a=Game8 퀘스트 표와 GameWith 임무 목록이 일치, b=Game8 표나 퀘스트 설명만, c=별 수로 추정. 이벤트는 CAPCOM 일정표(event_status.json)의 참가 조건을 쓴다.",
+"_note": "퀘스트가 열리는 헌터 랭크(HR)·마스터 랭크(MR). a=Game8 퀘스트 표와 GameWith 임무 목록이 일치, b=Game8 표나 퀘스트 설명만, c=별 수로 추정. 이벤트는 CAPCOM 일정표(event_status.json)의 참가 조건을 쓴다. p=MHWorld Chronicles (https://mhw.poedb.tw/eng/quest/66860).",
 "_checked": "2026-12-24",
 "quests": {
 "q101": [
@@ -1631,6 +1631,11 @@
 "MR",
 24,
 "b"
+],
+"q66835": [
+"MR",
+24,
+"p"
 ]
 }
 }
