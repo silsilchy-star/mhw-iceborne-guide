@@ -1,25 +1,35 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>장비 검증 결과 | 빛기의 사냥 수첩</title>
 <style>
-*{box-sizing:border-box}body{background:#f5f6f1;color:#202f2a;font:16px/1.7 system-ui,sans-serif;margin:auto;max-width:850px;padding:22px 4%;word-break:keep-all}a{color:#145840;font-weight:700}header{margin-top:20px;background:#173930;color:#fff;padding:24px;border-top:4px solid #ccad69}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(22px,5vw,32px)}h2{font-size:21px;margin-top:30px}header b{color:#f1d699;font-size:14px}button{background:#f4dca0;color:#102f27;padding:12px 16px;font:inherit;font-weight:700;border:0;cursor:pointer}table{background:white;border-collapse:collapse;width:100%;font-size:clamp(12px,3vw,16px);font-variant-numeric:tabular-nums}td,th{padding:9px 4px;text-align:right;border-bottom:1px solid #d6ded7}th:first-child{text-align:left;width:40%}thead,tfoot{background:#204938;color:white}tbody tr:nth-child(4n+1){border-top:2px solid #6d8b79}small{display:block;margin:10px 0;color:#4b6159}
+*{box-sizing:border-box}body{background:#f5f6f1;color:#202f2a;font:16px/1.7 system-ui,sans-serif;margin:auto;max-width:850px;padding:22px 4%;word-break:keep-all}a{color:#145840;font-weight:700}header{margin-top:20px;background:#173930;color:#fff;padding:24px;border-top:4px solid #ccad69}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(22px,5vw,32px)}h2{font-size:21px;margin-top:30px}header b{color:#f1d699;font-size:14px}button{background:#f4dca0;color:#102f27;padding:12px 16px;font:inherit;font-weight:700;border:0;cursor:pointer}table{background:white;border-collapse:collapse;width:100%;font-size:clamp(12px,3vw,16px);font-variant-numeric:tabular-nums}td,th{padding:9px 4px;text-align:right;border-bottom:1px solid #d6ded7}th:first-child{text-align:left;width:40%}thead,tfoot{background:#204938;color:white}tbody tr:nth-child(4n+1){border-top:2px solid #6d8b79}ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}details{background:#fff;border:1px solid #d6ded7;margin:0 0 10px;padding:0 14px}summary{cursor:pointer;font-weight:700;padding:11px 0}small{display:block;margin:10px 0;color:#4b6159}
 </style>
 <a href="./">← 빛기의 사냥 수첩</a>
 <header><b>장비 검증 기록 / 수치 시뮬레이션</b><h1>약점을 놓치면 화력이 얼마나 줄어들까?</h1>
-<p>세팅 12,496개 항목에서 약점 명중률 3단계와 장식품 유무를 조합해 비교했습니다. 실전 플레이 기록은 수집하지 않았습니다.</p>
+<p><b>세팅 12,507개 항목을 계산으로 비교했습니다.</b><br>약점 명중률 3단계와 장식품 유무를 조합했습니다. 실전 플레이 기록은 아닙니다.</p>
 <button id="download">전체 결과 CSV 내려받기</button></header>
 <h2>조건에 따라 화력이 10% 넘게 감소한 항목</h2>
-<p>각 세팅의 추천 장식품을 모두 장착하고 약점을 60% 맞힐 때가 기준입니다. 장식품을 모두 뺀 경우와 약점 명중률만 30%로 낮춘 경우를 따로 집계했습니다.</p>
-<table><thead><tr><th>분류 / 무기</th><th>항목 수</th><th>장식품<br>미장착</th><th>약점<br>30%</th></tr></thead><tbody><tr><th>기본 / 태도</th><td>59</td><td>20</td><td>54</td></tr><tr><th>기본 / 쌍검</th><td>59</td><td>20</td><td>53</td></tr><tr><th>기본 / 슬래시액스</th><td>59</td><td>12</td><td>52</td></tr><tr><th>기본 / 차지액스</th><td>59</td><td>13</td><td>52</td></tr><tr><th>범용 / 태도</th><td>28</td><td>15</td><td>28</td></tr><tr><th>범용 / 쌍검</th><td>28</td><td>13</td><td>28</td></tr><tr><th>범용 / 슬래시액스</th><td>28</td><td>14</td><td>28</td></tr><tr><th>범용 / 차지액스</th><td>28</td><td>9</td><td>28</td></tr><tr><th>전용 / 태도</th><td>66</td><td>48</td><td>64</td></tr><tr><th>전용 / 쌍검</th><td>66</td><td>30</td><td>60</td></tr><tr><th>전용 / 슬래시액스</th><td>61</td><td>39</td><td>57</td></tr><tr><th>전용 / 차지액스</th><td>62</td><td>25</td><td>58</td></tr><tr><th>몬스터별 / 태도</th><td>2935</td><td>1423</td><td>2794</td></tr><tr><th>몬스터별 / 쌍검</th><td>2962</td><td>1249</td><td>2692</td></tr><tr><th>몬스터별 / 슬래시액스</th><td>2955</td><td>1204</td><td>2806</td></tr><tr><th>몬스터별 / 차지액스</th><td>3041</td><td>717</td><td>2682</td></tr></tbody>
-<tfoot><tr><th>합계</th><td>12496</td><td>4851</td><td>11536</td></tr></tfoot></table>
-<small>분류 사이에 동일한 장비 구성이 포함될 수 있습니다. 두 조건에 모두 해당하는 항목도 있습니다. 집계에는 반올림 전 수치를 사용했습니다.</small>
+<p><b>추천 장식품을 모두 장착하고 약점을 60% 맞힐 때가 기준</b>입니다.</p>
+<ul><li><b>장식품 미장착</b>: 장식품을 모두 뺀 경우</li><li><b>약점 30%</b>: 약점 명중률만 30%로 낮춘 경우</li></ul>
+<table><thead><tr><th>분류 / 무기</th><th>항목 수</th><th>장식품<br>미장착</th><th>약점<br>30%</th></tr></thead><tbody><tr><th>기본 / 태도</th><td>59</td><td>20</td><td>54</td></tr><tr><th>기본 / 쌍검</th><td>59</td><td>20</td><td>53</td></tr><tr><th>기본 / 슬래시액스</th><td>59</td><td>12</td><td>52</td></tr><tr><th>기본 / 차지액스</th><td>59</td><td>13</td><td>52</td></tr><tr><th>범용 / 태도</th><td>30</td><td>16</td><td>30</td></tr><tr><th>범용 / 쌍검</th><td>30</td><td>13</td><td>30</td></tr><tr><th>범용 / 슬래시액스</th><td>30</td><td>14</td><td>30</td></tr><tr><th>범용 / 차지액스</th><td>30</td><td>9</td><td>30</td></tr><tr><th>전용 / 태도</th><td>66</td><td>49</td><td>64</td></tr><tr><th>전용 / 쌍검</th><td>66</td><td>31</td><td>60</td></tr><tr><th>전용 / 슬래시액스</th><td>61</td><td>39</td><td>57</td></tr><tr><th>전용 / 차지액스</th><td>62</td><td>25</td><td>58</td></tr><tr><th>몬스터별 / 태도</th><td>2934</td><td>1422</td><td>2793</td></tr><tr><th>몬스터별 / 쌍검</th><td>2961</td><td>1237</td><td>2692</td></tr><tr><th>몬스터별 / 슬래시액스</th><td>2958</td><td>1207</td><td>2808</td></tr><tr><th>몬스터별 / 차지액스</th><td>3043</td><td>722</td><td>2683</td></tr></tbody>
+<tfoot><tr><th>합계</th><td>12507</td><td>4849</td><td>11546</td></tr></tfoot></table>
+<small>같은 장비 구성이 여러 분류에 들어갈 수 있고, 두 조건에 모두 해당하는 항목도 있습니다. 반올림 전 수치로 집계했습니다.</small>
 <h2>사냥 전에 확인할 점</h2>
-<p>장식품이 부족하다면 몬스터별 세팅에서 보유 수량을 입력한 뒤 「사냥 조건별 화력 비교」를 펼치십시오. 장식품이 없어도 화력이 유지되는 경우에는 체력 증강이나 기절 내성이 빠지지 않았는지도 확인하십시오.</p>
-<p>베히모스를 상대로 하자크아스피다Ⅱ를 장비한 세팅 중 하나는 절단 약점 명중률이 높아질수록 계산값이 낮아졌습니다. 파괴 전 뿔은 절단 육질이 20이지만 용속성 육질은 85입니다. 머리의 용속성 육질은 5에 그칩니다. 속성 무기는 부위별 속성 육질도 살피십시오.</p>
+<p><b>장식품이 부족하면 몬스터별 세팅에 보유 수량을 입력하십시오.</b></p>
+<ul><li><b>비교 위치</b>: 「사냥 조건별 화력 비교」를 펼쳐서 확인</li><li><b>생존 스킬</b>: 화력이 그대로여도 체력 증강이나 기절 내성이 빠졌는지 확인</li><li><b>속성 무기</b>: 부위별 속성 육질도 확인. 베히모스의 파괴 전 뿔은 절단 육질 20, 용속성 육질 85이고 머리의 용속성 육질은 5</li></ul>
 <h2>검사 방법과 한계</h2>
-<p>추천 구성의 60% 열은 항상 100입니다. 행마다 기준이 다르므로 다른 세팅과의 순위 비교에는 사용할 수 없습니다. CSV에서 추천과 미장착 뒤의 숫자는 약점 명중률입니다.</p>
-<p>절단 육질 45 이상과 미만을 나누고 절단 육질이 0인 행은 제외했습니다. 각 그룹에서 부위와 상태별 공격 기댓값을 동일한 비중으로 평균했습니다. 상처 추가 효과는 제외했습니다. 알바트리온은 불 활성 기준이며 범용 세팅은 최초 무기로 대상별 결과를 평균했습니다. 406개 항목에는 한 그룹만 기록된 몬스터가 포함되어 해당 몬스터의 값을 고정했습니다.</p>
-<p>태도, 쌍검, 슬래시액스, 차지액스의 대표 물리 모션 계수는 각각 0.28, 0.13, 0.27, 0.30으로 가정했습니다. 기존 수첩의 예리도와 조건부 스킬, 병 보정치를 사용했습니다. 실제 연계 공격과 회피 시간, 솔로와 멀티의 클리어 시간은 검증 대상에서 제외했습니다.</p>
-<p>방어력과 내성은 강화 전 방어구 합계입니다. 생존과 조작 편의는 발동 스킬로 확인하십시오. 소재 수집 시간과 장비 교체 시점의 실측 자료가 없어 종합 점수는 매기지 않았습니다.</p>
+<p><b>같은 세팅 안에서만 비교할 수 있습니다.</b> 추천 구성의 60% 열은 항상 100이며, 다른 세팅과의 순위 비교에는 사용할 수 없습니다.</p>
+<details><summary>계산 기준</summary><ul>
+<li><b>약점 구분</b>: 절단 육질 45 이상과 미만. 절단 육질이 0인 행은 제외</li>
+<li><b>평균</b>: 각 그룹에서 부위와 상태별 공격 기댓값을 같은 비중으로 계산</li>
+<li><b>범용 세팅</b>: 처음 장비한 무기로 대상별 결과를 평균</li>
+<li><b>알바트리온</b>: 불 활성 상태만 반영</li>
+<li><b>육질 구분이 한 종류뿐인 몬스터</b>: 명중률과 관계없이 같은 값 적용 (414개 항목)</li>
+<li><b>대표 물리 모션 계수</b>: 태도 0.28, 쌍검 0.13, 슬래시액스 0.27, 차지액스 0.30으로 가정</li>
+<li><b>보정</b>: 예리도, 조건부 스킬, 병 보정치는 수첩의 다른 화면과 같은 값 사용</li>
+<li><b>방어력과 내성</b>: 강화 전 방어구 합계</li>
+<li><b>CSV</b>: 「추천」과 「미장착」 뒤의 숫자는 약점 명중률</li></ul></details>
+<details><summary>측정하지 않은 항목</summary><ul>
+<li>상처의 추가 효과</li><li>실제 연계 공격과 회피 시간</li><li>솔로와 멀티의 클리어 시간</li><li>소재 수집 시간과 장비 교체 시점. 실측 자료가 없어 종합 점수도 매기지 않음</li></ul></details>
 <p><a href="https://mhworld.kiranico.com/en/skilltrees/bdpnb/weakness-exploit">약점 특효</a> / <a href="https://mhworld.kiranico.com/en/monsters/yA8Ub/begimo">베히모스 육질</a> / <a href="https://github.com/silsilchy-star/mhw-iceborne-guide/blob/main/docs/js/trial.js">계산 코드</a></p>
 <script>
 document.querySelector('button').onclick=async function(){

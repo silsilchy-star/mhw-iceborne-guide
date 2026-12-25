@@ -1,5 +1,5 @@
 // 데이터 자동 검증: 참조·순환·미래 장비·슬롯·상한·이벤트 상태. 스킬 합계는 calc.js와 별도로 다시 계산해 대조한다.
-import fs from 'fs'; import vm from 'vm'; import '../docs/js/calc.js';
+import fs from 'fs'; import { spawnSync } from 'child_process'; import { fileURLToPath } from 'url'; import vm from 'vm'; import '../docs/js/calc.js';
 const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(new URL('../docs/js/data.js', import.meta.url), 'utf8'), ctx); const D = ctx.window.MHW;
 let bad = 0, n = 0; const T = (name, errs) => { n++; const e = errs.filter(Boolean); if (e.length) bad++; console.log((e.length ? 'FAIL' : 'ok  ') + ' ' + name + (e.length ? ' :: ' + e.length + ' ' + e.slice(0, 5).join(' | ') : '')); };
 const ix = {}; for (const k of ['monsters', 'quests', 'items', 'skills', 'bonuses', 'sets', 'armor', 'charms', 'weapons', 'decos', 'locs']) for (const x of D[k]) { if (ix[x.id]) { console.log('dup', x.id); bad++; } ix[x.id] = x; }
@@ -140,4 +140,6 @@ T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323'
   T('덧입기: 게임 문구 1207개와 PS4 전용 의상 2종', [proof.length !== L.length, ids.length !== 1207, new Set(ids).size !== ids.length, proof.filter(o => !o.ids.length).map(o => o.ko).join() !== '에일로이,바누크', ...proof.map((o,i) => (o.ja !== L[i]?.ja || o.ko !== L[i]?.ko || o.ja !== src[i]?.ja) && o.ja)]);
   T('덧입기: 착용 이미지 269종', [new Set(proof.map(o => o.photo)).size !== L.length, ...proof.map((o,i) => (!o.photo.startsWith('https://') || o.photo !== L[i].photo) && o.ko)]);
   T('덧입기 문구에 가운뎃점 없음', [/[\u00b7\u30fb]/.test(fs.readFileSync(new URL('../docs/js/layered.js', import.meta.url), 'utf8')), ...L.map(o => /[\u00b7]/.test((o.ko || '') + (o.note || '')) && o.ko)]); }
+T('세팅 검증 결과 페이지와 CSV가 지금 세팅과 일치', [spawnSync(process.execPath, [fileURLToPath(new URL('../tools/trial.cjs', import.meta.url))], { stdio: 'ignore' }).status !== 0 && 'node tools/trial.cjs --write 필요']);
+T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/community.json', 'source/boss.json'].filter(f => /[가-힣]−[가-힣]|무페토 지바|맘 타로트|제노 지바/.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'))));
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);
