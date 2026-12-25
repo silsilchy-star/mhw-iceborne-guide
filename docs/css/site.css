@@ -493,3 +493,5 @@ main>.wrap{padding-top:10px}.wrap,.bar{padding-inline:12px}.bar{min-height:60px;
 @media(max-width:680px){.nextbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 14px 18px}.nextbar .progress-action{width:100%;min-height:56px;font-size:18px;padding:10px 12px;justify-content:space-between}.nextcontent{padding:10px 14px 14px}}
 @media(prefers-reduced-motion:reduce){.nextbar .progress-action,.progress-action svg:last-child{transition:none;transform:none!important}}
 .tile.ty.in{display:inline-grid}
+/* 좁은 화면에서는 이름을 두 줄로 나눠 검색 칸과 메뉴 폭을 지킨다 */
+@media(max-width:1220px){.top .brand small{display:none}.top .brand b{line-height:1.2}.top .brand .own{display:block;font-size:14px}}
