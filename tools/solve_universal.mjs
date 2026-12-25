@@ -9,6 +9,8 @@ const COMM = JSON.parse(fs.readFileSync(R + 'source/community.json')).uni; const
 function splits(sets) { const o = []; for (let k = 0; k < 243; k++) { const v = [0, 1, 2, 3, 4].map(i => Math.floor(k / 3 ** i) % 3); if (sets.every((s, j) => v.filter(x => x === j + 1).length === s[1]) && v.every(x => x <= sets.length)) o.push(v); } return o; }
 // 채점: 평균과 가장 불리한 상대를 같은 무게로 본다. 한 상대에게만 강한 구성을 막는다
 const robust = f => { const v = f.map(x => Math.min(x, 1.15)); return mean(v) + Math.min(...v); };
+// 무기 속성이나 스킬을 따로 맞춰야 하는 강적은 범용 세팅의 상대에서 빼고 source/boss.json의 전용 세팅으로 다룬다
+const RAID = ['m140', 'm144', 'm146', 'm48'];
 const only = process.argv.includes('--comm') || (!isMainThread && workerData.only);
 const mean = a => a.reduce((t, x) => t + x, 0) / a.length;
 function run(type) { const out = [], last = {};
@@ -16,7 +18,7 @@ function run(type) { const out = [], last = {};
     const all = V.filter(r => r.type === type), first = all.filter(r => r.seg === (mk === 'END' ? 'I08' : mk)), fin = mk === 'END';
     const T0 = Math.min(...first.map(r => r.T)), T = fin ? 900 : T0, RK = fin ? 9999 : Math.min(...first.filter(r => r.T === T0).map(r => QR[r.q]));
     // 흑룡 준비와 이후 구간은 인도하는 땅부터 만나는 몬스터 전체를 상대로 삼고, 전용 세팅도 같은 시점의 장비로 다시 계산한다
-    const late = id === 'U6' || id === 'U7', foes = {}; for (const r of all) if ((late ? ['I06', 'I07', 'I08'] : segs).includes(r.seg) && (late || r.T >= T0)) (foes[r.m] ??= []).push(r);
+    const late = id === 'U6' || id === 'U7', foes = {}; for (const r of all) if (!RAID.includes(r.m) && (late ? ['I06', 'I07', 'I08'] : segs).includes(r.seg) && (late || r.T >= T0)) (foes[r.m] ??= []).push(r);
     const ms = Object.keys(foes), tgs = ms.map(m => E.targetOf(m)), avgTg = a => ({ cut: mean(a.map(t => t.cut)), el: [0, 1, 2, 3, 4].map(i => mean(a.map(t => t.el[i]))) }), tg = avgTg(tgs), mr = T >= 100, W = i => D.weapons.find(x => x.id === i);
     let cur = {}; const defer = v => v === 'comm' && cur.weapon === 'defender'; const pref = { ls: [FL.raw], db: [FL.raw], sa: [FL.power, FL.anysa], cb: [FL.impact, FL.raw] }[type];
     const est = r => E.estimate(W(r.w), r.arm.map(a => D.armor.find(x => x.id === a)), D.charms.find(x => x.id === r.c), r.put.map(d => D.decos.find(x => x.id === d[2])), r.tg, true);
