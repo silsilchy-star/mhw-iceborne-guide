@@ -1,0 +1,13 @@
+{
+ "_note": "소재 없이 받는 방어구. 상위 자료(MHWorldData)에 없어 직접 적었다. 부위: [영어, 한국어, 슬롯, 스킬]. 방어력은 [강화 전, 커스텀 강화 전 최대, 커스텀 강화 후 최대]",
+ "_checked": "2026-12-25",
+ "_source": ["https://www.monsterhunter.com/world/pc/kr/topics/boost/", "https://www.monsterhunter.com/world-iceborne/us/topics/free-guardian/", "https://mhworld.kiranico.com/en/armorseries/B9WJ7/guardian-a", "https://monsterhunterwiki.org/wiki/Guardian_%CE%B1+_Set_(MHWI)"],
+ "sets": [
+  {"en": "Defender α", "ko": "수비대α", "rank": "HR", "rar": 6, "df": [50, 70, 82], "res": [2, 0, 0, 2, 3],
+   "get": "캐릭터를 만들 때 초기 장비로 선택합니다. 선택하지 않았다면 아이템 BOX에서 받고, 이미 진행 중인 캐릭터는 아스테라의 무기점에서 한 부위당 300z에 구입합니다. 아이스본이 없어도 사용할 수 있습니다.",
+   "parts": {"head": ["Defender Helm α", "수비대【투구】α", [1], {"Recovery Up": 2, "Health Boost": 1}], "chest": ["Defender Mail α", "수비대【갑옷】α", [], {"Marathon Runner": 1, "Recovery Up": 1}], "arms": ["Defender Vambraces α", "수비대【완갑】α", [], {"Marathon Runner": 1, "Divine Blessing": 1}], "waist": ["Defender Coil α", "수비대【대갑】α", [1], {"Health Boost": 2, "Divine Blessing": 1}], "legs": ["Defender Greaves α", "수비대【각갑】α", [], {"Marathon Runner": 1, "Divine Blessing": 1}]}},
+  {"en": "Guardian α", "ko": "가디언α", "rank": "HR", "rar": 6, "df": [50, 70, 82], "res": [2, 0, 0, 2, 3],
+   "get": "캐릭터를 만들 때 초기 장비로 선택합니다. 이미 진행 중인 캐릭터는 아스테라에서 임무 퀘스트를 수주할 수 있게 된 뒤, 마이하우스의 룸서비스에게 말을 걸어 「추가 콘텐츠」에서 받습니다. Ver.10.10 이상이면 되고 아이스본이 없어도 사용할 수 있습니다.",
+   "parts": {"head": ["Guardian Helm α", "가디언헬름α", [1], {"Recovery Up": 2, "Health Boost": 1}], "chest": ["Guardian Suit α", "가디언슈트α", [], {"Marathon Runner": 1, "Recovery Up": 1}], "arms": ["Guardian Vambraces α", "가디언암α", [], {"Marathon Runner": 1, "Divine Blessing": 1}], "waist": ["Guardian Coil α", "가디언코일α", [1], {"Health Boost": 2, "Divine Blessing": 1}], "legs": ["Guardian Boots α", "가디언부츠α", [], {"Marathon Runner": 1, "Divine Blessing": 1}]}}
+ ]
+}

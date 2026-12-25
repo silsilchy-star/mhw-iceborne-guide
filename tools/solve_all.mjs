@@ -27,7 +27,7 @@ function run(p, type) { const tg = tgOf(p), T = p.T, R = p.R, can = x => x.ord !
   else { const first = { ls: [w => ok(w)], db: [w => ok(w) && eff(.9)(w), w => ok(w) && eff(.6)(w), ok], sa: [w => ok(w) && w.phial === 'power', ok], cb: [w => ok(w) && w.phial === 'impact', ok] }[type];
     let b = null; for (const f of first) if (b = add('basic', f, { fresh: 1 })) break; if (!b) return []; base = [b.w, ...b.arm, b.c]; const bw = D.weapons.find(w => w.id === b.w), be = (bw.el[0] || [])[0];
     for (const f of first) if (add('surv', f, { mode: 'surv' })) break; for (const f of [w => ok(w) && w.id !== b.w && (w.el[0] || [])[0] !== be && w.phial === bw.phial, w => ok(w) && w.id !== b.w]) if (add('alt', f)) break;
-    if (T <= 101) add('fast', def, { mode: 'surv' }); }
+    if (T <= 101) add('fast', def, { mode: 'surv', free: 1 }); }
   add('crit', ok, { boost: { 'Critical Eye': 1.2, 'Weakness Exploit': 2.4, 'Critical Boost': 2.6 } }); if (!need) add('raw', ok, { tg: { ...tg, el: [0, 0, 0, 0, 0] } });
   EL.forEach((e, i) => { if (tg.el[i] >= 10 && tg.el[i] >= .5 * Math.max(...tg.el)) add('el' + e, w => ok(w) && !w.hidden && ele(w) && ele(w)[0] === e, { boost: { [{ fire: 'Fire', water: 'Water', thunder: 'Thunder', ice: 'Ice', dragon: 'Dragon' }[e] + ' Attack']: 1.2 } }); });
   if (!need) STN.forEach((s, i) => { if ((mon.weak[0]?.st[i] ?? 0) >= 2) add('st' + s, w => ok(w) && !w.hidden && w.el.some(e => e[0] === s), { boost: { [SKN[s]]: 1.6 } }); });
@@ -37,11 +37,12 @@ function run(p, type) { const tg = tgOf(p), T = p.T, R = p.R, can = x => x.ord !
   const rank = W.filter(ok).map(w => [w, E.bare(w, tg, T >= 100)]).sort((a, b) => b[1] - a[1]); let n = 1; for (const [w] of rank) { if (used.size >= 9) break; if (!used.has(w.id)) add('w' + n++, x => x.id === w.id); }
   const top = Math.max(...out.map(x => x.p)); return out.map(({ key, ...x }) => x); }
 const PO = ['head', 'chest', 'arms', 'waist', 'legs']; const msc = {};
-function monoSets(T) { return msc[T] ??= D.sets.map(s => ({ id: s.id, rank: s.rank, a: PO.map(p => D.armor.find(a => a.set === s.id && a.part === p && !a.gender)) })).filter(s => s.a.every(a => a && a.ord != null && a.ord < T)); }
+function monoSets(T) { return msc[T] ??= D.sets.filter(s => !s.free).map(s => ({ id: s.id, rank: s.rank, a: PO.map(p => D.armor.find(a => a.set === s.id && a.part === p && !a.gender)) })).filter(s => s.a.every(a => a && a.ord != null && a.ord < T)); }
 if (isMainThread) { const only = /^[WI]\d/.test(process.argv[2] || '') ? process.argv[2] : ''; let P = pairs().filter(p => !only || p.seg === only);  const res = [], t0 = Date.now(); let i = 0, done = 0;
+  // --redo-before=T: 해금 시점이 T보다 앞선 상대는 다시 계산한다
   // --reuse: 구간·몬스터·해금 시점이 같은 상대는 기존 결과를 쓴다. 장비 해금 순서가 바뀌었으면 쓰지 않는다
   const old = {}; if (process.argv.includes('--reuse')) for (const r of JSON.parse(fs.readFileSync(R + 'build/variants.json'))) old[[r.seg, r.m, r.T, r.R, r.main, r.type]] = r.rows;
-  const jobs = P.flatMap(p => ['ls', 'db', 'sa', 'cb'].map(t => [p, t])); const redo = (process.argv.find(x => x.startsWith('--redo=')) || '').slice(7).split(','); const todo = jobs.map((_, k) => k).filter(k => { const [p, t] = jobs[k], r = !redo.includes(p.m) && fit(p, old[[p.seg, p.m, p.T, p.R, p.main, t]]); if (r) res[k] = { ...p, type: t, rows: r }; return !r; }); console.log('계산', todo.length, '재사용', jobs.length - todo.length);
+  const jobs = P.flatMap(p => ['ls', 'db', 'sa', 'cb'].map(t => [p, t])); const redo = (process.argv.find(x => x.startsWith('--redo=')) || '').slice(7).split(','); const rb = +(process.argv.find(x => x.startsWith('--redo-before=')) || '=0').split('=')[1]; const todo = jobs.map((_, k) => k).filter(k => { const [p, t] = jobs[k], r = !redo.includes(p.m) && p.T >= rb && fit(p, old[[p.seg, p.m, p.T, p.R, p.main, t]]); if (r) res[k] = { ...p, type: t, rows: r }; return !r; }); console.log('계산', todo.length, '재사용', jobs.length - todo.length);
   await Promise.all([0, 1, 2, 3].map(() => new Promise((yes, no) => { const w = new Worker(new URL(import.meta.url)); const nx = () => { if (i >= todo.length) { w.terminate(); return yes(); } const k = todo[i++]; w.postMessage([k, ...jobs[k]]); }; w.on('message', ([k, rows]) => { res[k] = { ...jobs[k][0], type: jobs[k][1], rows }; if (++done % 40 === 0) console.log(done + '/' + jobs.length, Math.round((Date.now() - t0) / 1000) + 's'); nx(); }); w.on('error', no); nx(); })));
   fs.writeFileSync(R + 'build/variants' + (only ? '-' + only : '') + '.json', JSON.stringify(res)); console.log('pairs', P.length, 'rows', res.reduce((t, r) => t + r.rows.length, 0), Math.round((Date.now() - t0) / 1000) + 's'); }
 else parentPort.on('message', ([k, p, t]) => parentPort.postMessage([k, run(p, t)]));

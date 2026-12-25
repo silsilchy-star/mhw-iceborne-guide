@@ -54,6 +54,9 @@ const rkq = q => ix[q].rk?.[0]; T('퀘스트마다 랭크 있음', D.quests.filt
 T('임무 랭크가 선행 임무보다 낮아지지 않음', story.flatMap(q => (q.pre || []).map(p => rkq(p) > rkq(q.id) && p + '→' + q.id)));
 T('등급과 랭크 종류 일치', D.quests.map(q => q.rk && (q.rank === 'MR') !== (q.rk[0] > 1000) && q.id + q.ko));
 T('구간 첫 랭크가 뒤로 갈수록 낮아지지 않음', (() => { const f = seg.map(s => Math.min(...D.quests.filter(q => q.seg === s && ['story', 'special'].includes(q.cat)).map(q => q.rk[0]))); return f.map((v, i) => i && f[i - 1] > v && seg[i]); })());
+{ const F = D.sets.filter(s => s.free), sk = { 'Recovery Up': 3, 'Marathon Runner': 3, 'Health Boost': 3, 'Divine Blessing': 3 };
+  T('가디언α, 수비대α: 5부위와 합계', F.map(s => { const a = ['head', 'chest', 'arms', 'waist', 'legs'].map(p => D.armor.filter(x => x.set === s.id && x.part === p)); const o = a.flat(), r = SkillCalc.compute({ armor: o, decos: [] }, db).skills; return (a.some(x => x.length !== 1) || o.reduce((t, x) => t + x.df[0], 0) !== 250 || o.some(x => x.craft.length || !x.free) || !s.get || r.length !== 4 || r.some(x => x.lv !== sk[ix[x.id].en])) && s.en; }).concat(F.map(s => s.ko).join() !== '수비대α,가디언α' ? ['세트'] : []));
+  T('소재 없이 받는 방어구는 빠른 진행에만', D.loadouts.filter(l => l.v !== 'fast' && l.armor.some(i => ix[i].free)).map(l => l.id)); }
 T('장비마다 랭크 있음', [...D.weapons, ...D.armor, ...D.charms].map(x => x.ord != null && !(x.rk && x.rk[0] > 0) && x.en));
 { T('특별 임무 강적마다 선행 임무 안내', ['m138','m139','m140','m142','m143','m144','m146'].filter(m => !D.boss.gate[m]));
   T('선행 임무 순서: 라잔 → 진오우거 아종 → 무페토 정찰 → 알바트리온, 흑룡', [['q51601','q51602'],['q51603','q51601'],['q51604','q51603'],['q51605','q51604'],['q51611','q51604'],['q67803','q67802']].filter(([a, b]) => !(ix[a].pre || []).includes(b)).map(x => x.join())); T('흑룡 준비 세팅은 MR 100 기준', D.uni.filter(u => u.band === 'U6' && u.R !== 1100).map(u => u.id));
@@ -77,6 +80,7 @@ T('커뮤니티 자료 형식·주소', D.community.src.map(s => (!/^[ABCD]$/.te
   T('범용 세팅: 상위부터 체력 증강 Lv3', U.filter(u => u.band !== 'U1').map(u => (SkillCalc.compute({ weapon: u.w0, armor: u.arm, charm: u.c, decos: u.decos.map(x => ix[x[2]]) }, db).skills.find(x => ix[x.id].en === 'Health Boost')?.lv || 0) < 3 && u.id));
   T('범용 세팅: 국내 추천 근거 주소', D.community.uni.map(c => (!c.src.length || c.src.some(s => !/^https:/.test(s[1]))) && c.band));
   T('범용 세팅: 국내 추천이 자료의 부위와 같음', U.filter(u => u.v === 'comm').map(u => { const c = D.community.uni[u.cm]; return (!c || c.band !== u.band || (c.w && c.w !== u.w) || Object.values(c.fix).some(i => !u.armor.includes(i))) && u.id; }));
+  T('범용 세팅: 가디언α 진행은 하위, 상위에 네 무기 모두', (z => z.length !== 8 || z.some(u => !['U1', 'U2'].includes(u.band) || !u.w0.en.startsWith('Defender') || u.arm.some(a => !a.en.startsWith('Guardian')) || !D.community.uni[u.cm]?.start) ? [z.length] : [])(U.filter(u => u.v === 'start')));
   T('범용 세팅: 네 무기 7구간에 국내 추천', U.filter(u => u.v === 'comm').length !== 28 ? [U.filter(u => u.v === 'comm').length] : []);
   T('채택률: 분모와 표 수', Object.entries(D.adopt).flatMap(([w, a]) => [Object.keys(D.adopt).length !== 4 && w, ...a.groups.flatMap(g => [g.n > a.src && w + g.t, ...g.rows.map(r => (r[1] > g.n || r[1] < 2 || (r[0] && ix[r[0]]?.type !== w)) && w + g.t + r[0])])])); }
 // ── 강적별 전용 세팅

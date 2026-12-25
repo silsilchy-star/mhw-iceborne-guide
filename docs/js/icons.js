@@ -43,10 +43,12 @@
     if (el && el.matches && el.matches('.tile > img')) el.parentNode.classList.add('missing');
   }, true);
   var wpn; function WPN() { if (!wpn) { wpn = {}; window.MHW.weapons.forEach(function (w) { wpn[w.id] = w; }); } return wpn; }
+  var fr; function frees() { if (!fr) { fr = {}; window.MHW.armor.concat(window.MHW.sets).forEach(function (a) { if (a.free) fr[a.id] = a; }); } return fr; }
   function entry(x) {
     if (!x) return '';
-    var id = x.id || x;
-    return tile(id, '');
+    var id = x.id || x, f = frees()[id];
+    // 그림이 없는 가디언α, 수비대α는 부위 등급 아이콘을 쓴다. 세트는 상의
+    return f ? kind(f.part || 'chest', f.rar || 6).replace('tile ty', 'tile ty in') : tile(id, '');
   }
   function symbol(k) {
     var signs = {left:'‹', right:'›', down:'⌄', up:'↑', check:'✓'};

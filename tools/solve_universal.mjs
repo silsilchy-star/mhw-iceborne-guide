@@ -20,7 +20,7 @@ function run(type) { const out = [], last = {};
     // 흑룡 준비와 이후 구간은 인도하는 땅부터 만나는 몬스터 전체를 상대로 삼고, 전용 세팅도 같은 시점의 장비로 다시 계산한다
     const late = id === 'U6' || id === 'U7', foes = {}; for (const r of all) if (!RAID.includes(r.m) && (late ? ['I06', 'I07', 'I08'] : segs).includes(r.seg) && (late || r.T >= T0)) (foes[r.m] ??= []).push(r);
     const ms = Object.keys(foes), tgs = ms.map(m => E.targetOf(m)), avgTg = a => ({ cut: mean(a.map(t => t.cut)), el: [0, 1, 2, 3, 4].map(i => mean(a.map(t => t.el[i]))) }), tg = avgTg(tgs), mr = T >= 100, W = i => D.weapons.find(x => x.id === i);
-    let cur = {}; const defer = v => v === 'comm' && cur.weapon === 'defender'; const pref = { ls: [FL.raw], db: [FL.raw], sa: [FL.power, FL.anysa], cb: [FL.impact, FL.raw] }[type];
+    let cur = {}; const defer = v => (v === 'comm' || v === 'start') && cur.weapon === 'defender'; const pref = { ls: [FL.raw], db: [FL.raw], sa: [FL.power, FL.anysa], cb: [FL.impact, FL.raw] }[type];
     const est = r => E.estimate(W(r.w), r.arm.map(a => D.armor.find(x => x.id === a)), D.charms.find(x => x.id === r.c), r.put.map(d => D.decos.find(x => x.id === d[2])), r.tg, true);
     const own = {}; ms.forEach((m, i) => { if (!late) return void (own[m] = foes[m].map(x => ({ seg: x.seg, T: x.T, b: Math.max(...x.rows.filter(y => !(y.v || []).includes('fast')).map(y => y.p ?? 0)) })));
       const c = [tgs[i], { ...tgs[i], el: [0, 0, 0, 0, 0] }].flatMap(t => [...new Set([...pref, FL.raw, ...(type === 'sa' || type === 'cb' ? [FL.pelem] : [])])].map(wf => { const r = solve({ type, T, R: RK, mode: 'atk', tg: t, wf, reuse: 0, light: true }); return r ? est({ ...r, tg: tgs[i] }) : 0; })); own[m] = [{ seg: 'I08', T, b: Math.max(...c) }]; });
@@ -39,16 +39,16 @@ function run(type) { const out = [], last = {};
       const lo = [...js[0].row.fit].sort((a, b) => a[1] - b[1]).slice(0, 4).map(f => tgs[ms.indexOf(f[0])]); go(avgTg([...tgs, ...lo, ...lo, ...lo])); go(avgTg(lo)); go({ ...tg, el: [0, 0, 0, 0, 0] }); put(v, js); };
     // 상위부터는 모든 범용 세팅에 체력 증강 Lv3을 갖추도록 값을 높인다
     const hp = T >= 50 ? { 'Health Boost': 6 } : {}; if (!only) { make('basic', 'atk', { boost: hp }); make('easy', 'atk', { boost: hp, distCost: T < 50 ? 7 : 9 }); make('surv', 'surv', { boost: hp }); }
-    const cj = []; for (const cm of COMM.filter(x => x.band === id && (!x.w || x.w === type))) { cur = cm; const wfs = cm.weapon === 'defender' ? [def] : pref, name = Object.fromEntries(D.sets.map(x => [x.id, x.en.replace(/ [αβγ]\+?$/, '')])); let best = null;
+    const cj = [], sj = []; for (const cm of COMM.filter(x => x.band === id && (!x.w || x.w === type))) { cur = cm; const wfs = cm.weapon === 'defender' ? [def] : pref, name = Object.fromEntries(D.sets.map(x => [x.id, x.en.replace(/ [αβγ]\+?$/, '')])); let best = null;
       const arms = cm.fix ? [(a, p) => !cm.fix[p] || a.id === cm.fix[p]] : splits(cm.sets).map(v => (a, p) => { const k = v[PO.indexOf(p)]; return k ? name[a.set] === cm.sets[k - 1][0] : !cm.sets.some(x => x[0] === name[a.set]); });
-      for (const arm of arms) for (const wf of wfs) { let r = null; try { r = solve({ type, T: cm.T || T, R: cm.R || RK, mode: 'atk', tg, wf, arm, reuse: 0, light: true, boost: T >= 50 ? { 'Health Boost': 6 } : {} }); } catch (e) { if (!/empty pool/.test(e.message)) throw e; } if (r) { if (!best || r.v > best[0].v) best = [r, wf]; break; } }
-      if (!best) throw new Error('국내 추천 구성을 만들 수 없다: ' + type + id); const j = judge(best[0], 'comm', cm); j.row.cm = COMM.indexOf(cm); cj.push(j); }
-    put('comm', cj); }
+      for (const arm of arms) for (const wf of wfs) { let r = null; try { r = solve({ type, T: cm.T || T, R: cm.R || RK, mode: 'atk', tg, wf, arm, free: cm.start, reuse: 0, light: true, boost: T >= 50 ? { 'Health Boost': 6 } : {} }); } catch (e) { if (!/empty pool/.test(e.message)) throw e; } if (r) { if (!best || r.v > best[0].v) best = [r, wf]; break; } }
+      if (!best) throw new Error('국내 추천 구성을 만들 수 없다: ' + type + id); const j = judge(best[0], cm.start ? 'start' : 'comm', cm); j.row.cm = COMM.indexOf(cm); (cm.start ? sj : cj).push(j); }
+    put('comm', cj); put('start', sj); }
   // 화력 우선보다 화력이 높은 구성이 있으면 그 구성을 화력 우선으로 삼는다
   for (const b of out.filter(x => x.v === 'basic')) { const e = out.find(x => x.v === 'easy' && x.band === b.band); if (e && e.avg + e.min >= b.avg + b.min) Object.assign(b, { ...e, id: b.id, v: 'basic' }); }
   return out; }
 if (isMainThread) { const t0 = Date.now(); const res = await Promise.all(['ls', 'db', 'sa', 'cb'].map(t => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url), { workerData: { t, only } }); w.on('message', ok); w.on('error', no); })));
-  const O = ['basic', 'easy', 'surv', 'comm'], old = only ? JSON.parse(fs.readFileSync(R + 'build/universal.json')).filter(u => u.v !== 'comm') : [];
+  const O = ['basic', 'easy', 'surv', 'comm', 'start'], old = only ? JSON.parse(fs.readFileSync(R + 'build/universal.json')).filter(u => u.v !== 'comm' && u.v !== 'start') : [];
   const all = ['ls', 'db', 'sa', 'cb'].flatMap((t, i) => BANDS.flatMap(b => [...old.filter(u => u.w === t), ...res[i]].filter(u => u.band === b[0]).sort((p, q) => O.indexOf(p.v) - O.indexOf(q.v))));
   fs.writeFileSync(R + 'build/universal.json', JSON.stringify(all)); console.log(res.flat().length, '개', Math.round((Date.now() - t0) / 1000) + 's');
   const N = Object.fromEntries([...D.weapons, ...D.armor, ...D.charms].map(x => [x.id, x.ko || x.en]));

@@ -24,7 +24,7 @@ function chain(type, only) { const out = []; const last = {};
     const A0 = { ls: [(w, t) => nb(w) && elemAt(.6)(w, t) && (w.el[0][0] !== be || bw.hidden), (w, t) => nb(w) && (w.el[0] || [])[0] !== be, nb], db: [(w, t) => nb(w) && (w.el[0] || [])[0] !== be && (elemAt(.5)(w, t) || noEl(w)), nb], sa: [(w, t) => nb(w) && FL.pelem(w) && elemAt(.6)(w, t), (w, t) => nb(w) && FL.pelem(w) && elemOK(w, t), nb], cb: [(w, t) => nb(w) && FL.pelem(w) && elemAt(.6)(w, t), (w, t) => nb(w) && FL.pelem(w) && elemOK(w, t), nb] }[type];
     const A1 = need ? [(w, t) => nb(w) && iw(elemOK)(w, t) && (type !== 'sa' && type !== 'cb' || FL.pelem(w)), (w, t) => nb(w) && iw(elemOK)(w, t)] : A0;
     run(st, 'alt', { ls: '속성', db: '대체 무기', sa: '강속성병', cb: '강속성병' }[type], T, tn, 'atk', A1, { ...E, ...(type === 'db' ? { opt: { ...E.opt, distCost: 2.5 } } : {}) });
-    if (T <= 101) run(st, 'fast', '빠른 진행', T, tn, 'surv', [def], { opt: { distCost: 3 } });
+    if (T <= 101) run(st, 'fast', '빠른 진행', T, tn, 'surv', [def], { opt: { distCost: 3, free: 1 } });
     if (sg === 'I08') { run(st, 'black', '밀라보레아스 대비', 180, 'Fatalis', 'atk', type === 'cb' ? [FL.impact] : type === 'sa' ? [FL.power] : [FL.raw], { quest: 'q67803', opt: { boost: FB } });
       run(st, 'final', '클리어 후 완성', 900, 'Fatalis', 'atk', type === 'cb' ? [FL.impact] : type === 'sa' ? [FL.power] : [FL.raw], { quest: 'q67803', R: 9999, opt: { reuse: 0, boost: FB } }); } }
   return out; }

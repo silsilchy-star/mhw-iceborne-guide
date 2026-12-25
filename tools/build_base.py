@@ -138,6 +138,12 @@ for x in R('armor_base'):
              res=[I(x['defense_' + e]) for e in ('fire','water','thunder','ice','dragon')], craft=craft(c), ord=cord(c))
     if x['gender'] != 'both': a['gender'] = x['gender']
     armor.append(a)
+# 소재 없이 받는 방어구(source/armor_start.json). free가 붙은 부위는 계산기가 「빠른 진행」에만 쓴다
+nid = max(int(a['id'][1:]) for a in armor)
+for x in json.load(open(f'{ROOT}/source/armor_start.json'))['sets']:
+    s = dict(id=f'set{len(sets) + 1}', en=x['en'], ko=x['ko'], rank=x['rank'], mon=None, bonus=None, free=1, get=x['get']); sets.append(s)
+    for p, (en, ko, sl_, sk_) in x['parts'].items():
+        nid += 1; armor.append(dict(id=f'a{nid}', en=en, ko=ko, part=p, rar=x['rar'], set=s['id'], rank=x['rank'], bonus=None, slots=sl_, sk=[[S(k), v] for k, v in sk_.items()], df=x['df'][:2], res=x['res'], craft=[], ord=10, rk=[1, 0], free=1))
 # ── 호석
 ccr = collections.defaultdict(list)
 for x in R('charm_craft'): ccr[x['base_name_en']].append(x)

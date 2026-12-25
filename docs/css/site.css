@@ -492,3 +492,4 @@ main>.wrap{padding-top:10px}.wrap,.bar{padding-inline:12px}.bar{min-height:60px;
 .nextbar .progress-action:active{background:#f3c350;transform:translateY(3px);box-shadow:none}
 @media(max-width:680px){.nextbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 14px 18px}.nextbar .progress-action{width:100%;min-height:56px;font-size:18px;padding:10px 12px;justify-content:space-between}.nextcontent{padding:10px 14px 14px}}
 @media(prefers-reduced-motion:reduce){.nextbar .progress-action,.progress-action svg:last-child{transition:none;transform:none!important}}
+.tile.ty.in{display:inline-grid}
