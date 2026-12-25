@@ -11,11 +11,25 @@ var GK = { 'α': '알파', 'β': '베타', 'γ': '감마' };
 L.forEach(function (o) { var s = o.set && X[o.set]; o.n = norm(name(o) + ' ' + name(o).replace(/[αβγ]/g, function (c) { return ' ' + GK[c]; }) + ' ' + o.ja + ' ' + (o.alias || '') + ' ' + (s ? nm(s) + ' ' + s.en : '') + ' ' + PO.map(function (p) { return o.p[p] ? nm(o.p[p]) : ''; }).join(' ')); });
 var got = function () { return mem.lay; }, hits = function () { var q = norm(U.q); return L.filter(function (o) { return (!q || o.n.indexOf(q) >= 0) && (U.f === 'all' || !!got()[o.ja] === (U.f === 'have')); }); };
 // ── 그림
-function fig(o, g, w) { var n = Y.col * Y.row, k = w / Y.w; if (o.f == null) return '<span class="yfig none" style="width:' + w + 'px;height:' + Math.round(Y.h * k) + 'px">' + man(o) + '</span>'; var s = Math.floor(o.f / n), i = o.f % n; return '<span class="yfig" style="width:' + w + 'px;height:' + Math.round(Y.h * k) + 'px;background-image:url(art/layered' + s + '.webp);background-size:' + Y.col * Y.w * 2 * k + 'px ' + Y.row * Y.h * k + 'px;background-position:-' + ((i % Y.col * 2 + g) * w) + 'px -' + (Math.floor(i / Y.col) * Y.h * k) + 'px"></span>'; }
-function man(o) { var k = Object.keys(o.p), h = o.ho || k.length === 1 && k[0] === 'head'; return '<svg viewBox="0 0 100 215" aria-hidden="true"><path d="M50 54 69 61 76 118H67L63 92 65 112 64 160 60 206H54L51 122H49L46 206H40L36 160 35 112 37 92 33 118H24L31 61z"/><ellipse cx="50" cy="38" rx="10" ry="13"' + (h ? ' class="on"' : '') + '/></svg>'; }
-function thumb(o) { if (o.f == null) return '<span class="yth none">' + man(o) + '</span>'; return '<span class="yth" style="background-position:-' + (o.f % Y.tc * 48) + 'px -' + (Math.floor(o.f / Y.tc) * 52) + 'px"></span>'; }
+function picture(o, small) {
+  return '<img class="' + (small ? 'yth' : 'yfig') + '" alt="' + (small ? '' : E(name(o)) + ' 착용 모습') +
+    '" loading="' + (small ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" src="' + E(o.photo) + '">';
+}
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img.matches || !img.matches('.ypage img.yfig,.ypage img.yth')) return;
+  if (img.matches('.yth')) { img.hidden = true; return; }
+  var msg = document.createElement('span');
+  msg.className = 'yerror';
+  msg.textContent = img.alt + '을 불러오지 못했습니다. 아래 출처에서 확인하십시오.';
+  img.replaceWith(msg);
+}, true);
+function photoCredit(o) {
+  var page = { 'ドーベルβ': 'Dober+Beta+Armor+Set', 'バヌーク': 'Banuk+Layered+Armor', 'アルテミス': 'Artemis_Layered_Armor' }[o.ja];
+  return page ? a('https://monsterhunterworld.wiki.fextralife.com/' + page, 'Fextralife') + ' 방어구 외형' : a('https://gamewith.jp/mhw/86301', 'GameWith') + ' 착용 화면';
+}
 // ── 목록
-var row = function (o, cls) { return '<button type="button" class="' + cls + '" data-ly="pick" data-v="' + o.id + '" aria-current="' + (o.id === V.ly) + '">' + thumb(o) + '<span>' + E(name(o)) + '</span>' + (got()[o.ja] ? '<i class="yok" aria-label="보유">' + IC.p('check') + '</i>' : '') + '</button>'; };
+var row = function (o, cls) { return '<button type="button" class="' + cls + '" data-ly="pick" data-v="' + o.id + '" aria-current="' + (o.id === V.ly) + '">' + picture(o, true) + '<span>' + E(name(o)) + '</span>' + (got()[o.ja] ? '<i class="yok" aria-label="보유">' + IC.p('check') + '</i>' : '') + '</button>'; };
 function vlist(h) { var o = '', g = null, m = null; h.forEach(function (x) { if (game(x) !== m) { m = game(x); o += '<h2 id="yg-' + x.g[0] + '">' + (m === '월드' ? 'MONSTER HUNTER: WORLD' : 'ICEBORNE') + '</h2>'; } if (x.g !== g) { g = x.g; o += '<h3>' + GN[g] + ' <small class="sub">' + h.filter(function (y) { return y.g === g; }).length + '</small></h3>'; } o += row(x, 'yrow'); }); return o || '<p class="s sub" style="padding:12px">조건에 맞는 의상이 없습니다.</p>'; }
 function rail(h) { var o = '', g = null; h.forEach(function (x) { if (x.g !== g) { g = x.g; o += '<span class="ysep"><b>' + game(x) + '</b>' + GN[g] + '</span>'; } o += row(x, 'ybtn'); }); return o || '<p class="s sub" style="padding:12px">「' + E(U.q) + '」에 해당하는 의상이 없습니다.</p>'; }
 // ── 상세
@@ -23,7 +37,7 @@ var mats = function (a) { return a.map(function (m) { return '<li>' + (m[0] ? '<
 var a = function (u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>'; };
 var KV = { game: ['https://github.com/Synthlight/MHW-Editor/blob/master/Assets/ArmorData/kor_armorData.json', '게임 문구 자료'], kr: ['https://game.capcom.com/world/kr/schedule.html', '공식 이벤트 일정표'], inven: ['https://www.inven.co.kr/board/mhf/3749/', '인벤 덧입기 정리 글'], set: ['https://mhworld.kiranico.com/ko/armorseries', 'Kiranico 방어구'] };
 function parts(o) { if (!Object.keys(o.p).length) return '<p class="s">' + (o.one ? '전신이 하나로 묶인 의상입니다. 부위별로 나누거나 다른 의상과 섞을 수 없습니다.' : o.ho ? '머리에만 착용하는 의상입니다.' : '부위별 이름은 미확인입니다.') + '</p>';
-  return '<ul class="yparts">' + PO.map(function (p) { if (!o.p[p]) return '<li class="no"><small>' + PART[p] + '</small><span class="sub">의상 없음</span></li>'; return '<li><small>' + PART[p] + '</small><button type="button" data-s="' + o.p[p] + '">' + IC.entry(o.p[p]) + '<b>' + N(o.p[p]) + '</b></button></li>'; }).join('') + '</ul><p class="s sub">같은 모습인 방어구의 부위별 이름입니다. 누르면 원래 방어구의 정보가 열립니다.' + (o.no ? ' ' + o.no.map(function (p) { return PART[p]; }).join(', ') + ' 부위는 그림이 없어 마네킹으로 표시합니다.' : '') + '</p>'; }
+  return '<ul class="yparts">' + PO.map(function (p) { if (!o.p[p]) return '<li class="no"><small>' + PART[p] + '</small><span class="sub">의상 없음</span></li>'; return '<li><small>' + PART[p] + '</small><button type="button" data-s="' + o.p[p] + '">' + IC.entry(o.p[p]) + '<b>' + N(o.p[p]) + '</b></button></li>'; }).join('') + '</ul><p class="s sub">같은 모습인 방어구의 부위별 이름입니다. 누르면 원래 방어구의 정보가 열립니다.' + '</p>'; }
 function how(o) { var h = ''; if (o.note) h += '<p class="keyline s">' + E(o.note) + '</p>';
   if (o.g.slice(2) === 'gear') h += '<p class="s">인도하는 땅이 열린 뒤 가공점의 덧입는 장비 생산에서 만듭니다. 핵심 소재를 한 번도 얻지 않았다면 목록에 나오지 않습니다.</p>';
   h += '<dl class="mkv ykv"><dt>필요한 랭크</dt><dd>' + (o.rk ? '<b>' + A.rkTx(o.rk) + '</b>부터' + (o.un ? ' <small class="sub">(일부 소재의 랭크는 미확인)</small>' : '') : '미확인') + '</dd>' + (o.m.length ? '<dt>조사 포인트</dt><dd>' + (o.rp != null ? o.rp.toLocaleString() + ' pts' : '미확인') + '</dd>' : '') + '</dl>';
@@ -32,9 +46,10 @@ function how(o) { var h = ''; if (o.note) h += '<p class="keyline s">' + E(o.not
 function src(o) { var k = KV[o.kv], u = []; if (o.g8) u.push(a(o.g8, 'Game8') + ' <small class="sub">실제 전신 사진과 소재</small>'); if (o.gw) u.push(a('https://gamewith.jp/mhw/article/show/' + o.gw, 'GameWith') + ' <small class="sub">실제 전신 사진과 소재</small>'); if (k) u.push(a(o.kv === 'inven' ? k[0] + (o.g[0] === 'w' ? '3295' : '7502') : k[0], k[1]) + ' <small class="sub">한국어 이름</small>');
   var c = { both: ['b-ok', '소재 일치', '두 자료의 소재와 수량이 같습니다.'], one: ['b-mut', '자료 1곳', 'GameWith에서만 소재를 확인했습니다.'], diff: ['b-warn', '자료마다 다름', o.altsrc + '에는 아래처럼 나와 있습니다. 생산 전에 게임 화면에서 확인하십시오.'], none: ['b-mut', '소재 없음', '소재로 생산하지 않거나 소재를 확인하지 못했습니다.'] }[o.chk];
   return '<p><span class="badge ' + c[0] + '">' + c[1] + '</span> <span class="s">' + c[2] + '</span></p>' + (o.alt ? '<ul class="ymat alt">' + mats(o.alt) + '</ul>' : '') + (u.length ? '<ul class="ysrc">' + u.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''); }
-function detail() { var o = ID[V.ly], i = L.indexOf(o), have = !!got()[o.ja], small = innerWidth < 420, w = small ? 118 : 132;
+function detail() { var o = ID[V.ly], i = L.indexOf(o), have = !!got()[o.ja];
   return '<section class="card ycard" aria-labelledby="yt"><div class="yhead"><div><p class="s sub">' + game(o) + ' / ' + GN[o.g] + ' / ' + (i + 1) + '번째</p><h2 id="yt" tabindex="-1">' + (o.ko ? E(o.ko) : '<span lang="ja">' + E(o.ja) + '</span> <small class="sub">(한국어명 미확인)</small>') + '</h2>' + (o.ko ? '<small class="sub" lang="ja">' + E(o.ja) + '</small>' : '') + '</div><label class="yhave"><input type="checkbox" data-lyk="' + o.id + '"' + (have ? ' checked' : '') + '> 보유</label></div>' +
-    '<div class="ybody"><div class="yshot"><figure>' + fig(o, 0, w) + '<figcaption>남성</figcaption></figure><figure>' + fig(o, 1, w) + '<figcaption>여성</figcaption></figure>' + (o.f == null ? '<p class="s">재사용할 수 있는 그림이 없는 의상입니다.' + (o.g8 ? ' ' + a(o.g8, 'Game8에서 사진 보기') : o.gw ? ' ' + a('https://gamewith.jp/mhw/article/show/' + o.gw, 'GameWith에서 사진 보기') : '') + '</p>' : '') + '</div>' +
+    '<div class="ybody"><figure class="yshot"><button type="button" data-ly="zoom" aria-label="' + E(name(o)) + ' 착용 모습 확대">' + picture(o, false) + '<span>확대해서 보기</span></button><figcaption>© CAPCOM / ' + photoCredit(o) + '</figcaption></figure>' +
+    '<dialog class="yzoom" aria-label="착용 모습 확대"><form method="dialog"><b>' + E(name(o)) + '</b><button type="submit">닫기</button></form>' + picture(o, false) + '</dialog>' +
     '<div class="yinfo"><h3>부위별 이름</h3>' + parts(o) + '</div></div><div class="ycols"><div><h3>입수 방법</h3>' + how(o) + '</div><div><h3>출처</h3>' + src(o) + '</div></div></section>'; }
 // ── 화면 뼈대
 function html() { if (!ID[V.ly]) V.ly = L[0].id; var seg = [['all', '모두'], ['need', '미보유'], ['have', '보유']];
@@ -42,7 +57,7 @@ function html() { if (!ID[V.ly]) V.ly = L[0].id; var seg = [['all', '모두'], [
     '<div class="ygrid"><nav class="card yside" aria-label="의상 목록, 월드부터 아이스본 순서"><div class="yjump"><button type="button" data-ly="jump" data-v="w">월드</button><button type="button" data-ly="jump" data-v="i">아이스본</button></div><div class="ylist" id="ylist" tabindex="0"></div></nav>' +
     '<div class="ymain"><div class="card ybar"><div class="yfind"><label for="yq">의상 이름 검색</label><input id="yq" type="search" autocomplete="off" spellcheck="false" placeholder="의상, 부위 이름 (예: 라비나, 데스기어)" value="' + E(U.q) + '"><div class="mseg" role="group" aria-label="보유 여부">' + seg.map(function (s) { return '<button type="button" data-ly="f" data-v="' + s[0] + '" aria-pressed="' + (U.f === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div></div>' +
     '<div class="yrailw"><button type="button" class="sq" data-ly="step" data-v="-1" aria-label="이전 의상">' + IC.p('left') + '</button><div class="yrail" id="yrail" role="group" aria-label="의상 버튼, 월드부터 아이스본 순서"></div><button type="button" class="sq" data-ly="step" data-v="1" aria-label="다음 의상">' + IC.p('right') + '</button></div></div><div id="ydet" aria-live="polite"></div></div></div>' +
-    '<section class="card s ynote"><h2>표시 기준</h2><ul><li>전신은 방어구 부위 그림을 머리부터 다리까지 이어 붙인 모습입니다. 게임 화면과 비율과 경계가 다르며, 바깥쪽 장식이 잘려 있을 수 있습니다.</li><li>게임의 한국어 문구에 있는 의상 267종과 PS4 전용 콜라보 2종(에일로이, 바누크)을 모두 실었습니다.</li><li>소재는 GameWith와 Game8을 대조했습니다. 두 자료가 다르면 두 값을 모두 표시합니다.</li><li>이벤트와 축제는 열리는 시기가 정해져 있습니다. 게임의 이벤트 퀘스트 목록에서 확인하십시오.</li><li>무기는 스토리를 마친 뒤 가공점의 커스텀 강화에서 모습을 바꿀 수 있습니다. 이 목록에는 방어구 의상만 있습니다.</li></ul></section></div>'; }
+    '<section class="card s ynote"><h2>표시 기준</h2><ul><li>착용 모습을 누르면 크게 볼 수 있습니다. 머리 등 특정 부위만 바뀌는 의상은 해당 부위를 중심으로 표시합니다.</li><li>월드 115종과 아이스본 154종을 수록했습니다. PC판 게임 문구 267종에 PS4 전용 에일로이와 바누크를 더한 수입니다. 배포가 끝난 의상도 포함합니다.</li><li>소재는 GameWith와 Game8을 대조했습니다. 두 자료가 다르면 두 값을 모두 표시합니다.</li><li>이벤트와 축제는 열리는 시기가 정해져 있습니다. 게임의 이벤트 퀘스트 목록에서 확인하십시오.</li><li>무기는 스토리를 마친 뒤 가공점의 커스텀 강화에서 모습을 바꿀 수 있습니다. 이 목록에는 방어구 의상만 있습니다.</li></ul></section></div>'; }
 function into(c, el, x) { if (!el) return; if (x) c.scrollLeft = el.offsetLeft - (c.clientWidth - el.offsetWidth) / 2; else c.scrollTop = el.offsetTop - (c.clientHeight - el.offsetHeight) / 2; }
 function lists(center) { var h = hits(), l = box.querySelector('#ylist'), r = box.querySelector('#yrail'), y = l.scrollTop, x = r.scrollLeft; l.innerHTML = vlist(h); r.innerHTML = rail(h); if (center) { into(l, l.querySelector('[aria-current=true]')); into(r, r.querySelector('[aria-current=true]'), 1); } else { l.scrollTop = y; r.scrollLeft = x; } edge(h); count(h); }
 function edge(h) { h = h || hits(); var i = h.indexOf(ID[V.ly]); box.querySelectorAll('[data-ly=step]').forEach(function (b) { b.disabled = !h.length || (i >= 0 && !h[i + +b.dataset.v]); }); box.querySelectorAll('[data-ly=jump]').forEach(function (b) { b.disabled = !h.some(function (o) { return o.g[0] === b.dataset.v; }); }); }
@@ -53,6 +68,7 @@ function select(id, from) { V.ly = id; history.replaceState(history.state, '', A
 function mount() { box = document.querySelector('.ypage'); if (!box) return; box.querySelector('#ydet').innerHTML = detail(); lists(true); }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-ly]'); if (!t || V.page !== 'layered' || !box) return; var v = t.dataset.v, h = hits(), i;
   switch (t.dataset.ly) {
+    case 'zoom': box.querySelector('.yzoom').showModal(); break;
     case 'pick': select(v, t.closest('#ylist,#yrail')); break;
     case 'step': i = h.indexOf(ID[V.ly]); i = i < 0 ? 0 : i + +v; if (h[i]) select(h[i].id); break;
     case 'f': U.f = v; box.querySelectorAll('[data-ly=f]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); }); lists(true); break;

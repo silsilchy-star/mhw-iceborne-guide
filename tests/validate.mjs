@@ -124,6 +124,9 @@ T('강적 공략 문체', Object.values(D.boss.info).flatMap(i => [i.key,...(i.h
   T('덧입기: 방어구 의상은 부위와 소재, 랭크, 조사 포인트가 있음', L.filter(o => o.g.slice(2) === 'gear').map(o => (!Object.keys(o.p).length || !o.m.length || !o.rk || !(o.rp > 0)) && o.ko));
   T('덧입기: 소재와 퀘스트 연결', L.flatMap(o => [...o.m, ...(o.alt || [])].filter(m => !(m[1] > 0) || (m[0] ? !ix[m[0]] : !m[2])).concat(o.q.filter(q => !ix[q]))));
   T('덧입기: 출처와 불일치 표시', L.map(o => ((!o.gw && !o.g8 && o.kv !== 'game') || (o.chk === 'diff') !== !!o.alt || !!o.alt !== !!o.altsrc) && o.ko));
-  T('덧입기: 전신 그림 번호와 파일', [L.filter(o => o.f != null).map(o => o.f).some((f, i) => f !== i), ...Array.from({ length: Math.ceil(Y.n / 20) }, (_, i) => !fs.existsSync(new URL('../docs/art/layered' + i + '.webp', import.meta.url)) && i)]);
+  const proof = JSON.parse(fs.readFileSync(new URL('../source/layered-proof.json', import.meta.url), 'utf8'));
+  const ids = proof.flatMap(o => o.ids);
+  T('덧입기: 게임 문구 1207개와 PS4 전용 의상 2종', [proof.length !== L.length, ids.length !== 1207, new Set(ids).size !== ids.length, proof.filter(o => !o.ids.length).map(o => o.ko).join() !== '에일로이,바누크', ...proof.map((o,i) => (o.ja !== L[i]?.ja || o.ko !== L[i]?.ko || o.ja !== src[i]?.ja) && o.ja)]);
+  T('덧입기: 착용 이미지 269종', [new Set(proof.map(o => o.photo)).size !== L.length, ...proof.map((o,i) => (!o.photo.startsWith('https://') || o.photo !== L[i].photo) && o.ko)]);
   T('덧입기 문구에 가운뎃점 없음', [/[\u00b7\u30fb]/.test(fs.readFileSync(new URL('../docs/js/layered.js', import.meta.url), 'utf8')), ...L.map(o => /[\u00b7]/.test((o.ko || '') + (o.note || '')) && o.ko)]); }
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);
