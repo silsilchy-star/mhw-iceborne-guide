@@ -68,7 +68,9 @@ T('커뮤니티 자료 형식·주소', D.community.src.map(s => (!/^[ABCD]$/.te
   T('범용 세팅: 그 시점에 만들 수 있는 장비', U.flatMap(u => [u.w0, ...u.arm, u.c].map(x => x && (x.ord > u.T || x.rk[0] > u.R) && u.id + ':' + x.en)));
   T('범용 세팅: 장식품 슬롯', U.flatMap(u => { const z = {}; return u.decos.map(([g, i, d]) => { const k = g + '.' + i, r = z[k] || ![u.weapon, ...u.armor].includes(g) || !(ix[g].slots[i] >= ix[d].slot); z[k] = 1; return r && u.id + k; }); }));
   T('범용 세팅: 화력 비율 요약 일치', U.map(u => { const f = u.fit.map(x => x[1]); return (!f.length || Math.min(...f) !== u.min || Math.abs(f.reduce((a, b) => a + b, 0) / f.length - u.avg) > 1) && u.id; }));
-  T('범용 세팅: 화력 우선이 같은 구간에서 가장 낮지 않음', U.filter(u => u.v === 'basic').map(u => U.some(x => key(x, u) && x.v === 'easy' && x.avg > u.avg) && u.id));
+  T('범용 세팅: 화력 우선이 같은 구간에서 가장 낮지 않음', U.filter(u => u.v === 'basic').map(u => U.some(x => key(x, u) && x.v === 'easy' && x.avg + x.min > u.avg + u.min) && u.id));
+  T('범용 세팅: 모든 구간에서 몬스터 10종 이상과 비교', U.map(u => u.fit.length < 10 && u.id + u.fit.length));
+  T('범용 세팅: 상위부터 체력 증강 Lv3', U.filter(u => u.band !== 'U1').map(u => (SkillCalc.compute({ weapon: u.w0, armor: u.arm, charm: u.c, decos: u.decos.map(x => ix[x[2]]) }, db).skills.find(x => ix[x.id].en === 'Health Boost')?.lv || 0) < 3 && u.id));
   T('범용 세팅: 국내 추천 근거 주소', D.community.uni.map(c => (!c.src.length || c.src.some(s => !/^https:/.test(s[1]))) && c.band));
   T('채택률: 분모와 표 수', Object.entries(D.adopt).flatMap(([w, a]) => [Object.keys(D.adopt).length !== 4 && w, ...a.groups.flatMap(g => [g.n > a.src && w + g.t, ...g.rows.map(r => (r[1] > g.n || r[1] < 2 || (r[0] && ix[r[0]]?.type !== w)) && w + g.t + r[0])])])); }
 console.log('상대', D.pairs.length, '· 조합', all.length, '· 상대당 무기별 평균', (all.length / D.pairs.length / 4).toFixed(1));
