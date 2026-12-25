@@ -39,6 +39,9 @@ PT = {'Hg': ['Herb'], 'Hb': ['Antidote Herb'], 'Hf': ['Flowfern'], 'Hi': ['Ivy']
       'Mt': ['Toadstool'], 'Mm': ['Mandragora'], 'Mc': ['Chillshroom'], 'Md': ["Devil's Blight", 'Nitroshroom'], 'Bt': ['Thunderbug'], 'Bb': ['Bitterbug'], 'Bf': ['Flashbug'], 'Bg': ['Godbug'], 'bt': ['Baitbug'],
       'hn': ['Honey'], 'wb': ['Spider Web'], 'st': ['*돌멩이'], 'fr': ['*부싯돌'], 'ri': ['*짱돌열매'], 'sc': ['*펑펑호두'], 'br': ['*발광이끼'], 'wt': ['*물가이끼'], 'sp': ['*?Sporepuff'], 'pc': ['*?Poisoncup'], 'hd': ['*?Vitalily']}
 LIFE = {'fl': ['섬광 날개벌레'], 'vg': ['회복 꿀벌레', '대회복 꿀벌레'], 'pt': ['마비가스 두꺼비']}
+# 종류만 확인한 지점: 소재는 구역 목록에서 후보를 보여 준다
+KIND = {'pl': 'plant', 'bx': 'bug', 'lx': 'life', 'fx': 'fish'}
+PLANT = ('herb', 'nut', 'mush', 'honey', 'web')
 ALLOF = {'or': 'ore', 'bo': 'bone', 'sq': 'spec', 'eg': 'spec'}
 def zones(t, last):
     t, o = t.replace('～', '~').replace('〜', '~'), []
@@ -64,7 +67,9 @@ for l, F in S['fields'].items():
         ps = []
         for c, x, y, z in L.get('pts', []):
             a = g.get(str(z), {}); have = {i for k in ('LR', 'HR', 'MR') for i in a.get(k, [])}
-            if c in ALLOF:
+            if c in KIND:
+                cat = KIND[c]; ids = [i for i in sorted(have) if items[i][1] in (PLANT if c == 'pl' else (cat,))] if c in ('pl', 'bx') else []
+            elif c in ALLOF:
                 cat = ALLOF[c]; ids = [] if c in ('or', 'bo') else [i for i in sorted(have) if items[i][1] == 'spec' and (('알' in items[i][0]) == (c == 'eg'))]
             elif c in LIFE:
                 cat = 'life'; have = set(a.get('life', [])); ids = [i for i in (item(e, True) for e in LIFE[c]) if i in have] or [item(LIFE[c][0], True)]
