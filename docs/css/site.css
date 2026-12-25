@@ -388,3 +388,14 @@ main>.wrap{padding-top:10px}.wrap,.bar{padding-inline:12px}.bar{min-height:60px;
 @media(max-width:760px){.rph,.bands{margin:0 20px 0 6px}.rph{font-size:12px}.rph span{margin:0 3px}.bands::before,.bands::after{top:39px}.bands li:nth-child(7)::after{top:10px;right:-17px}.nd{width:40px;height:40px;border-width:3px;margin-bottom:4px}.rb{padding:0 0 4px}.rb b{font-size:12px;padding:1px 0;width:42px;border-radius:4px;letter-spacing:-.06em;overflow-wrap:normal}.rb small{font-size:12px;letter-spacing:-.02em}.bands .rmk{font-size:12px}.rmk::after{height:24px}.rnote{padding:4px 12px 0}}
 @media(max-width:350px){.rph{font-size:11px;letter-spacing:-.04em}.rb b,.rb small{font-size:11px;letter-spacing:-.06em}}
 @media(forced-colors:active){.bands::before,.bands::after,.rmk::after{background:CanvasText}}
+
+.trial{min-width:0;max-width:100%;margin-block:12px;overflow-wrap:anywhere}
+.trial summary{cursor:pointer;font-weight:750;padding:8px 0}
+.trial small{font-size:13px;background:#254938;color:#fff;padding:3px 7px;border-radius:4px}
+.trial p,.trial caption{line-height:1.7;font-size:15px;text-align:left;margin:12px 0}
+.trial table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;color:#172d2a;font-size:clamp(13px,3vw,16px);font-variant-numeric:tabular-nums}
+.trial th,.trial td{padding:10px 2px;text-align:center;border:1px solid #bac9c3;white-space:normal}
+.trial th:first-child{width:37%}
+.trial thead th{background:#203e36;color:#fff}
+.trial tbody td:nth-child(3){background:#e1eedc;color:#163427;font-weight:bold}
+.trial caption{color:#384a42}

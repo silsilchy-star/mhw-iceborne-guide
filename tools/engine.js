@@ -27,7 +27,7 @@ function dmg(w, L, tg, mr) {
   raw += at([3, 6, 9, 12, 15, 18, 21], g(L, 'Attack Boost')); if (g(L, 'Attack Boost') >= 4) aff += 5;
   raw += .5 * at([5, 10, 20], g(L, 'Peak Performance')) + .6 * at([4, 8, 12, 16, 20, 24, 28], g(L, 'Agitator')) + .35 * at([12, 15, 18], g(L, 'Coalescence'));
   aff += at([5, 10, 15, 20, 25, 30, 40], g(L, 'Critical Eye')) + .6 * at([5, 5, 7, 7, 10, 15, 20], g(L, 'Agitator')) + (t === 'db' ? .15 : .55) * at([10, 20, 30, 40, 40], g(L, 'Maximum Might'));
-  if (tg.cut >= 45) aff += .75 * (at([10, 15, 30], g(L, 'Weakness Exploit')) + .55 * at([5, 15, 20], g(L, 'Weakness Exploit')));
+  if (tg.cut >= 45) aff += (tg.weakRate ?? .75) * (at([10, 15, 30], g(L, 'Weakness Exploit')) + (tg.woundRate ?? .55) * at([5, 15, 20], g(L, 'Weakness Exploit')));
   if (g(L, 'Dragonvein Awakening')) aff += .9 * (g(L, 'True Dragonvein Awakening') ? 40 : 20);
   aff += .3 * 30 * g(L, 'Affinity Sliding') * .3; aff += .3 * at([10,20,30,40,50], g(L,'Latent Power')) * .6;
   if (t === 'cb') raw *= 1 + .3 * at([.05, .1, .15], g(L, 'Offensive Guard'));
