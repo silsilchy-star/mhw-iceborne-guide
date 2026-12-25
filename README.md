@@ -39,8 +39,9 @@ node tools/solve_universal.mjs   # 구간별 범용 세팅, 12분 안팎. --comm
 python3 tools/adoption.py   # 공략 채택률
 python3 tools/build_site.py
 python3 tools/build_maps.py   # 월드맵 자료(docs/js/maps.js). build_site.py 다음에 실행
+python3 tools/build_layered.py   # 덧입는 장비 자료와 전신 그림(docs/js/layered-data.js, docs/art/layered*.webp). build_site.py 다음에 실행
 node tests/validate.mjs
-node tests/browser.cjs
+node tests/browser.cjs   # 나눠서 동시에: PART=1부터 PART=4까지 환경 변수로 지정
 ```
 
 `docs/`가 그대로 배포되는 정적 사이트다. 서버나 빌드 도구 없이 열린다.
@@ -55,6 +56,12 @@ node tests/browser.cjs
 
 무기 선택 화면은 Kiranico 제작 미리보기를 확대하고 밝기를 조정했다. 원본은 https://cdn.kiranico.net/file/kiranico/mhworld-web/images/wp/factory/ 아래 swo/VLuKIGB.jpg, sou/2lFb7CY7.jpg, saxe/GeUDXUq9.jpg, caxe/o2T0Sz.jpg이다. © CAPCOM.
 추천 세팅 및 첫 화면의 무기 133종은 같은 제작 미리보기를 사용한다. docs/js/forge.js에서 무기 ID별 시트와 3열 기준 위치를 조회한다. 원본 경로는 docs/js/art.js의 무기 식별자에 .jpg를 붙여 확인할 수 있다.
+
+## 덧입는 장비
+- `source/layered.json`은 월드부터 아이스본까지 의상 269종의 이름, 소재, 조사 포인트, 관련 퀘스트와 출처다. 화면은 `docs/js/layered.js`다.
+- 전신 그림은 저장소에 있는 방어구 부위 그림(`docs/art/armor*.webp`, Kiranico, © CAPCOM)을 이어 붙여 만든다. 공략 사이트의 게임 화면 사진은 넣지 않고 링크만 건다. 부위 그림이 없는 의상 37종은 마네킹으로 표시한다.
+- 전수 대조: 게임 문구 자료([MHW-Editor](https://github.com/Synthlight/MHW-Editor))의 의상 267종이 [MHW-FairTransmog](https://github.com/odt1/MHW-FairTransmog)가 정리한 PC 최종판 267종과 수가 같다. PS4 전용 에일로이와 바누크를 더해 269종이다. GameWith 이름표의 マッスルβ는 게임 문구에 없어 넣지 않았다.
+- 소재: [GameWith](https://gamewith.jp/mhw/article/show/86301), [Game8](https://game8.jp/mhw/296577). 두 자료가 다르면 `alt`에 함께 적고 화면에도 표시한다. 이벤트 의상: [공식 일정표](https://game.capcom.com/world/kr/schedule.html).
 
 ## 월드맵
 - `source/maps.json`은 필드 7곳의 지형 윤곽, 구역, 채집 지점, 캠프, 구역별 채집 목록과 인도하는 땅의 지대 Lv별 출현표다. `tools/build_maps.py`가 이름과 서식 구역을 합쳐 `docs/js/maps.js`를 만든다. 화면은 `docs/js/map.js`다.

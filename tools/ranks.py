@@ -71,4 +71,5 @@ def apply(b, src, ev):
     for a in b['armor']:
         v = mat(a['craft'] if isinstance(a.get('craft'), list) else [])
         if v and a['ord'] is not None: a['rk'] = list(v)
+    apply.items = it
     return mon

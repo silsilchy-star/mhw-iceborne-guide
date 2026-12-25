@@ -117,4 +117,13 @@ T('강적 공략 문체', Object.values(D.boss.info).flatMap(i => [i.key,...(i.h
   T('월드맵: 인도하는 땅 지대 6곳 Lv 1부터 7', Object.entries(M.guiding).filter(([k, v]) => Object.keys(v).length !== 7 || Object.values(v).some(a => !Object.keys(a).length || Object.keys(a).some(m => !mon[m]))).map(x => x[0]).concat(Object.keys(M.guiding).length === 6 ? [] : ['지대 수']));
   T('월드맵: 하위와 상위에 없는 랭크 자료', ['l12', 'l14'].filter(l => D.quests.some(q => q.loc === l && q.rank !== 'MR')).concat(Object.values(F.l5.gather).some(g => g.LR) ? ['l5'] : []));
   T('월드맵 문구에 가운뎃점 없음', [/[\u00b7\u30fb]/.test(fs.readFileSync(new URL('../docs/js/map.js', import.meta.url), 'utf8'))]); }
+{ const c = { window: {} }; vm.runInNewContext(fs.readFileSync(new URL('../docs/js/layered-data.js', import.meta.url), 'utf8'), c); const Y = c.window.MHWLAY, L = Y.list, src = JSON.parse(fs.readFileSync(new URL('../source/layered.json', import.meta.url), 'utf8')).list, cnt = g => L.filter(o => o.g === g).length;
+  T('덧입기: 월드 115종과 아이스본 154종 누락 없음', [L.length !== 269 && L.length, L.filter(o => o.g[0] === 'w').length !== 115, new Set(L.map(o => o.ja)).size !== 269, src.length !== L.length, src.filter(o => o.kv === 'game').length !== 267]);
+  T('덧입기: 월드에서 아이스본 순서로 묶음', [L.map(o => o.g).filter((g, i, a) => g !== a[i - 1]).join() !== 'w-gear,w-ev,w-fest,w-col,w-dlc,i-story,i-gear,i-ev,i-fest,i-col,i-dlc']);
+  T('덧입기: 한국어 이름과 부위 이름', L.flatMap(o => [!o.ko && o.ja, ...Object.entries(o.p).map(([p, a]) => (ix[a]?.part !== p || !ix[a].ko) && o.ko + p)]));
+  T('덧입기: 방어구 의상은 부위와 소재, 랭크, 조사 포인트가 있음', L.filter(o => o.g.slice(2) === 'gear').map(o => (!Object.keys(o.p).length || !o.m.length || !o.rk || !(o.rp > 0)) && o.ko));
+  T('덧입기: 소재와 퀘스트 연결', L.flatMap(o => [...o.m, ...(o.alt || [])].filter(m => !(m[1] > 0) || (m[0] ? !ix[m[0]] : !m[2])).concat(o.q.filter(q => !ix[q]))));
+  T('덧입기: 출처와 불일치 표시', L.map(o => ((!o.gw && !o.g8 && o.kv !== 'game') || (o.chk === 'diff') !== !!o.alt || !!o.alt !== !!o.altsrc) && o.ko));
+  T('덧입기: 전신 그림 번호와 파일', [L.filter(o => o.f != null).map(o => o.f).some((f, i) => f !== i), ...Array.from({ length: Math.ceil(Y.n / 20) }, (_, i) => !fs.existsSync(new URL('../docs/art/layered' + i + '.webp', import.meta.url)) && i)]);
+  T('덧입기 문구에 가운뎃점 없음', [/[\u00b7\u30fb]/.test(fs.readFileSync(new URL('../docs/js/layered.js', import.meta.url), 'utf8')), ...L.map(o => /[\u00b7]/.test((o.ko || '') + (o.note || '')) && o.ko)]); }
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);
