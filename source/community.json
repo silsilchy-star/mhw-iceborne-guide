@@ -843,5 +843,153 @@
 "https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
 ]
 }
+],
+"uni": [
+{
+"band": "U1",
+"weapon": "defender",
+"fix": {
+"head": "a16",
+"chest": "a17",
+"arms": "a40",
+"waist": "a14",
+"legs": "a42"
+},
+"n": 1,
+"g": "C",
+"t": "수비대 무기로 진행하고 채집 소재로 생산하는 방어구 5부위를 강화해 하위 후반까지 사용한다.",
+"src": [
+[
+"디시인사이드, 하위 범용 방어구",
+"https://gall.dcinside.com/board/view/?id=monsterhunter&no=1012769"
+],
+[
+"인벤, 수비대와 가디언으로 진행",
+"https://www.inven.co.kr/board/mhf/3749/9337"
+]
+],
+"T": 30,
+"R": 4,
+"make": "W03"
+},
+{
+"band": "U2",
+"weapon": "defender",
+"fix": {
+"head": "a633",
+"chest": "a564",
+"arms": "a565",
+"waist": "a566",
+"legs": "a476"
+},
+"T": 70,
+"R": 15,
+"make": "W07",
+"n": 1,
+"g": "C",
+"t": "용왕의 척안α, 오그암α, 레우스그리브α를 중심으로 구성하고 남은 부위를 오그α로 채운다.",
+"src": [
+[
+"디시인사이드, 하위부터 엔딩까지 범용 장비",
+"https://gall.dcinside.com/board/view/?id=monsterhunter&no=1044531"
+]
+]
+},
+{
+"band": "U4",
+"sets": [
+[
+"Nargacuga",
+3
+]
+],
+"n": 5,
+"g": "C",
+"t": "EX나르가 3부위의 세트 효과로 예리도를 유지하며 엔딩까지 진행한다.",
+"src": [
+[
+"디시인사이드, 입문용 완전 공략",
+"https://gall.dcinside.com/mgallery/board/view/?id=capcommh&no=192877"
+],
+[
+"디시인사이드, 입문 초반 방어구와 무기",
+"https://gall.dcinside.com/board/view/?id=monsterhunter&no=4301152"
+],
+[
+"루리웹, 태도 육성 루트",
+"https://m.ruliweb.com/family/4442/board/184513/read/222706"
+],
+[
+"루리웹, 초반 추천 무기와 방어구",
+"https://bbs.ruliweb.com/family/4442/board/184513/read/219220"
+]
+]
+},
+{
+"band": "U5",
+"sets": [
+[
+"Teostra",
+3
+]
+],
+"n": 1,
+"g": "C",
+"t": "엔딩 뒤에는 EX카이저 3부위로 교체해 예리도를 유지한다.",
+"src": [
+[
+"디시인사이드, 입문부터 엔딩까지 검사 방어구",
+"https://gall.dcinside.com/board/view/?id=monsterhunter&no=4500238"
+]
+]
+},
+{
+"band": "U6",
+"sets": [
+[
+"Teostra",
+3
+],
+[
+"Raging Brachy",
+2
+]
+],
+"n": 2,
+"g": "C",
+"t": "EX카이저 3부위에 EX브라키움 2부위를 더해 예리도 유지와 도전자를 함께 노린다.",
+"src": [
+[
+"디시인사이드, 엔딩에서 흑룡까지",
+"https://gall.dcinside.com/board/view/?id=monsterhunter&no=5101707"
+],
+[
+"Steam 이용자 가이드 Iceborne Story Progression Builds",
+"https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
+]
+]
+},
+{
+"band": "U7",
+"sets": [
+[
+"Dragon",
+4
+]
+],
+"n": 4,
+"g": "C",
+"t": "EX드래곤 4부위 이상의 세트 효과로 체력과 스태미나를 확보한다. 태도 자료가 중심이다.",
+"src": [
+[
+"루리웹, 태도 스토리 진행 장비",
+"https://bbs.ruliweb.com/family/4442/board/184513/read/249321"
+],
+[
+"인벤, 혼신 밀라 태도",
+"https://www.inven.co.kr/board/mhf/5398/5796"
+]
+]
+}
 ]
 }

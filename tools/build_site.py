@@ -23,7 +23,8 @@ pairs = [{k: r[k] for k in ('seg', 'm', 'q', 'T', 'R', 'main')} for r in VR if r
 lo = [dict(id='-'.join((l['type'], l['stage'], l['v'])), w=l['type'], seg=l['stage'], v=l['v'], label=l['label'] if not (l['fallback'] and l['v'] == 'alt') else '대체 무기', q=l['quest'], T=l['T'], mon=l['target'], weapon=l['w'], armor=l['arm'], charm=l['charm'], decos=l['decos']) for l in L]
 ver = ev.get('_checked')
 com = json.load(open(f'{ROOT}/source/community.json'))
-out = dict(community=com, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
+uni = json.load(open(f'{ROOT}/build/universal.json')); ad = f'{ROOT}/source/adoption.json'; adopt = json.load(open(ad)) if os.path.exists(ad) else {}
+out = dict(community=com, uni=uni, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')

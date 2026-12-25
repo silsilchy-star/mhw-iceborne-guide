@@ -1,0 +1,446 @@
+{
+"ls": {
+"src": 15,
+"sets": 32,
+"ex": 11,
+"groups": [
+{
+"t": "무기",
+"n": 9,
+"rows": [
+[
+"w3241",
+5,
+""
+],
+[
+"w20017",
+3,
+""
+]
+]
+},
+{
+"t": "방어구 세트 (1부위 이상)",
+"n": 14,
+"rows": [
+[
+null,
+9,
+"EX브라키움"
+],
+[
+null,
+8,
+"EX카이저"
+],
+[
+null,
+5,
+"EX드래곤"
+],
+[
+null,
+5,
+"EX라비나"
+],
+[
+null,
+4,
+"EX가루루가"
+],
+[
+null,
+3,
+"EX렉스로어"
+]
+]
+},
+{
+"t": "호석",
+"n": 10,
+"rows": [
+[
+null,
+8,
+"도전의 호석"
+],
+[
+null,
+2,
+"공격의 호석"
+],
+[
+null,
+2,
+"명검의 호석"
+]
+]
+}
+],
+"urls": [
+"https://altema.jp/mhw/tachitenple",
+"https://fextralife.com/monster-hunter-world-iceborne-alternative-longsword-build/",
+"https://fextralife.com/monster-hunter-world-iceborne-the-evolution-of-long-sword-builds/",
+"https://gall.dcinside.com/board/view/?id=monsterhunter&no=4144629",
+"https://game8.co/games/Monster-Hunter-World/archives/314083",
+"https://gamewith.jp/mhw/88565",
+"https://gamewith.net/monsterhunterworld-iceborne/article/show/10848",
+"https://gamewith.net/monsterhunterworld-iceborne/article/show/20141",
+"https://gorakujinsei.com/?p=3661",
+"https://gorakujinsei.com/?p=932",
+"https://steamcommunity.com/app/582010/discussions/0/2244426186196970239/",
+"https://steamcommunity.com/app/582010/discussions/0/4139438683074521942/",
+"https://www.game-nankaidays.com/mhwi-tati01/",
+"https://www.gamersdecide.com/articles/monster-hunter-world-best-longsword-build-2",
+"https://www.highgroundgaming.com/best-longsword-build-mhw/",
+"https://www.playerauctions.com/mhw-guide/weapons/monster-hunter-world-iceborne-best-longsword-builds/",
+"https://xn--gdkl0dubtwb7e3008dk17a.com/?p=38254"
+]
+},
+"db": {
+"src": 13,
+"sets": 35,
+"ex": 11,
+"groups": [
+{
+"t": "무기",
+"n": 7,
+"rows": [
+[
+"w3245",
+3,
+""
+],
+[
+"w20032",
+2,
+""
+],
+[
+"w20035",
+2,
+""
+],
+[
+"w3133",
+2,
+""
+]
+]
+},
+{
+"t": "방어구 세트 (1부위 이상)",
+"n": 11,
+"rows": [
+[
+null,
+8,
+"EX용문"
+],
+[
+null,
+5,
+"EX라비나"
+],
+[
+null,
+3,
+"EX드래곤"
+],
+[
+null,
+3,
+"EX실버솔"
+],
+[
+null,
+3,
+"EX카이저"
+],
+[
+null,
+2,
+"EX가루루가"
+]
+]
+},
+{
+"t": "호석",
+"n": 10,
+"rows": [
+[
+null,
+5,
+"도전의 호석"
+],
+[
+null,
+4,
+"파룡의 호석"
+],
+[
+null,
+2,
+"공격의 호석"
+],
+[
+null,
+2,
+"달인의 호석"
+]
+]
+}
+],
+"urls": [
+"https://altema.jp/mhw/kensi",
+"https://altema.jp/mhw/masterranksoubi",
+"https://altema.jp/mhw/soukentenple",
+"https://bbs.ruliweb.com/family/4442/board/184513/read/251983",
+"https://game8.co/games/Monster-Hunter-World/archives/314162",
+"https://gamewith.jp/mhw/179612",
+"https://gamewith.net/monsterhunterworld-iceborne/article/show/10837",
+"https://gamewith.net/monsterhunterworld-iceborne/article/show/20141",
+"https://gorakujinsei.com/?p=3803",
+"https://gorakujinsei.com/?p=4020",
+"https://m.ruliweb.com/family/4442/board/184513/read/253343",
+"https://steamcommunity.com/app/582010/discussions/0/1863867727139528896/",
+"https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"https://www.highgroundgaming.com/best-dual-blades-build-mhw/",
+"https://www.inven.co.kr/board/mhf/3749/9327",
+"https://xn--gdkl0dubtwb7e3008dk17a.com/?p=29054",
+"https://xn--gdkl0dubtwb7e3008dk17a.com/?p=39513"
+]
+},
+"sa": {
+"src": 20,
+"sets": 36,
+"ex": 19,
+"groups": [
+{
+"t": "무기",
+"n": 19,
+"rows": [
+[
+"w3255",
+16,
+""
+],
+[
+"w20080",
+4,
+""
+],
+[
+"w3165",
+2,
+""
+]
+]
+},
+{
+"t": "방어구 세트 (1부위 이상)",
+"n": 19,
+"rows": [
+[
+null,
+12,
+"EX드래곤"
+],
+[
+null,
+12,
+"EX에스카드라"
+],
+[
+null,
+5,
+"EX브라키움"
+],
+[
+null,
+4,
+"EX가루루가"
+],
+[
+null,
+4,
+"EX용문"
+],
+[
+null,
+3,
+"EX골드루나"
+]
+]
+},
+{
+"t": "호석",
+"n": 14,
+"rows": [
+[
+null,
+10,
+"도전의 호석"
+],
+[
+null,
+3,
+"달인의 호석"
+],
+[
+null,
+2,
+"장인의 호석"
+],
+[
+null,
+2,
+"파룡의 호석"
+]
+]
+}
+],
+"urls": [
+"https://altema.jp/mhw/suiminslashax",
+"https://altema.jp/mhw/suraaktenple",
+"https://ameblo.jp/iwao-beta/entry-12630171209.html",
+"https://ameblo.jp/rttk78/entry-12631118273.html",
+"https://game8.co/games/Monster-Hunter-World/archives/314805",
+"https://game8.jp/mhw/290756",
+"https://game8.jp/mhw/307648",
+"https://gamerant.com/monster-hunter-world-builds-best-before-mh-wilds/",
+"https://gamewith.jp/mhw/88571",
+"https://gamewith.net/monsterhunterworld-iceborne/article/show/10896",
+"https://gorakujinsei.com/?p=426",
+"https://hikobby.com/mhwi_miraboreasu_ta/",
+"https://kankuri-game.com/post-8554/",
+"https://laguna-monhan.com/iceborne-miraboreasu-guide-2",
+"https://mhworld.gameconductor.com/?p=2022",
+"https://midaneko.com/%E3%80%90mhwi%E3%80%91%E7%9C%9F%E3%83%BB%E9%BB%92%E9%BE%8D%E5%89%A3%E6%96%A7%E3%81%A8%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B34%E9%83%A8%E4%BD%8D%E4%BD%BF%E7%94%A8%E3%81%AE%E3%82%B9%E3%83%A9%E3%82%A2/",
+"https://nen5tare.com/archives/mhwi-miraboreas-switch-axe-syukai-soubi.html",
+"https://tszero.sakura.ne.jp/blog/20240304_mhwib-equipments.html",
+"https://www.ethugamer.com/2020/10/06/mhw-iceborne-switch-axe-build-alatreon-meta/",
+"https://www.gamersdecide.com/articles/mhw-best-builds-mhw-strongest-builds",
+"https://www.highgroundgaming.com/best-switch-axe-build-mhw/",
+"https://www.youtube.com/watch?v=ior_Wu72ZaU"
+]
+},
+"cb": {
+"src": 12,
+"sets": 35,
+"ex": 10,
+"groups": [
+{
+"t": "무기",
+"n": 11,
+"rows": [
+[
+"w3257",
+8,
+""
+],
+[
+"w3171",
+5,
+""
+],
+[
+"w20089",
+3,
+""
+],
+[
+"w10785",
+2,
+""
+],
+[
+"w2760",
+2,
+""
+]
+]
+},
+{
+"t": "방어구 세트 (1부위 이상)",
+"n": 11,
+"rows": [
+[
+null,
+6,
+"EX드래곤"
+],
+[
+null,
+5,
+"EX용문"
+],
+[
+null,
+4,
+"EX에스카드라"
+],
+[
+null,
+3,
+"EX브라키움"
+],
+[
+null,
+3,
+"EX카이저"
+],
+[
+null,
+2,
+"EX가루루가"
+]
+]
+},
+{
+"t": "호석",
+"n": 10,
+"rows": [
+[
+null,
+8,
+"도전의 호석"
+],
+[
+null,
+5,
+"공격의 호석"
+],
+[
+null,
+3,
+"빙결의 호석"
+],
+[
+null,
+2,
+"장인의 호석"
+]
+]
+}
+],
+"urls": [
+"https://altema.jp/mhw/chageaxetenple",
+"https://altema.jp/mhw/tyaakuzokusei",
+"https://bbs.ruliweb.com/family/4442/board/184513/read/248167",
+"https://game8.co/games/Monster-Hunter-World/archives/314812",
+"https://game8.jp/mhw/290415",
+"https://game8.jp/mhw/307653",
+"https://gamewith.jp/mhw/88572",
+"https://gamewith.net/monsterhunterworld-iceborne/article/show/10895",
+"https://gorakujinsei.com/?p=5170",
+"https://hikobby.com/mhwi_miraboreasu_ta/",
+"https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build",
+"https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"https://www.highgroundgaming.com/best-charge-blade-build-mhw/",
+"https://www.monhan-senki.com/entry/mhwi-chargeblade-SuperAmpedElementDischarge-Safi_jiiva",
+"https://www.youtube.com/watch?v=-zAIk3AcqEg"
+]
+}
+}

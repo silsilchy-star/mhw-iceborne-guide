@@ -1,0 +1,5997 @@
+[
+{
+"n": "ls01",
+"w": "ls",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314083",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 메타",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1572",
+"en": "Dragonhide α+"
+},
+"arms": {
+"id": "a1573",
+"en": "Dragonclaws α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1590",
+"en": "Rimeguard Greaves γ+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator 7",
+"Critical Eye 7",
+"Attack Boost 5",
+"Maximum Might 5",
+"Tool Specialist 5",
+"Stun Resistance 3"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls02",
+"w": "ls",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314083",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "마비 각성",
+"weapon": {
+"id": "w20015",
+"en": "Safi's Bindblade"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1518",
+"en": "Brachydium Braces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Paralysis Attack",
+"Agitator",
+"Critical Eye"
+],
+"dupOf": null,
+"setText": null,
+"note": "발췌에는 + 없이 Beta로만 적힘. 아이스본 문서이므로 β+로 맞춤"
+},
+{
+"n": "ls03",
+"w": "ls",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314083",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "발도 기절(Punishing Draw)",
+"weapon": {
+"id": "w20017",
+"en": "Safi's Shatterblade"
+},
+"head": {
+"id": null,
+"en": "Frostfang Helm Beta"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Punishing Draw"
+],
+"dupOf": null,
+"setText": null,
+"note": "Beta 표기를 β+로 맞춤. Frostfang 방어구는 armor_base.csv에 없음"
+},
+{
+"n": "ls04",
+"w": "ls",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314083",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "폭파 각성",
+"weapon": {
+"id": "w20017",
+"en": "Safi's Shatterblade"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": "카이저와 브라키움 혼합",
+"note": "나머지 부위 이름은 발췌에서 확인되지 않음. Beta 표기를 β+로 맞춤"
+},
+{
+"n": "ls05",
+"w": "ls",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314083",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "Raging Brachydios II",
+"weapon": {
+"id": "w20017",
+"en": "Safi's Shatterblade"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "Beta 표기를 β+로 맞춤"
+},
+{
+"n": "ls06",
+"w": "ls",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10848",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "달인의 재주 범용",
+"weapon": {
+"id": null,
+"en": "Any Safi Long Sword"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1243",
+"en": "Rex Roar Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": null,
+"skills": [
+"Critical Eye 7",
+"Attack Boost 7",
+"Agitator 5",
+"Weakness Exploit 3",
+"Critical Boost 3",
+"Health Boost 3",
+"Peak Performance 2",
+"Blast Attack 2",
+"Heat Guard 1",
+"Latent Power 1",
+"Master's Touch"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls07",
+"w": "ls",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10848",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "무페토 방어구 혼합",
+"weapon": {
+"id": null,
+"en": "Any Safi Long Sword with Status Effect"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c281",
+"en": "Challenger Charm IV"
+},
+"skills": [
+"Attack Boost 7",
+"Agitator 5",
+"Resentment 5",
+"Critical Boost 3",
+"Weakness Exploit 3",
+"Health Boost 2",
+"Blast Attack 2",
+"Critical Eye 2",
+"Heat Guard 1",
+"Blight Resistance 1",
+"Evade Window 1",
+"Coalescence 1",
+"Divine Blessing 2",
+"Master's Touch",
+"Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls08",
+"w": "ls",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10848",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "앉아발도 기절",
+"weapon": {
+"id": "w20017",
+"en": "Safi's Shatterblade"
+},
+"head": {
+"id": "a1302",
+"en": "Rimeguard Helm β+"
+},
+"chest": {
+"id": "a1303",
+"en": "Rimeguard Mail β+"
+},
+"arms": {
+"id": "a1084",
+"en": "Barioth Vambraces β+"
+},
+"waist": {
+"id": "a1305",
+"en": "Rimeguard Coil β+"
+},
+"legs": {
+"id": "a1306",
+"en": "Rimeguard Greaves β+"
+},
+"charm": {
+"id": "c281",
+"en": "Challenger Charm IV"
+},
+"skills": [
+"Agitator 5",
+"Attack Boost 3",
+"Recovery Up 3",
+"Critical Boost 3",
+"Health Boost 2",
+"Slugger 2",
+"Quick Sheath 2",
+"Divine Blessing 2",
+"Constitution 1",
+"Flinch Free 1",
+"Critical Element",
+"Frostcraft",
+"Punishing Draw"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls09",
+"w": "ls",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10848",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "MR 70 전후",
+"weapon": {
+"id": "w2154",
+"en": "Black Tornaria"
+},
+"head": {
+"id": "a1302",
+"en": "Rimeguard Helm β+"
+},
+"chest": {
+"id": "a1303",
+"en": "Rimeguard Mail β+"
+},
+"arms": {
+"id": "a1304",
+"en": "Rimeguard Vambraces β+"
+},
+"waist": {
+"id": "a1305",
+"en": "Rimeguard Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c24",
+"en": "Health Charm III"
+},
+"skills": [
+"Critical Eye 7",
+"Weakness Exploit 3",
+"Health Boost 3",
+"Critical Boost 3",
+"Quick Sheath 3",
+"Flinch Free 2",
+"Divine Blessing 2",
+"Critical Element",
+"Frostcraft"
+],
+"dupOf": null,
+"setText": null,
+"note": "원문 표기는 Late Phase (MR~70)"
+},
+{
+"n": "ls10",
+"w": "ls",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10848",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "MR 70 이후 범용",
+"weapon": {
+"id": "w2156",
+"en": "Hellish Slasher"
+},
+"head": {
+"id": "a1242",
+"en": "Rex Roar Helm β+"
+},
+"chest": {
+"id": "a1243",
+"en": "Rex Roar Mail β+"
+},
+"arms": {
+"id": "a1244",
+"en": "Rex Roar Braces β+"
+},
+"waist": {
+"id": "a1345",
+"en": "Kirin Hoop β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c294",
+"en": "Razor Sharp Charm"
+},
+"skills": [
+"Critical Eye 7",
+"Attack Boost 6",
+"Weakness Exploit 3",
+"Blight Resistance 3",
+"Critical Boost 3",
+"Health Boost 2",
+"Free Meal 2",
+"Non-elemental Boost 1",
+"Razor Sharp/Spare Shot 1"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls11",
+"w": "ls",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10626",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "MR 70 이후 범용",
+"weapon": {
+"id": "w2156",
+"en": "Hellish Slasher"
+},
+"head": {
+"id": "a1242",
+"en": "Rex Roar Helm β+"
+},
+"chest": {
+"id": "a1243",
+"en": "Rex Roar Mail β+"
+},
+"arms": {
+"id": "a1244",
+"en": "Rex Roar Braces β+"
+},
+"waist": {
+"id": "a1345",
+"en": "Kirin Hoop β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c294",
+"en": "Razor Sharp Charm"
+},
+"skills": [
+"Critical Eye 7",
+"Attack Boost 6",
+"Weakness Exploit 3",
+"Critical Boost 3"
+],
+"dupOf": "ls10",
+"setText": null,
+"note": "같은 사이트의 재수록. 집계에서 제외"
+},
+{
+"n": "ls12",
+"w": "ls",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/20141",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "알바트리온 대상",
+"weapon": {
+"id": null,
+"en": "Safi's Frostblade or Safi's Hellblade"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator 7",
+"Critical Eye 7",
+"Ice or Fire Attack 6",
+"Attack Boost 4",
+"Weakness Exploit 3",
+"Health Boost 2",
+"Blast Attack 2",
+"Partbreaker 2",
+"Critical Boost 1",
+"Latent Power 1",
+"Master's Touch",
+"Agitator Secret"
+],
+"dupOf": null,
+"setText": null,
+"note": "무기는 후보 둘(w20013, w20010)"
+},
+{
+"n": "ls13",
+"w": "ls",
+"src": "highground",
+"url": "https://www.highgroundgaming.com/best-longsword-build-mhw/",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "물리 화력",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1573",
+"en": "Dragonclaws α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1590",
+"en": "Rimeguard Greaves γ+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls14",
+"w": "ls",
+"src": "highground",
+"url": "https://www.highgroundgaming.com/best-longsword-build-mhw/",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "발도 기절(Punishing Draw)",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": {
+"id": null,
+"en": "Frostfang Helm β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1573",
+"en": "Dragonclaws α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Punishing Draw"
+],
+"dupOf": null,
+"setText": null,
+"note": "발췌가 ls13에서 머리와 다리만 바꾼 변형으로 설명함. ls15, ls16과 구성이 거의 같음"
+},
+{
+"n": "ls15",
+"w": "ls",
+"src": "nerdstash",
+"url": "https://thenerdstash.com/best-longsword-builds-in-monster-hunter-world/",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "발도 기절(Punishing Draw)",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": {
+"id": null,
+"en": "Frostfang Helm B+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1573",
+"en": "Dragonclaws α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1575",
+"en": "Dragonfeet α+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Punishing Draw"
+],
+"dupOf": "ls14?",
+"setText": null,
+"note": "중복 의심. ls14, ls16과 같은 계열이고 다리만 α로 다름. 선후 관계는 미확인"
+},
+{
+"n": "ls16",
+"w": "ls",
+"src": "playerauctions",
+"url": "https://www.playerauctions.com/mhw-guide/weapons/monster-hunter-world-iceborne-best-longsword-builds/",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "발도 기절(Punishing Draw)",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": null,
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": null,
+"waist": null,
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Punishing Draw"
+],
+"dupOf": "ls14?",
+"setText": null,
+"note": "중복 의심. 무기, 몸통, 다리의 장식주 배열이 ls15와 같음"
+},
+{
+"n": "ls17",
+"w": "ls",
+"src": "playerauctions",
+"url": "https://www.playerauctions.com/mhw-guide/weapons/monster-hunter-world-iceborne-best-longsword-builds/",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "밀라보레아스 도전 전 범용",
+"weapon": null,
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": {
+"id": "a1505",
+"en": "Safi Crested Boots α+"
+},
+"charm": {
+"id": "c294",
+"en": "Razor Sharp Charm"
+},
+"skills": [
+"True Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": "나머지 부위는 발췌에 없음"
+},
+{
+"n": "ls18",
+"w": "ls",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-longsword-build-2",
+"date": "2020",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "회심 100% 물리",
+"weapon": {
+"id": "w2137",
+"en": "Acid Scimitar II"
+},
+"head": {
+"id": "a1442",
+"en": "Ruinous Helm β+"
+},
+"chest": {
+"id": "a1243",
+"en": "Rex Roar Mail β+"
+},
+"arms": {
+"id": "a1374",
+"en": "Shara Ishvalda Braces β+"
+},
+"waist": {
+"id": "a1155",
+"en": "Odogaron Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c269",
+"en": "Handicraft Charm IV"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "beta 표기를 β+로 맞춤"
+},
+{
+"n": "ls19",
+"w": "ls",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-longsword-build-2",
+"date": "2020",
+"read": "발췌",
+"phase": "미확인",
+"purpose": null,
+"weapon": null,
+"head": null,
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1518",
+"en": "Brachydium Braces β+"
+},
+"waist": null,
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c304",
+"en": "Attack Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "무기 미확인. 같은 사이트의 build-1 문서일 가능성도 있음"
+},
+{
+"n": "ls20",
+"w": "ls",
+"src": "fextralife",
+"url": "https://fextralife.com/monster-hunter-world-iceborne-the-evolution-of-long-sword-builds/",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "달인의 재주와 독",
+"weapon": {
+"id": "w2111",
+"en": "Wyvern Blade \"Luna\""
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1243",
+"en": "Rex Roar Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": null,
+"skills": [
+"Master's Touch"
+],
+"dupOf": null,
+"setText": null,
+"note": "방어구 5부위가 ls06과 같음. 베낀 근거는 없음"
+},
+{
+"n": "ls21",
+"w": "ls",
+"src": "fextralife",
+"url": "https://fextralife.com/monster-hunter-world-iceborne-alternative-longsword-build/",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "방어 중심",
+"weapon": {
+"id": "w2111",
+"en": "Wyvern Blade \"Luna\""
+},
+"head": {
+"id": null,
+"en": "Golden Lunehelm (α/β 미확인)"
+},
+"chest": null,
+"arms": {
+"id": null,
+"en": "Tigrex Braces (α/β 미확인)"
+},
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls22",
+"w": "ls",
+"src": "steam-dflame",
+"url": "https://steamcommunity.com/app/582010/discussions/0/4139438683074521942/",
+"date": "2024-01-23",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "불속성과 생존",
+"weapon": {
+"id": "w20010",
+"en": "Safi's Hellblade"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1414",
+"en": "Golden Lunebraces β+"
+},
+"waist": {
+"id": "a1415",
+"en": "Golden Lunecoil β+"
+},
+"legs": {
+"id": "a1535",
+"en": "Kulve Taroth's Wrath β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator 7",
+"Divine Blessing 5",
+"Fire Attack 4",
+"Critical Eye 4",
+"Blight Resistance 3",
+"Critical Boost 3",
+"Weakness Exploit 3",
+"Evade Window 3",
+"Resentment 2",
+"Fortify",
+"Protective Polish"
+],
+"dupOf": null,
+"setText": null,
+"note": "원문은 약칭(Raging Brachy helm, Golden Rath gloves, KT legs, Safi fire Longsword)"
+},
+{
+"n": "ls23",
+"w": "ls",
+"src": "steam-fatpigeon",
+"url": "https://steamcommunity.com/app/582010/discussions/0/2244426186196970239/",
+"date": "2020-05-08",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "범용 물리",
+"weapon": {
+"id": null,
+"en": "Lightbreak Edge or Safi Shatterblade"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": null,
+"en": "Challenger Charm (단계 미확인)"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "무기는 후보 둘(w3121, w20017)"
+},
+{
+"n": "ls24",
+"w": "ls",
+"src": "steam-vandals",
+"url": "https://steamcommunity.com/app/582010/discussions/0/2244426186196970239/",
+"date": "2020-05-08",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "범용 물리",
+"weapon": {
+"id": null,
+"en": "Raging Brachydios's Longsword or Safi's Blast Longsword"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": null,
+"en": "Challenger Charm (단계 미확인)"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "같은 글타래의 ls23과 구성이 같지만 작성자가 다름. 무기는 후보 둘(w3121, w20017)"
+},
+{
+"n": "ls25",
+"w": "ls",
+"src": "steam-vandals",
+"url": "https://steamcommunity.com/app/582010/discussions/0/2244426186196970239/",
+"date": "2020-05-08",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "브라키움 이전 단계",
+"weapon": {
+"id": null,
+"en": "Raging Brachydios's Longsword or Safi's Blast Longsword"
+},
+"head": {
+"id": null,
+"en": "Rajang Beta"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": null,
+"en": "Expert Charm (단계 미확인)"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "방어구 기준으로 단계를 나눔"
+},
+{
+"n": "ls26",
+"w": "ls",
+"src": "game8-jp",
+"url": "https://game8.jp/mhw/290401",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 메타",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1572",
+"en": "Dragonhide α+"
+},
+"arms": {
+"id": "a1573",
+"en": "Dragonclaws α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": null,
+"charm": null,
+"skills": [
+"Attack Boost 5",
+"Maximum Might 5"
+],
+"dupOf": "ls01?",
+"setText": null,
+"note": "중복 의심. 같은 회사의 영문판 ls01과 확인된 부위가 모두 같음"
+},
+{
+"n": "ls27",
+"w": "ls",
+"src": "gamewith-jp",
+"url": "https://gamewith.jp/mhw/88565",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "혼신형",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Maximum Might 5",
+"Peak Performance 3"
+],
+"dupOf": null,
+"setText": "EXドラゴン系",
+"note": "부위별 α/β 미확인. 호석은 같은 문서의 드래곤 세팅 발췌에서 확인"
+},
+{
+"n": "ls28",
+"w": "ls",
+"src": "altema",
+"url": "https://altema.jp/mhw/tachitenple",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "최종 세팅",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": null,
+"en": "挑戦の護石 (단계 미확인)"
+},
+"skills": [],
+"dupOf": null,
+"setText": "EXドラゴン系",
+"note": null
+},
+{
+"n": "ls29",
+"w": "ls",
+"src": "altema",
+"url": "https://altema.jp/mhw/tachitenple",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "각성 무기",
+"weapon": {
+"id": "w20017",
+"en": "Safi's Shatterblade"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": null,
+"arms": null,
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": null,
+"charm": null,
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls30",
+"w": "ls",
+"src": "altema",
+"url": "https://altema.jp/mhw/tachitenple",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "사납게 터지는 브라키디오스 무기",
+"weapon": {
+"id": "w3121",
+"en": "Lightbreak Edge"
+},
+"head": null,
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": null,
+"waist": null,
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": null,
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "ls31",
+"w": "ls",
+"src": "gorakujinsei",
+"url": "https://gorakujinsei.com/?p=932",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "범용",
+"weapon": null,
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1578",
+"en": "Dragonclaws β+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1590",
+"en": "Rimeguard Greaves γ+"
+},
+"charm": {
+"id": "c304",
+"en": "Attack Charm V"
+},
+"skills": [
+"Attack Boost 7",
+"Critical Eye 7",
+"Agitator 7"
+],
+"dupOf": null,
+"setText": null,
+"note": "발췌가 출처를 명시하지 않아 검색 1순위 문서로 연결함. ls34와 구성이 같음. 무기 이름은 발췌에 없음"
+},
+{
+"n": "ls32",
+"w": "ls",
+"src": "gorakujinsei",
+"url": "https://gorakujinsei.com/?p=932",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "빙기연성 화력",
+"weapon": null,
+"head": {
+"id": "a1586",
+"en": "Rimeguard Helm γ+"
+},
+"chest": {
+"id": "a1587",
+"en": "Rimeguard Mail γ+"
+},
+"arms": {
+"id": "a1573",
+"en": "Dragonclaws α+"
+},
+"waist": {
+"id": "a1589",
+"en": "Rimeguard Coil γ+"
+},
+"legs": {
+"id": "a1590",
+"en": "Rimeguard Greaves γ+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Critical Eye",
+"Attack Boost",
+"Agitator",
+"Critical Boost",
+"Weakness Exploit",
+"Peak Performance",
+"Quick Sheath",
+"Frostcraft",
+"Critical Element"
+],
+"dupOf": null,
+"setText": null,
+"note": "무기 이름은 발췌에 없음"
+},
+{
+"n": "ls33",
+"w": "ls",
+"src": "gorakujinsei",
+"url": "https://gorakujinsei.com/?p=3661",
+"date": null,
+"read": "발췌",
+"phase": "알바 이후",
+"purpose": "밀라보레아스 대상",
+"weapon": {
+"id": null,
+"en": "漆黒爪【終焉】"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator Secret"
+],
+"dupOf": null,
+"setText": "EXブラキウム 2부위 + EXエスカドラ 3부위",
+"note": "부위 배치 미확인"
+},
+{
+"n": "ls34",
+"w": "ls",
+"src": "nankaidays",
+"url": "https://www.game-nankaidays.com/mhwi-tati01/",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "최종 세팅",
+"weapon": {
+"id": "w3241",
+"en": "Fatalis Zaggespanon"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1578",
+"en": "Dragonclaws β+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1590",
+"en": "Rimeguard Greaves γ+"
+},
+"charm": {
+"id": null,
+"en": "攻撃の護石 (단계 미확인)"
+},
+"skills": [
+"Attack Boost 7",
+"Critical Eye 7",
+"Agitator 7",
+"Tool Specialist 5",
+"Critical Boost 3"
+],
+"dupOf": null,
+"setText": null,
+"note": "ls31과 구성이 같음. ls31의 출처 연결이 틀렸다면 같은 글일 수 있음"
+},
+{
+"n": "ls35",
+"w": "ls",
+"src": "jp-matome-38254",
+"url": "https://xn--gdkl0dubtwb7e3008dk17a.com/?p=38254",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "범용 물리",
+"weapon": null,
+"head": {
+"id": null,
+"en": "カイザーγ"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "머리는 상위 Kaiser Crown γ(a733)로 보이나 원문 표기만 남김"
+},
+{
+"n": "ls36",
+"w": "ls",
+"src": "dc-4144629",
+"url": "https://gall.dcinside.com/board/view/?id=monsterhunter&no=4144629",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "범용 종결",
+"weapon": {
+"id": null,
+"en": "무페토-지바 태도(속성 미확인)"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Critical Eye 7",
+"Agitator 7",
+"Critical Boost 3",
+"Weakness Exploit 3",
+"Health Boost 3"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db01",
+"w": "db",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314162",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 메타",
+"weapon": {
+"id": "w3245",
+"en": "Fatalis Dual Skies"
+},
+"head": {
+"id": null,
+"en": "Kirin Horn Beta"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1578",
+"en": "Dragonclaws β+"
+},
+"waist": {
+"id": null,
+"en": "Dragonbarbs α+ 또는 β+ (발췌끼리 다름)"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator 7",
+"Attack Boost 7",
+"Critical Eye 7",
+"Divine Blessing 5",
+"Evade Window 5",
+"Handicraft 4",
+"Marathon Runner 2"
+],
+"dupOf": null,
+"setText": null,
+"note": "머리는 발췌 하나가 표 오류일 수 있다고 적어 id를 붙이지 않음"
+},
+{
+"n": "db02",
+"w": "db",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314162",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "속성 I",
+"weapon": {
+"id": null,
+"en": "Kjarr Daggers \"Spark\""
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c244",
+"en": "Shock Charm V"
+},
+"skills": [
+"Blight Resistance",
+"Evade Window",
+"Critical Element",
+"True Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db03",
+"w": "db",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314162",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "속성 II",
+"weapon": {
+"id": null,
+"en": "Kjarr Daggers \"Spark\""
+},
+"head": {
+"id": "a1412",
+"en": "Golden Lunehelm β+"
+},
+"chest": {
+"id": "a1423",
+"en": "Silver Solmail β+"
+},
+"arms": {
+"id": "a1424",
+"en": "Silver Solbraces β+"
+},
+"waist": {
+"id": "a1425",
+"en": "Silver Solcoil β+"
+},
+"legs": {
+"id": "a1426",
+"en": "Silver Solgreaves β+"
+},
+"charm": {
+"id": "c244",
+"en": "Shock Charm V"
+},
+"skills": [
+"Health Boost",
+"Critical Boost"
+],
+"dupOf": null,
+"setText": null,
+"note": "Beta 표기를 β+로 맞춤"
+},
+{
+"n": "db04",
+"w": "db",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314162",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "마비 각성",
+"weapon": {
+"id": "w20033",
+"en": "Safi's Bindclaws"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c304",
+"en": "Attack Charm V"
+},
+"skills": [
+"Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": "Beta 표기를 β+로 맞춤"
+},
+{
+"n": "db05",
+"w": "db",
+"src": "game8-en",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314162",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "도전자와 달인의 재주",
+"weapon": {
+"id": "w3133",
+"en": "Lightbreak Twins"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1518",
+"en": "Brachydium Braces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1326",
+"en": "Kaiser Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator",
+"Master's Touch"
+],
+"dupOf": null,
+"setText": null,
+"note": "Beta 표기를 β+로 맞춤"
+},
+{
+"n": "db06",
+"w": "db",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10837",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "스태미나와 예리도",
+"weapon": {
+"id": "w20035",
+"en": "Safi's Shatterclaws"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c264",
+"en": "Fitness Charm IV"
+},
+"skills": [
+"Critical Eye 7",
+"Constitution 5",
+"Evade Window 5",
+"Critical Boost 3",
+"Marathon Runner 3",
+"Stamina Surge 3",
+"Health Boost 2",
+"Blast Attack 2",
+"Blight Resistance 1",
+"Latent Power 1",
+"Resentment 1",
+"Divine Blessing 1",
+"Master's Touch",
+"Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db07",
+"w": "db",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10837",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "속성 회심격(실버솔)",
+"weapon": {
+"id": null,
+"en": "Safi's Hellclaws, Safi's Aquaclaws, or Safi's Drakclaws"
+},
+"head": {
+"id": "a1422",
+"en": "Silver Solhelm β+"
+},
+"chest": {
+"id": "a1338",
+"en": "Kirin Jacket α+"
+},
+"arms": {
+"id": "a1424",
+"en": "Silver Solbraces β+"
+},
+"waist": {
+"id": "a1425",
+"en": "Silver Solcoil β+"
+},
+"legs": {
+"id": "a1426",
+"en": "Silver Solgreaves β+"
+},
+"charm": {
+"id": "c261",
+"en": "Wyrmsbane Charm V"
+},
+"skills": [
+"Critical Eye 7",
+"Dragon Attack 6",
+"Slinger Capacity 5",
+"Stamina Surge 3",
+"Marathon Runner 3",
+"Weakness Exploit 3",
+"Health Boost 3",
+"Windproof 3",
+"Divine Blessing 1",
+"Critical Boost 1",
+"True Critical Element"
+],
+"dupOf": null,
+"setText": null,
+"note": "무기는 후보 셋(w20028, w20029, w20032)"
+},
+{
+"n": "db08",
+"w": "db",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10837",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "속성(무페토 5부위)",
+"weapon": {
+"id": null,
+"en": "Any Safi Dual Blades"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": null,
+"en": "Any Elemental Charm (Max Level)"
+},
+"skills": [
+"Any Element Attack 6",
+"Evade Window 5",
+"Resentment 5",
+"Latent Power 5",
+"Stamina Surge 3",
+"Health Boost 3",
+"Critical Boost 3",
+"Blight Resistance 2",
+"Slinger Capacity 1",
+"True Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db09",
+"w": "db",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10837",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "MR 70 이후 속성",
+"weapon": {
+"id": null,
+"en": "Any Dual Blades With Element Power"
+},
+"head": {
+"id": "a1302",
+"en": "Rimeguard Helm β+"
+},
+"chest": {
+"id": "a1303",
+"en": "Rimeguard Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1305",
+"en": "Rimeguard Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": null,
+"en": "Any Elemental Charm V"
+},
+"skills": [
+"Critical Eye 7",
+"Any Element Attack 5",
+"Weakness Exploit 3",
+"Evade Extender 3",
+"Divine Blessing 2",
+"Health Boost 2",
+"Quick Sheath 2",
+"Critical Boost 1",
+"Heat Guard 1",
+"Critical Element"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db10",
+"w": "db",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10626",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "MR 70 이후 속성",
+"weapon": {
+"id": null,
+"en": "Any Dual Blades With Element Power"
+},
+"head": {
+"id": "a1302",
+"en": "Rimeguard Helm β+"
+},
+"chest": {
+"id": "a1303",
+"en": "Rimeguard Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1305",
+"en": "Rimeguard Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": null,
+"en": "Any Elemental Charm V"
+},
+"skills": [
+"Critical Eye 7",
+"Weakness Exploit 3",
+"Critical Element"
+],
+"dupOf": "db09",
+"setText": null,
+"note": "같은 사이트의 재수록. 집계에서 제외"
+},
+{
+"n": "db11",
+"w": "db",
+"src": "gamewith-en",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/20141",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "알바트리온 대상",
+"weapon": {
+"id": null,
+"en": "Safi'Jiiva Dual Blades (Ice or Fire)"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": null,
+"en": "Frost/Fire Charm V"
+},
+"skills": [
+"Ice Attack 6",
+"Evade Window 5",
+"Health Boost 3",
+"Fire Resistance 3",
+"Ice Resistance 3",
+"Thunder Resistance 3",
+"Dragon Resistance 3",
+"Blight Resistance 3",
+"Critical Boost 3",
+"Partbreaker 3",
+"Mind's Eye/Ballistics 1",
+"Critical Element 1"
+],
+"dupOf": null,
+"setText": null,
+"note": "무기는 후보 둘(w20031, w20028), 호석도 후보 둘(c257, c240). 스킬 목록이 같은 문서의 한손검 세팅과 같아 원문 복사 실수일 수 있음"
+},
+{
+"n": "db12",
+"w": "db",
+"src": "highground",
+"url": "https://www.highgroundgaming.com/best-dual-blades-build-mhw/",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "물리 화력",
+"weapon": {
+"id": "w3245",
+"en": "Fatalis Dual Skies"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1578",
+"en": "Dragonclaws β+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c309",
+"en": "Master's Charm V"
+},
+"skills": [
+"Critical Element",
+"Marathon Runner",
+"Protective Polish"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db13",
+"w": "db",
+"src": "highground",
+"url": "https://www.highgroundgaming.com/best-dual-blades-build-mhw/",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "얼음속성",
+"weapon": {
+"id": null,
+"en": "Kjarr Daggers \"Ice\""
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1572",
+"en": "Dragonhide α+"
+},
+"arms": {
+"id": "a1578",
+"en": "Dragonclaws β+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1590",
+"en": "Rimeguard Greaves γ+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db14",
+"w": "db",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "속성 전반",
+"weapon": {
+"id": null,
+"en": "Kjarr Daggers (약점 속성별)"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c261",
+"en": "Wyrmsbane Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": "Safi Crested 세트",
+"note": "부위별 α/β 미확인"
+},
+{
+"n": "db15",
+"w": "db",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "번개속성 화력",
+"weapon": {
+"id": null,
+"en": "Kjarr Daggers \"Spark\""
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c297",
+"en": "Fury Charm V"
+},
+"skills": [
+"Resentment",
+"Agitator"
+],
+"dupOf": null,
+"setText": "Safi Crested 세트",
+"note": "부위별 α/β 미확인"
+},
+{
+"n": "db16",
+"w": "db",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "얼음속성 화력",
+"weapon": {
+"id": null,
+"en": "Kjarr Daggers \"Ice\""
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c257",
+"en": "Frost Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": "Safi Crested 5부위(Full)",
+"note": "팔, 허리, 다리의 α/β 미확인. beta 표기를 β+로 맞춤"
+},
+{
+"n": "db17",
+"w": "db",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "얼음속성(나미에 2부위)",
+"weapon": {
+"id": null,
+"en": "Kjarr Daggers \"Ice\""
+},
+"head": {
+"id": null,
+"en": "Tentacle Cowl (α/β 미확인)"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": null,
+"en": "Tentacle Gloves (α/β 미확인)"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c257",
+"en": "Frost Charm V"
+},
+"skills": [
+"Namielle Divinity",
+"Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": "발췌 두 개를 합쳐 정리함"
+},
+{
+"n": "db18",
+"w": "db",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "폭파와 생존",
+"weapon": {
+"id": "w20035",
+"en": "Safi's Shatterclaws"
+},
+"head": {
+"id": null,
+"en": "Stygian Helm (α/β 미확인)"
+},
+"chest": null,
+"arms": null,
+"waist": {
+"id": null,
+"en": "Stygian Coil (α/β 미확인)"
+},
+"legs": null,
+"charm": {
+"id": "c269",
+"en": "Handicraft Charm IV"
+},
+"skills": [],
+"dupOf": null,
+"setText": "나머지는 Safi Crested",
+"note": null
+},
+{
+"n": "db19",
+"w": "db",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "물리와 생존",
+"weapon": {
+"id": "w3133",
+"en": "Lightbreak Twins"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1413",
+"en": "Golden Lunemail β+"
+},
+"arms": {
+"id": "a1513",
+"en": "Brachydium Braces α+"
+},
+"waist": null,
+"legs": {
+"id": "a1515",
+"en": "Brachydium Greaves α+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator",
+"Divine Blessing"
+],
+"dupOf": null,
+"setText": null,
+"note": "발췌의 허리 칸에 Golden Lunemail beta가 한 번 더 적혀 있어 null로 둠"
+},
+{
+"n": "db20",
+"w": "db",
+"src": "gamersdecide",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-dual-blade-build",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "생존과 회복",
+"weapon": null,
+"head": {
+"id": "a1407",
+"en": "Golden Lunehelm α+"
+},
+"chest": {
+"id": null,
+"en": "Golden Lunemail (α/β 미확인)"
+},
+"arms": {
+"id": "a1314",
+"en": "Fellshroud Braces β+"
+},
+"waist": {
+"id": "a1315",
+"en": "Fellshroud Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c237",
+"en": "Defense Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db21",
+"w": "db",
+"src": "hablamosdegamers",
+"url": "https://hablamosdegamers.com/en/builds/monster-hunter-world/",
+"date": "2023-02",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "물리",
+"weapon": {
+"id": "w3245",
+"en": "Fatalis Dual Skies"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"Critical Eye",
+"Agitator",
+"Attack Boost"
+],
+"dupOf": "db01?",
+"setText": "Fatalis Armor Set",
+"note": "중복 의심. db22와 함께 Game8 구성을 옮긴 것으로 보임"
+},
+{
+"n": "db22",
+"w": "db",
+"src": "hablamosdegamers",
+"url": "https://hablamosdegamers.com/en/builds/monster-hunter-world/",
+"date": "2023-02",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "폭파",
+"weapon": {
+"id": "w3133",
+"en": "Lightbreak Twins"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1518",
+"en": "Brachydium Braces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": null,
+"en": "Kaiser greaves (α/β 미확인)"
+},
+"charm": null,
+"skills": [],
+"dupOf": "db05?",
+"setText": null,
+"note": "중복 의심. 5부위가 db05와 같음"
+},
+{
+"n": "db23",
+"w": "db",
+"src": "steam-ajukreyzi",
+"url": "https://steamcommunity.com/app/582010/discussions/0/1863867727139528896/",
+"date": "2020-03-20",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "속성과 생존",
+"weapon": {
+"id": null,
+"en": "designated Safi Weapon"
+},
+"head": {
+"id": null,
+"en": "Rimeguard Helm (α/β 미확인)"
+},
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"Divine Blessing 3",
+"Health Boost 3",
+"Weakness Exploit 3",
+"Critical Boost 3",
+"Item Prolonger 3",
+"Coalescence 3",
+"Blight Resistance 2",
+"Latent Power 5",
+"Dragon Attack 6",
+"Earplugs 1",
+"Protective Polish 1",
+"Evade Extender 2",
+"Critical Element"
+],
+"dupOf": null,
+"setText": null,
+"note": "나머지 부위는 외부 시뮬레이터 링크에만 있음"
+},
+{
+"n": "db24",
+"w": "db",
+"src": "game8-jp",
+"url": "https://game8.jp/mhw/290760",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 메타",
+"weapon": {
+"id": "w3245",
+"en": "Fatalis Dual Skies"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dupOf": "db01?",
+"setText": "EXドラゴン系β",
+"note": "중복 의심. 같은 회사의 영문판과 무기, 호석이 같음"
+},
+{
+"n": "db25",
+"w": "db",
+"src": "gamewith-jp",
+"url": "https://gamewith.jp/mhw/179612",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "무페토-지바 대상",
+"weapon": {
+"id": "w20032",
+"en": "Safi's Drakclaws"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c261",
+"en": "Wyrmsbane Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "팔, 허리, 다리는 발췌에 없음"
+},
+{
+"n": "db26",
+"w": "db",
+"src": "altema",
+"url": "https://altema.jp/mhw/soukentenple",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "속성(무페토 5부위)",
+"weapon": {
+"id": null,
+"en": "属性双剣"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": null,
+"en": "属性強化の護石Ⅴ"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db27",
+"w": "db",
+"src": "altema",
+"url": "https://altema.jp/mhw/kensi",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "속성 회심격(실버솔)",
+"weapon": null,
+"head": {
+"id": "a1422",
+"en": "Silver Solhelm β+"
+},
+"chest": {
+"id": "a1338",
+"en": "Kirin Jacket α+"
+},
+"arms": {
+"id": "a1424",
+"en": "Silver Solbraces β+"
+},
+"waist": {
+"id": "a1425",
+"en": "Silver Solcoil β+"
+},
+"legs": {
+"id": "a1426",
+"en": "Silver Solgreaves β+"
+},
+"charm": {
+"id": null,
+"en": "属性攻撃の護石Ⅴ"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "5부위가 db07과 같음. 베낀 근거는 없음. 발췌가 soukentenple과 kensi 중 어느 문서인지 분명하지 않음"
+},
+{
+"n": "db28",
+"w": "db",
+"src": "altema",
+"url": "https://altema.jp/mhw/masterranksoubi",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "용속성",
+"weapon": {
+"id": "w20032",
+"en": "Safi's Drakclaws"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c261",
+"en": "Wyrmsbane Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "방어구는 발췌에 없음"
+},
+{
+"n": "db29",
+"w": "db",
+"src": "gorakujinsei",
+"url": "https://gorakujinsei.com/?p=3803",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "물리",
+"weapon": {
+"id": "w3245",
+"en": "Fatalis Dual Skies"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1578",
+"en": "Dragonclaws β+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1590",
+"en": "Rimeguard Greaves γ+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Peak Performance 3"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db30",
+"w": "db",
+"src": "gorakujinsei",
+"url": "https://gorakujinsei.com/?p=3803",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "속성(황금 무기)",
+"weapon": {
+"id": null,
+"en": "皇金の双剣(속성별)"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1502",
+"en": "Safi Crested Chest α+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c297",
+"en": "Fury Charm V"
+},
+"skills": [
+"Critical Element",
+"True Dragonvein Awakening"
+],
+"dupOf": null,
+"setText": null,
+"note": "글은 밀라보레아스 토벌 이후용으로 소개하지만 장비는 무페토-지바 것만 씀"
+},
+{
+"n": "db31",
+"w": "db",
+"src": "gorakujinsei",
+"url": "https://gorakujinsei.com/?p=3803",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "용속성 빙기연성",
+"weapon": {
+"id": null,
+"en": "煌黒双剣アルブレ"
+},
+"head": {
+"id": null,
+"en": "EXラヴィーナ 머리(γ계)"
+},
+"chest": {
+"id": null,
+"en": "EXラヴィーナ 몸통(γ계)"
+},
+"arms": {
+"id": null,
+"en": "EXラヴィーナ 팔(γ계)"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": null,
+"en": "EXラヴィーナ 다리(γ계)"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Frostcraft"
+],
+"dupOf": null,
+"setText": null,
+"note": "부위별 γ 표기는 따로 확인하지 못함"
+},
+{
+"n": "db32",
+"w": "db",
+"src": "gorakujinsei",
+"url": "https://gorakujinsei.com/?p=4020",
+"date": null,
+"read": "발췌",
+"phase": "알바 이후",
+"purpose": "밀라보레아스 대상",
+"weapon": {
+"id": null,
+"en": "煌黒双剣アルブレ"
+},
+"head": {
+"id": "a1302",
+"en": "Rimeguard Helm β+"
+},
+"chest": {
+"id": "a1542",
+"en": "Escadora Soul β+"
+},
+"arms": {
+"id": "a1543",
+"en": "Escadora Armguards β+"
+},
+"waist": {
+"id": "a1305",
+"en": "Rimeguard Coil β+"
+},
+"legs": {
+"id": "a1540",
+"en": "Escadora Sheath α+"
+},
+"charm": {
+"id": "c258",
+"en": "Master's Charm IV"
+},
+"skills": [
+"Critical Eye 7",
+"Dragon Attack 6",
+"Fire Resistance 3",
+"Partbreaker 1",
+"Fortify 1"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db33",
+"w": "db",
+"src": "jp-matome-39513",
+"url": "https://xn--gdkl0dubtwb7e3008dk17a.com/?p=39513",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "범용",
+"weapon": null,
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db34",
+"w": "db",
+"src": "jp-matome-29054",
+"url": "https://xn--gdkl0dubtwb7e3008dk17a.com/?p=29054",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "MR 70 화력",
+"weapon": {
+"id": null,
+"en": "残滅の爪【鬼】"
+},
+"head": {
+"id": null,
+"en": "EXジャナールヘルムβ"
+},
+"chest": {
+"id": "a1243",
+"en": "Rex Roar Mail β+"
+},
+"arms": {
+"id": null,
+"en": "EXゾークアームβ"
+},
+"waist": {
+"id": "a1155",
+"en": "Odogaron Coil β+"
+},
+"legs": {
+"id": "a1246",
+"en": "Rex Roar Greaves β+"
+},
+"charm": {
+"id": "c6",
+"en": "Attack Charm III"
+},
+"skills": [
+"Attack Boost 7",
+"Critical Eye 7",
+"Agitator 5"
+],
+"dupOf": null,
+"setText": null,
+"note": null
+},
+{
+"n": "db35",
+"w": "db",
+"src": "jp-matome-29054",
+"url": "https://xn--gdkl0dubtwb7e3008dk17a.com/?p=29054",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "MR 70 균형",
+"weapon": {
+"id": null,
+"en": "残滅の爪【鬼】"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c264",
+"en": "Fitness Charm IV"
+},
+"skills": [],
+"dupOf": null,
+"setText": "EXカイザー계",
+"note": "부위 미확인"
+},
+{
+"n": "db36",
+"w": "db",
+"src": "jp-matome-29054",
+"url": "https://xn--gdkl0dubtwb7e3008dk17a.com/?p=29054",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "MR 70 생존",
+"weapon": {
+"id": null,
+"en": "残滅の爪【鬼】"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": null,
+"en": "回避の護石Ⅳ"
+},
+"skills": [
+"Evade Window 5",
+"Divine Blessing 5",
+"Tool Specialist 5"
+],
+"dupOf": null,
+"setText": "EXエンプレスセクターβ계",
+"note": "부위 미확인"
+},
+{
+"n": "db37",
+"w": "db",
+"src": "inven-9327",
+"url": "https://www.inven.co.kr/board/mhf/3749/9327",
+"date": null,
+"read": "발췌",
+"phase": "미확인",
+"purpose": "얼음속성 범용",
+"weapon": null,
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c257",
+"en": "Frost Charm V"
+},
+"skills": [],
+"dupOf": null,
+"setText": null,
+"note": "호석만 확인됨(빙결의 호석5)"
+},
+{
+"n": "db38",
+"w": "db",
+"src": "ruliweb-251983",
+"url": "https://bbs.ruliweb.com/family/4442/board/184513/read/251983",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "속성 회심격과 초월",
+"weapon": {
+"id": null,
+"en": "가이라 대거 불"
+},
+"head": {
+"id": "a1586",
+"en": "Rimeguard Helm γ+"
+},
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"Critical Element",
+"Transcendence"
+],
+"dupOf": null,
+"setText": "나머지 4부위는 드래곤",
+"note": "부위별 α/β 미확인. 본문은 접속 오류(503)로 읽지 못함"
+},
+{
+"n": "db39",
+"w": "db",
+"src": "ruliweb-253343",
+"url": "https://m.ruliweb.com/family/4442/board/184513/read/253343",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "속성 후보 비교",
+"weapon": {
+"id": null,
+"en": "황제금 쌍검"
+},
+"head": {
+"id": "a1586",
+"en": "Rimeguard Helm γ+"
+},
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [],
+"dupOf": null,
+"setText": "나머지 4부위는 드래곤",
+"note": "질문 글이 나열한 후보 중 하나이므로 추천으로 세기 어려움. 본문은 접속 오류(503)로 읽지 못함"
+},
+{
+"w": "sa",
+"src": "gamewith-net-sa",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10896",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "폭파 각성 무기 + 달인의 재주",
+"weapon": {
+"id": "w20080",
+"en": "Safi's Shatteraxe"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1273",
+"en": "Damascus Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c235",
+"en": "Attack Charm IV"
+},
+"skills": [
+"Critical Eye 7",
+"Attack Boost 4",
+"Weakness Exploit 3",
+"Critical Boost 3",
+"Blast Attack 3",
+"Focus 3",
+"Power Prolonger 3",
+"Master's Touch"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "gamewith-net-sa",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10896",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "속성, 무페토 방어구 5부위",
+"weapon": {
+"id": "w20077",
+"en": "Safi's Drakaxe"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c261",
+"en": "Wyrmsbane Charm V"
+},
+"skills": [
+"Dragon Attack 6",
+"Evade Window 4",
+"Critical Boost 3",
+"Partbreaker 3",
+"Resentment 3",
+"Speed Sharpening 3",
+"Health Boost 2",
+"Dragonvein Awakening"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "gamewith-net-sa",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10896",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "영거리 속성 해방 찌르기",
+"weapon": {
+"id": "w20077",
+"en": "Safi's Drakaxe"
+},
+"head": {
+"id": "a1476",
+"en": "Golden Headdress β+"
+},
+"chest": {
+"id": null,
+"en": "Buff Chest α+"
+},
+"arms": {
+"id": "a1444",
+"en": "Ruinous Vambraces β+"
+},
+"waist": {
+"id": "a1445",
+"en": "Ruinous Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c235",
+"en": "Attack Charm IV"
+},
+"skills": [
+"Attack Boost 7",
+"Critical Eye 7",
+"Agitator 5",
+"Health Boost 3",
+"Critical Boost 3",
+"Weakness Exploit 3",
+"Power Prolonger 3",
+"Divine Blessing 3"
+],
+"dup": null,
+"note": "Buff Chest는 armor_base.csv에서 찾지 못했다."
+},
+{
+"w": "sa",
+"src": "gamewith-net-sa",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10896",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "무속성 범용 (MR 70 안팎)",
+"weapon": {
+"id": "w2722",
+"en": "Evanescent Glow"
+},
+"head": {
+"id": "a992",
+"en": "Fulgur Helm β+"
+},
+"chest": {
+"id": "a1273",
+"en": "Damascus Mail β+"
+},
+"arms": {
+"id": "a1269",
+"en": "Damascus Vambraces α+"
+},
+"waist": {
+"id": "a1370",
+"en": "Shara Ishvalda Coil α+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c177",
+"en": "Handicraft Charm III"
+},
+"skills": [
+"Critical Eye 7",
+"Handicraft 5",
+"Power Prolonger 3",
+"Weakness Exploit 3",
+"Focus 3",
+"Health Boost 3",
+"Non-elemental Boost 1"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "gamewith-net-sa",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10896",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "화력과 회피",
+"weapon": {
+"id": "w2722",
+"en": "Evanescent Glow"
+},
+"head": {
+"id": "a1077",
+"en": "Barioth Helm α+"
+},
+"chest": {
+"id": "a1193",
+"en": "Nargacuga Mail β+"
+},
+"arms": {
+"id": "a1194",
+"en": "Nargacuga Vambraces β+"
+},
+"waist": {
+"id": "a1215",
+"en": "Acidic Glavenus Coil β+"
+},
+"legs": {
+"id": "a1196",
+"en": "Nargacuga Greaves β+"
+},
+"charm": {
+"id": "c177",
+"en": "Handicraft Charm III"
+},
+"skills": [
+"Handicraft 5",
+"Evade Window 3",
+"Health Boost 3",
+"Evade Extender 2",
+"Critical Eye 2",
+"Power Prolonger 1",
+"Razor Sharp"
+],
+"dup": null,
+"note": "팔은 csv 이름이 Nargacuga Braces β+이다. 댓글에 슬롯이 맞지 않는다는 지적이 있다."
+},
+{
+"w": "sa",
+"src": "gamewith-net-sa",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10896",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "무속성 회심",
+"weapon": {
+"id": "w2722",
+"en": "Evanescent Glow"
+},
+"head": {
+"id": "a1147",
+"en": "Odogaron Helm α+"
+},
+"chest": {
+"id": "a1193",
+"en": "Nargacuga Mail β+"
+},
+"arms": {
+"id": "a1194",
+"en": "Nargacuga Vambraces β+"
+},
+"waist": {
+"id": "a1155",
+"en": "Odogaron Coil β+"
+},
+"legs": {
+"id": "a1196",
+"en": "Nargacuga Greaves β+"
+},
+"charm": {
+"id": "c177",
+"en": "Handicraft Charm III"
+},
+"skills": [
+"Critical Eye 6",
+"Evade Window 3",
+"Power Prolonger 2",
+"Quick Sheath 2",
+"Critical Boost 1",
+"True Razor Sharp"
+],
+"dup": null,
+"note": "팔은 csv 이름이 Nargacuga Braces β+이다."
+},
+{
+"w": "sa",
+"src": "game8-co-sa",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314805",
+"date": "2026-08-18",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 물리 (Endgame Meta)",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": null,
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Attack Boost 7",
+"Critical Eye 7",
+"Agitator 7",
+"Divine Blessing 5",
+"Evade Window 5",
+"Weakness Exploit 3",
+"Critical Boost",
+"Power Prolonger",
+"Free Meal 3"
+],
+"dup": null,
+"note": "팔은 발췌에 없다. 날짜는 source/community.json 값이다."
+},
+{
+"w": "sa",
+"src": "game8-co-sa",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314805",
+"date": "2026-08-18",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "도전자 + 달인의 재주",
+"weapon": {
+"id": "w3165",
+"en": "Lightbreak Axe"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1518",
+"en": "Brachydium Braces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1326",
+"en": "Kaiser Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator 7",
+"Critical Eye 7",
+"Critical Boost 3",
+"Weakness Exploit 3",
+"Master's Touch"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "game8-co-sa",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314805",
+"date": "2026-08-18",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "속성 I",
+"weapon": {
+"id": "w10751",
+"en": "Kjárr Axe \"King\""
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c240",
+"en": "Blaze Charm V"
+},
+"skills": [
+"Fire Attack 6",
+"Evade Window 5",
+"Attack Boost 4",
+"Critical Element",
+"True Dragonvein Awakening"
+],
+"dup": null,
+"note": "황금 무기 id는 마스터 랭크판으로 맞췄다."
+},
+{
+"w": "sa",
+"src": "game8-co-sa",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314805",
+"date": "2026-08-18",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "속성 II (진 회심격 속성)",
+"weapon": {
+"id": "w10751",
+"en": "Kjárr Axe \"King\""
+},
+"head": {
+"id": "a1412",
+"en": "Golden Lunehelm β+"
+},
+"chest": {
+"id": "a1423",
+"en": "Silver Solmail β+"
+},
+"arms": {
+"id": "a1424",
+"en": "Silver Solbraces β+"
+},
+"waist": {
+"id": "a1425",
+"en": "Silver Solcoil β+"
+},
+"legs": {
+"id": "a1426",
+"en": "Silver Solgreaves β+"
+},
+"charm": {
+"id": "c240",
+"en": "Blaze Charm V"
+},
+"skills": [
+"Critical Eye 7",
+"Fire Attack 6",
+"Slinger Capacity 5",
+"Critical Boost 3",
+"Weakness Exploit",
+"True Critical Element"
+],
+"dup": null,
+"note": "발췌는 머리 외에는 Silver Sol β, 시리즈 효과 4부위라고만 적었다. 남는 4부위가 모두 해당하므로 부위를 채웠다. 황금 무기 id는 마스터 랭크판이다."
+},
+{
+"w": "sa",
+"src": "game8-jp-sa",
+"url": "https://game8.jp/mhw/290756",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "생산 무기 범용",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"정비 5와 화력 스킬"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "game8-jp-sa",
+"url": "https://game8.jp/mhw/290756",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "영거리 속성 해방 찌르기 (각성 무기)",
+"weapon": {
+"id": "w20080",
+"en": "Safi's Shatteraxe"
+},
+"head": {
+"id": "a1551",
+"en": "Frostfang Helm β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [],
+"dup": null,
+"note": "머리 원문은 EXオルムングヘルムβ이며, 같은 글이 얼음 칼날 벨리오로스 방어구라고 설명한다."
+},
+{
+"w": "sa",
+"src": "game8-jp-sa",
+"url": "https://game8.jp/mhw/307648",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "마비 + 달인의 재주",
+"weapon": {
+"id": "w20078",
+"en": "Safi's Bindaxe"
+},
+"head": {
+"id": "a1432",
+"en": "Empress Crown β+"
+},
+"chest": {
+"id": "a1323",
+"en": "Kaiser Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1435",
+"en": "Empress Coil β+"
+},
+"legs": {
+"id": "a1436",
+"en": "Empress Greaves β+"
+},
+"charm": {
+"id": "c258",
+"en": "Master's Charm IV"
+},
+"skills": [
+"Master's Touch"
+],
+"dup": null,
+"note": "무기는 赤龍ノ討ツ剣斧의 마비형이라고 적혀 있어 Safi's Bindaxe로 맞췄다."
+},
+{
+"w": "sa",
+"src": "altema-sa",
+"url": "https://altema.jp/mhw/suraaktenple",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "범용 + 영거리 속성 해방 찌르기",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": null,
+"charm": null,
+"skills": [
+"정비 5",
+"회피 성능",
+"회피 거리"
+],
+"dup": null,
+"note": "다리와 호석은 발췌에 없다."
+},
+{
+"w": "sa",
+"src": "altema-sa",
+"url": "https://altema.jp/mhw/suiminslashax",
+"date": null,
+"read": "발췌",
+"phase": "미확인",
+"purpose": "수면 + 날려버리기",
+"weapon": {
+"id": null,
+"en": "牙竜剣斧【喰裂】Ⅱ"
+},
+"head": {
+"id": null,
+"en": "EXエンプレス 머리 (α/β 미확인)"
+},
+"chest": {
+"id": "a1273",
+"en": "Damascus Mail β+"
+},
+"arms": {
+"id": null,
+"en": "EXエンプレス 팔 (α/β 미확인)"
+},
+"waist": {
+"id": null,
+"en": "EXエンプレス 허리 (α/β 미확인)"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c269",
+"en": "Handicraft Charm IV"
+},
+"skills": [],
+"dup": null,
+"note": "멀티 보조용이라 화력 채택률에서는 따로 보는 편이 낫다."
+},
+{
+"w": "sa",
+"src": "altema-sa",
+"url": "https://altema.jp/mhw/suiminslashax",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "수면 특화 다른 안",
+"weapon": {
+"id": "w2706",
+"en": "Nyx Smasher II"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [],
+"dup": null,
+"note": "머리 외 부위는 발췌에 없다."
+},
+{
+"w": "sa",
+"src": "gamewith-jp-sa",
+"url": "https://gamewith.jp/mhw/88571",
+"date": "2020-10 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "진 명검 + 풀차지 화력",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파",
+"도전자",
+"정비",
+"기절 내성",
+"약점 특효",
+"장인",
+"풀차지"
+],
+"dup": null,
+"note": "방어구는 EXドラゴン계 α와 β 혼합이라고만 확인했다."
+},
+{
+"w": "sa",
+"src": "gamewith-jp-sa",
+"url": "https://gamewith.jp/mhw/88571",
+"date": "2020-10 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "풀차지 화력 (각성 무기)",
+"weapon": {
+"id": "w20080",
+"en": "Safi's Shatteraxe"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"공격 7",
+"도전자 7",
+"간파 5",
+"풀차지 3",
+"강화 지속 3",
+"약점 특효 3",
+"슈퍼회심 3"
+],
+"dup": null,
+"note": "몸통부터 다리는 브라키디움 중심이라고만 확인했다."
+},
+{
+"w": "sa",
+"src": "kuroma-sa",
+"url": "https://gorakujinsei.com/?p=426",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "영거리 속성 해방 찌르기",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": null,
+"en": "EXドラゴン 머리 (α/β 미확인)"
+},
+"chest": {
+"id": null,
+"en": "EXドラゴン 몸통 (α/β 미확인)"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": null,
+"en": "EXドラゴン 허리 (α/β 미확인)"
+},
+"legs": {
+"id": null,
+"en": "EXドラゴン 다리 (α/β 미확인)"
+},
+"charm": null,
+"skills": [
+"공격 7",
+"간파 7",
+"도전자 7",
+"정비 5",
+"회피 성능 5",
+"슈퍼회심 3",
+"약점 특효 3",
+"풀차지 3",
+"강화 지속 3",
+"회피 거리 UP 3"
+],
+"dup": null,
+"note": "달인의 호석 V는 대체안으로만 언급되어 호석은 비웠다."
+},
+{
+"w": "sa",
+"src": "laguna-sa",
+"url": "https://laguna-monhan.com/iceborne-miraboreasu-guide-2",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "밀라보레아스 머리 완전 파괴",
+"weapon": {
+"id": "w3211",
+"en": "Black Harvest"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1542",
+"en": "Escadora Soul β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c261",
+"en": "Wyrmsbane Charm V"
+},
+"skills": [
+"파괴왕",
+"약점 특효 3"
+],
+"dup": null,
+"note": "특정 몬스터 전용이다."
+},
+{
+"w": "sa",
+"src": "kankuri-sa",
+"url": "https://kankuri-game.com/post-8554/",
+"date": "2020-10 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "밀라보레아스, 영거리 속성 해방 찌르기",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파 7",
+"도전자 7",
+"정비 5",
+"슈퍼회심 3",
+"약점 특효 3",
+"파괴왕"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "hikobby",
+"url": "https://hikobby.com/mhwi_miraboreasu_ta/",
+"date": "2020-10-15",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "밀라보레아스 타임 어택 7분 57초",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"도전자 7",
+"공격 6",
+"간파 5",
+"회피 성능 5",
+"혼신 5",
+"정비 5"
+],
+"dup": null,
+"note": "원문 표에는 무기가 真・黒龍盾斧로 적힌 곳이 있어 오기로 보인다. 추천이 아니라 다른 사람의 기록을 옮긴 것이다."
+},
+{
+"w": "sa",
+"src": "highground-sa",
+"url": "https://www.highgroundgaming.com/best-switch-axe-build-mhw/",
+"date": "2024-05 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "화력",
+"weapon": {
+"id": "w3165",
+"en": "Lightbreak Axe"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1518",
+"en": "Brachydium Braces β+"
+},
+"waist": {
+"id": "a1519",
+"en": "Brachydium Faulds β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c258",
+"en": "Master's Charm IV"
+},
+"skills": [
+"Critical Eye",
+"Weakness Exploit",
+"Agitator",
+"Critical Boost",
+"Agitator Secret"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "highground-sa",
+"url": "https://www.highgroundgaming.com/best-switch-axe-build-mhw/",
+"date": "2024-05 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "생존 보조",
+"weapon": {
+"id": "w3165",
+"en": "Lightbreak Axe"
+},
+"head": {
+"id": "a1516",
+"en": "Brachydium Helm β+"
+},
+"chest": {
+"id": "a1413",
+"en": "Golden Lunemail β+"
+},
+"arms": {
+"id": "a1518",
+"en": "Brachydium Braces β+"
+},
+"waist": {
+"id": "a1415",
+"en": "Golden Lunecoil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Agitator Secret",
+"Divine Blessing"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "highground-sa",
+"url": "https://www.highgroundgaming.com/best-switch-axe-build-mhw/",
+"date": "2024-05 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "영거리 속성 해방 찌르기",
+"weapon": {
+"id": "w20080",
+"en": "Safi's Shatteraxe"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"Attack Boost 7",
+"Agitator 5",
+"Critical Eye 2",
+"Weakness Exploit 2",
+"Earplugs 1",
+"Fortify 1"
+],
+"dup": null,
+"note": "방어구와 호석은 발췌가 잘려 확인하지 못했다."
+},
+{
+"w": "sa",
+"src": "gamersdecide-all",
+"url": "https://www.gamersdecide.com/articles/mhw-best-builds-mhw-strongest-builds",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "방어 (True Immortal)",
+"weapon": null,
+"head": {
+"id": null,
+"en": "Damascus Helm beta"
+},
+"chest": {
+"id": "a1413",
+"en": "Golden Lunemail β+"
+},
+"arms": {
+"id": null,
+"en": "Buff Arms alpha"
+},
+"waist": {
+"id": "a1415",
+"en": "Golden Lunecoil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c258",
+"en": "Master's Charm IV"
+},
+"skills": [],
+"dup": null,
+"note": "무기 이름은 발췌에 없다. Damascus는 원문에 +가 없어 id를 비웠다."
+},
+{
+"w": "sa",
+"src": "gamerant-sa",
+"url": "https://gamerant.com/monster-hunter-world-builds-best-before-mh-wilds/",
+"date": "2024년",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 범용",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Attack Boost",
+"Critical Eye",
+"Agitator 7",
+"Divine Blessing",
+"Power Prolonger"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "nen5tare-sa",
+"url": "https://nen5tare.com/archives/mhwi-miraboreas-switch-axe-syukai-soubi.html",
+"date": "2024-04 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "밀라보레아스 반복 사냥",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1578",
+"en": "Dragonclaws β+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1426",
+"en": "Silver Solgreaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파 7",
+"도전자 7",
+"정비 5",
+"불 내성 3"
+],
+"dup": null,
+"note": "다리는 EXマムガイラグリーヴβ도 대안으로 적었다."
+},
+{
+"w": "sa",
+"src": "iwao-sa",
+"url": "https://ameblo.jp/iwao-beta/entry-12630171209.html",
+"date": "2020-10 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "범용 화력",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dup": null,
+"note": "hikobby의 슬래시액스 기록과 장비가 같지만 베꼈다는 근거는 없다."
+},
+{
+"w": "sa",
+"src": "rttk78-sa",
+"url": "https://ameblo.jp/rttk78/entry-12631118273.html",
+"date": "2020-10 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "영거리 속성 해방 찌르기",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": null,
+"charm": null,
+"skills": [
+"정비",
+"정령의 가호"
+],
+"dup": null,
+"note": "에스카도라 팔은 쓰지 않는다고 적혀 있다."
+},
+{
+"w": "sa",
+"src": "rttk78-sa",
+"url": "https://ameblo.jp/rttk78/entry-12631118273.html",
+"date": "2020-10 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "지상전",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"정비 5",
+"회피 거리",
+"회피 성능"
+],
+"dup": null,
+"note": "부위는 발췌에 없다."
+},
+{
+"w": "sa",
+"src": "tszero-sa",
+"url": "https://tszero.sakura.ne.jp/blog/20240304_mhwib-equipments.html",
+"date": "2024-03-04",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "범용 (MR 200 시점)",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": null,
+"en": "ドラゴン 머리 (α/β 미확인)"
+},
+"chest": {
+"id": null,
+"en": "ドラゴン 몸통 (α/β 미확인)"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": null,
+"en": "ドラゴン 허리 (α/β 미확인)"
+},
+"legs": {
+"id": null,
+"en": "ドラゴン 다리 (α/β 미확인)"
+},
+"charm": null,
+"skills": [
+"도전자",
+"간파",
+"약점 특효"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "sa",
+"src": "gameconductor-sa",
+"url": "https://mhworld.gameconductor.com/?p=2022",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 범용",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": null,
+"en": "Dragonbarbs α+ 또는 β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파 7",
+"도전자 7",
+"약점 특효 3",
+"슈퍼회심 3",
+"강화 지속 3"
+],
+"dup": null,
+"note": "허리는 α와 β를 모두 추천한다."
+},
+{
+"w": "sa",
+"src": "midaneko-sa",
+"url": "https://midaneko.com/%E3%80%90mhwi%E3%80%91%E7%9C%9F%E3%83%BB%E9%BB%92%E9%BE%8D%E5%89%A3%E6%96%A7%E3%81%A8%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B34%E9%83%A8%E4%BD%8D%E4%BD%BF%E7%94%A8%E3%81%AE%E3%82%B9%E3%83%A9%E3%82%A2/",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "범용, 영거리 속성 해방 찌르기",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"정비 5",
+"정령의 가호 5",
+"도전자"
+],
+"dup": null,
+"note": "드래곤 방어구 4부위라고만 확인했다."
+},
+{
+"w": "sa",
+"src": "yt-ior_Wu72ZaU",
+"url": "https://www.youtube.com/watch?v=ior_Wu72ZaU",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "화력 (ULTRA DPS)",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": {
+"id": "a1576",
+"en": "Dragon Head β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragon Chest β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Alatreon Arms α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragon Waist α+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragon Legs β+"
+},
+"charm": null,
+"skills": [],
+"dup": null,
+"note": "작성자가 줄여 쓴 이름을 부위 기준으로 맞췄다. 채널 이름과 호석은 확인하지 못했다."
+},
+{
+"w": "sa",
+"src": "ethugamer",
+"url": "https://www.ethugamer.com/2020/10/06/mhw-iceborne-switch-axe-build-alatreon-meta/",
+"date": "2020-10-06",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 범용",
+"weapon": {
+"id": "w3255",
+"en": "True Fatalis End"
+},
+"head": null,
+"chest": {
+"id": null,
+"en": "Dragonhide (α/β 미확인)"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": null,
+"en": "Dragonbarbs (α/β 미확인)"
+},
+"legs": null,
+"charm": null,
+"skills": [
+"Attack Boost",
+"Weakness Exploit",
+"Power Prolonger 3"
+],
+"dup": null,
+"note": "글 날짜와 밀라보레아스 장비의 시기가 맞지 않아 나중에 고친 글로 보인다."
+},
+{
+"w": "cb",
+"src": "gamewith-net-cb",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10895",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "폭파 각성 무기 + 달인의 재주",
+"weapon": {
+"id": "w20089",
+"en": "Safi's Shattershield"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1273",
+"en": "Damascus Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c235",
+"en": "Attack Charm IV"
+},
+"skills": [
+"Critical Eye 7",
+"Attack Boost 4",
+"Weakness Exploit 3",
+"Health Boost 3",
+"Focus 3",
+"Critical Boost 3",
+"Artillery 3",
+"Offensive Guard 2",
+"Capacity Boost 1",
+"Master's Touch"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "gamewith-net-cb",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10895",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "속성 + 달인의 재주",
+"weapon": {
+"id": null,
+"en": "Any Safi Charge Blade"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1273",
+"en": "Damascus Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c261",
+"en": "Wyrmsbane Charm V"
+},
+"skills": [
+"Critical Eye 7",
+"Dragon Attack 6",
+"Offensive Guard 3",
+"Weakness Exploit 3",
+"Focus 3",
+"Health Boost 3",
+"Critical Boost 3",
+"Capacity Boost 1",
+"Master's Touch"
+],
+"dup": null,
+"note": "호석은 무기 속성에 맞춰 바꾼다."
+},
+{
+"w": "cb",
+"src": "gamewith-net-cb",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10895",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "무페토 이후",
+"purpose": "속성, 무페토 방어구 5부위",
+"weapon": {
+"id": null,
+"en": "Any Safi Charge Blade (Fire/Water/Thunder/Dragon)"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": null,
+"en": "Any Elemental Charm"
+},
+"skills": [
+"속성 공격 6",
+"Resentment 5",
+"Evade Window 4",
+"Weakness Exploit 3",
+"Focus 3",
+"Health Boost 3",
+"Critical Boost 3",
+"Capacity Boost 1",
+"True Dragonvein Awakening"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "gamewith-net-cb",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10895",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "유탄 병, 포술 5",
+"weapon": {
+"id": "w2796",
+"en": "Inescapable Karma"
+},
+"head": {
+"id": "a1377",
+"en": "Zorah Headgear α+"
+},
+"chest": {
+"id": "a1378",
+"en": "Zorah Hide α+"
+},
+"arms": {
+"id": "a1274",
+"en": "Damascus Vambraces β+"
+},
+"waist": {
+"id": "a1270",
+"en": "Damascus Coil α+"
+},
+"legs": {
+"id": "a1386",
+"en": "Zorah Spurs β+"
+},
+"charm": {
+"id": "c177",
+"en": "Handicraft Charm III"
+},
+"skills": [
+"Earplugs 5",
+"Handicraft 5",
+"Artillery 5",
+"Focus 3",
+"Health Boost 3",
+"Capacity Boost 1",
+"Artillery Secret"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "gamewith-net-cb",
+"url": "https://gamewith.net/monsterhunterworld-iceborne/article/show/10895",
+"date": "2022-08-21",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "유탄 병, 포술 5",
+"weapon": {
+"id": "w2769",
+"en": "The Melting Grasp"
+},
+"head": {
+"id": "a1377",
+"en": "Zorah Headgear α+"
+},
+"chest": {
+"id": "a1378",
+"en": "Zorah Hide α+"
+},
+"arms": {
+"id": "a1274",
+"en": "Damascus Vambraces β+"
+},
+"waist": {
+"id": "a1275",
+"en": "Damascus Coil β+"
+},
+"legs": {
+"id": "a1381",
+"en": "Zorah Spurs α+"
+},
+"charm": {
+"id": "c270",
+"en": "Earplugs Charm IV"
+},
+"skills": [
+"Artillery 5",
+"Handicraft 5",
+"Earplugs 5",
+"Health Boost 3",
+"Focus 3",
+"Capacity Boost",
+"Non-elemental Boost"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "game8-co-cb",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314812",
+"date": "2026-08-18",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "엔드게임 유탄 병, 초고출력",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1513",
+"en": "Brachydium Braces α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Critical Eye 7",
+"Agitator 7",
+"Artillery 5",
+"Divine Blessing 5",
+"Capacity Boost"
+],
+"dup": null,
+"note": "날짜는 source/community.json 값이다."
+},
+{
+"w": "cb",
+"src": "game8-co-cb",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314812",
+"date": "2026-08-18",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "유탄 병, 포술 5",
+"weapon": {
+"id": "w3171",
+"en": "Lightbreak Charge Blade"
+},
+"head": {
+"id": "a1551",
+"en": "Frostfang Helm β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": null,
+"en": "Brachydios Braces Alpha"
+},
+"waist": {
+"id": "a1519",
+"en": "Brachydium Faulds β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c304",
+"en": "Attack Charm V"
+},
+"skills": [
+"Attack Boost 7",
+"Agitator 7",
+"Artillery 5",
+"Critical Eye 5",
+"Guard 5",
+"Weakness Exploit 3",
+"Artillery Secret"
+],
+"dup": null,
+"note": "팔은 Brachydium Braces의 오기일 수 있어 id를 비웠다."
+},
+{
+"w": "cb",
+"src": "game8-co-cb",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314812",
+"date": "2026-08-18",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "강속성 병",
+"weapon": {
+"id": "w10781",
+"en": "Kjárr Strongarm \"Spark\""
+},
+"head": {
+"id": null,
+"en": "Safi Crested 머리 (α/β 미확인)"
+},
+"chest": {
+"id": null,
+"en": "Safi Crested 몸통 (α/β 미확인)"
+},
+"arms": {
+"id": null,
+"en": "Safi Crested 팔 (α/β 미확인)"
+},
+"waist": {
+"id": null,
+"en": "Safi Crested 허리 (α/β 미확인)"
+},
+"legs": {
+"id": null,
+"en": "Safi Crested 다리 (α/β 미확인)"
+},
+"charm": {
+"id": "c244",
+"en": "Shock Charm V"
+},
+"skills": [
+"Thunder Attack",
+"Evade Window",
+"Critical Boost",
+"Weakness Exploit",
+"Critical Element",
+"True Dragonvein Awakening"
+],
+"dup": null,
+"note": "진 용맥 각성이 발동한다고 적혀 있어 5부위로 봤다. 황금 무기 id는 마스터 랭크판이다."
+},
+{
+"w": "cb",
+"src": "game8-co-cb",
+"url": "https://game8.co/games/Monster-Hunter-World/archives/314812",
+"date": "2026-08-18",
+"read": "본문",
+"phase": "인도하는 땅",
+"purpose": "아이스본 중후반",
+"weapon": {
+"id": "w2760",
+"en": "Luna Eostre"
+},
+"head": {
+"id": "a1377",
+"en": "Zorah Headgear α+"
+},
+"chest": {
+"id": "a1378",
+"en": "Zorah Hide α+"
+},
+"arms": {
+"id": "a1119",
+"en": "Diablos Nero Braces α+"
+},
+"waist": {
+"id": "a1380",
+"en": "Zorah Spine α+"
+},
+"legs": {
+"id": "a1181",
+"en": "Uragaan Greaves α+"
+},
+"charm": {
+"id": "c69",
+"en": "Ironside Charm III"
+},
+"skills": [],
+"dup": null,
+"note": "source/community.json의 sets에서 옮겼다. 본문은 이전 조사 때 읽은 것이고, 이번에는 403이었다."
+},
+{
+"w": "cb",
+"src": "game8-jp-cb",
+"url": "https://game8.jp/mhw/290415",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "유탄 병 범용",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파 7",
+"도전자 7",
+"공격 7",
+"강화 지속"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "game8-jp-cb",
+"url": "https://game8.jp/mhw/290415",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "유탄 병 화력, 포술 5",
+"weapon": {
+"id": "w3171",
+"en": "Lightbreak Charge Blade"
+},
+"head": {
+"id": null,
+"en": "EXブラキウム 머리 (α/β 미확인)"
+},
+"chest": {
+"id": null,
+"en": "EXブラキウム 몸통 (α/β 미확인)"
+},
+"arms": {
+"id": null,
+"en": "EXブラキウム 팔 (α/β 미확인)"
+},
+"waist": {
+"id": null,
+"en": "EXブラキウム 허리 (α/β 미확인)"
+},
+"legs": {
+"id": null,
+"en": "EXゴクオウグリーヴβ"
+},
+"charm": {
+"id": "c304",
+"en": "Attack Charm V"
+},
+"skills": [
+"공격 7",
+"도전자 7",
+"포술 5",
+"공세 3"
+],
+"dup": null,
+"note": "다리는 영문 이름을 확인하지 못했다."
+},
+{
+"w": "cb",
+"src": "game8-jp-cb",
+"url": "https://game8.jp/mhw/290415",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "미확인",
+"purpose": "멀티 범용",
+"weapon": {
+"id": "w3171",
+"en": "Lightbreak Charge Blade"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c69",
+"en": "Ironside Charm III"
+},
+"skills": [],
+"dup": null,
+"note": "방어구는 발췌에 없다. 호석 원문은 鉄壁の護石Ⅲ이다."
+},
+{
+"w": "cb",
+"src": "game8-jp-cb",
+"url": "https://game8.jp/mhw/290415",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "강속성 병 (얼음)",
+"weapon": {
+"id": "w10785",
+"en": "Kjárr Strongarm \"Ice\""
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": {
+"id": "c257",
+"en": "Frost Charm V"
+},
+"skills": [],
+"dup": null,
+"note": "방어구는 EX龍紋 시리즈라고만 확인했고 부위 수는 모른다."
+},
+{
+"w": "cb",
+"src": "game8-jp-cb",
+"url": "https://game8.jp/mhw/307653",
+"date": "2025-11 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "강속성 병 초고출력 (불)",
+"weapon": {
+"id": "w20082",
+"en": "Safi's Hellshield"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c240",
+"en": "Blaze Charm V"
+},
+"skills": [
+"Master's Touch (각성 능력 포함)",
+"Dragonvein Awakening"
+],
+"dup": null,
+"note": "발췌에 주소가 명시되지 않아 307653과 290415 중 어느 쪽인지 확실하지 않다."
+},
+{
+"w": "cb",
+"src": "altema-cb",
+"url": "https://altema.jp/mhw/chageaxetenple",
+"date": null,
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "유탄 병 (스토리 이후)",
+"weapon": {
+"id": "w3171",
+"en": "Lightbreak Charge Blade"
+},
+"head": {
+"id": null,
+"en": "EXブラキウムヘルム (α/β 미확인)"
+},
+"chest": {
+"id": null,
+"en": "EXブラキウムメイル (α/β 미확인)"
+},
+"arms": {
+"id": null,
+"en": "EXブラキウムアーム (α/β 미확인)"
+},
+"waist": {
+"id": null,
+"en": "EXブラキウムコイル (α/β 미확인)"
+},
+"legs": {
+"id": null,
+"en": "EXブラキウムグリーヴ (α/β 미확인)"
+},
+"charm": {
+"id": "c235",
+"en": "Attack Charm IV"
+},
+"skills": [
+"포술",
+"집중",
+"포탄 장전수 UP"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "altema-cb",
+"url": "https://altema.jp/mhw/tyaakuzokusei",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "강속성 병 범용",
+"weapon": {
+"id": null,
+"en": "皇金の盾斧 (속성 표기 미확인)"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c257",
+"en": "Frost Charm V"
+},
+"skills": [
+"얼음 속성 공격 강화 6",
+"체력 증강 3",
+"슈퍼회심 3",
+"약점 특효",
+"진 용맥 각성"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "gamewith-jp-cb",
+"url": "https://gamewith.jp/mhw/88572",
+"date": "2020-10 이후",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "유탄 병, 도끼 강화",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1573",
+"en": "Dragonclaws α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파 7",
+"도전자 7",
+"공격 7",
+"약점 특효 3",
+"슈퍼회심 3"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "kuroma-cb",
+"url": "https://gorakujinsei.com/?p=5170",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "물리 특화",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1579",
+"en": "Dragonbarbs β+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파 7",
+"도전자 7",
+"공격 7",
+"슈퍼회심 3",
+"약점 특효 3"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "kuroma-cb",
+"url": "https://gorakujinsei.com/?p=5170",
+"date": null,
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "속성 특화",
+"weapon": {
+"id": null,
+"en": "皇金の盾斧 (속성별)"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "hikobby",
+"url": "https://hikobby.com/mhwi_miraboreasu_ta/",
+"date": "2020-10-15",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "밀라보레아스 타임 어택 10분 33초",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1580",
+"en": "Dragonfeet β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"간파 7",
+"도전자 7",
+"정비 5",
+"공격 4",
+"기절 내성 3",
+"체력 증강 3",
+"슈퍼회심 3",
+"약점 특효 3",
+"강화 지속 3"
+],
+"dup": null,
+"note": "추천이 아니라 다른 사람의 기록을 옮긴 것이다."
+},
+{
+"w": "cb",
+"src": "highground-cb",
+"url": "https://www.highgroundgaming.com/best-charge-blade-build-mhw/",
+"date": "2024-05 무렵",
+"read": "발췌",
+"phase": "알바 이후",
+"purpose": "강속성 병 (용)",
+"weapon": {
+"id": "w10783",
+"en": "Kjárr Strongarm \"Decay\""
+},
+"head": {
+"id": null,
+"en": "Safi Crested Crown (α/β 미확인)"
+},
+"chest": {
+"id": null,
+"en": "Safi Crested Chest (α/β 미확인)"
+},
+"arms": {
+"id": null,
+"en": "Safi Crested Vambraces (α/β 미확인)"
+},
+"waist": {
+"id": null,
+"en": "Escadora Might (α/β 미확인)"
+},
+"legs": {
+"id": null,
+"en": "Escadora Sheath (α/β 미확인)"
+},
+"charm": {
+"id": "c258",
+"en": "Master's Charm IV"
+},
+"skills": [
+"Critical Element",
+"Dragonvein Awakening"
+],
+"dup": null,
+"note": "황금 무기 id는 마스터 랭크판이다."
+},
+{
+"w": "cb",
+"src": "highground-cb",
+"url": "https://www.highgroundgaming.com/best-charge-blade-build-mhw/",
+"date": "2024-05 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "유탄 병 화력",
+"weapon": {
+"id": "w3171",
+"en": "Lightbreak Charge Blade"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Capacity Boost",
+"Focus",
+"Guard",
+"Artillery",
+"Master's Touch",
+"Agitator Secret"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "highground-cb",
+"url": "https://www.highgroundgaming.com/best-charge-blade-build-mhw/",
+"date": "2024-05 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "도끼 강화",
+"weapon": {
+"id": "w20089",
+"en": "Safi's Shattershield"
+},
+"head": {
+"id": "a1322",
+"en": "Kaiser Crown β+"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": "a1324",
+"en": "Kaiser Vambraces β+"
+},
+"waist": {
+"id": "a1325",
+"en": "Kaiser Coil β+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Master's Touch",
+"Agitator Secret"
+],
+"dup": null,
+"note": "같은 글의 화력 세팅과 무기만 다르다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "강속성 병 (얼음), 1위",
+"weapon": {
+"id": "w10785",
+"en": "Kjárr Strongarm \"Ice\""
+},
+"head": {
+"id": null,
+"en": "Safi Crested 머리 (α/β 미확인)"
+},
+"chest": {
+"id": null,
+"en": "Safi Crested 몸통 (α/β 미확인)"
+},
+"arms": {
+"id": null,
+"en": "Safi Crested 팔 (α/β 미확인)"
+},
+"waist": {
+"id": null,
+"en": "Safi Crested 허리 (α/β 미확인)"
+},
+"legs": {
+"id": null,
+"en": "Safi Crested 다리 (α/β 미확인)"
+},
+"charm": {
+"id": "c257",
+"en": "Frost Charm V"
+},
+"skills": [
+"True Dragonvein Awakening"
+],
+"dup": null,
+"note": "5부위 세트라고 적혀 있다. 황금 무기 id는 마스터 랭크판이다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "무속성 도끼 강화, 2위",
+"weapon": {
+"id": "w2760",
+"en": "Luna Eostre"
+},
+"head": {
+"id": null,
+"en": "Barroth Helm beta"
+},
+"chest": {
+"id": null,
+"en": "Damascus Mail beta"
+},
+"arms": {
+"id": "a1374",
+"en": "Shara Ishvalda Braces β+"
+},
+"waist": {
+"id": null,
+"en": "Damascus Coil beta"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c294",
+"en": "Razor Sharp Charm"
+},
+"skills": [],
+"dup": null,
+"note": "원문에 +가 없다. 월드판과 이름이 겹치는 부위는 id를 비웠다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "유탄 병 초고출력, 3위",
+"weapon": {
+"id": "w3171",
+"en": "Lightbreak Charge Blade"
+},
+"head": {
+"id": "a1222",
+"en": "Brachydios Helm β+"
+},
+"chest": {
+"id": null,
+"en": "Damascus Mail beta"
+},
+"arms": {
+"id": "a1513",
+"en": "Brachydium Braces α+"
+},
+"waist": {
+"id": "a1514",
+"en": "Brachydium Faulds α+"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c235",
+"en": "Attack Charm IV"
+},
+"skills": [],
+"dup": null,
+"note": "원문에 +가 없다. 월드판과 이름이 겹치는 부위는 id를 비웠다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "폭파, 4위",
+"weapon": {
+"id": "w10786",
+"en": "Kjárr Strongarm \"Crusher\""
+},
+"head": {
+"id": null,
+"en": "Kaiser Crown γ"
+},
+"chest": {
+"id": null,
+"en": "Kaiser Mail beta"
+},
+"arms": {
+"id": "a1513",
+"en": "Brachydium Braces α+"
+},
+"waist": {
+"id": null,
+"en": "Kaiser Coil beta"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dup": null,
+"note": "원문에 +가 없다. 월드판과 이름이 겹치는 부위는 id를 비웠다. 황금 무기 id는 마스터 랭크판이다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "마비, 5위",
+"weapon": {
+"id": null,
+"en": "Kjarr (Crit Status, Paralysis)"
+},
+"head": {
+"id": null,
+"en": "Kaiser Crown γ"
+},
+"chest": {
+"id": "a1517",
+"en": "Brachydium Mail β+"
+},
+"arms": {
+"id": null,
+"en": "Kaiser Vambraces beta"
+},
+"waist": {
+"id": null,
+"en": "Kaiser Coil beta"
+},
+"legs": {
+"id": "a1520",
+"en": "Brachydium Greaves β+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [],
+"dup": null,
+"note": "무기 이름은 발췌에 정확히 나오지 않는다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "방어, 6위",
+"weapon": {
+"id": "w20089",
+"en": "Safi's Shattershield"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"Partbreaker",
+"Guard Up"
+],
+"dup": null,
+"note": "방어구는 Golden Lune 중심이라고만 확인했다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build-1",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "인도하는 땅",
+"purpose": "인도하는 땅, 7위",
+"weapon": {
+"id": null,
+"en": "Soul Fire Brand \"Ruin\""
+},
+"head": {
+"id": null,
+"en": "Kaiser Crown beta"
+},
+"chest": {
+"id": null,
+"en": "Damascus Mail beta"
+},
+"arms": {
+"id": null,
+"en": "Kaiser Vambraces beta"
+},
+"waist": {
+"id": null,
+"en": "Kaiser Coil beta"
+},
+"legs": {
+"id": "a1396",
+"en": "Garuga Greaves β+"
+},
+"charm": {
+"id": "c269",
+"en": "Handicraft Charm IV"
+},
+"skills": [],
+"dup": null,
+"note": "원문에 +가 없다. 월드판과 이름이 겹치는 부위는 id를 비웠다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "초고출력, 1위",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"Agitator",
+"Artillery",
+"Health Boost 3",
+"Handicraft"
+],
+"dup": null,
+"note": "방어구는 밀라보레아스 4부위라고만 확인했다."
+},
+{
+"w": "cb",
+"src": "gamersdecide-cb",
+"url": "https://www.gamersdecide.com/articles/monster-hunter-world-best-charge-blade-build",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "도끼 강화, 3위",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"Peak Performance",
+"Attack Boost"
+],
+"dup": null,
+"note": "방어구는 밀라보레아스 4부위라고만 확인했다."
+},
+{
+"w": "cb",
+"src": "yt--zAIk3AcqEg",
+"url": "https://www.youtube.com/watch?v=-zAIk3AcqEg",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "미확인",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": {
+"id": "a1576",
+"en": "Dragonhead β+"
+},
+"chest": {
+"id": "a1577",
+"en": "Dragonhide β+"
+},
+"arms": {
+"id": "a1538",
+"en": "Escadora Armguards α+"
+},
+"waist": {
+"id": "a1574",
+"en": "Dragonbarbs α+"
+},
+"legs": {
+"id": "a1575",
+"en": "Dragonfeet α+"
+},
+"charm": {
+"id": "c300",
+"en": "Challenger Charm V"
+},
+"skills": [
+"Critical Eye 7"
+],
+"dup": null,
+"note": "검색 발췌로 설명란 일부만 확인했다. 채널 이름은 모른다."
+},
+{
+"w": "cb",
+"src": "monhan-senki-cb",
+"url": "https://www.monhan-senki.com/entry/mhwi-chargeblade-SuperAmpedElementDischarge-Safi_jiiva",
+"date": "2020년 무렵",
+"read": "발췌",
+"phase": "무페토 이후",
+"purpose": "강속성 병 초고출력",
+"weapon": {
+"id": null,
+"en": "각 속성 각성 무기 (얼음만 ディープシュネーゲルⅡ)"
+},
+"head": {
+"id": "a1506",
+"en": "Safi Crested Crown β+"
+},
+"chest": {
+"id": "a1507",
+"en": "Safi Crested Chest β+"
+},
+"arms": {
+"id": "a1508",
+"en": "Safi Crested Vambraces β+"
+},
+"waist": {
+"id": "a1509",
+"en": "Safi Crested Belt β+"
+},
+"legs": {
+"id": "a1510",
+"en": "Safi Crested Boots β+"
+},
+"charm": {
+"id": null,
+"en": "각 속성 공격 강화 호석 V"
+},
+"skills": [
+"속성 공격 강화 6",
+"집중 3",
+"포탄 장전수 UP",
+"진 용맥 각성"
+],
+"dup": null,
+"note": null
+},
+{
+"w": "cb",
+"src": "ruliweb-248167",
+"url": "https://bbs.ruliweb.com/family/4442/board/184513/read/248167",
+"date": null,
+"read": "발췌",
+"phase": "밀라 이후",
+"purpose": "유탄 병 하나로 운용, 초고출력 위주",
+"weapon": {
+"id": "w3257",
+"en": "True Fatalis Charger"
+},
+"head": null,
+"chest": null,
+"arms": null,
+"waist": null,
+"legs": null,
+"charm": null,
+"skills": [
+"회피 성능 3",
+"회피 거리 UP 2",
+"장인 2",
+"집중",
+"강화 지속"
+],
+"dup": null,
+"note": "제목의 흑룡차액을 True Fatalis Charger로 봤다. 본문은 503으로 열지 못했다."
+}
+]

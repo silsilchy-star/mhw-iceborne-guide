@@ -175,7 +175,8 @@ for x in rows:
     w = dict(id=wid[k], en=k[0], ko=name(kW, (norm(k[0]), k[1]), 'weapon'), type=t, prev=wid.get((x['previous_en'], k[1])), rar=I(x['rarity']), atk=I(x['attack']), raw=round(I(x['attack']) / ML[t]),
              aff=I(x['affinity']), df=I(x['defense']), el=el or XK['weapon_el'].get(name(kW, (norm(k[0]), k[1]), 'weapon') or '', []) if t == 'db' else el, hidden=x['element_hidden'] == 'TRUE', slots=[v for v in (I(x['slot_1']), I(x['slot_2']), I(x['slot_3'])) if v],
              sharp=sh[k].get('v'), sharpMax=sh[k].get('mx', False), craft={z['type'].lower(): craft(z) for z in wcr.get(k, [])}, ord=word(k))
-    if x['phial']: w['phial'] = x['phial']; 
+    # 원자료는 두 무기의 첫 번째 병을 모두 power로 적은 곳이 있다. 차지액스의 첫 번째 병은 유탄병이다
+    if x['phial']: w['phial'] = 'impact' if t == 'cb' and x['phial'] == 'power' else x['phial']
     if x['phial_power']: w['phialPow'] = I(x['phial_power'])
     if x['elderseal']: w['seal'] = x['elderseal']
     if x['skill']:

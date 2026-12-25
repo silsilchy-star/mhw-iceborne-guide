@@ -42,6 +42,7 @@
     var el = e.target;
     if (el && el.matches && el.matches('.tile > img')) el.parentNode.classList.add('missing');
   }, true);
+  var wpn; function WPN() { if (!wpn) { wpn = {}; window.MHW.weapons.forEach(function (w) { wpn[w.id] = w; }); } return wpn; }
   function entry(x) {
     if (!x) return '';
     var id = x.id || x;
@@ -52,5 +53,8 @@
     if (signs[k]) return '<b class="ic guide-sign" aria-hidden="true">' + signs[k] + '</b>';
     return tile(k, s(P[k] || P.item));
   }
-  window.IC = { entry: entry, w: function (t, c) { return tile(art && art.reps[t], s(W[t], { c: c })); }, weapon: function (x) { return tile(x.id, s(W[x.type])); }, p: symbol, m: function (m) { var k = !m.large ? 'small' : cls[m.en] || 'elder'; return '<span class="mi k-' + k + '">' + tile(m.id, s(K[k])) + '</span>'; }, cls: function (m) { return !m.large ? 'small' : cls[m.en] || 'elder'; } };
+  // 무기는 개별 외형 대신 종류 아이콘을 쓰고 레어도로 색을 구분한다
+  var RC = ['', '#d9d9d2', '#d9d9d2', '#b9cf6b', '#7dbb62', '#74c7b8', '#6f8fe0', '#b48be0', '#e8954a', '#e07a8f', '#5fc3ea', '#f0b93a', '#f4e08a'];
+  function kind(t, rar) { return '<i class="ic tile ty" aria-hidden="true">' + window.typeIcon(t, RC[rar] || '') + '</i>'; }
+  window.IC = { entry: function (x) { var o = x && x.type && x.rar && W[x.type] ? x : typeof x === 'string' && /^w\d/.test(x) ? WPN()[x] : null; return o ? kind(o.type, o.rar) : entry(x); }, w: function (t) { return kind(t); }, weapon: function (x) { return kind(x.type, x.rar); }, p: symbol, m: function (m) { var k = !m.large ? 'small' : cls[m.en] || 'elder'; return '<span class="mi k-' + k + '">' + tile(m.id, s(K[k])) + '</span>'; }, cls: function (m) { return !m.large ? 'small' : cls[m.en] || 'elder'; } };
 })();

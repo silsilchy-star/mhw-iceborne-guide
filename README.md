@@ -9,6 +9,8 @@
 - 장비, 스킬, 소재, 육질, 퀘스트: [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (MIT, 2021-03-04 판). 라이선스: `source/LICENSE-MHWorldData`
 - 원자료에 없던 한국어 이름: [Kiranico 한국어판](https://mhworld.kiranico.com/ko) 목록과 대조 (`source/ko_extra.json`)
 - 이벤트 배포 구분과 참가 조건: [CAPCOM 이벤트 일정표](https://game.capcom.com/world/kr/schedule-master.html), 2026-12-24 확인 (`source/event_status.json`)
+- 범용 세팅의 국내 추천 근거: `source/community.json`의 `uni`. 공략 채택률 표본: `source/build_samples.json`, 집계: `source/adoption.json`. 둘 다 검색 결과에서 확인한 자료가 많아 항목마다 확인 정도를 적었다.
+- 무기 종류와 방어구 부위 아이콘: MHWorldDatabase (MIT, `docs/licenses/MHWorldDatabase.txt`), `tools/type_icons.py`로 변환. 색은 레어도 구분용으로 이 저장소에서 정했다.
 - 무기와 몬스터 이미지 © CAPCOM. [Kiranico 무기](https://mhworld.kiranico.com/ko/weapons?type=3) 및 [몬스터](https://mhworld.kiranico.com/ko/monsters)에서 대조한 아이콘을 로컬 WebP로 제공. 일부 이미지 로딩 오류 시 자체 SVG를 대체 표시로 사용.
 - docs/js/art.js 각 항목은 시트 이름, 8열 기준 0부터 시작하는 위치, 원본 식별자 순서. https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래 무기는 images/wp/icon/{식별자}.png, 몬스터는 mhw/icon/{식별자}.png. 무기군별 한국어 이름과 레어도를 함께 비교. 케스토돈은 수컷 대표 이미지 사용.
 - 전투 요령, 파밍 추천, 구간 구분, 임무 순서: 편집부 정리
@@ -20,6 +22,7 @@
 - 랭크 순서 화면은 퀘스트, 몬스터, 장비를 HR/MR 순으로 놓고, 커뮤니티 자료를 최신순, 조회수순, 신뢰도순으로 정리한다. 랭크 값과 근거는 `source/ranks.json`, 자료 목록은 `source/community.json`에 있다.
 - 세팅은 그 사냥이 열리는 랭크 안에서 재료가 나오는 장비만 쓴다(`tools/ranks.py`).
 - 세팅에는 기준 퀘스트보다 먼저 열리는 장비만 쓴다.
+- 범용 세팅은 구간 안의 모든 몬스터를 대상으로 계산하고, 전용 세팅과 비교한 비율을 추정값으로 표시한다. 채택률은 공략 기준이며 이용자 사용률이 아니다.
 - 세팅은 계산식으로 고른 결과이며 실제 사냥 시간을 잰 순위가 아니다.
 - 확인하지 못한 한국어명, 이벤트 배포 상태, 참가 조건은 화면에 ‘미확인’으로 표시한다.
 - 완료 기록은 브라우저의 `mhw-iceborne-guide.v1`에만 저장하며 공유 주소에 넣지 않는다.
@@ -30,6 +33,8 @@
 python3 tools/build_base.py
 node tools/solve.mjs
 node tools/solve_all.mjs   # 상대별 전체 조합, 4코어에서 15분 안팎
+node tools/solve_universal.mjs   # 구간별 범용 세팅, 4분 안팎
+python3 tools/adoption.py   # 공략 채택률
 python3 tools/build_site.py
 node tests/validate.mjs
 node tests/browser.cjs
@@ -42,6 +47,8 @@ node tests/browser.cjs
 - 호석, 스킬 및 메뉴에는 [MHWorldDatabase](https://github.com/gatheringhallstudios/MHWorldDatabase/tree/1c7b972f29161e618c2019f260958e02bcdb2cf4/app/src/main/res)의 아이콘을 변환해 사용했다. MIT 고지는 docs/licenses/MHWorldDatabase.txt에 있다. 호석은 레어도별, 스킬은 MHWorldData의 색상별로 구분한다. 확인과 방향 기호는 글자다.
 - docs/js/guide-art.js는 항목 ID를 시트 이름과 8열 기준 인덱스에 연결한다. source/guide-art.json은 각 칸의 출처다. PNG는 https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래의 경로이고 나머지는 Android 리소스 이름 및 적용한 색상이다.
 - 밀라 태도 2종은 Kiranico의 제작 화면 이미지를 사용했다. 카서스체인은 [Fextralife](https://monsterhunterworld.wiki.fextralife.com/Accursed+Chain)의 렉스체인 계통 이미지로 대체했다. 이 세 항목은 guide-art.js가 art.js보다 우선한다.
+
+현재 화면은 무기 그림 대신 종류 아이콘을 쓴다. 아래 무기 그림은 `docs/layout-w04.html`에서만 쓴다.
 
 무기 선택 화면은 Kiranico 제작 미리보기를 확대하고 밝기를 조정했다. 원본은 https://cdn.kiranico.net/file/kiranico/mhworld-web/images/wp/factory/ 아래 swo/VLuKIGB.jpg, sou/2lFb7CY7.jpg, saxe/GeUDXUq9.jpg, caxe/o2T0Sz.jpg이다. © CAPCOM.
 추천 세팅 및 첫 화면의 무기 133종은 같은 제작 미리보기를 사용한다. docs/js/forge.js에서 무기 ID별 시트와 3열 기준 위치를 조회한다. 원본 경로는 docs/js/art.js의 무기 식별자에 .jpg를 붙여 확인할 수 있다.

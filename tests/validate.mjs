@@ -61,5 +61,15 @@ T('커뮤니티 자료 형식·주소', D.community.src.map(s => (!/^[ABCD]$/.te
 { const fs = await import('fs'), app = fs.readFileSync(new URL('../docs/js/app.js', import.meta.url), 'utf8').split('\n').filter(l => !l.trim().startsWith('//')), con = fs.readFileSync(new URL('../docs/js/concepts.js', import.meta.url), 'utf8').split('\n').filter(l => !l.trim().startsWith('//')), htm = fs.readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8').split('\n');
   const own = []; (function walk(x, k) { if (typeof x === 'string') own.push(x); else if (x && typeof x === 'object') Object.keys(x).forEach(y => walk(x[y], y)); })([D.stages, D.W, D.tips, D.farm, D.field, D.loadouts.map(l => l.label), D.community.steps.map(s => s.t), D.community.src.map(s => s.why), D.quests.map(q => q.gate)]);
   T('가운뎃점 없음', [...app, ...con, ...htm, JSON.stringify(D)].filter(l => /[·・]/.test(l)).map(l => l.slice(0, 80))); T('문체 통일(~한다)', [...app, ...con, ...htm, ...own].map(l => (/.{0,12}(?:습니다|[가-힣]니다|세요|어요)(?=[.'"<!?\s])/.exec(l) || [])[0]).filter(x => x && !/(아|지)니다$/.test(x))); }
+// ── 범용 세팅
+{ const U = D.uni.map(u => ({ ...u, w0: ix[u.weapon], arm: u.armor.map(a => ix[a]), c: ix[u.charm] })), key = (x, y) => x.w + x.band === y.w + y.band;
+  T('범용 세팅: 네 무기 × 7구간 × 3종 이상', ['ls', 'db', 'sa', 'cb'].flatMap(w => ['U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7'].map(b => ['basic', 'easy', 'surv'].some(v => !U.some(u => u.w === w && u.band === b && u.v === v)) && w + b)));
+  T('범용 세팅: 부위와 무기군', U.map(u => (u.w0?.type !== u.w || u.arm.map(a => a?.part).join() !== 'head,chest,arms,waist,legs') && u.id));
+  T('범용 세팅: 그 시점에 만들 수 있는 장비', U.flatMap(u => [u.w0, ...u.arm, u.c].map(x => x && (x.ord > u.T || x.rk[0] > u.R) && u.id + ':' + x.en)));
+  T('범용 세팅: 장식품 슬롯', U.flatMap(u => { const z = {}; return u.decos.map(([g, i, d]) => { const k = g + '.' + i, r = z[k] || ![u.weapon, ...u.armor].includes(g) || !(ix[g].slots[i] >= ix[d].slot); z[k] = 1; return r && u.id + k; }); }));
+  T('범용 세팅: 화력 비율 요약 일치', U.map(u => { const f = u.fit.map(x => x[1]); return (!f.length || Math.min(...f) !== u.min || Math.abs(f.reduce((a, b) => a + b, 0) / f.length - u.avg) > 1) && u.id; }));
+  T('범용 세팅: 화력 우선이 같은 구간에서 가장 낮지 않음', U.filter(u => u.v === 'basic').map(u => U.some(x => key(x, u) && x.v === 'easy' && x.avg > u.avg) && u.id));
+  T('범용 세팅: 국내 추천 근거 주소', D.community.uni.map(c => (!c.src.length || c.src.some(s => !/^https:/.test(s[1]))) && c.band));
+  T('채택률: 분모와 표 수', Object.entries(D.adopt).flatMap(([w, a]) => [Object.keys(D.adopt).length !== 4 && w, ...a.groups.flatMap(g => [g.n > a.src && w + g.t, ...g.rows.map(r => (r[1] > g.n || r[1] < 2 || (r[0] && ix[r[0]]?.type !== w)) && w + g.t + r[0])])])); }
 console.log('상대', D.pairs.length, '· 조합', all.length, '· 상대당 무기별 평균', (all.length / D.pairs.length / 4).toFixed(1));
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);
