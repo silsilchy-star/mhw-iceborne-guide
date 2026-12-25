@@ -20,7 +20,7 @@ for(const x of d.uni)check('범용',x,null);
 for(const x of d.boss.rows)check('전용',x,x.m);
 for(const p of d.pairs)for(const w of Object.keys(MHWB)){
  const rows=MHWB[w][p.seg+p.m];assert(rows?.length);
- rows.forEach(([vs,weapon,armor,charm,decos],i)=>check('몬스터별',{w,id:[w,p.seg,p.m,i+1,vs[0]].join('-'),weapon,armor,charm,decos,T:p.T},p.m));
+ rows.forEach(([vs,weapon,armor,charm,decos],i)=>check('타겟',{w,id:[w,p.seg,p.m,i+1,vs[0]].join('-'),weapon,armor,charm,decos,T:p.T},p.m));
 }
 console.log(records.length,groups);
 
@@ -45,7 +45,7 @@ const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="vie
 <tfoot><tr><th>합계</th><td>${records.length}</td><td>${sum('deco')}</td><td>${sum('weak')}</td></tr></tfoot></table>
 <small>같은 장비 구성이 여러 분류에 들어갈 수 있고, 두 조건에 모두 해당하는 항목도 있습니다. 반올림 전 수치로 집계했습니다.</small>
 <h2>사냥 전에 확인할 점</h2>
-<p><b>장식품이 부족하면 몬스터별 세팅에 보유 수량을 입력하십시오.</b></p>
+<p><b>장식품이 부족하면 타겟 세팅에 보유 수량을 입력하십시오.</b></p>
 <ul><li><b>비교 위치</b>: 「사냥 조건별 화력 비교」를 펼쳐서 확인</li><li><b>생존 스킬</b>: 화력이 그대로여도 체력 증강이나 기절 내성이 빠졌는지 확인</li><li><b>속성 무기</b>: 부위별 속성 육질도 확인. 베히모스의 파괴 전 뿔은 절단 육질 20, 용속성 육질 85이고 머리의 용속성 육질은 5</li></ul>
 <h2>검사 방법과 한계</h2>
 <p><b>같은 세팅 안에서만 비교할 수 있습니다.</b> 추천 구성의 60% 열은 항상 100이며, 다른 세팅과의 순위 비교에는 사용할 수 없습니다.</p>
