@@ -72,6 +72,8 @@ T('커뮤니티 자료 형식·주소', D.community.src.map(s => (!/^[ABCD]$/.te
   T('범용 세팅: 모든 구간에서 몬스터 10종 이상과 비교', U.map(u => u.fit.length < 10 && u.id + u.fit.length));
   T('범용 세팅: 상위부터 체력 증강 Lv3', U.filter(u => u.band !== 'U1').map(u => (SkillCalc.compute({ weapon: u.w0, armor: u.arm, charm: u.c, decos: u.decos.map(x => ix[x[2]]) }, db).skills.find(x => ix[x.id].en === 'Health Boost')?.lv || 0) < 3 && u.id));
   T('범용 세팅: 국내 추천 근거 주소', D.community.uni.map(c => (!c.src.length || c.src.some(s => !/^https:/.test(s[1]))) && c.band));
+  T('범용 세팅: 국내 추천이 자료의 부위와 같음', U.filter(u => u.v === 'comm').map(u => { const c = D.community.uni[u.cm]; return (!c || c.band !== u.band || (c.w && c.w !== u.w) || Object.values(c.fix).some(i => !u.armor.includes(i))) && u.id; }));
+  T('범용 세팅: 네 무기 7구간에 국내 추천', U.filter(u => u.v === 'comm').length !== 28 ? [U.filter(u => u.v === 'comm').length] : []);
   T('채택률: 분모와 표 수', Object.entries(D.adopt).flatMap(([w, a]) => [Object.keys(D.adopt).length !== 4 && w, ...a.groups.flatMap(g => [g.n > a.src && w + g.t, ...g.rows.map(r => (r[1] > g.n || r[1] < 2 || (r[0] && ix[r[0]]?.type !== w)) && w + g.t + r[0])])])); }
 console.log('상대', D.pairs.length, '· 조합', all.length, '· 상대당 무기별 평균', (all.length / D.pairs.length / 4).toFixed(1));
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);

@@ -865,7 +865,7 @@
 ],
 [
 "인벤, 수비대와 가디언으로 진행",
-"https://www.inven.co.kr/board/mhf/3749/9337"
+"https://www.inven.co.kr/board/mhf/3749/9325"
 ]
 ],
 "T": 30,
@@ -896,98 +896,457 @@
 ]
 },
 {
-"band": "U4",
-"sets": [
-[
-"Nargacuga",
-3
-]
-],
-"n": 5,
-"g": "C",
-"t": "EX나르가 3부위의 세트 효과로 예리도를 유지하며 엔딩까지 진행한다.",
+"band": "U3",
+"w": "ls",
+"fix": {
+"head": "a783",
+"chest": "a784",
+"arms": "a884",
+"waist": "a821",
+"legs": "a822"
+},
+"ok": 1,
+"g": "B",
+"t": "마스터 랭크 초반 채집 소재와 소형 몬스터 소재로 생산하는 방어구다. 수비대 무기를 계속 사용한다.",
 "src": [
 [
-"디시인사이드, 입문용 완전 공략",
-"https://gall.dcinside.com/mgallery/board/view/?id=capcommh&no=192877"
+"인벤, 태도 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9325"
+]
 ],
+"weapon": "defender",
+"T": 112,
+"R": 1002,
+"make": "I02"
+},
+{
+"band": "U3",
+"w": "db",
+"fix": {
+"head": "a783",
+"chest": "a784",
+"arms": "a914",
+"waist": "a821",
+"legs": "a822"
+},
+"ok": 1,
+"g": "B",
+"t": "마스터 랭크 초반 채집 소재와 소형 몬스터 소재로 생산하는 방어구다. 수비대 무기를 계속 사용한다.",
+"src": [
 [
-"디시인사이드, 입문 초반 방어구와 무기",
-"https://gall.dcinside.com/board/view/?id=monsterhunter&no=4301152"
+"인벤, 쌍검 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9327"
+]
 ],
+"weapon": "defender",
+"T": 112,
+"R": 1002,
+"make": "I02"
+},
+{
+"band": "U3",
+"w": "sa",
+"fix": {
+"head": "a783",
+"chest": "a784",
+"arms": "a884",
+"waist": "a821",
+"legs": "a822"
+},
+"ok": 1,
+"g": "B",
+"t": "마스터 랭크 초반 채집 소재와 소형 몬스터 소재로 생산하는 방어구다. 수비대 무기를 계속 사용한다.",
+"src": [
 [
-"루리웹, 태도 육성 루트",
-"https://m.ruliweb.com/family/4442/board/184513/read/222706"
+"인벤, 슬래시액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9332"
+]
 ],
+"weapon": "defender",
+"T": 112,
+"R": 1002,
+"make": "I02"
+},
+{
+"band": "U3",
+"w": "cb",
+"fix": {
+"head": "a783",
+"chest": "a784",
+"arms": "a823",
+"waist": "a960",
+"legs": "a926"
+},
+"ok": 1,
+"g": "B",
+"t": "마스터 랭크 초반 채집 소재와 소형 몬스터 소재로 생산하는 방어구다. 수비대 무기를 계속 사용한다.",
+"src": [
 [
-"루리웹, 초반 추천 무기와 방어구",
-"https://bbs.ruliweb.com/family/4442/board/184513/read/219220"
+"인벤, 차지액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9333"
+]
+],
+"weapon": "defender"
+},
+{
+"band": "U4",
+"w": "ls",
+"fix": {
+"head": "a783",
+"chest": "a1193",
+"arms": "a884",
+"waist": "a1190",
+"legs": "a1196"
+},
+"ok": 1,
+"g": "B",
+"t": "EX나르가 3부위의 세트 효과로 예리도를 유지하며 회피 성능을 확보한다.",
+"src": [
+[
+"인벤, 태도 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9325"
 ]
 ]
 },
 {
-"band": "U5",
-"sets": [
-[
-"Teostra",
-3
-]
-],
-"n": 1,
-"g": "C",
-"t": "엔딩 뒤에는 EX카이저 3부위로 교체해 예리도를 유지한다.",
+"band": "U4",
+"w": "db",
+"fix": {
+"head": "a937",
+"chest": "a978",
+"arms": "a1194",
+"waist": "a1190",
+"legs": "a1196"
+},
+"ok": 1,
+"g": "B",
+"t": "EX나르가 3부위의 세트 효과로 예리도를 유지하며 회피 성능을 확보한다.",
 "src": [
 [
-"디시인사이드, 입문부터 엔딩까지 검사 방어구",
-"https://gall.dcinside.com/board/view/?id=monsterhunter&no=4500238"
+"인벤, 쌍검 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9327"
+]
+]
+},
+{
+"band": "U4",
+"w": "sa",
+"fix": {
+"head": "a783",
+"chest": "a1193",
+"arms": "a884",
+"waist": "a1190",
+"legs": "a1196"
+},
+"ok": 1,
+"g": "B",
+"t": "EX나르가 3부위의 세트 효과로 예리도를 유지하며 회피 성능을 확보한다.",
+"src": [
+[
+"인벤, 슬래시액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9332"
+]
+]
+},
+{
+"band": "U4",
+"w": "cb",
+"fix": {
+"head": "a992",
+"chest": "a1193",
+"arms": "a879",
+"waist": "a1190",
+"legs": "a1196"
+},
+"ok": 1,
+"g": "B",
+"t": "EX나르가 3부위의 세트 효과로 예리도를 유지하며 회피 성능을 확보한다. 도끼 모드 중심의 구성이다.",
+"src": [
+[
+"인벤, 차지액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9333"
+]
+],
+"T": 132,
+"R": 1013,
+"make": "I04"
+},
+{
+"band": "U4",
+"w": "cb",
+"fix": {
+"head": "a1202",
+"chest": "a1143",
+"arms": "a1184",
+"waist": "a960",
+"legs": "a1186"
+},
+"ok": 1,
+"g": "B",
+"t": "가드 성능과 포술, 집중을 갖춰 병 폭발을 노리는 구성이다.",
+"src": [
+[
+"인벤, 차지액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9333"
+]
+],
+"T": 131,
+"R": 1012,
+"make": "I04"
+},
+{
+"band": "U5",
+"w": "ls",
+"fix": {
+"head": "a1322",
+"chest": "a1338",
+"arms": "a1324",
+"waist": "a1325",
+"legs": "a1396"
+},
+"ok": 1,
+"g": "B",
+"t": "엔딩 이후 고룡 소재로 생산해 인도하는 땅에서 사용한다.",
+"src": [
+[
+"인벤, 태도 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9325"
+],
+[
+"인벤, 스토리 입문 장비 완전 공략",
+"https://www.inven.co.kr/board/mhf/3749/9321"
+]
+],
+"T": 152,
+"R": 1024,
+"make": "I06"
+},
+{
+"band": "U5",
+"w": "db",
+"fix": {
+"head": "a1342",
+"chest": "a1338",
+"arms": "a1334",
+"waist": "a1375",
+"legs": "a1396"
+},
+"ok": 1,
+"g": "B",
+"t": "엔딩 이후 고룡 소재로 생산해 인도하는 땅에서 사용한다.",
+"src": [
+[
+"인벤, 쌍검 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9327"
+]
+],
+"T": 152,
+"R": 1024,
+"make": "I06"
+},
+{
+"band": "U5",
+"w": "sa",
+"fix": {
+"head": "a1322",
+"chest": "a1338",
+"arms": "a1324",
+"waist": "a1325",
+"legs": "a1396"
+},
+"ok": 1,
+"g": "B",
+"t": "엔딩 이후 고룡 소재로 생산해 인도하는 땅에서 사용한다.",
+"src": [
+[
+"인벤, 슬래시액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9332"
+],
+[
+"인벤, 스토리 입문 장비 완전 공략",
+"https://www.inven.co.kr/board/mhf/3749/9321"
+]
+],
+"T": 152,
+"R": 1024,
+"make": "I06"
+},
+{
+"band": "U5",
+"w": "cb",
+"fix": {
+"head": "a1322",
+"chest": "a1273",
+"arms": "a1324",
+"waist": "a1325"
+},
+"ok": 1,
+"g": "B",
+"t": "엔딩 이후 고룡 소재로 생산해 인도하는 땅에서 사용한다. 발은 축제 장비를 권하지만 개최 여부를 알 수 없어 다른 장비로 채운다.",
+"src": [
+[
+"인벤, 스토리 입문 장비 완전 공략",
+"https://www.inven.co.kr/board/mhf/3749/9321"
 ]
 ]
 },
 {
 "band": "U6",
-"sets": [
-[
-"Teostra",
-3
-],
-[
-"Raging Brachy",
-2
-]
-],
-"n": 2,
-"g": "C",
-"t": "EX카이저 3부위에 EX브라키움 2부위를 더해 예리도 유지와 도전자를 함께 노린다.",
+"w": "ls",
+"fix": {
+"head": "a1516",
+"chest": "a1517",
+"arms": "a1518",
+"waist": "a1519",
+"legs": "a1520"
+},
+"ok": 1,
+"g": "B",
+"t": "임계 브라키디오스 방어구 5부위로 도전자 스킬을 최대로 발동한다.",
 "src": [
 [
-"디시인사이드, 엔딩에서 흑룡까지",
-"https://gall.dcinside.com/board/view/?id=monsterhunter&no=5101707"
-],
+"인벤, 태도 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9325"
+]
+]
+},
+{
+"band": "U6",
+"w": "db",
+"fix": {
+"head": "a1506",
+"chest": "a1502",
+"arms": "a1508",
+"waist": "a1509",
+"legs": "a1510"
+},
+"ok": 1,
+"g": "B",
+"t": "무페토 지바 방어구 5부위의 세트 효과로 속성과 회심률을 높인다.",
+"src": [
 [
-"Steam 이용자 가이드 Iceborne Story Progression Builds",
-"https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366"
+"인벤, 쌍검 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9327"
+]
+]
+},
+{
+"band": "U6",
+"w": "sa",
+"fix": {
+"head": "a1516",
+"chest": "a1338",
+"arms": "a1334",
+"waist": "a1375",
+"legs": "a1520"
+},
+"ok": 1,
+"g": "B",
+"t": "이전 구간의 고룡 방어구에 EX브라키움 2부위를 더한다.",
+"src": [
+[
+"인벤, 슬래시액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9332"
+]
+]
+},
+{
+"band": "U6",
+"w": "cb",
+"fix": {
+"head": "a1511",
+"chest": "a1512",
+"arms": "a1513",
+"waist": "a1514",
+"legs": "a1520"
+},
+"ok": 1,
+"g": "B",
+"t": "임계 브라키디오스 방어구 5부위로 도전자 스킬을 최대로 발동한다.",
+"src": [
+[
+"인벤, 차지액스 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9333"
 ]
 ]
 },
 {
 "band": "U7",
-"sets": [
-[
-"Dragon",
-4
-]
-],
-"n": 4,
-"g": "C",
-"t": "EX드래곤 4부위 이상의 세트 효과로 체력과 스태미나를 확보한다. 태도 자료가 중심이다.",
+"w": "ls",
+"fix": {
+"head": "a1576",
+"chest": "a1577",
+"arms": "a1573",
+"waist": "a1574",
+"legs": "a1575"
+},
+"ok": 1,
+"g": "B",
+"t": "EX드래곤 5부위 구성 가운데 장식품 부담이 가장 적은 세팅이다.",
 "src": [
 [
-"루리웹, 태도 스토리 진행 장비",
-"https://bbs.ruliweb.com/family/4442/board/184513/read/249321"
-],
-[
-"인벤, 혼신 밀라 태도",
+"인벤, 혼신 밀라 태도 종결 세팅",
 "https://www.inven.co.kr/board/mhf/5398/5796"
+]
+]
+},
+{
+"band": "U7",
+"w": "db",
+"fix": {
+"head": "a1506",
+"chest": "a1502",
+"arms": "a1508",
+"waist": "a1509",
+"legs": "a1510"
+},
+"ok": 1,
+"g": "B",
+"t": "흑룡 이후에도 무페토 지바 방어구 5부위로 속성 연타를 살린다.",
+"src": [
+[
+"인벤, 쌍검 처음부터 끝까지",
+"https://www.inven.co.kr/board/mhf/3749/9327"
+]
+]
+},
+{
+"band": "U7",
+"w": "sa",
+"fix": {
+"head": "a1576",
+"chest": "a1577",
+"arms": "a1538",
+"waist": "a1574",
+"legs": "a1580"
+},
+"ok": 1,
+"g": "B",
+"t": "EX드래곤 4부위와 EX에스카드라암즈α를 조합한 범용 타격 세팅이다.",
+"src": [
+[
+"인벤, 슬래시액스 종결 모음",
+"https://www.inven.co.kr/board/mhf/5398/6775"
+]
+]
+},
+{
+"band": "U7",
+"w": "cb",
+"fix": {
+"head": "a1571",
+"chest": "a1577",
+"arms": "a1513",
+"waist": "a1574",
+"legs": "a1580"
+},
+"ok": 1,
+"g": "B",
+"t": "EX드래곤 4부위와 EX브라키움암α를 조합한 유탄 병 세팅이다.",
+"src": [
+[
+"인벤, 차지액스 종결 모음",
+"https://www.inven.co.kr/board/mhf/5398/6776"
 ]
 ]
 }

@@ -9,7 +9,7 @@
 - 장비, 스킬, 소재, 육질, 퀘스트: [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (MIT, 2021-03-04 판). 라이선스: `source/LICENSE-MHWorldData`
 - 원자료에 없던 한국어 이름: [Kiranico 한국어판](https://mhworld.kiranico.com/ko) 목록과 대조 (`source/ko_extra.json`)
 - 이벤트 배포 구분과 참가 조건: [CAPCOM 이벤트 일정표](https://game.capcom.com/world/kr/schedule-master.html), 2026-12-24 확인 (`source/event_status.json`)
-- 범용 세팅의 국내 추천 근거: `source/community.json`의 `uni`. 공략 채택률 표본: `source/build_samples.json`, 집계: `source/adoption.json`. 둘 다 검색 결과에서 확인한 자료가 많아 항목마다 확인 정도를 적었다.
+- 범용 세팅의 국내 추천 근거: `source/community.json`의 `uni`. 공략 채택률 표본: `source/build_samples.json`, 집계: `source/adoption.json`. 국내 추천의 마스터 랭크 구간(`ok`)은 인벤 글의 장비 화면에서 방어구를 확인했고, 하위와 상위 구간과 채택률 표본은 검색 결과에서 확인한 자료가 많다.
 - 무기 종류와 방어구 부위 아이콘: MHWorldDatabase (MIT, `docs/licenses/MHWorldDatabase.txt`), `tools/type_icons.py`로 변환. 색은 레어도 구분용으로 이 저장소에서 정했다.
 - 무기와 몬스터 이미지 © CAPCOM. [Kiranico 무기](https://mhworld.kiranico.com/ko/weapons?type=3) 및 [몬스터](https://mhworld.kiranico.com/ko/monsters)에서 대조한 아이콘을 로컬 WebP로 제공. 일부 이미지 로딩 오류 시 자체 SVG를 대체 표시로 사용.
 - docs/js/art.js 각 항목은 시트 이름, 8열 기준 0부터 시작하는 위치, 원본 식별자 순서. https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래 무기는 images/wp/icon/{식별자}.png, 몬스터는 mhw/icon/{식별자}.png. 무기군별 한국어 이름과 레어도를 함께 비교. 케스토돈은 수컷 대표 이미지 사용.
@@ -33,7 +33,7 @@
 python3 tools/build_base.py
 node tools/solve.mjs
 node tools/solve_all.mjs   # 상대별 전체 조합, 4코어에서 15분 안팎
-node tools/solve_universal.mjs   # 구간별 범용 세팅, 4분 안팎
+node tools/solve_universal.mjs   # 구간별 범용 세팅, 12분 안팎. --comm이면 국내 추천만 다시 계산
 python3 tools/adoption.py   # 공략 채택률
 python3 tools/build_site.py
 node tests/validate.mjs
