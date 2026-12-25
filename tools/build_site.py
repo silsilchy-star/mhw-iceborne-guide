@@ -14,6 +14,12 @@ for q in b['quests']:
     if q['cat'] in ('event', 'challenge'): q['ev'] = ev.get(q['id'], {'st': 'check'})
     if q['cat'] == 'arena': q['ev'] = {'st': 'check'}
 sid = {s['en']: s['id'] for s in b['skills']}
+# 원자료에 입수처가 없는 소재와 덧입기 전용 소재. 기존 id 뒤에 붙인다
+SRC = json.load(open(f'{ROOT}/source/item_sources.json')); byko = {i['ko']: i for i in b['items']}; qid = {q['id'] for q in b['quests']}
+for k, v in SRC['fill'].items(): byko[k]['src'] = v['src']
+for n, v in enumerate(SRC['add'], 1001):
+    assert not any(s[0] == 'q' and s[1] not in qid for s in v['src']), v
+    b['items'].append({**{k: v[k] for k in ('en', 'ko', 'rar', 'src')}, 'id': f'i{n}', 'ord': None, **({} if v['ko'] else {'ja': v['ja']})})
 stages = [dict(id=k, t=v[0], sub=v[1], game=v[2], why=v[3], tip=v[4], note=E.STAGE_NOTE.get(k, [])) for k, v in E.STAGE.items()]
 W = {k: {**v, 'focus': [sid[f] for f in v['focus']]} for k, v in E.W.items()}
 tips = {t: {s: E.tip(t, s) for s in E.STAGE} for t in E.W}

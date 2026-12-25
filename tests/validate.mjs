@@ -122,7 +122,12 @@ T('강적 공략 문체', Object.values(D.boss.info).flatMap(i => [i.key,...(i.h
   T('덧입기: 월드에서 아이스본 순서로 묶음', [L.map(o => o.g).filter((g, i, a) => g !== a[i - 1]).join() !== 'w-gear,w-ev,w-fest,w-col,w-dlc,i-story,i-gear,i-ev,i-fest,i-col,i-dlc']);
   T('덧입기: 한국어 이름과 부위 이름', L.flatMap(o => [!o.ko && o.ja, ...Object.entries(o.p).map(([p, a]) => (ix[a]?.part !== p || !ix[a].ko) && o.ko + p)]));
   T('덧입기: 방어구 의상은 부위와 소재, 랭크, 조사 포인트가 있음', L.filter(o => o.g.slice(2) === 'gear').map(o => (!Object.keys(o.p).length || !o.m.length || !o.rk || !(o.rp > 0)) && o.ko));
-  T('덧입기: 소재와 퀘스트 연결', L.flatMap(o => [...o.m, ...(o.alt || [])].filter(m => !(m[1] > 0) || (m[0] ? !ix[m[0]] : !m[2])).concat(o.q.filter(q => !ix[q]))));
+  T('덧입기: 소재와 퀘스트 연결', L.flatMap(o => [...o.m, ...(o.alt || [])].filter(m => !(m[1] > 0) || !ix[m[0]]?.src?.length).concat(o.q.filter(q => !ix[q]))));
+  const add = JSON.parse(fs.readFileSync(new URL('../source/item_sources.json', import.meta.url), 'utf8')), byKo = Object.fromEntries(D.items.map(i => [i.ko || i.ja, i])), use = new Set(L.flatMap(o => [...o.m, ...(o.alt || [])].map(m => m[0])));
+  T('소재: 입수처가 빈 소재 없음', D.items.flatMap(i => [!i.src.length && i.ko, i.src.some(s => s[0] === 'q' ? !ix[s[1]] || !(s[3] > 0 || s[3] === null) : 'et'.includes(s[0]) && (!s[1] || /지대별 상세 미확인|[\u00b7\u30fb]/.test(s[1]))) && i.ko]));
+  T('소재: 보충한 입수처는 근거가 있고 자료와 같음', [...Object.entries(add.fill), ...add.add.map(a => [a.ko || a.ja, a])].map(([k, a]) => (!a.ev.length || JSON.stringify(byKo[k]?.src) !== JSON.stringify(a.src)) && k));
+  T('소재: 덧입기 전용 소재는 덧입기에 쓰임', D.items.filter(i => +i.id.slice(1) > 1000 && !use.has(i.id)).map(i => i.ko));
+  T('소재: 축제 티켓은 축제 기간과 마카연금을 함께 안내', add.add.concat(Object.entries(add.fill).map(([ko, a]) => ({ ko, ...a }))).filter(a => a.src.some(s => /축제【/.test(s[1]))).map((a, i, l) => (l.length !== 15 || !a.src.some(s => /^마카연금/.test(s[1]))) && a.ko));
   T('덧입기: 출처와 불일치 표시', L.map(o => ((!o.gw && !o.g8 && o.kv !== 'game') || (o.chk === 'diff') !== !!o.alt || !!o.alt !== !!o.altsrc) && o.ko));
   const proof = JSON.parse(fs.readFileSync(new URL('../source/layered-proof.json', import.meta.url), 'utf8'));
   const ids = proof.flatMap(o => o.ids);

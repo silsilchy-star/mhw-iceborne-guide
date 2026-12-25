@@ -58,6 +58,7 @@ node tests/browser.cjs   # 나눠서 동시에: PART=1부터 PART=4까지 환경
 추천 세팅 및 첫 화면의 무기 133종은 같은 제작 미리보기를 사용한다. docs/js/forge.js에서 무기 ID별 시트와 3열 기준 위치를 조회한다. 원본 경로는 docs/js/art.js의 무기 식별자에 .jpg를 붙여 확인할 수 있다.
 
 ## 덧입는 장비
+- `source/item_sources.json`은 원자료에 입수처가 없던 소재 61종의 입수처와 덧입기 전용 소재 43종이다. `ev`는 근거 주소이며 `game`은 게임 속 아이템 설명이다. 퀘스트 확률은 `source/quest_rewards.csv`에 있는 값만 쓰고, 없으면 확률 미확인으로 표시한다. 인도하는 땅의 구역과 채집 등급은 GameWith 소재별 글을 따른다.
 - `source/layered.json`은 월드부터 아이스본까지 의상 269종의 이름, 소재, 조사 포인트, 관련 퀘스트와 출처다. 화면은 `docs/js/layered.js`다.
 - 착용 화면은 [GameWith](https://gamewith.jp/mhw/86301) 266종과 Fextralife의 도베르β, 바누크, 아르테미스 방어구 외형 3종을 원본 URL로 표시한다(© CAPCOM). 외부 서버가 응답하지 않으면 출처 링크를 이용한다.
 - [MHW-Editor 게임 문구](https://github.com/Synthlight/MHW-Editor/tree/3c7b46c310d16bc505ab7c6262860e20c2b9ce00/Assets/ArmorData)의 jpn_armorData.json에서 【이름】衣装과 별도 표기된 鎧武者, 暁ノ武士【寂】, 暁ノ武士【誉】를 묶고 kor_armorData.json의 같은 키로 한국어 이름을 대조했다. 공백 차이는 무시했다. 267종의 키 1,207개와 PS4 전용 에일로이, 바누크의 빈 키 목록은 사진 주소와 함께 source/layered-proof.json에 기록했다.

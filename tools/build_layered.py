@@ -12,6 +12,12 @@ IR = ranks.apply.items
 
 with open(P('source/layered-proof.json'), encoding='utf8') as f:
     photos = {row['ja']: row['photo'] for row in json.load(f)}
+ADD = {}
+for i in D['items']:
+    if int(i['id'][1:]) > 1000: ADD[i['ko'] or i['ja']] = i['id']
+for e in L:
+    for m in e['mats'] + (e.get('alt') or []):
+        if not m.get('i'): m['i'] = ADD[m.get('k') or m['ja']]
 out = []
 for n, e in enumerate(L):
     ps = {p: SETS[e['set']][p] for p in (e.get('parts') or PO) if p in SETS.get(e['set'], {})} if e['set'] else {}
@@ -21,12 +27,12 @@ for n, e in enumerate(L):
         if v: r.append(v[0])
         elif not e['q']: un = 1
     if e['grp'][2:] == 'gear': r.append(1024)
-    o = dict(id='y%d' % (n + 1), ko=e['ko'], ja=e['ja'], kv=e['kv'], g=e['grp'], set=e['set'], p=ps, m=[[m.get('i') or ('' if 'ja' in m else None), m['n']] + ([m.get('ja') or m['k']] if not m.get('i') else []) for m in e['mats']], q=e['q'], rk=max(r) if r else None, rp=e['rp'], chk=e['chk'], gw=e['gw'], g8=e['g8'])
+    o = dict(id='y%d' % (n + 1), ko=e['ko'], ja=e['ja'], kv=e['kv'], g=e['grp'], set=e['set'], p=ps, m=[[m['i'], m['n']] for m in e['mats']], q=e['q'], rk=max(r) if r else None, rp=e['rp'], chk=e['chk'], gw=e['gw'], g8=e['g8'])
     if un: o['un'] = 1
     if e.get('parts') and not ps: o['ho'] = e['parts']
     for k in ('note', 'one', 'altsrc', 'alias'):
         if e.get(k): o[k] = e[k]
-    if e.get('alt'): o['alt'] = [[m.get('i') or ('' if 'ja' in m else None), m['n']] + ([m.get('ja') or m['k']] if not m.get('i') else []) for m in e['alt']]
+    if e.get('alt'): o['alt'] = [[m['i'], m['n']] for m in e['alt']]
     o['photo'] = photos[e['ja']]
     out.append(o)
 

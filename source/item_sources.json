@@ -1,0 +1,1552 @@
+{
+ "fill": {
+  "개화 티켓": {
+   "src": [
+    [
+     "e",
+     "아스테라 축제【개화 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "아스테라 축제【개화 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/182447",
+    "game"
+   ]
+  },
+  "납량 티켓": {
+   "src": [
+    [
+     "e",
+     "아스테라 축제【납량 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "아스테라 축제【납량 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/182447"
+   ]
+  },
+  "풍작 티켓": {
+   "src": [
+    [
+     "e",
+     "아스테라 축제【풍작 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "아스테라 축제【풍작 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/182448"
+   ]
+  },
+  "반짝임 티켓": {
+   "src": [
+    [
+     "e",
+     "아스테라 축제【반짝 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "아스테라 축제【반짝 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/181592"
+   ]
+  },
+  "감사 티켓": {
+   "src": [
+    [
+     "e",
+     "아스테라 축제【감사 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "아스테라 축제【감사 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/182446"
+   ]
+  },
+  "만복 티켓": {
+   "src": [
+    [
+     "e",
+     "세리에나 축제【만복 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "세리에나 축제【만복 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 다른 세리에나 축제 티켓 3장"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179615",
+    "https://game.capcom.com/world/kr/schedule-master.html"
+   ]
+  },
+  "대감사 티켓": {
+   "src": [
+    [
+     "e",
+     "세리에나 축제【대감사 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "세리에나 축제【대감사 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 다른 세리에나 축제 티켓 3장"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/184397",
+    "https://game.capcom.com/world/kr/schedule-master.html"
+   ]
+  },
+  "만개 티켓": {
+   "src": [
+    [
+     "e",
+     "세리에나 축제【만개 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "세리에나 축제【만개 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 다른 세리에나 축제 티켓 3장"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/184397",
+    "https://game.capcom.com/world/kr/schedule-master.html"
+   ]
+  },
+  "정열 티켓": {
+   "src": [
+    [
+     "e",
+     "세리에나 축제【정열 특집】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "세리에나 축제【정열 특집】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 다른 세리에나 축제 티켓 3장"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/213485",
+    "https://game.capcom.com/world/kr/schedule-master.html"
+   ]
+  },
+  "호러나이트 티켓": {
+   "src": [
+    [
+     "e",
+     "세리에나 축제【호러나이트】 기간 / 로그인 보너스 (거점에서 직접 수령)"
+    ],
+    [
+     "e",
+     "세리에나 축제【호러나이트】 기간 / 매일 바뀌는 배포 바운티 달성"
+    ],
+    [
+     "e",
+     "마카연금 / 다른 세리에나 축제 티켓 3장"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/227956",
+    "https://game.capcom.com/world/kr/schedule-master.html"
+   ]
+  },
+  "불길한 천": {
+   "src": [
+    [
+     "e",
+     "동료 탐험대 보수 / 바젤기우스 또는 별이 많은 대형 몬스터가 있는 경로 (퀘스트 5회마다 진행)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/88668"
+   ]
+  },
+  "태고의 파편": {
+   "src": [
+    [
+     "e",
+     "마스터 랭크 동료 탐험대 보수 / 목적지와 무관"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/165247"
+   ]
+  },
+  "스팀 티켓": {
+   "src": [
+    [
+     "e",
+     "세리에나 증기 기관 관리소 보수 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167915",
+    "game"
+   ]
+  },
+  "랑고스타의 예리날개": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 랑고스타 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167527"
+   ]
+  },
+  "칸타로스의 예리날개": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 칸타로스 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167528"
+   ]
+  },
+  "교어의 두툼껍질": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 가쟈우 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167712"
+   ]
+  },
+  "교어의 강수염": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 가쟈우 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game"
+   ]
+  },
+  "가스토돈의 중갑각": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 가스토돈 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167530"
+   ]
+  },
+  "바르노스의 억센발톱": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 바르노스 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167714"
+   ]
+  },
+  "쟈그라스의 두툼비늘": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 쟈그라스 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167531"
+   ]
+  },
+  "기르오스의 두툼비늘": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 소형 몬스터 기르오스 갈무리 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game"
+   ]
+  },
+  "난휘룡의 중금린": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 맘-타로트 「끝없는 황금시대」 보수 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game",
+    "https://gamewith.jp/mhw/article/show/198966"
+   ]
+  },
+  "난휘룡의 중금갑각": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 맘-타로트 「끝없는 황금시대」 보수 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game",
+    "https://gamewith.jp/mhw/article/show/198966"
+   ]
+  },
+  "난휘룡의 중금괴": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 맘-타로트 「끝없는 황금시대」 낙하물 (이동할 때 떨어뜨립니다) (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game",
+    "https://gamewith.jp/mhw/article/show/198966"
+   ]
+  },
+  "난휘룡의 중금권각": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 맘-타로트 「끝없는 황금시대」 머리 부위 파괴 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game",
+    "https://gamewith.jp/mhw/article/show/198966"
+   ]
+  },
+  "난휘룡의 중금미각": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 맘-타로트 「끝없는 황금시대」 꼬리 부위 파괴 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game",
+    "https://gamewith.jp/mhw/article/show/198966"
+   ]
+  },
+  "금색 용신옥": {
+   "src": [
+    [
+     "t",
+     "마스터 랭크 맘-타로트 「끝없는 황금시대」 대각과 꼬리 부위 파괴, 갈무리, 낙하물, 보수 (확률 미확인)"
+    ]
+   ],
+   "ev": [
+    "game",
+    "https://gamewith.jp/mhw/article/show/198966"
+   ]
+  },
+  "일그러진 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 광맥 / 구역 12, 13 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167850"
+   ]
+  },
+  "용맥에 침식된 광골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 뼈 무덤 / 구역 12, 13 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167928"
+   ]
+  },
+  "이형의 광골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 뼈 무덤 / 구역 12, 13 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167865"
+   ]
+  },
+  "황혼의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 광맥 / 구역 12, 13 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167852"
+   ]
+  },
+  "금이 간 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 광맥 / 구역 8, 9 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167842"
+   ]
+  },
+  "풍화된 암골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 뼈 무덤 / 구역 8, 9 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167857"
+   ]
+  },
+  "빛바랜 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 광맥 / 구역 10, 11 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167846"
+   ]
+  },
+  "선명한 홍골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 뼈 무덤 / 구역 10, 11 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167861"
+   ]
+  },
+  "썩은 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 광맥 / 구역 6, 7 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167839"
+   ]
+  },
+  "풀이 무성한 대골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 뼈 무덤 / 구역 6, 7 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167853"
+   ]
+  },
+  "심록의 대골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 뼈 무덤 / 구역 6, 7 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167854"
+   ]
+  },
+  "삼림의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 광맥 / 구역 6, 7 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167840"
+   ]
+  },
+  "인도하는 결정【황야】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 광맥 / 구역 8, 9 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 광맥에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167845"
+   ]
+  },
+  "인도하는 용골【황야】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 뼈 무덤 / 구역 8, 9 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 뼈 무덤에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167860"
+   ]
+  },
+  "인도하는 용골【육산호】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 뼈 무덤 / 구역 10, 11 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 뼈 무덤에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167864"
+   ]
+  },
+  "인도하는 결정【육산호】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 광맥 / 구역 10, 11 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 광맥에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167849"
+   ]
+  },
+  "태연한 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 광맥 / 구역 8, 9 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167844"
+   ]
+  },
+  "용맥에 단련된 암골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 뼈 무덤 / 구역 8, 9 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167859"
+   ]
+  },
+  "황야의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 광맥 / 구역 8, 9 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167843"
+   ]
+  },
+  "황야의 암골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 황야 지대 뼈 무덤 / 구역 8, 9 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167858"
+   ]
+  },
+  "육산호의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 광맥 / 구역 10, 11 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167847"
+   ]
+  },
+  "요염한 홍골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 뼈 무덤 / 구역 10, 11 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167862"
+   ]
+  },
+  "독기의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 광맥 / 구역 12, 13 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167851"
+   ]
+  },
+  "독기를 뿜는 광골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 뼈 무덤 / 구역 12, 13 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167866"
+   ]
+  },
+  "동결된 빙골": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 빙설 지대 뼈 무덤 / 구역 16, 17 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179614"
+   ]
+  },
+  "빙설의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 빙설 지대 광맥 / 구역 16, 17 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179590"
+   ]
+  },
+  "명해의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 광맥 / 구역 10, 11 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167848"
+   ]
+  },
+  "번영의 결정": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 광맥 / 구역 6, 7 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/166765"
+   ]
+  },
+  "인도하는 결정【삼림】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 광맥 / 구역 6, 7 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 광맥에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167841"
+   ]
+  },
+  "인도하는 용골【독기】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 뼈 무덤 / 구역 12, 13 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 뼈 무덤에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167929"
+   ]
+  },
+  "인도하는 결정【독기】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 독기 지대 광맥 / 구역 12, 13 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 광맥에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167927"
+   ]
+  },
+  "인도하는 결정【빙설】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 빙설 지대 광맥 / 구역 16, 17 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 광맥에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179600"
+   ]
+  },
+  "인도하는 용골【빙설】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 빙설 지대 뼈 무덤 / 구역 16, 17 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 뼈 무덤에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179623"
+   ]
+  },
+  "인도하는 용골【삼림】": {
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 뼈 무덤 / 구역 6, 7 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 뼈 무덤에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167856"
+   ]
+  }
+ },
+ "add": [
+  {
+   "ko": "달궈진 만골",
+   "ja": "赤熱した蛮骨",
+   "en": "Simmering Wildbone",
+   "rar": 9,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 뼈 무덤 / 구역 14, 15 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171847"
+   ]
+  },
+  {
+   "ko": "녹은 결정",
+   "ja": "溶けた結晶",
+   "en": "Melted Crystal",
+   "rar": 9,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 광맥 / 구역 14, 15 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171864"
+   ]
+  },
+  {
+   "ko": "용암의 결정",
+   "ja": "溶岩の結晶",
+   "en": "Magma Crystal",
+   "rar": 9,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 광맥 / 구역 14, 15 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171867"
+   ]
+  },
+  {
+   "ko": "얼어붙은 결정",
+   "ja": "凍った結晶",
+   "en": "Frozen Crystal",
+   "rar": 9,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 빙설 지대 광맥 / 구역 16, 17 / 노랑 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179588"
+   ]
+  },
+  {
+   "ko": "작열의 기운을 띤 만골",
+   "ja": "灼熱を帯びた蛮骨",
+   "en": "Volcanic Wildbone",
+   "rar": 9,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 뼈 무덤 / 구역 14, 15 / 주황 등급에서 가장 잘 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171854"
+   ]
+  },
+  {
+   "ko": "페이크 티켓",
+   "ja": "フェイクチケット",
+   "en": "Faux Ticket",
+   "rar": 4,
+   "src": [
+    [
+     "q",
+     "q61605",
+     1,
+     100
+    ],
+    [
+     "q",
+     "q61603",
+     1,
+     100
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "페이크 티켓Ⅲ",
+   "ja": "フェイクチケットⅢ",
+   "en": "Faux Ticket III",
+   "rar": 4,
+   "src": [
+    [
+     "q",
+     "q61606",
+     1,
+     21
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "비틀 티켓",
+   "ja": "ビートルチケット",
+   "en": "Beetle Ticket",
+   "rar": 4,
+   "src": [
+    [
+     "q",
+     "q61607",
+     1,
+     22
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "페이크 티켓Ⅱ",
+   "ja": "フェイクチケットⅡ",
+   "en": "Faux Ticket II",
+   "rar": 4,
+   "src": [
+    [
+     "q",
+     "q61604",
+     1,
+     100
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "에일로이 티켓",
+   "ja": "アーロイチケット",
+   "en": "",
+   "rar": null,
+   "src": [
+    [
+     "q",
+     "q67607",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/182576"
+   ]
+  },
+  {
+   "ko": "노라 부족 의용병의 증표",
+   "ja": "ノラ族義勇兵の証",
+   "en": "",
+   "rar": null,
+   "src": [
+    [
+     "q",
+     "q67101",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/94033"
+   ]
+  },
+  {
+   "ko": "SF V 티켓Ⅱ",
+   "ja": "ＳＦⅤチケットⅡ",
+   "en": "SFV Ticket II",
+   "rar": 6,
+   "src": [
+    [
+     "q",
+     "q63037",
+     1,
+     null
+    ],
+    [
+     "q",
+     "q63038",
+     1,
+     null
+    ],
+    [
+     "q",
+     "q63039",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/102814"
+   ]
+  },
+  {
+   "ko": "환상의 프리즘",
+   "ja": "ミラージュプリズム",
+   "en": "Glamour Prism",
+   "rar": 8,
+   "src": [
+    [
+     "q",
+     "q67606",
+     1,
+     100
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "세누의 칼깃",
+   "ja": "セヌの風切り羽",
+   "en": "Senu's Feather",
+   "rar": 4,
+   "src": [
+    [
+     "q",
+     "q67608",
+     1,
+     100
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "SF V 티켓Ⅱ'",
+   "ja": "ＳＦⅤチケットⅡ'",
+   "en": "SFV Ticket III",
+   "rar": 6,
+   "src": [
+    [
+     "q",
+     "q63034",
+     1,
+     null
+    ],
+    [
+     "q",
+     "q63035",
+     1,
+     null
+    ],
+    [
+     "q",
+     "q63036",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/103486"
+   ]
+  },
+  {
+   "ko": "여명의 결정",
+   "ja": "黎明の結晶",
+   "en": "Daybreak Crystal",
+   "rar": 10,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 빙설 지대 광맥 / 구역 16, 17 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179596"
+   ]
+  },
+  {
+   "ko": "용맥에 갇힌 빙골",
+   "ja": "龍脈に閉ざされし氷骨",
+   "en": "Everfrost Icebone",
+   "rar": 10,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 빙설 지대 뼈 무덤 / 구역 16, 17 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179620"
+   ]
+  },
+  {
+   "ko": "용맥에 잠든 대골",
+   "ja": "龍脈に眠る大骨",
+   "en": "Slumbering Greatbone",
+   "rar": 10,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 삼림 지대 뼈 무덤 / 구역 6, 7 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167855"
+   ]
+  },
+  {
+   "ko": "용맥에 그을린 만골",
+   "ja": "龍脈に焦がされし蛮骨",
+   "en": "Dragonscorched Wildbone",
+   "rar": 10,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 뼈 무덤 / 구역 14, 15 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171861"
+   ]
+  },
+  {
+   "ko": "용맥에 물든 홍골",
+   "ja": "龍脈に染まりし紅骨",
+   "en": "Vibrant Crimsonbone",
+   "rar": 10,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 육산호 지대 뼈 무덤 / 구역 10, 11 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/167863"
+   ]
+  },
+  {
+   "ko": "인도하는 결정【용암】",
+   "ja": "導きの結晶【溶岩】",
+   "en": "Guiding Magma Crystal",
+   "rar": 11,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 광맥 / 구역 14, 15 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 광맥에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171870"
+   ]
+  },
+  {
+   "ko": "인도하는 용골【용암】",
+   "ja": "導きの龍骨【溶岩】",
+   "en": "Guiding Volcanic Dragonbone",
+   "rar": 11,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 뼈 무덤 / 구역 14, 15 / 빨강 등급에서 드물게 나오며, 등급이 최대일 때 나타나는 거대 뼈 무덤에서 확정으로 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171862"
+   ]
+  },
+  {
+   "ko": "업화의 결정",
+   "ja": "業火の結晶",
+   "en": "Hellfire Crystal",
+   "rar": 10,
+   "src": [
+    [
+     "t",
+     "인도하는 땅 용암 지대 광맥 / 구역 14, 15 / 빨강 등급에서 잘 나오고 주황 등급에서도 나옵니다"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/171869"
+   ]
+  },
+  {
+   "ko": "뇌랑룡 티켓",
+   "ja": "雷狼竜チケット",
+   "en": "Zinogre Ticket",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67809",
+     1,
+     null,
+     "(확률, 수치 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/233274"
+   ]
+  },
+  {
+   "ko": "초식동물 티켓Ⅱ",
+   "ja": "草食獣チケットⅡ",
+   "en": "Herbivore Ticket II",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67827",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/217383"
+   ]
+  },
+  {
+   "ko": "삼안 티켓",
+   "ja": "三眼チケット",
+   "en": "Inner Eye Ticket",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67807",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/217474"
+   ]
+  },
+  {
+   "ko": "딴길 티켓",
+   "ja": "ヨリミチチケット",
+   "en": "Shepherd Hare Ticket",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67805",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/217456"
+   ]
+  },
+  {
+   "ko": "목도리 티켓",
+   "ja": "エリマキチケット",
+   "en": "Scarf Ticket",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67828",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/233219"
+   ]
+  },
+  {
+   "ko": "흑굉룡 티켓",
+   "ja": "黒轟竜チケット",
+   "en": "Brute Tigrex Ticket",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67810",
+     1,
+     null,
+     "(확률, 수치 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/234080"
+   ]
+  },
+  {
+   "ko": "금천 티켓",
+   "ja": "キンセンチケット",
+   "en": "Goldspring Ticket",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67806",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/217473"
+   ]
+  },
+  {
+   "ko": "초식동물 티켓Ⅰ",
+   "ja": "草食獣チケットⅠ",
+   "en": "Herbivore Ticket I",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67823",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/217382"
+   ]
+  },
+  {
+   "ko": "검은색 밴대너",
+   "ja": "黒色のバンダナ",
+   "en": "Black Bandana",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67808",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/233150"
+   ]
+  },
+  {
+   "ko": "폭신폭신 티켓Ⅱ",
+   "ja": "フワフワチケットⅡ",
+   "en": "Downy Crake Ticket II",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q67826",
+     1,
+     100
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "머슬 티켓",
+   "ja": "マッスルチケット",
+   "en": "Buff Ticket",
+   "rar": 10,
+   "src": [
+    [
+     "q",
+     "q61808",
+     1,
+     100
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "S.T.A.R.S. 배지",
+   "ja": "S.T.A.R.S.バッジ",
+   "en": "S.T.A.R.S. Badge",
+   "rar": 12,
+   "src": [
+    [
+     "q",
+     "q67801",
+     3,
+     100
+    ],
+    [
+     "q",
+     "q67801",
+     1,
+     12
+    ]
+   ],
+   "ev": [
+    "https://github.com/gatheringhallstudios/MHWorldData"
+   ]
+  },
+  {
+   "ko": "머슬 티켓G",
+   "ja": "マッスルチケットＧ",
+   "en": "Buff Ticket+",
+   "rar": 12,
+   "src": [
+    [
+     "q",
+     "q67804",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/233251"
+   ]
+  },
+  {
+   "ko": "대감사 티켓 SP",
+   "ja": "大感謝チケットＳＰ",
+   "en": "VIP Gratitude Ticket",
+   "rar": 12,
+   "src": [
+    [
+     "e",
+     "세리에나 축제【대감사 특집】 기간 / 퀘스트 추가 보수 (확률)"
+    ],
+    [
+     "e",
+     "세리에나 축제【대감사 특집】 기간 / 하위 헌터를 도운 보수"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/184399",
+    "https://gamewith.jp/mhw/article/show/184397",
+    "https://gamewith.jp/mhw/article/show/213485"
+   ]
+  },
+  {
+   "ko": "만복 티켓 SP",
+   "ja": "万福チケットＳＰ",
+   "en": "VIP Joyful Ticket",
+   "rar": 12,
+   "src": [
+    [
+     "e",
+     "세리에나 축제【만복 특집】 기간 / 퀘스트 추가 보수 (확률)"
+    ],
+    [
+     "e",
+     "세리에나 축제【만복 특집】 기간 / 하위 헌터를 도운 보수"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/180805",
+    "https://gamewith.jp/mhw/article/show/179615",
+    "https://gamewith.jp/mhw/article/show/213485"
+   ]
+  },
+  {
+   "ko": "정열 티켓 SP",
+   "ja": "情熱チケットＳＰ",
+   "en": "VIP Sizzling Spice Ticket",
+   "rar": 12,
+   "src": [
+    [
+     "e",
+     "세리에나 축제【정열 특집】 기간 / 퀘스트 추가 보수 (확률)"
+    ],
+    [
+     "e",
+     "세리에나 축제【정열 특집】 기간 / 하위 헌터를 도운 보수"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/213538",
+    "https://gamewith.jp/mhw/article/show/213485",
+    "https://gamewith.jp/mhw/article/show/213485"
+   ]
+  },
+  {
+   "ko": "호러나이트 티켓 SP",
+   "ja": "ホラーナイトチケットSP",
+   "en": "VIP Fun Fright Ticket",
+   "rar": 12,
+   "src": [
+    [
+     "e",
+     "세리에나 축제【호러나이트】 기간 / 퀘스트 추가 보수 (확률)"
+    ],
+    [
+     "e",
+     "세리에나 축제【호러나이트】 기간 / 하위 헌터를 도운 보수"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/227958",
+    "https://gamewith.jp/mhw/article/show/227956",
+    "https://gamewith.jp/mhw/article/show/213485"
+   ]
+  },
+  {
+   "ko": "만개 티켓 SP",
+   "ja": "満開チケットＳＰ",
+   "en": "VIP Full Bloom Ticket",
+   "rar": 12,
+   "src": [
+    [
+     "e",
+     "세리에나 축제【만개 특집】 기간 / 퀘스트 추가 보수 (확률)"
+    ],
+    [
+     "e",
+     "세리에나 축제【만개 특집】 기간 / 하위 헌터를 도운 보수"
+    ],
+    [
+     "e",
+     "마카연금 / 축제 티켓 연금 (필요 재료 미확인)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/192264",
+    "https://gamewith.jp/mhw/article/show/184397",
+    "https://gamewith.jp/mhw/article/show/213485"
+   ]
+  },
+  {
+   "ko": "푸른빛 증표",
+   "ja": "蒼世の証",
+   "en": "Azure Era Seal",
+   "rar": 11,
+   "src": [
+    [
+     "q",
+     "q67832",
+     1,
+     null
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/231107"
+   ]
+  },
+  {
+   "ko": "",
+   "ja": "デーモンチケット",
+   "en": "",
+   "rar": null,
+   "src": [
+    [
+     "e",
+     "PS4 한정 콜라보 「파이어 브레이크」 클리어 보수 (MR 24 이상, 「생존자」 클리어 후)"
+    ]
+   ],
+   "ev": [
+    "https://gamewith.jp/mhw/article/show/179836",
+    "https://game.capcom.com/world/kr/schedule-master.html"
+   ]
+  }
+ ]
+}
