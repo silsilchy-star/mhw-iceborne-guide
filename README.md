@@ -28,10 +28,6 @@
 - 확인하지 못한 한국어명, 이벤트 배포 상태, 참가 조건은 화면에 ‘미확인’으로 표시한다.
 - 완료 기록은 브라우저의 `mhw-iceborne-guide.v1`에만 저장하며 공유 주소에 넣지 않는다.
 
-## 화면 글꼴
-
-본문은 IBM Plex Sans KR(SIL OFL, Google Fonts)이다. 낫표와 괄호가 넓게 벌어지지 않도록 `tools/quote_font.py`로 직접 그린 반각 괄호 글꼴(`docs/fonts/`)을 함께 쓴다.
-
 ## 만들고 검사하기
 
 ```bash
