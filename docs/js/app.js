@@ -184,7 +184,7 @@ function pageSetup() { if (!mem.started && !V.w) return intro(); if (!V.w) retur
 // 이 세팅을 갖추는 데 필요한 랭크와 내 랭크 비교
 function hiHR(g, mx) { var a = mx > 1000 ? g.filter(function (x) { return x.rk && x.rk[0] < 1000 && x.rk[0] > 16; }) : []; return a.length ? ' ' + a.map(function (x) { return N(x) + ' (' + rkTx(x.rk[0]) + ' 이상)'; }).join(', ') + '에 도전하려면 해당 HR에 도달해야 합니다.' : ''; }
 function rankNote(l, p) { var g = [l.weapon].concat(l.armor, l.charm || []).map(function (i) { return X[i]; }).filter(function (x) { return x.rk; }); if (!g.length) return ''; var mx = Math.max.apply(0, g.map(function (x) { return x.rk[0]; })), lt = g.filter(function (x) { return x.rk[0] === mx; }), no = g.filter(function (x) { return met(x.rk[0]) === false; }), gl = g.some(function (x) { return x.rk[1]; }), my = myR(V.seg), v = my && 'r' + rkTx(my).replace(' ', '');
-  return '<div class="rkn2 s"><p><b>필요 랭크 ' + rkTx(mx) + '</b> ' + (mx > 1 ? '가장 늦게 해금되는 장비는 ' + lt.slice(0, 2).map(N).join(', ') + (lt.length > 2 ? ' 등 ' + lt.length + '곳' : '') + '입니다.' : '처음부터 생산할 수 있습니다.') + hiHR(g, mx) + (gl ? ' 인도하는 땅의 역전 개체 소재가 필요하므로 지대 Lv도 올려야 합니다.' : '') + '</p><p class="row">' + (my ? (no.length ? '<span class="neg">내 랭크 ' + rkTx(my) + '(으)로는 ' + no.length + '부위를 아직 생산할 수 없습니다.</span>' : '<span class="pos">내 랭크 ' + rkTx(my) + '에서 필요한 소재를 모두 입수할 수 있습니다.</span>') + (l.v !== v ? '<button type="button" class="btn" data-a="variant" data-v="' + v + '">' + rkTx(my) + ' 장비로 다시 구성</button>' : '') : '') + '<button type="button" class="btn tx" data-s="x-rank">' + (my ? '내 랭크 바꾸기' : '내 랭크를 입력해 비교') + '</button></p></div>'; }
+  return '<div class="rkn2 s"><p><b>필요 랭크 ' + rkTx(mx) + '</b> ' + (mx > 1 ? '가장 늦게 해금되는 장비는 ' + lt.slice(0, 2).map(N).join(', ') + (lt.length > 2 ? ' 등 ' + lt.length + '곳' : '') + '입니다.' : '처음부터 생산할 수 있습니다.') + hiHR(g, mx) + (gl ? ' 인도하는 땅의 역전 개체 소재가 필요하므로 지대 Lv도 올려야 합니다.' : '') + '</p><p class="row">' + (my ? (no.length ? '<span class="neg">내 랭크 ' + rkTx(my) + '(으)로는 ' + no.length + '부위를 아직 생산할 수 없습니다.</span>' : '<span class="pos">내 랭크 ' + rkTx(my) + '에서 필요한 소재를 모두 입수할 수 있습니다.</span>') + (l.v !== v ? '<button type="button" class="btn" data-a="variant" data-v="' + v + '">' + rkTx(my) + ' 장비로 다시 구성</button>' : '') : '') + '<button type="button" class="btn pri" aria-haspopup="dialog" data-s="x-rank">' + (my ? '내 랭크 바꾸기' : '내 랭크를 입력해 비교') + '</button></p></div>'; }
 // ── 범용 세팅: 한 번 만들어 여러 구간에서 쓴다
 function uniOf(w, b, v) { var a = BAND[b].filter(function (u) { return u.w === w; }); return a.filter(function (u) { return u.v === v; })[0] || a[0]; }
 function sigU(u) { return [u.weapon, u.charm].concat(u.armor).join(); }
@@ -348,10 +348,15 @@ function progressInput() {
 }
 function nextCard() {
   var g = guideNext(mem), rank = [mem.hr && 'HR ' + mem.hr, mem.mr && 'MR ' + mem.mr].filter(Boolean).join(' / ');
-  var h = '<section class="card nextgoal" aria-label="내 다음 목표"><div class="row"><h2>다음 목표</h2><button type="button" class="btn" data-s="x-rank">' + (rank || '내 진행도 입력') + (rank ? ' 변경' : '') + '</button></div><div aria-live="polite">';
+  var edit = rank || g.last;
+  var h = '<section class="card nextgoal" aria-label="내 다음 목표"><div class="nextbar"><div><h2>다음 목표</h2>' +
+    '<p>' + (rank ? E(rank) : 'HR/MR과 마지막 완료 임무를 입력하면 다음 사냥을 안내합니다.') + '</p></div>' +
+    '<button type="button" class="progress-action" data-s="x-rank" aria-haspopup="dialog" aria-controls="sheet">' +
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 5l3 3M18 3l3 3-11 11-4 1 1-4z"/></svg>' +
+    (edit ? '내 진행도 변경' : '내 진행도 입력') + '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="nextcontent" aria-live="polite">';
   if (g.last) h += '<p class="s sub">완료 기준　<button type="button" class="lk" data-s="' + g.last.id + '">' + N(g.last) + '</button></p>';
-  else if (g.estimate) h += '<p class="s">랭크로 추정한 후보입니다. 위 버튼에서 마지막으로 완료한 임무를 선택하면 다음 순서를 확인할 수 있습니다.</p>';
-  else h += '<p class="s sub">처음 시작하는 헌터의 목표입니다. 이미 진행 중이라면 마지막으로 완료한 임무를 입력하십시오.</p>';
+  else if (g.estimate) h += '<p class="s">랭크로 추정한 후보입니다. 「내 진행도 변경」에서 마지막 완료 임무를 선택하면 다음 순서를 확인할 수 있습니다.</p>';
+  else h += '<p class="s sub">처음 시작할 때의 목표입니다.</p>';
   if (g.field) h += '<div class="nstep"><h3>' + E(g.field.t) + '</h3><p>' + E(g.field.d) + '</p><button class="btn pri" data-a="field" data-q="' + g.field.id + '">탐색 완료</button></div>';
   if (g.expansion) h += '<p class="keyline">아이스본을 보유했다면 월드 「결말의 땅」 완료 후 <a href="#hunt-I01">「시작의 세례!?」</a>로 이어집니다. HR 29와 49 임무는 아이스본 진입에 필요하지 않습니다.</p>';
   if (g.expansion && g.quests.length) h += '<p class="s sub">월드에 남아 랭크 상한을 해제하려면 아래 임무를 진행하십시오.</p>';
@@ -380,8 +385,7 @@ function nextCard() {
 }
 function pageHunt() { var s = ST[SI[V.seg]], qs = D.quests.filter(function (q) { return q.seg === V.seg; }), story = qs.filter(function (q) { return q.cat === 'story'; }).sort(function (a, b) { return a.ord - b.ord || a.id.localeCompare(b.id); }), sp = qs.filter(function (q) { return q.cat === 'special'; }), fr = qs.filter(function (q) { return q.cat === 'free'; }), ev = qs.filter(function (q) { return q.cat === 'event' || q.cat === 'challenge'; }), groups = [], byR = function (a, b) { return (a.rk ? a.rk[0] : 9999) - (b.rk ? b.rk[0] : 9999) || (a.ord || 999) - (b.ord || 999); }; fr.sort(byR); ev.sort(byR); sp.sort(byR);
   story.forEach(function (q) { var g = groups[groups.length - 1]; if (g && g[0].ord === q.ord) g.push(q); else groups.push([q]); }); var dn = story.filter(function (q) { return mem.done[q.id]; }).length, ff = D.field.filter(function (f) { return f.seg === V.seg; });
-  var h = '<div class="wrap stack"><h1 class="ttl"><mark>' + E(s.t) + '</mark></h1>' + stagePick(V.seg) + '<p>' + E(s.why) + '</p>' + s.note.map(function (n) { return '<p class="keyline s">' + E(n) + '</p>'; }).join('') + '<div class="row"><b>필수 임무 ' + dn + '/' + story.length + '</b><button type="button" class="btn tx" data-s="x-rank">내 HR/MR ' + (mem.hr || mem.mr ? (mem.hr ? 'HR ' + mem.hr : '') + (mem.mr ? ' MR ' + mem.mr : '') : '입력') + '</button></div>';
-  h += nextCard();
+  var h = '<div class="wrap stack"><h1 class="ttl"><mark>' + E(s.t) + '</mark></h1>' + nextCard() + stagePick(V.seg) + '<p>' + E(s.why) + '</p>' + s.note.map(function (n) { return '<p class="keyline s">' + E(n) + '</p>'; }).join('') + '<div class="row"><b>필수 임무 ' + dn + '/' + story.length + '</b></div>';
   if (!story.length) h += '<p class="keyline">이 구간에는 필수 임무가 없습니다. 아래의 특별 임무와 이벤트 퀘스트는 모두 선택입니다.</p>';
   groups.forEach(function (g) { h += '<div class="grp">' + (g.length > 1 ? '<p>순서 자유. ' + g.length + '건을 모두 완료하면 다음 임무로 진행</p>' : '') + '<ul>' + g.map(qRow).join('') + ff.filter(function (f) { return g.some(function (q) { return q.id === f.after; }); }).map(fRow).join('') + '</ul></div>'; });
   if (sp.length) h += '<div class="grp"><p>특별 임무, 긴급임무, 특별조사 (선택)</p><ul>' + sp.map(qRow).join('') + '</ul></div>';
@@ -397,7 +401,7 @@ function rankHtml(t, my) { var mr = t === 'mr', G = {}, at = function (v) { retu
   if (V.w) D.weapons.forEach(function (x) { if (x.type === V.w && x.rk && inn(x.rk[0]) && !ENG.def(x)) at(x.rk[0]).wp.push(x); });
   D.sets.forEach(function (s) { var ps = setPieces(s.id); if (ps.length !== 5 || ps.some(function (a) { return !a.rk; })) return; var v = Math.max.apply(0, ps.map(function (a) { return a.rk[0]; })); if (inn(v)) at(v).set.push(s); });
   var ks = Object.keys(G).map(Number).sort(function (a, b) { return a - b; }), now = my && ks.filter(function (v) { return v <= my; }).pop();
-  return '<div class="row"><b>' + (my ? '내 랭크 ' + rkTx(my) : '랭크를 입력하면 현재 위치가 표시됩니다') + '</b><button type="button" class="btn" data-s="x-rank">' + (my ? '바꾸기' : '내 HR/MR 입력') + '</button>' + (my ? '<button type="button" class="btn pri" data-a="prep" data-seg="' + segOf(my) + '">내 랭크 구간의 세팅</button>' : '') + '</div>' +
+  return '<div class="row"><b>' + (my ? '내 랭크 ' + rkTx(my) : '랭크를 입력하면 현재 위치가 표시됩니다') + '</b>' + (my ? '<button type="button" class="btn pri" data-a="prep" data-seg="' + segOf(my) + '">내 랭크 구간의 세팅</button>' : '') + '</div>' +
     (mr ? '<p class="keyline s">스토리를 클리어하면 MR 24에서 많은 퀘스트가 한꺼번에 해금됩니다. 같은 랭크에서는 선행 임무 순서로 표시합니다. 장비를 교체할 시점은 「커뮤니티 자료」를 참고하십시오.</p>' : '<p class="keyline s">HR 15까지는 스토리를 진행하면 올라갑니다. 월드 본편만 진행하는 경우 HR 29와 49에서 상한 해제 임무를 완료해야 계속 올릴 수 있습니다.</p>') +
     ks.map(function (v) { var g = G[v], qs = g.q.sort(function (a, b) { return a.ord - b.ord; }), op = my ? v <= my : null, cu = v === now; return '<section class="card rkc' + (cu ? ' now' : op === false ? ' lock' : '') + '" id="rk-' + v + '"><h2><span class="rkn">' + rkTx(v) + '</span>' + (cu ? '<span class="badge b-ok">현재 위치</span>' : op === false ? '<span class="badge b-mut">미해금</span>' : '') + (CAP[v] ? '<small class="sub">' + CAP[v] + '</small>' : '') + '</h2>' +
       (GLV[v] ? '<p class="s sub">인도하는 땅 지대 Lv을 ' + GLV[v] + '까지 올릴 수 있습니다. (GameWith 기준)</p>' : '') +
