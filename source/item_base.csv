@@ -1135,7 +1135,7 @@ id,name_en,category,subcategory,rarity,buy_price,sell_price,carry_limit,points,i
 1320,Goldspring Ticket,material,,10,,800,,,Voucher,Gold
 1321,Herbivore Ticket I,material,,10,,800,,,Voucher,Green
 1322,Herbivore Ticket II,material,,10,,800,,,Voucher,Beige
-1323,Inner Eye Ticket,material,,10,,1600,,,Voucher,Beige
+1323,Inner Eye Ticket,material,,11,,1600,,,Voucher,Beige
 1324,Black Bandana,material,,10,,800,,,Question,Gray
 1325,Scarf Ticket,material,,10,,800,,,Voucher,Cyan
 1326,Buff Ticket+,material,,12,,1600,,,Voucher,Beige
