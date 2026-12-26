@@ -80,7 +80,7 @@ for x in R('monster_rewards'):
     if c not in COND: issues['cond'].append(c)
     oo = max(o or 0, 150) if c.startswith('Guiding Lands') else o
     if x['base_name_en'] in ("Kulve Taroth",) and x['rank'] == 'HR': oo = 82
-    add(x['item_en'], oo, ['m', mons[x['base_name_en']], x['rank'], COND.get(c, c).replace('특별조사', '긴급임무') if x['base_name_en'].startswith('Safi') else COND.get(c, c), I(x['stack']), I(x['percentage'])])
+    add(x['item_en'], oo, ['m', mons[x['base_name_en']], x['rank'], COND.get(c, c).replace('특별조사', '긴급 임무') if x['base_name_en'].startswith('Safi') else COND.get(c, c), I(x['stack']), I(x['percentage'])])
 lg = collections.defaultdict(lambda: [set(), 0])
 for x in R('location_items'):
     g = lg[(x['item'], x['base_name_en'], x['rank'])]; g[0].add(int(x['area'])); g[1] = max(g[1], I(x['percentage']))
@@ -216,9 +216,9 @@ def part(p):
 for x in R('monster_hitzones'): hz[x['base_name_en']].append([part(x['hitzone_en'])] + [I(x[c]) for c in ('cut','impact','shot','fire','water','thunder','ice','dragon','ko')])
 ail = {x['base_name_en']: [c for c in x if c not in ('base_name_en',) and x[c]] for x in R('monster_ailments')}
 ailv = {x['base_name_en']: x for x in R('monster_ailments')}
-hab = collections.defaultdict(list)
-for x in R('monster_habitats'):
-    if x['map_en'] in loc: hab[x['base_name_en']].append(loc[x['map_en']]['id'])
+# 출현 필드와 휴식처. [필드, 구역, 출처 수(1은 한 곳뿐, 0은 미확인)]
+HAB = json.load(open(f'{ROOT}/source/habitat.json', encoding='utf-8'))['list']
+hab = {n: [[loc[l]['id'], v['rest'], v['src']] for l, v in f.items()] for n, f in HAB.items()}
 STA = json.load(open(f'{ROOT}/source/monster_status.json', encoding='utf-8'))['list']
 M = []
 for x in R('monster_base'):

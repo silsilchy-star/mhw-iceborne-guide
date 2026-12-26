@@ -21,11 +21,11 @@
 
   /* 상세 창: 넓은 화면은 옆에서, 휴대폰은 아래에서 */
   #sheet .scrim{animation:mv-fade .18s ease-out}
-  #sheet.in section{animation:mv-drawer .22s cubic-bezier(.2,.8,.3,1)}
+  #sheet.in>section{animation:mv-drawer .22s cubic-bezier(.2,.8,.3,1)}
   .sheet-b.next{animation:mv-side .16s ease-out}
   #toast:not(:empty){animation:mv-toast .2s ease-out}
   #qres:not([hidden]){animation:mv-fade .12s ease-out}
-  @media(max-width:760px){#sheet.in section{animation-name:mv-up}}
+  @media(max-width:760px){#sheet.in>section{animation-name:mv-up}}
 
   /* 접힌 내용 펼치기 */
   details[open]>:not(summary){animation:mv-fade .2s ease-out}

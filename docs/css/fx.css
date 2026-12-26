@@ -69,3 +69,11 @@
   @keyframes fx-ink{0%,45%{color:var(--sub)}}@keyframes fx-gain{0%{transform:scaleY(.1);background:#c98a1b}70%{transform:scaleY(1.3);background:#c98a1b}}@keyframes fx-lose{from{background:#c2571f;transform:scaleY(1.3)}}@keyframes fx-ring{from{stroke-dashoffset:var(--from)}}
 }
 @media(forced-colors:active){.prk u i,.jour::before,.jour::after,.gch li::after{background:Highlight!important}}
+.hab{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.hab button{width:100%;min-height:44px;display:grid;grid-template-columns:1fr 20px;gap:0 10px;align-items:center;text-align:left;padding:7px 12px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.hab b,.hab span{grid-column:1}.hab span{font-size:.92em}.hab svg{grid-column:2;grid-row:1/3;width:20px;height:20px;opacity:.7}
+.hab button:hover,.hab button:focus-visible{border-color:currentColor}
+.mping{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid #d3573f;pointer-events:none;z-index:7;opacity:0}
+@media(prefers-reduced-motion:no-preference){.hab svg{transition:transform .18s}.hab button:hover svg{transform:translateX(2px) scale(1.12)}.mping{animation:mping 1.1s ease-out 3}}
+@keyframes mping{0%{transform:scale(var(--i,1)) scale(.3);opacity:1}100%{transform:scale(var(--i,1)) scale(2);opacity:0}}
+.ugate .say>ul:last-child{margin-bottom:0;padding-bottom:14px}

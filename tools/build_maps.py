@@ -56,6 +56,12 @@ for r in csv.DictReader(open(R / 'source/monster_habitats.csv', encoding='utf8')
     l = next(k for k, v in LOC.items() if v['en'] == r['map_en'])
     mv = '2~11,12' if r['move_area'] == '2～,11,12' else r['move_area']  # 원자료 표기 누락: 고대수의 숲 행과 같은 범위로 읽는다
     if r['base_name_en'] in MID: HAB.setdefault(l, {})[MID[r['base_name_en']]] = [zones(r['start_area'], 0), zones(mv, 0), zones(r['rest_area'], 0)]
+for en, f in json.load(open(R / 'source/habitat.json', encoding='utf8'))['list'].items():  # 원자료에 없는 몬스터(아이스본 등)는 휴식처만 채우고, 있는 몬스터는 휴식처를 대조한 값으로 맞춘다
+    for k, v in f.items():
+        l = next(i for i, x in LOC.items() if x['en'] == k)
+        h = HAB.setdefault(l, {}); a = h.get(MID[en])
+        if a: a[2] = v['rest']
+        elif v['rest']: h[MID[en]] = [[], [], v['rest']]
 NAME = {'lower': '하층', 'middle': '중층', 'upper': '상층'}
 out = {'fields': [], 'items': items}
 for l, F in S['fields'].items():
