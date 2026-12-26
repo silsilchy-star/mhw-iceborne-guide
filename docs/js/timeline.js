@@ -5,7 +5,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
   17:[698,796],18:[104,283],19:[2670],20:[731],21:[134,309,720,770],22:[142,322,691,811],23:[129,300,742],24:[112,2688,780],25:[99,272],26:[726],27:[804],29:[148,279,687,776],30:[328,817],31:[115,2272,706,766],32:[305,737,792],33:[335,748],34:[160,338,824],35:[802],37:[127,277,704],38:[1152,1156,1166,1168],39:[315],40:[110,696],43:[97,270,685,764],44:[164,342,753],45:[828],46:[140,718,809],47:[166,344,755,830],49:[1194,1196,1197,1202,1204,1205,1228,1230,1231,1233,1235,1236],52:[1260],
   111:[2297,2752],112:[2133,2291,2701],113:[2140,2310,2788],114:[2705],115:[2672],116:[2098,2264,2681,2755],117:[2102,2260,2667,2750],118:[2107,2301,2707,2772],119:[2120,2269,2676,2777],120:[2147,2306,2711,2782],121:[2143,2662],122:[2129,2285,2717],123:[2136,2289,2697,2768],124:[2314,2792],125:[2118,2281,2694,2764],126:[2125,2262,2684],127:[2135,2784],128:[2153,2724,2785],130:[2095,2257,2660,2744],131:[2151,2318,2722,2796],132:[2092,2254,2665,2741],133:[2090,2295,2658],135:[2123,2271,2678,2779],136:[2111,2690],137:[2114,2274],138:[3116,3128,3160,3166],139:[3119,3131,3163,3169],142:[3118,3130,3162,3168],143:[3121,3133,3165,3171],144:[3238,3200,3210,3212],145:[3223,3225,3230,3231],146:[3240,3244,3254,3256]
  };
- const starts={}, rows=[], byId={}, norm=KO.norm;
+ const starts={}, rows=[], byId={};
  for(const [k,ids] of Object.entries(groups)) for(const id of ids) starts['w'+id]=k;
  for(const w of D.weapons){
    const prev=byId[w.prev], key=w.cat==='Kulve'?'48':w.cat==='Safi'?'140':starts[w.id];
@@ -21,10 +21,10 @@ function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
  const featured=['w104','w134','w142','w129','w99','w148'];
  rows.sort((a,b)=>(featured.indexOf(a.list[0].id)+1||99)-(featured.indexOf(b.list[0].id)+1||99));
  const first={ls:'w145',db:'w322',sa:'w691',cb:'w811'};
- const memory={}, state={q:'',rar:'',type:''};
+ const memory={}, words={}, state={q:'',rar:'',type:''};
  const link=w=>'#tree-'+w.type+'-'+w.id;
  const art=(w,size)=>{const [file,n]=window.HuntArt.ids[w.id];return `<span class="wt-art" style="--sz:${size}px"><img alt="" draggable="false" src="art/${file}.webp" style="left:-${n%8*100}%;top:-${Math.floor(n/8)*100}%"></span>`};
- const matches=(row,w)=> (!state.rar||+state.rar===w.rar)&&KO.test(norm([row.name,row.m?.en,w.ko,w.en,...Object.values(w.craft).flat().map(a=>X[a[0]].ko)].join('/')),norm(state.q),state.lv);
+ const matches=(row,w)=> (!state.rar||+state.rar===w.rar)&&KO.test(words[row.name+w.id]||=KO.norm([row.name,row.m?.en,w.ko,w.en,...Object.values(w.craft).flat().map(a=>X[a[0]].ko)].join('/')),KO.query(state.q));
  const familyIcon=r=>r.m?IC.m(r.m):IC.entry(X[Object.values(r.list[0].craft)[0][0][0]]);
  function info(w){
    const row=byId[w.id],sv=sharp(w),colors=['#df5646','#ee933d','#f7d84d','#8ac65c','#60bafa','#fff','#c497ff'];
@@ -79,8 +79,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
    }
    function filter(){
      state.q=input.value;state.rar=rar.value;
-     const seek=lv=>{state.lv=lv;return rows.filter(r=>r.type===V.w&&r.list.some(v=>matches(r,v)))};
-     available=seek(0);if(!available.length)available=seek(1);
+     available=rows.filter(r=>r.type===V.w&&r.list.some(v=>matches(r,v)));
      if(!available.includes(family))family=available[0];
      pick.innerHTML=available.map((r,i)=>`<option value="${i}" ${family===r?'selected':''}>${E(r.name)} / ${N(r.list[0])}</option>`).join('');
      get('output').textContent=available.reduce((n,r)=>n+r.list.filter(v=>matches(r,v)).length,0)+'개';
