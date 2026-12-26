@@ -4,29 +4,29 @@ Aptonoth,HR,Body Carve,Raw Meat,1,100
 Jagras,LR,Body Carve,Jagras Hide,1,50
 Jagras,LR,Body Carve,Jagras Scale,1,30
 Jagras,LR,Body Carve,Sharp Claw,1,20
-Jagras,LR,Hunt (Bronze),Jagras Hide,1,40
-Jagras,LR,Hunt (Bronze),Jagras Scale,1,20
-Jagras,LR,Hunt (Bronze),Sharp Claw,1,20
-Jagras,LR,Hunt (Bronze),Monster Bone S,2,20
+Jagras,LR,Hunt (Bronze),Jagras Hide,1,35
+Jagras,LR,Hunt (Bronze),Jagras Scale,1,26
+Jagras,LR,Hunt (Bronze),Sharp Claw,1,25
+Jagras,LR,Hunt (Bronze),Monster Bone S,2,14
 Jagras,HR,Body Carve,Jagras Hide+,1,50
 Jagras,HR,Body Carve,Jagras Scale+,1,30
 Jagras,HR,Body Carve,Piercing Claw,1,20
-Jagras,HR,Hunt (Bronze),Jagras Hide+,1,40
-Jagras,HR,Hunt (Bronze),Jagras Scale,1,20
-Jagras,HR,Hunt (Bronze),Piercing Claw,1,20
-Jagras,HR,Hunt (Bronze),Sturdy Bone,2,20
+Jagras,HR,Hunt (Bronze),Jagras Hide+,1,35
+Jagras,HR,Hunt (Bronze),Jagras Scale+,1,26
+Jagras,HR,Hunt (Bronze),Piercing Claw,1,25
+Jagras,HR,Hunt (Bronze),Sturdy Bone,2,14
 Mernos,LR,Body Carve,Wingdrake Hide,1,70
 Mernos,LR,Body Carve,Raw Meat,1,30
-Mernos,LR,Hunt (Bronze),Wingdrake Hide,1,30
-Mernos,LR,Hunt (Bronze),Monster Bone S,1,25
-Mernos,LR,Hunt (Bronze),Warm Pelt,1,25
-Mernos,LR,Hunt (Bronze),Raw Meat,2,20
+Mernos,LR,Hunt (Bronze),Wingdrake Hide,1,32
+Mernos,LR,Hunt (Bronze),Monster Bone S,1,28
+Mernos,LR,Hunt (Bronze),Warm Pelt,1,22
+Mernos,LR,Hunt (Bronze),Raw Meat,2,18
 Mernos,HR,Body Carve,Wingdrake Hide+,1,70
 Mernos,HR,Body Carve,Raw Meat,1,30
-Mernos,HR,Hunt (Bronze),Wingdrake Hide+,1,30
-Mernos,HR,Hunt (Bronze),Sturdy Bone,1,25
-Mernos,HR,Hunt (Bronze),High-quality Pelt,1,25
-Mernos,HR,Hunt (Bronze),Raw Meat,4,20
+Mernos,HR,Hunt (Bronze),Wingdrake Hide+,1,32
+Mernos,HR,Hunt (Bronze),Sturdy Bone,1,28
+Mernos,HR,Hunt (Bronze),High-quality Pelt,1,22
+Mernos,HR,Hunt (Bronze),Raw Meat,4,18
 Vespoid,LR,Body Carve,Vespoid Shell,1,42
 Vespoid,LR,Body Carve,Vespoid Wing,1,35
 Vespoid,LR,Body Carve,Monster Fluid,1,23
@@ -62,28 +62,28 @@ Kestodon,MR,Hunt (Bronze),Quality Bone,1,25
 Kestodon,MR,Hunt (Bronze),Ancient Bone,2,14
 Noios,LR,Body Carve,Screamer Sac,1,70
 Noios,LR,Body Carve,Wingdrake Hide,1,30
-Noios,LR,Hunt (Bronze),Screamer Sac,2,40
-Noios,LR,Hunt (Bronze),Wingdrake Hide,1,20
-Noios,LR,Hunt (Bronze),Monster Bone S,1,20
-Noios,LR,Hunt (Bronze),Warm Pelt,1,20
+Noios,LR,Hunt (Bronze),Screamer Sac,2,32
+Noios,LR,Hunt (Bronze),Wingdrake Hide,1,26
+Noios,LR,Hunt (Bronze),Monster Bone S,1,24
+Noios,LR,Hunt (Bronze),Warm Pelt,1,18
 Noios,HR,Body Carve,Screamer Sac,1,70
 Noios,HR,Body Carve,Wingdrake Hide+,1,30
-Noios,HR,Hunt (Bronze),Screamer Sac,2,40
-Noios,HR,Hunt (Bronze),Wingdrake Hide,1,20
-Noios,HR,Hunt (Bronze),Monster Bone S,1,20
-Noios,HR,Hunt (Bronze),High-quality Pelt,1,20
+Noios,HR,Hunt (Bronze),Screamer Sac,2,32
+Noios,HR,Hunt (Bronze),Wingdrake Hide,1,26
+Noios,HR,Hunt (Bronze),Monster Bone S,1,24
+Noios,HR,Hunt (Bronze),High-quality Pelt,1,18
 Gajau,LR,Body Carve,Gajau Skin,1,75
 Gajau,LR,Body Carve,Gajau Whisker,1,25
-Gajau,LR,Hunt (Bronze),Gajau Skin,1,45
-Gajau,LR,Hunt (Bronze),Iron Ore,1,25
-Gajau,LR,Hunt (Bronze),Gajau Whisker,1,15
-Gajau,LR,Hunt (Bronze),Machalite Ore,1,15
+Gajau,LR,Hunt (Bronze),Gajau Skin,1,40
+Gajau,LR,Hunt (Bronze),Gajau Whisker,1,30
+Gajau,LR,Hunt (Bronze),Iron Ore,2,16
+Gajau,LR,Hunt (Bronze),Machalite Ore,1,14
 Gajau,HR,Body Carve,Gajau Scale,1,75
 Gajau,HR,Body Carve,Grand Gajau Whisker,1,25
-Gajau,HR,Hunt (Bronze),Gajau Scale,1,45
-Gajau,HR,Hunt (Bronze),Machalite Ore,1,25
-Gajau,HR,Hunt (Bronze),Grand Gajau Whisker,1,15
-Gajau,HR,Hunt (Bronze),Dragonite Ore,1,15
+Gajau,HR,Hunt (Bronze),Gajau Scale,1,40
+Gajau,HR,Hunt (Bronze),Grand Gajau Whisker,1,30
+Gajau,HR,Hunt (Bronze),Machalite Ore,2,16
+Gajau,HR,Hunt (Bronze),Dragonite Ore,1,14
 Kelbi,LR,Body Carve,Warm Pelt,1,60
 Kelbi,LR,Body Carve,White Liver,1,25
 Kelbi,LR,Body Carve,Raw Meat,1,15
@@ -96,20 +96,20 @@ Kelbi,HR,Shiny Drop,Kelbi Horn,1,100
 Kelbi,HR,Horn Carve,Kelbi Horn,1,100
 Raphinos,LR,Body Carve,Wingdrake Hide,1,70
 Raphinos,LR,Body Carve,Raw Meat,1,30
-Raphinos,LR,Hunt (Bronze),Wingdrake Hide,1,20
-Raphinos,LR,Hunt (Bronze),Raw Meat,1,20
-Raphinos,LR,Hunt (Bronze),Nulberry,3,15
-Raphinos,LR,Hunt (Bronze),Monster Bone S,2,15
-Raphinos,LR,Hunt (Bronze),Sturdy Bone,1,15
-Raphinos,LR,Hunt (Bronze),Warped Bone,1,15
+Raphinos,LR,Hunt (Bronze),Wingdrake Hide,1,28
+Raphinos,LR,Hunt (Bronze),Raw Meat,1,24
+Raphinos,LR,Hunt (Bronze),Nulberry,3,16
+Raphinos,LR,Hunt (Bronze),Sturdy Bone,1,12
+Raphinos,LR,Hunt (Bronze),Monster Bone S,2,12
+Raphinos,LR,Hunt (Bronze),Warped Bone,1,8
 Raphinos,HR,Body Carve,Wingdrake Hide+,1,70
 Raphinos,HR,Body Carve,Raw Meat,1,30
-Raphinos,HR,Hunt (Bronze),Wingdrake Hide+,1,20
-Raphinos,HR,Hunt (Bronze),Raw Meat,1,20
-Raphinos,HR,Hunt (Bronze),Nulberry,3,15
-Raphinos,HR,Hunt (Bronze),Sturdy Bone,2,15
-Raphinos,HR,Hunt (Bronze),Monster Keenbone,1,15
-Raphinos,HR,Hunt (Bronze),Warped Bone,1,15
+Raphinos,HR,Hunt (Bronze),Wingdrake Hide+,1,28
+Raphinos,HR,Hunt (Bronze),Raw Meat,1,24
+Raphinos,HR,Hunt (Bronze),Nulberry,3,16
+Raphinos,HR,Hunt (Bronze),Sturdy Bone,2,12
+Raphinos,HR,Hunt (Bronze),Quality Bone,1,12
+Raphinos,HR,Hunt (Bronze),Warped Bone,1,8
 Shamos,LR,Body Carve,Shamos Hide,1,50
 Shamos,LR,Body Carve,Shamos Scale,1,30
 Shamos,LR,Body Carve,Sharp Claw,1,20
@@ -124,48 +124,44 @@ Shamos,HR,Body Carve,Piercing Claw,1,20
 Shamos,HR,Hunt (Bronze),Shamos Hide+,1,30
 Shamos,HR,Hunt (Bronze),Piercing Claw,1,24
 Shamos,HR,Hunt (Bronze),Shamos Scale+,1,22
-Shamos,HR,Hunt (Bronze),Monster Keenbone,1,12
 Shamos,HR,Hunt (Bronze),Coral Crystal,2,12
+Shamos,HR,Hunt (Bronze),Quality Bone,1,12
 Girros,LR,Body Carve,Girros Hide,1,50
 Girros,LR,Body Carve,Girros Scale,1,30
 Girros,LR,Body Carve,Girros Fang,1,20
 Girros,LR,Hunt (Bronze),Girros Hide,1,30
-Girros,LR,Hunt (Bronze),Girros Scale,1,20
-Girros,LR,Hunt (Bronze),Girros Fang,1,20
-Girros,LR,Hunt (Bronze),Sharp Claw,2,15
-Girros,LR,Hunt (Bronze),Sturdy Bone,1,15
+Girros,LR,Hunt (Bronze),Girros Scale,1,25
+Girros,LR,Hunt (Bronze),Girros Fang,1,21
+Girros,LR,Hunt (Bronze),Sturdy Bone,1,12
+Girros,LR,Hunt (Bronze),Sharp Claw,2,12
 Girros,HR,Body Carve,Girros Hide+,1,50
 Girros,HR,Body Carve,Girros Scale+,1,30
 Girros,HR,Body Carve,Girros Fang,1,20
 Girros,HR,Hunt (Bronze),Girros Hide+,1,30
-Girros,HR,Hunt (Bronze),Girros Scale+,1,20
-Girros,HR,Hunt (Bronze),Girros Fang,1,20
-Girros,HR,Hunt (Bronze),Piercing Claw,2,15
-Girros,HR,Hunt (Bronze),Quality Bone,1,15
+Girros,HR,Hunt (Bronze),Girros Scale+,1,25
+Girros,HR,Hunt (Bronze),Girros Fang,2,21
+Girros,HR,Hunt (Bronze),Quality Bone,1,12
+Girros,HR,Hunt (Bronze),Piercing Claw,2,12
 Hornetaur,LR,Body Carve,Hornetaur Shell,1,40
 Hornetaur,LR,Body Carve,Hornetaur Wing,1,32
 Hornetaur,LR,Body Carve,Monster Fluid,1,20
 Hornetaur,LR,Body Carve,Hornetaur Head,1,8
-Hornetaur,LR,Hunt (Bronze),Hornetaur Shell,1,40
-Hornetaur,LR,Hunt (Bronze),Hornetaur Wing,1,32
-Hornetaur,LR,Hunt (Bronze),Monster Fluid,1,20
-Hornetaur,LR,Hunt (Bronze),Hornetaur Head,1,8
+Hornetaur,LR,Hunt (Bronze),Hornetaur Shell,1,38
+Hornetaur,LR,Hunt (Bronze),Hornetaur Wing,1,28
+Hornetaur,LR,Hunt (Bronze),Monster Fluid,1,22
+Hornetaur,LR,Hunt (Bronze),Hornetaur Head,1,12
 Hornetaur,HR,Body Carve,Hornetaur Carapace,1,40
 Hornetaur,HR,Body Carve,Hornetaur Innerwing,1,32
 Hornetaur,HR,Body Carve,Monster Broth,1,20
 Hornetaur,HR,Body Carve,Hornetaur Head,1,8
-Hornetaur,HR,Hunt (Bronze),Hornetaur Carapace,1,40
-Hornetaur,HR,Hunt (Bronze),Hornetaur Innerwing,1,32
-Hornetaur,HR,Hunt (Bronze),Monster Broth,1,20
-Hornetaur,HR,Hunt (Bronze),Hornetaur Head,1,8
+Hornetaur,HR,Hunt (Bronze),Hornetaur Carapace,1,38
+Hornetaur,HR,Hunt (Bronze),Hornetaur Innerwing,1,28
+Hornetaur,HR,Hunt (Bronze),Monster Broth,1,22
+Hornetaur,HR,Hunt (Bronze),Hornetaur Head,1,12
 Gastodon,HR,Body Carve,Gastodon Carapace,1,70
 Gastodon,HR,Body Carve,Gastodon Horn,1,30
 Barnos,LR,Body Carve,Wingdrake Hide,1,100
-Barnos,LR,Hunt (Bronze),Wingdrake Hide,1,30
-Barnos,LR,Hunt (Bronze),Raw Meat,1,20
-Barnos,LR,Hunt (Bronze),Nulberry,3,20
-Barnos,LR,Hunt (Bronze),Monster Bone S,2,15
-Barnos,LR,Hunt (Bronze),Sturdy Bone,1,15
+Barnos,LR,Hunt (Bronze),Potion,1,100
 Barnos,HR,Body Carve,Barnos Hide+,1,70
 Barnos,HR,Body Carve,Barnos Talon,1,30
 Great Jagras,LR,Track,Great Jagras Scale,1,100
@@ -2569,8 +2565,8 @@ Kirin,MR,Investigation (Gold),Kirin Thundertail+,1,20
 Kirin,MR,Investigation (Gold),Kirin Finehide,3,12
 Kirin,MR,Investigation (Gold),Pure Dragon Blood,3,12
 Kirin,MR,Investigation (Gold),Large Elder Dragon Bone,3,8
-Kirin,MR,Investigation (Purple),Carved Feystone,1,60
-Kirin,MR,Investigation (Purple),Sealed Feystone,1,40
+Kirin,MR,Investigation (Purple),Sealed Feystone,1,80
+Kirin,MR,Investigation (Purple),Carved Feystone,1,20
 Kirin,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Kirin,MR,Guiding Lands (Low),Solemn Azure Horn,1,37
 Kirin,MR,Guiding Lands (Mid),Solemn Azure Horn,1,63
@@ -3516,8 +3512,8 @@ Teostra,MR,Investigation (Gold),Teostra Fellwing,1,18
 Teostra,MR,Investigation (Gold),Large Elder Dragon Gem,1,16
 Teostra,MR,Investigation (Gold),Teostra Mane+,2,14
 Teostra,MR,Investigation (Gold),Fire Dragon Hardclaw,2,12
-Teostra,MR,Investigation (Purple),Carved Feystone,1,60
-Teostra,MR,Investigation (Purple),Sealed Feystone,1,40
+Teostra,MR,Investigation (Purple),Sealed Feystone,1,80
+Teostra,MR,Investigation (Purple),Carved Feystone,1,20
 Teostra,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Teostra,MR,Guiding Lands (Low),Hellfire Mane,1,37
 Teostra,MR,Guiding Lands (Mid),Hellfire Mane,1,63
@@ -3630,8 +3626,8 @@ Lunastra,MR,Investigation (Gold),Large Elder Dragon Gem,1,16
 Lunastra,MR,Investigation (Gold),Lunastra Shard,3,14
 Lunastra,MR,Investigation (Gold),Lunastra Cortex,3,8
 Lunastra,MR,Investigation (Gold),Lunastra Mane+,2,8
-Lunastra,MR,Investigation (Purple),Carved Feystone,1,60
-Lunastra,MR,Investigation (Purple),Sealed Feystone,1,40
+Lunastra,MR,Investigation (Purple),Sealed Feystone,1,80
+Lunastra,MR,Investigation (Purple),Carved Feystone,1,20
 Lunastra,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Lunastra,MR,Guiding Lands (Low),Azure Mane,1,37
 Lunastra,MR,Guiding Lands (Mid),Azure Mane,1,63
@@ -3742,8 +3738,8 @@ Kushala Daora,MR,Investigation (Gold),Large Elder Dragon Gem,1,16
 Kushala Daora,MR,Investigation (Gold),Daora Cortex,3,14
 Kushala Daora,MR,Investigation (Gold),Daora Shard,3,8
 Kushala Daora,MR,Investigation (Gold),Daora Hardclaw,2,8
-Kushala Daora,MR,Investigation (Purple),Carved Feystone,1,60
-Kushala Daora,MR,Investigation (Purple),Sealed Feystone,1,40
+Kushala Daora,MR,Investigation (Purple),Sealed Feystone,1,80
+Kushala Daora,MR,Investigation (Purple),Carved Feystone,1,20
 Kushala Daora,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Kushala Daora,MR,Guiding Lands (Low),Stormcall Steelwing,1,37
 Kushala Daora,MR,Guiding Lands (Mid),Stormcall Steelwing,1,63
@@ -4643,8 +4639,8 @@ Velkhana,MR,Investigation (Gold),Velkhana Crystal,1,16
 Velkhana,MR,Investigation (Gold),Velkhana Hardclaw,2,11
 Velkhana,MR,Investigation (Gold),Velkhana Cortex,3,10
 Velkhana,MR,Investigation (Gold),Crystal Shard,3,9
-Velkhana,MR,Investigation (Purple),Carved Feystone,1,60
-Velkhana,MR,Investigation (Purple),Sealed Feystone,1,40
+Velkhana,MR,Investigation (Purple),Sealed Feystone,1,80
+Velkhana,MR,Investigation (Purple),Carved Feystone,1,20
 Velkhana,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Velkhana,MR,Guiding Lands (Low),Aurora Crownhorn,1,37
 Velkhana,MR,Guiding Lands (Mid),Aurora Crownhorn,1,63
@@ -4703,8 +4699,8 @@ Seething Bazelgeuse,MR,Investigation (Gold),Scorching Silverwing,1,13
 Seething Bazelgeuse,MR,Investigation (Gold),Flickering Silvershell,3,12
 Seething Bazelgeuse,MR,Investigation (Gold),Bazelgeuse Flail,1,11
 Seething Bazelgeuse,MR,Investigation (Gold),Bazelgeuse Gem,1,10
-Seething Bazelgeuse,MR,Investigation (Purple),Carved Feystone,1,60
-Seething Bazelgeuse,MR,Investigation (Purple),Sealed Feystone,1,40
+Seething Bazelgeuse,MR,Investigation (Purple),Sealed Feystone,1,80
+Seething Bazelgeuse,MR,Investigation (Purple),Carved Feystone,1,20
 Seething Bazelgeuse,MR,Guiding Lands (Low),Dragonvein Solidbone,1,63
 Seething Bazelgeuse,MR,Guiding Lands (Low),Crimson Blastscale,1,37
 Seething Bazelgeuse,MR,Guiding Lands (Mid),Crimson Blastscale,1,63
@@ -4760,8 +4756,8 @@ Blackveil Vaal Hazak,MR,Investigation (Gold),Vaal Hazak Fellwing,1,18
 Blackveil Vaal Hazak,MR,Investigation (Gold),Large Elder Dragon Gem,1,16
 Blackveil Vaal Hazak,MR,Investigation (Gold),Deathweaver Membrane,2,14
 Blackveil Vaal Hazak,MR,Investigation (Gold),Vaal Hazak Hardclaw,2,12
-Blackveil Vaal Hazak,MR,Investigation (Purple),Carved Feystone,1,60
-Blackveil Vaal Hazak,MR,Investigation (Purple),Sealed Feystone,1,40
+Blackveil Vaal Hazak,MR,Investigation (Purple),Sealed Feystone,1,80
+Blackveil Vaal Hazak,MR,Investigation (Purple),Carved Feystone,1,20
 Blackveil Vaal Hazak,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Blackveil Vaal Hazak,MR,Guiding Lands (Low),Twilight Fang,1,37
 Blackveil Vaal Hazak,MR,Guiding Lands (Mid),Twilight Fang,1,63
@@ -4814,8 +4810,8 @@ Namielle,MR,Investigation (Gold),Namielle Lash,1,18
 Namielle,MR,Investigation (Gold),Large Elder Dragon Gem,1,16
 Namielle,MR,Investigation (Gold),Namielle Finehide,3,13
 Namielle,MR,Investigation (Gold),Namielle Hardclaw,3,11
-Namielle,MR,Investigation (Purple),Carved Feystone,1,60
-Namielle,MR,Investigation (Purple),Sealed Feystone,1,40
+Namielle,MR,Investigation (Purple),Sealed Feystone,1,80
+Namielle,MR,Investigation (Purple),Carved Feystone,1,20
 Namielle,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Namielle,MR,Guiding Lands (Low),Enchanting Finehide,1,37
 Namielle,MR,Guiding Lands (Mid),Enchanting Finehide,1,63
@@ -4872,8 +4868,8 @@ Savage Deviljho,MR,Investigation (Gold),Black Blood,2,16
 Savage Deviljho,MR,Investigation (Gold),Deviljho Crook,1,16
 Savage Deviljho,MR,Investigation (Gold),Deviljho Ripper,2,15
 Savage Deviljho,MR,Investigation (Gold),Deviljho Gem,1,10
-Savage Deviljho,MR,Investigation (Purple),Carved Feystone,1,60
-Savage Deviljho,MR,Investigation (Purple),Sealed Feystone,1,40
+Savage Deviljho,MR,Investigation (Purple),Sealed Feystone,1,80
+Savage Deviljho,MR,Investigation (Purple),Carved Feystone,1,20
 Savage Deviljho,MR,Guiding Lands (Low),Dragonvein Solidbone,1,63
 Savage Deviljho,MR,Guiding Lands (Low),Bloodstained Ebonhide,1,37
 Savage Deviljho,MR,Guiding Lands (Mid),Bloodstained Ebonhide,1,63
@@ -4937,8 +4933,8 @@ Ruiner Nergigante,MR,Investigation (Gold),Large Elder Dragon Gem,1,16
 Ruiner Nergigante,MR,Investigation (Gold),Eternal Regrowth Plate,2,12
 Ruiner Nergigante,MR,Investigation (Gold),Nergigante Cortex,3,10
 Ruiner Nergigante,MR,Investigation (Gold),Immortal Shard,3,8
-Ruiner Nergigante,MR,Investigation (Purple),Carved Feystone,1,60
-Ruiner Nergigante,MR,Investigation (Purple),Sealed Feystone,1,40
+Ruiner Nergigante,MR,Investigation (Purple),Sealed Feystone,1,80
+Ruiner Nergigante,MR,Investigation (Purple),Carved Feystone,1,20
 Ruiner Nergigante,MR,Guiding Lands (Low),Elder Dragonvein Bone,1,63
 Ruiner Nergigante,MR,Guiding Lands (Low),Extinction Greathorn,1,37
 Ruiner Nergigante,MR,Guiding Lands (Mid),Extinction Greathorn,1,63
@@ -5234,8 +5230,8 @@ Gold Rathian,MR,Investigation (Gold),Rathian Mantle,1,18
 Gold Rathian,MR,Investigation (Gold),Gold Rathian Cortex,3,15
 Gold Rathian,MR,Investigation (Gold),Gold Rathian Shard,3,13
 Gold Rathian,MR,Investigation (Gold),Rathian Weave,2,12
-Gold Rathian,MR,Investigation (Purple),Carved Feystone,1,60
-Gold Rathian,MR,Investigation (Purple),Sealed Feystone,1,40
+Gold Rathian,MR,Investigation (Purple),Sealed Feystone,1,80
+Gold Rathian,MR,Investigation (Purple),Carved Feystone,1,20
 Gold Rathian,MR,Guiding Lands (Low),Dragonvein Solidbone,1,63
 Gold Rathian,MR,Guiding Lands (Low),Moonlight Scale,1,37
 Gold Rathian,MR,Guiding Lands (Mid),Moonlight Scale,1,63
@@ -5291,8 +5287,8 @@ Silver Rathalos,MR,Investigation (Gold),Silver Rathalos Lash,1,19
 Silver Rathalos,MR,Investigation (Gold),Rathalos Mantle,1,18
 Silver Rathalos,MR,Investigation (Gold),Silver Rathalos Cortex,3,12
 Silver Rathalos,MR,Investigation (Gold),Silver Rathalos Shard,3,10
-Silver Rathalos,MR,Investigation (Purple),Carved Feystone,1,60
-Silver Rathalos,MR,Investigation (Purple),Sealed Feystone,1,40
+Silver Rathalos,MR,Investigation (Purple),Sealed Feystone,1,80
+Silver Rathalos,MR,Investigation (Purple),Carved Feystone,1,20
 Silver Rathalos,MR,Guiding Lands (Low),Dragonvein Solidbone,1,63
 Silver Rathalos,MR,Guiding Lands (Low),Scorching Scale,1,37
 Silver Rathalos,MR,Guiding Lands (Mid),Scorching Scale,1,63
@@ -5323,8 +5319,8 @@ Rajang,MR,Plunderblade,Rajang Hardfang,1,30
 Rajang,MR,Plunderblade,Rajang Hardclaw,1,24
 Rajang,MR,Plunderblade,Gold Rajang Pelt+,1,1
 Rajang,MR,Bandit Mantle,Magnificent Pelt,1,100
-Rajang,MR,Hunt (Bronze),Rajang Wildpelt,1,32
-Rajang,MR,Hunt (Bronze),Rajang Hardfang,1,23
+Rajang,MR,Hunt (Bronze),Rajang Hardfang,1,32
+Rajang,MR,Hunt (Bronze),Rajang Wildpelt,1,23
 Rajang,MR,Hunt (Bronze),Rajang Hardclaw,1,20
 Rajang,MR,Hunt (Bronze),Rajang Tail,1,16
 Rajang,MR,Hunt (Bronze),Rajang Hardhorn,1,9
@@ -5340,8 +5336,8 @@ Rajang,MR,Investigation (Gold),Rajang Hardhorn,1,18
 Rajang,MR,Investigation (Gold),Gold Rajang Pelt+,1,18
 Rajang,MR,Investigation (Gold),Rajang Wildpelt,3,12
 Rajang,MR,Investigation (Gold),Rajang Hardfang,3,10
-Rajang,MR,Investigation (Purple),Carved Feystone,1,60
-Rajang,MR,Investigation (Purple),Sealed Feystone,1,40
+Rajang,MR,Investigation (Purple),Sealed Feystone,1,80
+Rajang,MR,Investigation (Purple),Carved Feystone,1,20
 Rajang,MR,Guiding Lands (Low),Dragonvein Solidbone,1,63
 Rajang,MR,Guiding Lands (Low),Bloodthirsty Glimmerpelt,1,37
 Rajang,MR,Guiding Lands (Mid),Bloodthirsty Glimmerpelt,1,63
@@ -5394,8 +5390,8 @@ Stygian Zinogre,MR,Investigation (Gold),Stygian Zinogre Hardclaw,1,16
 Stygian Zinogre,MR,Investigation (Gold),Stygian Zinogre Skymerald,1,16
 Stygian Zinogre,MR,Investigation (Gold),Stygian Zinogre Dragonhold,2,14
 Stygian Zinogre,MR,Investigation (Gold),Dracophage Bug,3,12
-Stygian Zinogre,MR,Investigation (Purple),Carved Feystone,1,60
-Stygian Zinogre,MR,Investigation (Purple),Sealed Feystone,1,40
+Stygian Zinogre,MR,Investigation (Purple),Sealed Feystone,1,80
+Stygian Zinogre,MR,Investigation (Purple),Carved Feystone,1,20
 Stygian Zinogre,MR,Guiding Lands (Low),Dragonvein Solidbone,1,63
 Stygian Zinogre,MR,Guiding Lands (Low),Gushing Dragonhold,1,37
 Stygian Zinogre,MR,Guiding Lands (Mid),Gushing Dragonhold,1,63
@@ -5485,19 +5481,18 @@ Furious Rajang,MR,Hunt (Bronze),Gold Rajang Pelt+,1,17
 Furious Rajang,MR,Hunt (Bronze),Rajang Hardhorn,1,14
 Furious Rajang,MR,Hunt (Bronze),Ghoulish Gold Gorer,1,9
 Furious Rajang,MR,Hunt (Bronze),Rajang Heart,1,5
-Furious Rajang,MR,Investigation (Silver),Rajang Hardclaw,1,23
-Furious Rajang,MR,Investigation (Silver),Rajang Apoplexy,2,16
-Furious Rajang,MR,Investigation (Silver),Gold Rajang Pelt+,1,15
-Furious Rajang,MR,Investigation (Silver),Rajang Hardhorn,1,15
-Furious Rajang,MR,Investigation (Silver),Rajang Hardfang,2,12
-Furious Rajang,MR,Investigation (Silver),Ghoulish Gold Gorer,1,11
+Furious Rajang,MR,Investigation (Silver),Gold Rajang Pelt+,1,24
+Furious Rajang,MR,Investigation (Silver),Rajang Hardhorn,1,20
+Furious Rajang,MR,Investigation (Silver),Rajang Hardclaw,2,17
+Furious Rajang,MR,Investigation (Silver),Rajang Apoplexy,2,17
+Furious Rajang,MR,Investigation (Silver),Ghoulish Gold Gorer,1,14
 Furious Rajang,MR,Investigation (Silver),Rajang Heart,1,8
-Furious Rajang,MR,Investigation (Gold),Gold Rajang Pelt+,1,21
-Furious Rajang,MR,Investigation (Gold),Rajang Hardhorn,1,21
-Furious Rajang,MR,Investigation (Gold),Ghoulish Gold Gorer,1,18
+Furious Rajang,MR,Investigation (Gold),Ghoulish Gold Gorer,1,25
+Furious Rajang,MR,Investigation (Gold),Gold Rajang Pelt+,1,20
 Furious Rajang,MR,Investigation (Gold),Rajang Heart,1,16
-Furious Rajang,MR,Investigation (Gold),Rajang Apoplexy,3,12
-Furious Rajang,MR,Investigation (Gold),Rajang Hardclaw,2,12
+Furious Rajang,MR,Investigation (Gold),Rajang Hardclaw,3,14
+Furious Rajang,MR,Investigation (Gold),Rajang Apoplexy,3,14
+Furious Rajang,MR,Investigation (Gold),Rajang Hardhorn,2,11
 Furious Rajang,MR,Guiding Lands (Low),Dragonvein Solidbone,1,100
 Furious Rajang,MR,Guiding Lands (Mid),Dragonvein Solidbone,1,100
 Furious Rajang,MR,Guiding Lands (High),Dragonvein Solidbone,1,100
@@ -5679,3 +5674,62 @@ Fatalis,MR,Hunt (Bronze),Fatalis Shard,1,27
 Fatalis,MR,Hunt (Bronze),Fatalis Pectus,1,19
 Fatalis,MR,Hunt (Bronze),Fatalis Fellwing,1,12
 Fatalis,MR,Hunt (Bronze),Fatalis Hardhorn,1,9
+Aptonoth,MR,Body Carve,Raw Meat,1,100
+Jagras,MR,Body Carve,Jagras Shard,1,65
+Jagras,MR,Body Carve,Tough Claw,1,35
+Mernos,MR,Body Carve,Wingdrake Finehide,1,70
+Mernos,MR,Body Carve,Raw Meat,1,30
+Vespoid,MR,Body Carve,Vespoid Razorwing,1,65
+Vespoid,MR,Body Carve,Monster Essence,1,35
+Mosswine,MR,Body Carve,Mosswine Hide,1,100
+Apceros,MR,Body Carve,Raw Meat,1,100
+Kestodon,MR,Body Carve,Kestodon Husk,1,65
+Kestodon,MR,Body Carve,Kestodon Scalp,1,35
+Noios,MR,Body Carve,Screamer Sac,1,70
+Noios,MR,Body Carve,Wingdrake Finehide,1,30
+Gajau,MR,Body Carve,Gajau Thickhide,1,65
+Gajau,MR,Body Carve,Steel Gajau Whisker,1,35
+Kelbi,MR,Body Carve,Prized Pelt,1,60
+Kelbi,MR,Body Carve,White Liver,1,25
+Kelbi,MR,Body Carve,Raw Meat,1,15
+Raphinos,MR,Body Carve,Wingdrake Finehide,1,70
+Raphinos,MR,Body Carve,Raw Meat,1,30
+Shamos,MR,Body Carve,Shamos Shard,1,65
+Shamos,MR,Body Carve,Tough Claw,1,35
+Girros,MR,Body Carve,Girros Shard,1,65
+Girros,MR,Body Carve,Tough Claw,1,35
+Gastodon,MR,Body Carve,Gastodon Husk,1,65
+Gastodon,MR,Body Carve,Gastodon Horn,1,35
+Gastodon,HR,Hunt (Bronze),Gastodon Carapace,1,45
+Gastodon,HR,Hunt (Bronze),Gastodon Horn,1,35
+Gastodon,HR,Hunt (Bronze),Quality Bone,1,20
+Barnos,MR,Body Carve,Barnos Hardclaw,1,65
+Barnos,MR,Body Carve,Wingdrake Finehide,1,35
+Barnos,HR,Hunt (Bronze),Barnos Hide+,1,40
+Barnos,HR,Hunt (Bronze),Barnos Talon,1,30
+Barnos,HR,Hunt (Bronze),Sturdy Bone,2,16
+Barnos,HR,Hunt (Bronze),Dragonvein Crystal,1,14
+Bazelgeuse,HR,Investigation (Purple),Worn Feystone,1,35
+Bazelgeuse,HR,Investigation (Purple),Glowing Feystone,1,34
+Bazelgeuse,HR,Investigation (Purple),Warped Feystone,1,26
+Bazelgeuse,HR,Investigation (Purple),Sullied Streamstone,1,3
+Bazelgeuse,HR,Investigation (Purple),Shining Streamstone,1,2
+Deviljho,HR,Investigation (Purple),Worn Feystone,1,35
+Deviljho,HR,Investigation (Purple),Glowing Feystone,1,34
+Deviljho,HR,Investigation (Purple),Warped Feystone,1,26
+Deviljho,HR,Investigation (Purple),Sullied Streamstone,1,3
+Deviljho,HR,Investigation (Purple),Shining Streamstone,1,2
+Scarred Yian Garuga,MR,Hunt (Bronze),Scratched Shell,1,26
+Scarred Yian Garuga,MR,Hunt (Bronze),Garuga Cortex,1,18
+Scarred Yian Garuga,MR,Hunt (Bronze),Fancy Beak,1,14
+Scarred Yian Garuga,MR,Hunt (Bronze),Garuga Shard,2,13
+Scarred Yian Garuga,MR,Hunt (Bronze),Garuga Silverpelt,1,12
+Scarred Yian Garuga,MR,Hunt (Bronze),Garuga Fellwing,1,9
+Scarred Yian Garuga,MR,Hunt (Bronze),Garuga Lash,1,8
+Kulve Taroth,MR,Break Horns,Kulve Taroth Golden Spiralhorn+,1,97
+Kulve Taroth,MR,Break Horns,Golden Dragonsphire,1,3
+Kulve Taroth,MR,Wound Tail,Kulve Taroth Golden Tailshell+,1,97
+Kulve Taroth,MR,Wound Tail,Golden Dragonsphire,1,3
+Kulve Taroth,MR,Siege Progress,Kulve Taroth Golden Nugget+,1,56
+Kulve Taroth,MR,Siege Progress,Kulve Taroth Golden Scale+,1,27
+Kulve Taroth,MR,Siege Progress,Kulve Taroth Golden Shell+,1,17

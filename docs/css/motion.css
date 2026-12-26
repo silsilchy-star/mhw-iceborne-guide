@@ -1,0 +1,46 @@
+/* 움직임. 기기에서 「동작 줄이기」를 켜면 모두 멈춘다. 0.4초를 넘기지 않고, 조작을 막지 않는다 */
+@media(prefers-reduced-motion:no-preference){
+  /* 화면 전환: 수첩을 넘기듯 살짝 올라온다 */
+  #main.fx-page>*{animation:mv-page .24s ease-out backwards}
+  #main.fx-page .wsel button,#main.fx-page .bands li{animation:mv-rise .26s ease-out backwards;animation-delay:calc(var(--n,0)*32ms)}
+  #main.fx-page .bands li:nth-child(2){--n:1}#main.fx-page .bands li:nth-child(3){--n:2}#main.fx-page .bands li:nth-child(4){--n:3}#main.fx-page .bands li:nth-child(5){--n:4}#main.fx-page .bands li:nth-child(6){--n:5}#main.fx-page .bands li:nth-child(7){--n:6}
+  #main.fx-page .bands::after{transform-origin:left;animation:mv-grow .4s ease-out backwards}
+
+  /* 진행 지도: 커서를 올리면 떠오르고, 고르면 도장처럼 찍힌다 */
+  .nd{transition:transform .16s,box-shadow .16s,border-color .16s}
+  .rb:hover .nd,.rb:focus-visible .nd,.bands li.open .nd{transform:translateY(-3px) scale(1.06)}
+  .bands li.open .rpop{animation:mv-fade .14s ease-out}
+  .rpop button{transition:transform .12s,background-color .14s,border-color .14s}.rpop button:hover{transform:translateX(2px)}
+  #main.fx-band .rb[aria-pressed=true] .nd{animation:mv-stamp .3s ease-out}
+  #main.fx-band .uhead,#main.fx-swap :is(.gear,.keyline,.sk){animation:mv-fade .22s ease-out}
+  #main.fx-swap .gear>*{animation:mv-side .22s ease-out backwards}
+  #main.fx-swap .gear>:nth-child(2){animation-delay:25ms}#main.fx-swap .gear>:nth-child(3){animation-delay:50ms}#main.fx-swap .gear>:nth-child(4){animation-delay:75ms}#main.fx-swap .gear>:nth-child(5){animation-delay:100ms}#main.fx-swap .gear>:nth-child(6){animation-delay:125ms}#main.fx-swap .gear>:nth-child(7){animation-delay:150ms}
+
+  /* 완료 표시: 확인 도장 */
+  .fx-stamp{animation:mv-stamp .32s ease-out}
+
+  /* 상세 창: 넓은 화면은 옆에서, 휴대폰은 아래에서 */
+  #sheet .scrim{animation:mv-fade .18s ease-out}
+  #sheet.in section{animation:mv-drawer .22s cubic-bezier(.2,.8,.3,1)}
+  .sheet-b.next{animation:mv-side .16s ease-out}
+  #toast:not(:empty){animation:mv-toast .2s ease-out}
+  #qres:not([hidden]){animation:mv-fade .12s ease-out}
+  @media(max-width:760px){#sheet.in section{animation-name:mv-up}}
+
+  /* 접힌 내용 펼치기 */
+  details[open]>:not(summary){animation:mv-fade .2s ease-out}
+
+  /* 이동 버튼 화살표 */
+  .btn>.ic:last-child{transition:transform .15s}
+  @media(hover:hover){.btn:hover:not(:disabled)>.ic:last-child:not(:only-child){transform:translateX(2px)}}
+
+  @keyframes mv-page{from{opacity:0;transform:translateY(6px)}}
+  @keyframes mv-rise{from{opacity:0;transform:translateY(8px)}}
+  @keyframes mv-side{from{opacity:0;transform:translateX(6px)}}
+  @keyframes mv-fade{from{opacity:0}}
+  @keyframes mv-grow{from{transform:scaleX(0)}}
+  @keyframes mv-stamp{0%{transform:scale(1.35);opacity:.35}60%{transform:scale(.94);opacity:1}100%{transform:none}}
+  @keyframes mv-drawer{from{transform:translateX(48px);opacity:.3}}
+  @keyframes mv-up{from{transform:translateY(64px);opacity:.3}}
+  @keyframes mv-toast{from{opacity:0;transform:translate(-50%,10px)}}
+}

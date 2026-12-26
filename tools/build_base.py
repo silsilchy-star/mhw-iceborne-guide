@@ -13,7 +13,7 @@ kW = {(norm(x['name_en']), x['weapon_type']): x['name_ko'] for x in R('ko_weapon
 issues = collections.defaultdict(list)
 # 원자료에 빠진 한국어명을 공개 한국어 목록에서 보완 (source/ko_extra.json)
 XK = json.load(open(f'{ROOT}/source/ko_extra.json', encoding='utf-8'))
-for kind, d in (('item', kI), ('monster', kM), ('armor', kA), ('deco', kD), ('skill', kS), ('armorset', kSet), ('bonus', kBon)):
+for kind, d in (('charm', kC), ('item', kI), ('monster', kM), ('armor', kA), ('deco', kD), ('skill', kS), ('armorset', kSet), ('bonus', kBon)):
     for en, v in XK.get(kind, {}).items(): d[norm(en)] = d.get(norm(en)) or v
 # 호석은 같은 계열의 낮은 단계 이름에서 단계 번호만 바꿔 보완
 def charm_name(en):
@@ -37,12 +37,15 @@ kq = {x['id']: x for x in R('ko_quest')}
 for x in kq.values(): x['name_ko'] = x['name_ko'] or XK['quest'].get(x['name_en'], '')
 Q = {}; mord = {}
 DROP = {'50891','995x'}
+RANKS = json.load(open(f'{ROOT}/source/ranks.json', encoding='utf-8'))['quests']
 for x in R('quest_base'):
     i = int(x['id']); cat, st, rk = x['category'], XK['quest_star'].get(x['id'], I(x['stars'])), x['rank']
     if cat in ('arena',): seg, o = None, None
     elif i in ASSIGNED and cat == 'assigned': seg, o = ASSIGNED[i][:2]
     elif i in SPECIAL: seg, o = SPECIAL[i]
     else: seg, o = OPT.get((rk, st), (None, None))
+    # HR 16 이상 퀘스트는 제노-지바 토벌 뒤에 열린다
+    if rk == 'HR' and seg in ('W05', 'W06', 'W07') and (RANKS.get('q' + x['id']) or [0, 0])[1] >= 16: seg, o = 'W08', max(o, 79)
     c = {'assigned':'story','optional':'free','special':'special','event':'event','challenge':'challenge','arena':'arena'}[cat]
     k = kq[x['id']]
     goals = [dict(m=mons[m['monster_en']], n=I(m['quantity'])) for m in qm[x['id']] if m['is_objective'] == 'TRUE' and m['monster_en'] in mons]
@@ -50,7 +53,7 @@ for x in R('quest_base'):
     # 자유 퀘스트는 별 등급보다 늦게 처음 만나는 몬스터가 있으면 그 시점으로 미룬다
     if cat == 'optional' and o:
         late = max([MON_ORD.get((m['monster_en'], rk), 0) for m in qm[x['id']] if m['is_objective'] == 'TRUE' and m['monster_en'] not in ('Velkhana', 'Zorah Magdaros')] + [0])
-        if late > o: o = late; seg = 'I07' if 160 <= o < 170 else seg
+        if late > o: o = late; seg = 'I07' if 160 <= o < 170 else 'W08' if 79 <= o < 100 else seg
     q = dict(id='q' + x['id'], ko=k['name_ko'] or None, en=k['name_en'], cat=c, rank=rk, star=st, type=x['quest_type'], loc=loc[x['location_en']]['id'],
              obj=k['objective_ko'] or XK['objective'].get(x['id']), objEn=k['objective_en'], goals=goals, others=others, seg=seg, ord=o, zenny=I(x['zenny']))
     if k['note']: q['fixed'] = 1
@@ -99,9 +102,15 @@ for x in combo: src[x['result']].append(['c', x['first'], x['second'], I(x['quan
 for it, (o, note) in MANUAL.items():
     if not src[it]: add(it, o, ['t', note])
 if miss: issues['mon-ord'] = sorted(miss)
-items = {}
+# 번호는 source/item_ids.json에 적힌 것을 그대로 쓰고, 새 소재만 뒤 번호를 받는다. 덧입기 전용 소재(i1001부터)는 그 번호를 쓴다
+IDS = json.load(open(f'{ROOT}/source/item_ids.json', encoding='utf-8'))
+ADDED = {v['en']: f'i{n}' for n, v in enumerate(json.load(open(f'{ROOT}/source/item_sources.json', encoding='utf-8'))['add'], 1001) if v.get('en')}
+items = {}; last = 2000
 def item(en):
-    if en not in items: items[en] = 'i%d' % (len(items) + 1)
+    global last
+    if en not in items:
+        items[en] = IDS.get(en) or ADDED.get(en)
+        if not items[en]: last += 1; items[en] = f'i{last}'
     return items[en]
 def craft(x):
     return [[item(x[f'item{i}_name']), I(x[f'item{i}_qty'])] for i in range(1, 5) if x.get(f'item{i}_name')]
@@ -212,9 +221,37 @@ for x in R('monster_base'):
     n = x['name_en']; mm = dict(id=mons[n], en=n, ko=name(kM, n, 'monster'), large=n in large, ords={r: mord.get((n, r)) for r in ('LR','HR','MR') if mord.get((n, r)) and any(s[0]=='m' and s[1]==mons[n] and s[2]==r for v in src.values() for s in v)} if n in large else {})
     if n in large: mm.update(weak=wk.get(n, []), hz=hz.get(n, []), ail={k: ailv[n][k] for k in ail.get(n, [])}, hab=hab.get(n, []), traps=[bool(x['pitfall_trap']), bool(x['shock_trap']), bool(x['vine_trap'])])
     M.append(mm)
+# ── 원자료에 빠진 장비 (source/extra_gear.json). 기존 id가 밀리지 않도록 가장 뒤에 붙인다
+XG = json.load(open(f'{ROOT}/source/extra_gear.json', encoding='utf-8')); aid = max(int(a['id'][1:]) for a in armor); ben = {b_['en']: b_ for b_ in bon.values()}
 base = {x['name_en']: x for x in R('item_base')}
 for n in list(src):  # 몬스터 소재는 제작에 안 쓰여도 수록
     if any(s[0] == 'm' for s in src[n]): item(n)
+for n in list(src):  # 퀘스트 보수도 제작에 안 쓰여도 수록
+    if any(s[0] == 'q' for s in src[n]): item(n)
+xord = lambda rows: (lambda v: None if not v or None in v else max(v))([iord.get(n) for n, _ in rows])
+for x in XG['sets']:
+    s = dict(id=f'set{len(sets) + 1}', en=x['en'], ko=x['ko'], rank=x['rank'], mon=None, bonus=ben[x['bonus']]['id'] if x['bonus'] else None, x=1); sets.append(s)
+    for k in ('get',):
+        if x.get(k): s[k] = x[k]
+    if x.get('mats'): s['mats'] = [[item(n), q] for n, q in x['mats']]
+    tw = next((z for z in sets if z['en'] == x.get('twin')), None)
+    if tw: s['twin'] = tw['id']; tw['twin'] = s['id']
+    for p, v in x['parts'].items():
+        aid += 1; o = next((a for a in armor if tw and a['set'] == tw['id'] and a['part'] == p), None)
+        # 성별만 다른 방어구는 성능이 같으므로 계산에서는 한 번만 쓴다 (ord 없음)
+        a = dict(id=f'a{aid}', en=v['en'], ko=v['ko'], part=p, rar=x['rar'], set=s['id'], rank=x['rank'], bonus=s['bonus'], slots=v['slots'], sk=[[S(n), l] for n, l in v['sk']], df=v['df'], res=v['res'],
+                 craft=o['craft'] if o else [[item(n), q] for n, q in v.get('craft', [])], ord=None)
+        if x.get('gender'): a['gender'] = x['gender']
+        if o: a['twin'] = o['id']; o['twin'] = a['id']; assert (sorted(o['sk']), o['slots'], o['res'], o['df'][0]) == (sorted(a['sk']), a['slots'], a['res'], a['df'][0]), (o, a)
+        armor.append(a)
+WI = {(w['en'], w['type']): w for w in weap}
+for n, x in enumerate(XG['weapons'], 30001):
+    pv = WI.get((x['prev'], x['type'])); c = {k: [[item(i), q] for i, q in v] for k, v in x['craft'].items()}; o = xord(x['craft'].get('create') or x['craft']['upgrade'])
+    if pv and o is not None: o = None if pv['ord'] is None else max(o, pv['ord'])
+    w = dict(id=f'w{n}', en=x['en'], ko=x['ko'], type=x['type'], prev=pv['id'] if pv else None, rar=x['rar'], atk=x['atk'], raw=round(x['atk'] / ML[x['type']]), aff=x['aff'], df=x['df'], el=x['el'], hidden=False, slots=x['slots'], sharp=x['sharp'], sharpMax=x['maxed'], craft=c, ord=o)
+    for k in ('phial', 'seal'):
+        if x.get(k): w[k] = x[k]
+    WI[x['en'], x['type']] = w; weap.append(w)
 IT = []
 for n, i in list(items.items()):
     ss = []
@@ -225,6 +262,9 @@ for n, i in list(items.items()):
 out = dict(monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, locs=list(loc.values()))
 import ranks
 ranks.apply(out, f'{ROOT}/source/ranks.json', json.load(open(f'{ROOT}/source/event_status.json')))
+# 행사 퀘스트의 랭크는 위에서 정해지므로 HR 16 이상을 여기서 한 번 더 뒤로 보낸다
+for q in out['quests']:
+    if q['rank'] == 'HR' and q['seg'] in ('W05', 'W06', 'W07') and q.get('rk') and q['rk'][0] >= 16: q['seg'], q['ord'] = 'W08', max(q['ord'], 79)
 os.makedirs(f'{ROOT}/build', exist_ok=True)
 json.dump(out, open(f'{ROOT}/build/base.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({k: sorted(set(map(str, v))) for k, v in issues.items()}, open(f'{ROOT}/build/issues.json', 'w'), ensure_ascii=False, indent=1)

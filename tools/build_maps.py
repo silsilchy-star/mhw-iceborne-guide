@@ -5,7 +5,7 @@ R = Path(__file__).resolve().parent.parent
 S = json.loads((R / 'source/maps.json').read_text(encoding='utf8'))
 D = json.loads(re.search(r'=\s*(\{.*\})', (R / 'docs/js/data.js').read_text(encoding='utf8'), re.S).group(1))
 KO = {r['name_en']: r['name_ko'] for r in csv.DictReader(open(R / 'source/ko_item.csv', encoding='utf8')) if r['name_ko']}
-IID = {i['en']: i['id'] for i in D['items']}
+IID = {i['en']: i['id'] for i in D['items'] if i['en']}
 MID = {m['en']: m['id'] for m in D['monsters']}
 LOC = {l['id']: l for l in D['locs']}
 G = lambda s: [x.strip() for x in s.split(',')]

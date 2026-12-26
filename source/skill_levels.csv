@@ -407,13 +407,15 @@ Full Bloom's Gift,1,【만개 특집】특별 보수 발생 확률이 상승한�
 Full Bloom Gratitude,1,【만개 특집】특별 보수 발생 확률이 크게 상승한다. (퀘스트 도중에는 효과를 얻을 수 없음),Greatly increases odds of getting special Full Bloom rewards. (No effect when joining mid-quest.)
 Element Conversion,1,방어 스테이터스의 속성 내성치가 높을수록 장비하고 있는 무기의 속성치가 상승한다.,Equipped weapon's elemental power increases as your armor's elemental resistance increases.
 All Elemental Resistance,1,모든 속성의 내성치 1.2배,Increases all elemental resistances +20%.
-Clutch Claw Boost,1,,"Clutch claw weapon attacks wound monsters easier, and have a better chance of dropping slinger ammo."
-Inheritance,1,,Removes the skill level cap for the skill secrets.
-Transcendance,1,,Grants True Razor Sharp/Spare Shot. Health/Stamina +100 at the start of a quest or after fainting. (Effect doesn't stack.)
-Fun Fright's Gift,1,,Increases odds of getting special Fun Fright rewards. (No effect when joining mid-quest.)
-Fun Fright's Gratitude,1,,Greatly increases odds of getting special Fun Fright rewards. (No effect when joining mid-quest.)
-Sizzling Gift,1,,Increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)
-Sizzling Gratitude,1,,Greatly increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)
-Coldproof,1,,Nullifies the effects of cold weather.
-Provoker,1,,Increases the attention drawn when attacking a monster.
-Safe Landing,1,,Allows you to quickly recover from heavy attacks that blow you back when you have your weapon unsheathed.
+Clutch Claw Boost,1,"클러치 무기 공격 한 번으로 상처를 내기 쉬워지고, 슬링어 탄이 떨어질 확률도 올라간다.","Clutch claw weapon attacks wound monsters easier, and have a better chance of dropping slinger ammo."
+Inheritance,1,극의에 의해 제한된 스킬 레벨 상한이 모두 잠금 해제된다.,Removes the skill level cap for the skill secrets.
+Transcendance,1,진-명검/탄환 절약이 발동한다. 퀘스트를 시작하거나 힘이 다했을 때 체력과 스태미나가 100 오른다(다른 효과와 중복되지 않음).,Grants True Razor Sharp/Spare Shot. Health/Stamina +100 at the start of a quest or after fainting. (Effect doesn't stack.)
+Fun Fright's Gift,1,【호러나이트】 특별 보수 발생 확률이 상승한다.(퀘스트 도중에는 효과를 얻을 수 없음),Increases odds of getting special Fun Fright rewards. (No effect when joining mid-quest.)
+Fun Fright's Gratitude,1,【호러나이트】 특별 보수 발생 확률이 크게 상승한다.(퀘스트 도중에는 효과를 얻을 수 없음),Greatly increases odds of getting special Fun Fright rewards. (No effect when joining mid-quest.)
+Sizzling Gift,1,【정열 특집】 특별 보수 발생 확률이 상승한다.(퀘스트 도중에는 효과를 얻을 수 없음),Increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)
+Sizzling Gratitude,1,【정열 특집】 특별 보수 발생 확률이 크게 상승한다.(퀘스트 도중에는 효과를 얻을 수 없음),Greatly increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)
+Coldproof,1,추위에 의한 영향을 무효화한다.,Nullifies the effects of cold weather.
+Provoker,1,몬스터를 공격할 때 표적이 되기 쉬워진다.,Increases the attention drawn when attacking a monster.
+Safe Landing,1,발도 중에 큰 공격을 맞고 날아갔을 때 빠르게 자세를 바로잡을 수 있다.,Allows you to quickly recover from heavy attacks that blow you back when you have your weapon unsheathed.
+Survivor's Immunity,1,좀비 상태와 독기 침식 상태를 무효화한다.,Prevents zombie and effluvial buildup.
+Igni Sign,1,강력한 화염 마법 「이그니 표식」을 사용할 수 있다.,Allows use of the Igni Sign.

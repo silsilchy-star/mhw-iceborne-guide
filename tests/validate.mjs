@@ -131,8 +131,8 @@ T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323'
   T('덧입기: 소재와 퀘스트 연결', L.flatMap(o => [...o.m, ...(o.alt || [])].filter(m => !(m[1] > 0) || !ix[m[0]]?.src?.length).concat(o.q.filter(q => !ix[q]))));
   const add = JSON.parse(fs.readFileSync(new URL('../source/item_sources.json', import.meta.url), 'utf8')), byKo = Object.fromEntries(D.items.map(i => [i.ko || i.ja, i])), use = new Set(L.flatMap(o => [...o.m, ...(o.alt || [])].map(m => m[0])));
   T('소재: 입수처가 빈 소재 없음', D.items.flatMap(i => [!i.src.length && i.ko, i.src.some(s => s[0] === 'q' ? !ix[s[1]] || !(s[3] > 0 || s[3] === null) : 'et'.includes(s[0]) && (!s[1] || /지대별 상세 미확인|[\u00b7\u30fb]/.test(s[1]))) && i.ko]));
-  T('소재: 보충한 입수처는 근거가 있고 자료와 같음', [...Object.entries(add.fill), ...add.add.map(a => [a.ko || a.ja, a])].map(([k, a]) => (!a.ev.length || JSON.stringify(byKo[k]?.src) !== JSON.stringify(a.src)) && k));
-  T('소재: 덧입기 전용 소재는 덧입기에 쓰임', D.items.filter(i => +i.id.slice(1) > 1000 && !use.has(i.id)).map(i => i.ko));
+  T('소재: 보충한 입수처는 근거가 있고 자료와 같음', [...Object.entries(add.fill), ...add.add.map(a => [a.ko || a.ja, a])].map(([k, a]) => (!a.ev.length || a.src.some(s => !byKo[k]?.src.some(z => z[0] === s[0] && z[1] === s[1] && (s[0] !== 'q' || s[3] == null || z[3] === s[3])))) && k));
+  T('소재: 덧입기 전용 소재는 덧입기에 쓰임', D.items.filter(i => +i.id.slice(1) > 1000 && +i.id.slice(1) < 2000 && !use.has(i.id)).map(i => i.ko));
   T('소재: 축제 티켓은 축제 기간과 마카연금을 함께 안내', add.add.concat(Object.entries(add.fill).map(([ko, a]) => ({ ko, ...a }))).filter(a => a.src.some(s => /축제【/.test(s[1]))).map((a, i, l) => (l.length !== 15 || !a.src.some(s => /^마카연금/.test(s[1]))) && a.ko));
   T('덧입기: 출처와 불일치 표시', L.map(o => ((!o.gw && !o.g8 && o.kv !== 'game') || (o.chk === 'diff') !== !!o.alt || !!o.alt !== !!o.altsrc) && o.ko));
   const proof = JSON.parse(fs.readFileSync(new URL('../source/layered-proof.json', import.meta.url), 'utf8'));
@@ -143,4 +143,18 @@ T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323'
 T('세팅 검증 결과 페이지와 CSV가 지금 세팅과 일치', [spawnSync(process.execPath, [fileURLToPath(new URL('../tools/trial.cjs', import.meta.url))], { stdio: 'ignore' }).status !== 0 && 'node tools/trial.cjs --write 필요']);
 T('구형 Safari가 읽지 못하는 정규식 없음', fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => f.endsWith('.js') && /\(\?<[=!]/.test(fs.readFileSync(new URL('../docs/js/' + f, import.meta.url), 'utf8'))));
 T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/community.json', 'source/boss.json'].filter(f => /[가-힣]−[가-힣]|무페토 지바|맘 타로트|제노 지바/.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'))));
+// ── 원자료 대조에서 고친 항목이 되돌아가지 않게 한다
+{ const rd = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), ids = JSON.parse(rd('../source/item_ids.json')), byEn = Object.fromEntries(D.items.map(i => [i.en, i.id])), so = s => s.map(String).sort(), ko = (k, n) => D[k].find(x => x.ko === n);
+  T('소재 번호가 바뀌지 않음(저장한 목표와 링크)', Object.entries(ids).map(([en, id]) => byEn[en] !== id && en + byEn[en]));
+  T('HR 16부터 받는 퀘스트가 앞 구간에 없음', D.quests.filter(q => q.rank === 'HR' && q.rk?.[0] >= 16 && ['W05', 'W06', 'W07'].includes(q.seg)).map(q => q.id + q.ko));
+  T('예리도 눈금 합계', D.weapons.map(w => w.sharp && (s => s % 50 || s < 250 || s > 400)(w.sharp.reduce((a, b) => a + b, 0)) && w.ko + w.sharp));
+  T('한국어 이름이 없는 장비, 스킬, 소재 없음', ['skills', 'bonuses', 'charms', 'decos', 'weapons', 'armor', 'sets', 'items'].flatMap(k => D[k].filter(x => !x.ko && !x.ja).map(x => k + ' ' + x.en)));
+  T('스킬 설명은 한국어', D.skills.flatMap(s => s.lv.map(v => v && !/[가-힣]/.test(v) && s.en)));
+  T('같은 이름의 호석 없음', (() => { const u = {}; return D.charms.map(c => { const r = u[c.ko]; u[c.ko] = 1; return r && c.ko; }); })());
+  T('고친 값 유지: 방풍의 호석Ⅴ 소재, 안쟈나프 약점', [!JSON.stringify(ko('charms', '방풍의 호석Ⅴ').craft).includes('",3]'), ko('monsters', '안쟈나프').weak[0].el.join() !== '0,3,2,2,1']);
+  T('따로 넣은 장비는 받는 방법이나 짝이 있음', D.sets.filter(s => s.x).map(s => !s.get && !s.twin && !D.armor.some(a => a.set === s.id && a.craft.length) && s.ko));
+  T('여성, 남성 전용 짝은 성능이 같음', D.armor.filter(a => a.twin).map(a => { const b = ix[a.twin]; return (!b || JSON.stringify([a.part, a.rar, a.slots, so(a.sk), a.df, a.res]) !== JSON.stringify([b.part, b.rar, b.slots, so(b.sk), b.df, b.res])) && a.ko; }));
+  const files = fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => /^(hunt-road|timeline|map|layered|trial|icons)\.js$/.test(f));
+  T('모든 화면 문구에 가운뎃점 없음', files.flatMap(f => rd('../docs/js/' + f).split('\n').filter(l => !l.trim().startsWith('//') && !/replace\(\/\[/.test(l) && /[\u00b7\u30fb]/.test(l)).map(l => f + l.slice(0, 60))));
+  T('움직임은 「동작 줄이기」를 지킴', [!/^\/\*[^]*?\*\/\s*@media\(prefers-reduced-motion:no-preference\)\{[^]*\}\s*$/.test(rd('../docs/css/motion.css'))]); }
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);

@@ -1565,11 +1565,11 @@ id,name_en,rarity,type,gender,slot_1,slot_2,slot_3,defense_base,defense_max,defe
 1558,Passionate Arms α+,10,arms,both,4,3,0,156,188,208,1,4,1,1,1
 1559,Passionate Belt α+,10,waist,both,1,1,0,156,188,208,1,4,1,1,1
 1560,Passionate Leggings α+,10,legs,both,1,1,0,156,188,208,1,4,1,1,1
-1561,Demonlord Hair α+,11,head,both,4,0,0,162,186,206,1,1,1,4,1
-1562,Demonlord Cloak α+,11,chest,both,2,2,0,162,186,206,1,1,1,4,1
-1563,Demonlord Blackarm α+,11,arms,both,4,0,0,162,186,206,1,1,1,4,1
-1564,Demonlord Leather Belt α+,11,waist,both,1,1,0,162,186,206,1,1,1,4,1
-1565,Demonlord Boots α+,11,legs,both,4,0,0,162,186,206,1,1,1,4,1
+1561,Demonlord Hair α+,11,head,both,4,0,0,162,186,206,1,1,4,1,1
+1562,Demonlord Cloak α+,11,chest,both,2,2,0,162,186,206,1,1,4,1,1
+1563,Demonlord Blackarm α+,11,arms,both,4,0,0,162,186,206,1,1,4,1,1
+1564,Demonlord Leather Belt α+,11,waist,both,1,1,0,162,186,206,1,1,4,1,1
+1565,Demonlord Boots α+,11,legs,both,4,0,0,162,186,206,1,1,4,1,1
 1571,Dragonhead α+,12,head,both,3,2,2,180,198,218,-1,2,2,0,-4
 1572,Dragonhide α+,12,chest,both,4,4,3,180,198,218,-1,2,2,0,-4
 1573,Dragonclaws α+,12,arms,both,4,1,0,180,198,218,-1,2,2,0,-4

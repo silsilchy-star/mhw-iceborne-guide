@@ -382,14 +382,14 @@ Behemoth,Forelegs,50,40,45,5,10,5,5,15,0
 Behemoth,Hindlegs,30,55,10,0,10,10,25,5,0
 Behemoth,Tail,45,25,15,25,5,15,5,5,0
 Behemoth,Behind,50,25,35,25,20,20,20,10,0
-Leshen,Head,65,65,50,25,0,15,10,15,100
-Leshen,Torso,45,45,25,20,0,10,5,10,0
-Leshen,Arms,45,45,30,20,0,10,5,10,0
-Leshen,Legs,45,45,30,20,0,10,5,10,0
-Ancient Leshen,Head,65,65,60,25,0,15,10,15,100
-Ancient Leshen,Torso,45,45,45,20,0,10,5,10,0
-Ancient Leshen,Arms,45,45,50,20,0,10,5,10,0
-Ancient Leshen,Legs,45,45,50,20,0,10,5,10,0
+Leshen,Head,65,65,60,25,0,15,10,15,100
+Leshen,Torso,45,45,45,20,0,10,5,10,0
+Leshen,Arms,45,45,50,20,0,10,5,10,0
+Leshen,Legs,45,45,50,20,0,10,5,10,0
+Ancient Leshen,Head,65,65,50,25,0,15,10,15,100
+Ancient Leshen,Torso,45,45,25,20,0,10,5,10,0
+Ancient Leshen,Arms,45,45,30,20,0,10,5,10,0
+Ancient Leshen,Legs,45,45,30,20,0,10,5,10,0
 Gajalaka,Head,80,90,90,35,30,50,40,10,100
 Gajalaka,Body,45,65,70,35,30,50,40,10,0
 Beotodus,Head,46,50,45,25,10,15,0,0,100

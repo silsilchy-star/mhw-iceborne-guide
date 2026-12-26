@@ -4,7 +4,7 @@ function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK
   const order = q => q.id==='q51605' ? 163.5 : q.ord || 900 + q.rk[0];
   const steps = [];
   D.quests.filter(q=>q.cat==='story'||q.cat==='special'||extras.includes(q.id))
-    .sort((a,b)=>SI[a.seg]-SI[b.seg] || order(a)-order(b) || (a.rk?.[0]??9999)-(b.rk?.[0]??9999))
+    .sort((a,b)=>SI[a.seg]-SI[b.seg] || (a.rk?.[0]??9999)-(b.rk?.[0]??9999) || order(a)-order(b))
     .forEach(q=>{
       const targets = q.id==='q50905' ? ['m50'] : q.goals.map(g=>g.m);
       targets.filter(id=>X[id].large).forEach(id=>steps.push({q,m:X[id],key:q.id+'-'+id}));
@@ -25,10 +25,10 @@ function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK
     const materials=new Set(list.flatMap(x=>(reward[x.id]||[]).map(r=>r.item)));
     const options=Array.from(materials).sort((a,b)=>N(a).localeCompare(N(b),'ko'))
       .map(item=>'<option value="'+item.id+'">'+N(item)+'</option>').join('');
-    return `<details class="trail-compare"><summary>같은 몬스터의 퀘스트 비교 · ${list.length}건</summary>
+    return `<details class="trail-compare"><summary>같은 몬스터의 퀘스트 비교 ${list.length}건</summary>
     ${options?'<label>보수 소재<select aria-label="비교할 보수 소재"><option value="">전체 퀘스트</option>'+options+'</select></label><p class="s sub">소재를 고르면 해당 소재가 보수에 등록된 퀘스트만 표시됩니다. 갈무리와 부위 파괴 보수는 제외합니다.</p>':''}
-    ${list.map(x=>`<div data-quest="${x.id}"><small>${info({q:x})} · ${x.rk?rkTx(x.rk[0])+' 이상':'게임에서 수주 조건 확인'}${x===q?' · 현재 선택':''}</small>
-    <button class="lk" data-s="${x.id}">${N(x)}</button><span>${N(x.loc)} · ${x.zenny==null?'보수금 미확인':x.zenny.toLocaleString('ko-KR')+' z'}</span><strong></strong></div>`).join('')}</details>`;
+    ${list.map(x=>`<div data-quest="${x.id}"><small>${info({q:x})} / ${x.rk?rkTx(x.rk[0])+' 이상':'게임에서 수주 조건 확인'}${x===q?' (현재 선택)':''}</small>
+    <button class="lk" data-s="${x.id}">${N(x)}</button><span>${N(x.loc)} / ${x.zenny==null?'보수금 미확인':x.zenny.toLocaleString('ko-KR')+' z'}</span><strong></strong></div>`).join('')}</details>`;
   }
   let focusId='', returnToRoad=false, mountedKey='';
   function html(){
@@ -69,7 +69,7 @@ function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK
     <div class="trail-heading"><h1>몬스터 로드맵</h1>${goalButton}</div>
     <div class="trail-tools"><span>대형 몬스터 ${new Set(visible.map(t=>t.m.id)).size}종</span>
     <button id="trail-filter" aria-pressed="${required}">${required?'✓ ':''}필수 임무만 보기</button></div>
-    <p class="s sub">${required?'전체 순번을 유지합니다. 대형 몬스터가 없는 임무는 아래 구간별 목록에서 확인하세요.':'몬스터 이름을 눌러 검색하세요. 특별 임무와 자유·이벤트 퀘스트도 포함합니다.'}</p>
+    <p class="s sub">${required?'전체 순번을 유지합니다. 대형 몬스터가 없는 임무는 아래 구간별 목록에서 확인하십시오.':'몬스터 이름을 눌러 검색하십시오. 특별 임무, 자유 퀘스트, 이벤트 퀘스트도 포함합니다.'}</p>
     <div class="trail-grid"><aside><div class="trail-index">${rows}</div></aside>
     <div class="trail-focus"><div class="trail-nav">
     ${arrow(-1,'trail-prev','이전 몬스터')}
@@ -112,7 +112,7 @@ function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK
       root.querySelectorAll('[data-quest]').forEach(row=>{
         const found=(reward[row.dataset.quest]||[]).filter(r=>r.item.id===picker.value);
         row.hidden=!!picker.value&&!found.length;
-        row.querySelector('strong').textContent=found.map(r=>'×'+r.count+' · '+r.chance+'%').join(' / ');
+        row.querySelector('strong').textContent=found.map(r=>'×'+r.count+' '+r.chance+'%').join(' / ');
       });
     };
     function close(){panel.hidden=true;trigger.setAttribute('aria-expanded','false');}

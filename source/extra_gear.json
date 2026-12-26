@@ -1,0 +1,3107 @@
+{
+ "_source": "https://mhworld.kiranico.com/ko 와 https://docs.mhw-db.com 을 부위별로 대조함",
+ "_checked": "2026-12-26",
+ "sets": [
+  {
+   "en": "Ryu",
+   "ko": "Ryu",
+   "rank": "LR",
+   "rar": 2,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Ryu's Head",
+     "ko": "Ryu 페이스",
+     "slots": [],
+     "df": [
+      12,
+      44
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Ryu's Karate Gi",
+     "ko": "Ryu 보디",
+     "slots": [],
+     "df": [
+      12,
+      44
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Health Boost",
+       1
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Ryu's Arms",
+     "ko": "Ryu 암",
+     "slots": [],
+     "df": [
+      12,
+      44
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Latent Power",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Ryu's Torso",
+     "ko": "Ryu 웨스트",
+     "slots": [],
+     "df": [
+      12,
+      44
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Latent Power",
+       1
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Ryu's Legs",
+     "ko": "Ryu 레그",
+     "slots": [],
+     "df": [
+      12,
+      44
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Defense Boost",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "이벤트 퀘스트 보수 「SF V 티켓」으로 생산합니다. 「스트리트 파이터 V」 협업 장비입니다.",
+   "mats": [
+    [
+     "Earth Crystal",
+     30
+    ],
+    [
+     "Monster Bone M",
+     30
+    ],
+    [
+     "Barroth Shell",
+     25
+    ],
+    [
+     "SFV Ticket",
+     35
+    ]
+   ]
+  },
+  {
+   "en": "Butterfly F",
+   "ko": "파피메르",
+   "rank": "LR",
+   "rar": 3,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Butterfly Vertex",
+     "ko": "파피메르테스타",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Evade Window",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonite Ore",
+       2
+      ],
+      [
+       "Coral Crystal",
+       2
+      ],
+      [
+       "Flame Sac",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Butterfly Thorax",
+     "ko": "파피메르페트",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Quick Sheath",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Earth Crystal",
+       2
+      ],
+      [
+       "Coral Crystal",
+       2
+      ],
+      [
+       "Poison Sac",
+       1
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Butterfly Brachia",
+     "ko": "파피메르마노",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Leap of Faith",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Earth Crystal",
+       2
+      ],
+      [
+       "Coral Crystal",
+       2
+      ],
+      [
+       "Aqua Sac",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Butterfly Elytra",
+     "ko": "파피메르앙카",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Honey Hunter",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Earth Crystal",
+       2
+      ],
+      [
+       "Monster Fluid",
+       1
+      ],
+      [
+       "Electro Sac",
+       1
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Butterfly Crura",
+     "ko": "파피메르감바",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Forager's Luck",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonite Ore",
+       2
+      ],
+      [
+       "Monster Fluid",
+       3
+      ],
+      [
+       "Paralysis Sac",
+       1
+      ]
+     ]
+    }
+   },
+   "twin": "King Beetle",
+   "gender": "female"
+  },
+  {
+   "en": "Queen Beetle",
+   "ko": "퀸비트",
+   "rank": "LR",
+   "rar": 3,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Queen Beetle Vertex",
+     "ko": "퀸비트테스타",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Stun Resistance",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Queen Beetle Thorax",
+     "ko": "퀸비트페트",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Health Boost",
+       1
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Queen Beetle Brachia",
+     "ko": "퀸비트마노",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Critical Eye",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Queen Beetle Elytra",
+     "ko": "퀸비트앙카",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Defense Boost",
+       1
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Queen Beetle Crura",
+     "ko": "퀸비트감바",
+     "slots": [],
+     "df": [
+      22,
+      50
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Marathon Runner",
+       1
+      ]
+     ]
+    }
+   },
+   "twin": "Butterfly",
+   "gender": "female"
+  },
+  {
+   "en": "Butterfly F α",
+   "ko": "파피메르α",
+   "rank": "HR",
+   "rar": 5,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Butterfly Vertex α",
+     "ko": "파피메르테스타α",
+     "slots": [],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Evade Window",
+       2
+      ],
+      [
+       "Botanist",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Carbalite Ore",
+       2
+      ],
+      [
+       "Monster Broth",
+       2
+      ],
+      [
+       "Inferno Sac",
+       3
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Butterfly Thorax α",
+     "ko": "파피메르페트α",
+     "slots": [],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Quick Sheath",
+       2
+      ],
+      [
+       "Botanist",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonvein Crystal",
+       2
+      ],
+      [
+       "Hornetaur Carapace",
+       3
+      ],
+      [
+       "Toxin Sac",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Butterfly Brachia α",
+     "ko": "파피메르마노α",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Leap of Faith",
+       1
+      ],
+      [
+       "Botanist",
+       2
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonvein Crystal",
+       2
+      ],
+      [
+       "Monster Broth",
+       2
+      ],
+      [
+       "Torrent Sac",
+       2
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Butterfly Elytra α",
+     "ko": "파피메르앙카α",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Quick Sheath",
+       1
+      ],
+      [
+       "Honey Hunter",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonvein Crystal",
+       2
+      ],
+      [
+       "Vespoid Carapace",
+       3
+      ],
+      [
+       "Thunder Sac",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Butterfly Crura α",
+     "ko": "파피메르감바α",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Evade Window",
+       1
+      ],
+      [
+       "Forager's Luck",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Carbalite Ore",
+       2
+      ],
+      [
+       "Monster Broth",
+       2
+      ],
+      [
+       "Omniplegia Sac",
+       2
+      ]
+     ]
+    }
+   },
+   "twin": "King Beetle α",
+   "gender": "female"
+  },
+  {
+   "en": "Butterfly F β",
+   "ko": "파피메르β",
+   "rank": "HR",
+   "rar": 5,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Butterfly Vertex β",
+     "ko": "파피메르테스타β",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Evade Window",
+       2
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Carbalite Ore",
+       2
+      ],
+      [
+       "Monster Broth",
+       2
+      ],
+      [
+       "Inferno Sac",
+       3
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Butterfly Thorax β",
+     "ko": "파피메르페트β",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Quick Sheath",
+       2
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonvein Crystal",
+       2
+      ],
+      [
+       "Hornetaur Carapace",
+       3
+      ],
+      [
+       "Toxin Sac",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Butterfly Brachia β",
+     "ko": "파피메르마노β",
+     "slots": [
+      2,
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Botanist",
+       2
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonvein Crystal",
+       2
+      ],
+      [
+       "Monster Broth",
+       2
+      ],
+      [
+       "Torrent Sac",
+       2
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Butterfly Elytra β",
+     "ko": "파피메르앙카β",
+     "slots": [
+      2,
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Honey Hunter",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Dragonvein Crystal",
+       2
+      ],
+      [
+       "Vespoid Carapace",
+       3
+      ],
+      [
+       "Thunder Sac",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Butterfly Crura β",
+     "ko": "파피메르감바β",
+     "slots": [
+      2,
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Forager's Luck",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Great Hornfly",
+       1
+      ],
+      [
+       "Carbalite Ore",
+       2
+      ],
+      [
+       "Monster Broth",
+       2
+      ],
+      [
+       "Omniplegia Sac",
+       2
+      ]
+     ]
+    }
+   },
+   "twin": "King Beetle β",
+   "gender": "female"
+  },
+  {
+   "en": "Queen Beetle α",
+   "ko": "퀸비트α",
+   "rank": "HR",
+   "rar": 5,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Queen Beetle Vertex α",
+     "ko": "퀸비트테스타α",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Stun Resistance",
+       2
+      ],
+      [
+       "Defense Boost",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Queen Beetle Thorax α",
+     "ko": "퀸비트페트α",
+     "slots": [],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Stun Resistance",
+       1
+      ],
+      [
+       "Health Boost",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Queen Beetle Brachia α",
+     "ko": "퀸비트마노α",
+     "slots": [],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Health Boost",
+       1
+      ],
+      [
+       "Critical Eye",
+       2
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Queen Beetle Elytra α",
+     "ko": "퀸비트앙카α",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Defense Boost",
+       2
+      ],
+      [
+       "Marathon Runner",
+       1
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Queen Beetle Crura α",
+     "ko": "퀸비트감바α",
+     "slots": [],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Critical Eye",
+       1
+      ],
+      [
+       "Marathon Runner",
+       2
+      ]
+     ]
+    }
+   },
+   "twin": "Butterfly α",
+   "gender": "female"
+  },
+  {
+   "en": "Queen Beetle β",
+   "ko": "퀸비트β",
+   "rank": "HR",
+   "rar": 5,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Queen Beetle Vertex β",
+     "ko": "퀸비트테스타β",
+     "slots": [
+      2
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Stun Resistance",
+       2
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Queen Beetle Thorax β",
+     "ko": "퀸비트페트β",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Health Boost",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Queen Beetle Brachia β",
+     "ko": "퀸비트마노β",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Critical Eye",
+       2
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Queen Beetle Elytra β",
+     "ko": "퀸비트앙카β",
+     "slots": [
+      3
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Defense Boost",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Queen Beetle Crura β",
+     "ko": "퀸비트감바β",
+     "slots": [
+      1
+     ],
+     "df": [
+      42,
+      64
+     ],
+     "res": [
+      -1,
+      -1,
+      2,
+      0,
+      2
+     ],
+     "sk": [
+      [
+       "Marathon Runner",
+       2
+      ]
+     ]
+    }
+   },
+   "twin": "Butterfly β",
+   "gender": "female"
+  },
+  {
+   "en": "Sakura α",
+   "ko": "Sakuraα",
+   "rank": "HR",
+   "rar": 6,
+   "bonus": "Pink Rathian Mastery",
+   "parts": {
+    "head": {
+     "en": "Sakura's Head α",
+     "ko": "Sakura 페이스α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      50,
+      70
+     ],
+     "res": [
+      0,
+      4,
+      0,
+      4,
+      -2
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       1
+      ],
+      [
+       "Evade Window",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Sakura's Work Uniform α",
+     "ko": "Sakura 보디α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      50,
+      70
+     ],
+     "res": [
+      0,
+      4,
+      0,
+      4,
+      -2
+     ],
+     "sk": [
+      [
+       "Resuscitate",
+       1
+      ],
+      [
+       "Stamina Surge",
+       1
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Sakura's Arms α",
+     "ko": "Sakura 암α",
+     "slots": [
+      2
+     ],
+     "df": [
+      50,
+      70
+     ],
+     "res": [
+      0,
+      4,
+      0,
+      4,
+      -2
+     ],
+     "sk": [
+      [
+       "Latent Power",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Sakura's Skirt α",
+     "ko": "Sakura 웨스트α",
+     "slots": [
+      3
+     ],
+     "df": [
+      50,
+      70
+     ],
+     "res": [
+      0,
+      4,
+      0,
+      4,
+      -2
+     ],
+     "sk": [
+      [
+       "Latent Power",
+       1
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Sakura's Legs α",
+     "ko": "Sakura 레그α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      50,
+      70
+     ],
+     "res": [
+      0,
+      4,
+      0,
+      4,
+      -2
+     ],
+     "sk": [
+      [
+       "Defense Boost",
+       1
+      ],
+      [
+       "Evade Window",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "이벤트 퀘스트 「흐트러진 벚꽃은 봄의 상징」의 보수 「SF V 티켓Ⅱ」로 생산합니다. 「스트리트 파이터 V」 협업 장비입니다.",
+   "mats": [
+    [
+     "Pink Rathian Scale+",
+     30
+    ],
+    [
+     "SFV Ticket II",
+     20
+    ],
+    [
+     "Rathian Coin",
+     20
+    ],
+    [
+     "Hunter King Coin",
+     20
+    ]
+   ]
+  },
+  {
+   "en": "Ryu α",
+   "ko": "Ryuα",
+   "rank": "HR",
+   "rar": 7,
+   "bonus": "Rathalos Mastery",
+   "parts": {
+    "head": {
+     "en": "Ryu's Head α",
+     "ko": "Ryu 페이스α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      60,
+      72
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       1
+      ],
+      [
+       "Constitution",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Ryu's Karate Gi α",
+     "ko": "Ryu 보디α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      60,
+      72
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Health Boost",
+       1
+      ],
+      [
+       "Resuscitate",
+       1
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Ryu's Arms α",
+     "ko": "Ryu 암α",
+     "slots": [
+      2
+     ],
+     "df": [
+      60,
+      72
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Agitator",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Ryu's Torso α",
+     "ko": "Ryu 웨스트α",
+     "slots": [
+      3
+     ],
+     "df": [
+      60,
+      72
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Agitator",
+       1
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Ryu's Legs α",
+     "ko": "Ryu 레그α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      60,
+      72
+     ],
+     "res": [
+      2,
+      0,
+      5,
+      -3,
+      2
+     ],
+     "sk": [
+      [
+       "Defense Boost",
+       1
+      ],
+      [
+       "Constitution",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "이벤트 퀘스트 「살의의 파동에 눈뜬 용」의 보수 「SF V 티켓Ⅱ'」로 생산합니다. 「스트리트 파이터 V」 협업 장비입니다.",
+   "mats": [
+    [
+     "Rathalos Plate",
+     5
+    ],
+    [
+     "Immortal Dragonscale",
+     30
+    ],
+    [
+     "SFV Ticket III",
+     20
+    ],
+    [
+     "Hunter King Coin",
+     25
+    ]
+   ]
+  },
+  {
+   "en": "Geralt α",
+   "ko": "게롤트α",
+   "rank": "HR",
+   "rar": 8,
+   "bonus": "Witcher's Knowledge",
+   "parts": {
+    "head": {
+     "en": "Geralt's Head α",
+     "ko": "게롤트 페이스α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      2,
+      1,
+      -2,
+      -1,
+      3
+     ],
+     "sk": [
+      [
+       "Recovery Speed",
+       1
+      ],
+      [
+       "Weakness Exploit",
+       2
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Geralt's Body α",
+     "ko": "게롤트 보디α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      2,
+      1,
+      -2,
+      -1,
+      3
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       2
+      ],
+      [
+       "Health Boost",
+       3
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Geralt's Arms α",
+     "ko": "게롤트 암α",
+     "slots": [
+      3
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      2,
+      1,
+      -2,
+      -1,
+      3
+     ],
+     "sk": [
+      [
+       "Recovery Speed",
+       2
+      ],
+      [
+       "Marathon Runner",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Geralt's Torso α",
+     "ko": "게롤트 웨스트α",
+     "slots": [
+      2
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      2,
+      1,
+      -2,
+      -1,
+      3
+     ],
+     "sk": [
+      [
+       "Weakness Exploit",
+       1
+      ],
+      [
+       "Bombardier",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Geralt's Legs α",
+     "ko": "게롤트 레그α",
+     "slots": [
+      2
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      2,
+      1,
+      -2,
+      -1,
+      3
+     ],
+     "sk": [
+      [
+       "Critical Eye",
+       2
+      ],
+      [
+       "Marathon Runner",
+       2
+      ]
+     ]
+    }
+   },
+   "get": "레셴 소재로 생산합니다. 「더 위쳐 3: 와일드 헌트」 협업 장비입니다.",
+   "mats": [
+    [
+     "Leshen Claw",
+     15
+    ],
+    [
+     "Leshen Skull",
+     5
+    ],
+    [
+     "Cursed Bone",
+     20
+    ],
+    [
+     "Leshen Resin",
+     10
+    ]
+   ]
+  },
+  {
+   "en": "Ciri α",
+   "ko": "시리α",
+   "rank": "HR",
+   "rar": 8,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Ciri's Head α",
+     "ko": "시리 페이스α",
+     "slots": [
+      3,
+      1,
+      1
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      -2,
+      -1,
+      2,
+      1,
+      3
+     ],
+     "sk": [
+      [
+       "Free Elem/Ammo Up",
+       1
+      ],
+      [
+       "Evade Window",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Ciri's Body α",
+     "ko": "시리 보디α",
+     "slots": [
+      3
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      -2,
+      -1,
+      2,
+      1,
+      3
+     ],
+     "sk": [
+      [
+       "Evade Window",
+       2
+      ],
+      [
+       "Divine Blessing",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Ciri's Arms α",
+     "ko": "시리 암α",
+     "slots": [
+      2
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      -2,
+      -1,
+      2,
+      1,
+      3
+     ],
+     "sk": [
+      [
+       "Free Elem/Ammo Up",
+       1
+      ],
+      [
+       "Razor Sharp/Spare Shot",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Ciri's Torso α",
+     "ko": "시리 웨스트α",
+     "slots": [
+      2
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      -2,
+      -1,
+      2,
+      1,
+      3
+     ],
+     "sk": [
+      [
+       "Free Elem/Ammo Up",
+       1
+      ],
+      [
+       "Evade Extender",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Ciri's Legs α",
+     "ko": "시리 레그α",
+     "slots": [
+      2,
+      1
+     ],
+     "df": [
+      70,
+      76
+     ],
+     "res": [
+      -2,
+      -1,
+      2,
+      1,
+      3
+     ],
+     "sk": [
+      [
+       "Constitution",
+       2
+      ],
+      [
+       "Evade Window",
+       2
+      ]
+     ]
+    }
+   },
+   "get": "고대 레셴 소재로 생산합니다. 「더 위쳐 3: 와일드 헌트」 협업 장비입니다.",
+   "mats": [
+    [
+     "Ancient Leshen Claw",
+     20
+    ],
+    [
+     "Ancient Leshen Skull",
+     5
+    ],
+    [
+     "Ancient Cursed Bone",
+     40
+    ],
+    [
+     "Leshen Resin",
+     50
+    ]
+   ]
+  },
+  {
+   "en": "Buff Body α+",
+   "ko": "EX머슬α",
+   "rank": "MR",
+   "rar": 11,
+   "bonus": null,
+   "parts": {
+    "chest": {
+     "en": "Buff Chest α+",
+     "ko": "EX머슬보디α",
+     "slots": [
+      1,
+      1,
+      1
+     ],
+     "df": [
+      154,
+      162
+     ],
+     "res": [
+      2,
+      -1,
+      0,
+      -1,
+      -3
+     ],
+     "sk": [
+      [
+       "Agitator",
+       3
+      ],
+      [
+       "Fortify",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Buff Ticket",
+       1
+      ],
+      [
+       "Rajang Wildpelt",
+       3
+      ],
+      [
+       "Gold Rajang Pelt+",
+       1
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Buff Arms α+",
+     "ko": "EX머슬암α",
+     "slots": [
+      4
+     ],
+     "df": [
+      154,
+      162
+     ],
+     "res": [
+      2,
+      -1,
+      0,
+      -1,
+      -3
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       3
+      ],
+      [
+       "Resuscitate",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Buff Ticket",
+       1
+      ],
+      [
+       "Rajang Hardfang",
+       3
+      ],
+      [
+       "Rajang Hardclaw",
+       3
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Buff Waist α+",
+     "ko": "EX머슬웨스트α",
+     "slots": [
+      4
+     ],
+     "df": [
+      154,
+      162
+     ],
+     "res": [
+      2,
+      -1,
+      0,
+      -1,
+      -3
+     ],
+     "sk": [
+      [
+       "Agitator",
+       2
+      ],
+      [
+       "Heroics",
+       3
+      ]
+     ],
+     "craft": [
+      [
+       "Buff Ticket",
+       1
+      ],
+      [
+       "Rajang Wildpelt",
+       3
+      ],
+      [
+       "Rajang Tail",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Buff Legs α+",
+     "ko": "EX머슬레그α",
+     "slots": [
+      4
+     ],
+     "df": [
+      154,
+      162
+     ],
+     "res": [
+      2,
+      -1,
+      0,
+      -1,
+      -3
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       3
+      ],
+      [
+       "Heroics",
+       2
+      ]
+     ],
+     "craft": [
+      [
+       "Buff Ticket",
+       1
+      ],
+      [
+       "Rajang Hardfang",
+       3
+      ],
+      [
+       "Gold Rajang Pelt+",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "이벤트 퀘스트 보수 「머슬 티켓」으로 생산합니다."
+  },
+  {
+   "en": "Leon α+",
+   "ko": "EX레온α",
+   "rank": "MR",
+   "rar": 12,
+   "bonus": "Survivor",
+   "parts": {
+    "head": {
+     "en": "Leon's Head α+",
+     "ko": "EX레온페이스α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Weakness Exploit",
+       1
+      ],
+      [
+       "Agitator",
+       2
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Leon's Body α+",
+     "ko": "EX레온보디α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Weakness Exploit",
+       1
+      ],
+      [
+       "Agitator",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Leon's Arms α+",
+     "ko": "EX레온암α",
+     "slots": [
+      4
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       2
+      ],
+      [
+       "Agitator",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Leon's Torso α+",
+     "ko": "EX레온웨스트α",
+     "slots": [
+      4
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Attack Boost",
+       1
+      ],
+      [
+       "Agitator",
+       1
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Leon's Legs α+",
+     "ko": "EX레온레그α",
+     "slots": [
+      3,
+      2
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Spread/Power Shots",
+       1
+      ],
+      [
+       "Agitator",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "이벤트 퀘스트 보수 「S.T.A.R.S. 배지」로 생산합니다. 「바이오하자드 RE:2」 협업 장비입니다.",
+   "mats": [
+    [
+     "Pure Dragon Blood",
+     15
+    ],
+    [
+     "Deathweaver Membrane",
+     10
+    ],
+    [
+     "Shadowpierce Fang",
+     10
+    ],
+    [
+     "S.T.A.R.S. Badge",
+     30
+    ]
+   ]
+  },
+  {
+   "en": "Claire α+",
+   "ko": "EX클레어α",
+   "rank": "MR",
+   "rar": 12,
+   "bonus": "Survivor",
+   "parts": {
+    "head": {
+     "en": "Claire's Head α+",
+     "ko": "EX클레어페이스α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Agitator",
+       2
+      ],
+      [
+       "Evade Window",
+       2
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Claire's Body α+",
+     "ko": "EX클레어보디α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Agitator",
+       2
+      ],
+      [
+       "Evade Window",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Claire's Arms α+",
+     "ko": "EX클레어암α",
+     "slots": [
+      4
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Agitator",
+       2
+      ],
+      [
+       "Evade Window",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Claire's Torso α+",
+     "ko": "EX클레어웨스트α",
+     "slots": [
+      4
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Agitator",
+       1
+      ],
+      [
+       "Stamina Surge",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Claire's Legs α+",
+     "ko": "EX클레어레그α",
+     "slots": [
+      4,
+      3,
+      1
+     ],
+     "df": [
+      150,
+      156
+     ],
+     "res": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "sk": [
+      [
+       "Normal Shots",
+       1
+      ],
+      [
+       "Stamina Surge",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "이벤트 퀘스트 보수 「S.T.A.R.S. 배지」로 생산합니다. 「바이오하자드 RE:2」 협업 장비입니다.",
+   "mats": [
+    [
+     "Pure Dragon Blood",
+     15
+    ],
+    [
+     "Deathweaver Membrane",
+     10
+    ],
+    [
+     "Vaal Hazak Fellwing",
+     10
+    ],
+    [
+     "S.T.A.R.S. Badge",
+     30
+    ]
+   ]
+  },
+  {
+   "en": "Origin",
+   "ko": "오리진",
+   "rank": "LR",
+   "rar": 1,
+   "bonus": null,
+   "get": "추가 콘텐츠로 받는 방어구입니다. 배포 조건은 미확인입니다.",
+   "parts": {
+    "head": {
+     "en": "Origin Helm",
+     "ko": "오리진헬름",
+     "slots": [],
+     "df": [
+      6,
+      42
+     ],
+     "res": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sk": [
+      [
+       "Forager's Luck",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Origin Mail",
+     "ko": "오리진메일",
+     "slots": [],
+     "df": [
+      6,
+      42
+     ],
+     "res": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sk": []
+    },
+    "arms": {
+     "en": "Origin Vambraces",
+     "ko": "오리진암",
+     "slots": [],
+     "df": [
+      6,
+      42
+     ],
+     "res": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sk": []
+    },
+    "waist": {
+     "en": "Origin Coil",
+     "ko": "오리진코일",
+     "slots": [],
+     "df": [
+      6,
+      42
+     ],
+     "res": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sk": []
+    },
+    "legs": {
+     "en": "Origin Greaves",
+     "ko": "오리진그리브",
+     "slots": [],
+     "df": [
+      6,
+      42
+     ],
+     "res": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sk": []
+    }
+   }
+  },
+  {
+   "en": "Pulverizing Feather",
+   "ko": "폭쇄의 깃털장식",
+   "rank": "LR",
+   "rar": 4,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Pulverizing Feather",
+     "ko": "폭쇄의 깃털장식",
+     "slots": [],
+     "df": [
+      32,
+      56
+     ],
+     "res": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sk": [
+      [
+       "Bombardier",
+       3
+      ]
+     ]
+    }
+   },
+   "get": "투기 대회 퀘스트 01부터 07까지 모두 B랭크 이상으로 완료하면 받습니다. 생산하지 않습니다."
+  },
+  {
+   "en": "Dragonseal Earrings α",
+   "ko": "용봉인피어스α",
+   "rank": "HR",
+   "rar": 7,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Dragonseal Earrings α",
+     "ko": "용봉인피어스α",
+     "slots": [],
+     "df": [
+      60,
+      72
+     ],
+     "res": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sk": [
+      [
+       "Elderseal Boost",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "투기 대회 퀘스트 08과 09를 모두 B랭크 이상으로 완료하면 받습니다. 생산하지 않습니다."
+  },
+  {
+   "en": "Acrobat Earrings α+",
+   "ko": "EX날렵함의 귀걸이α",
+   "rank": "MR",
+   "rar": 11,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Acrobat Earrings α+",
+     "ko": "EX날렵함의 귀걸이α",
+     "slots": [
+      2,
+      2,
+      1
+     ],
+     "df": [
+      158,
+      166
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Safe Landing",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "마스터 랭크 투기 대회 퀘스트 01부터 05까지 모두 B랭크 이상으로 완료하면 받습니다. 생산하지 않습니다."
+  },
+  {
+   "en": "Showman Earrings α+",
+   "ko": "EX양동의 귀걸이α",
+   "rank": "MR",
+   "rar": 12,
+   "bonus": null,
+   "parts": {
+    "head": {
+     "en": "Showman Earrings α+",
+     "ko": "EX양동의 귀걸이α",
+     "slots": [
+      2,
+      2,
+      1
+     ],
+     "df": [
+      162,
+      168
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Provoker",
+       1
+      ]
+     ]
+    }
+   },
+   "get": "받는 방법은 미확인입니다."
+  }
+ ],
+ "weapons": [
+  {
+   "en": "Xeno Cypher+",
+   "ko": "제노사이퍼+",
+   "type": "ls",
+   "prev": "Xeno Cypher",
+   "rar": 12,
+   "atk": 924,
+   "aff": 15,
+   "df": 0,
+   "el": [
+    [
+     "dragon",
+     270
+    ]
+   ],
+   "slots": [
+    4,
+    4
+   ],
+   "sharp": [
+    100,
+    80,
+    30,
+    30,
+    80,
+    80,
+    0
+   ],
+   "seal": "low",
+   "craft": {
+    "upgrade": [
+     [
+      "Safi'jiiva Cortex",
+      8
+     ],
+     [
+      "Pulsing Dragonshell",
+      7
+     ],
+     [
+      "Safi'jiiva Hardhorn",
+      4
+     ],
+     [
+      "Safi'jiiva Hardclaw",
+      6
+     ]
+    ]
+   },
+   "maxed": false
+  },
+  {
+   "en": "Azure Star \"Dragon Dance\"+",
+   "ko": "진-파란별 태도【무룡】",
+   "type": "ls",
+   "prev": "Azure Star \"Dragon Dance\"",
+   "rar": 12,
+   "atk": 891,
+   "aff": 30,
+   "df": 0,
+   "el": [
+    [
+     "water",
+     240
+    ]
+   ],
+   "slots": [
+    4,
+    4
+   ],
+   "sharp": [
+    10,
+    40,
+    50,
+    50,
+    60,
+    120,
+    70
+   ],
+   "craft": {
+    "upgrade": [
+     [
+      "Bergcrusher Claw",
+      1
+     ],
+     [
+      "Silverwhite Frostfang",
+      1
+     ],
+     [
+      "Velkhana Crystal",
+      1
+     ],
+     [
+      "Large Azure Era Gem",
+      1
+     ]
+    ]
+   },
+   "maxed": false
+  },
+  {
+   "en": "Xeno Raqs+",
+   "ko": "제노라크스+",
+   "type": "db",
+   "prev": "Xeno Raqs",
+   "rar": 12,
+   "atk": 392,
+   "aff": 15,
+   "df": 0,
+   "el": [
+    [
+     "dragon",
+     240
+    ]
+   ],
+   "slots": [
+    4,
+    4
+   ],
+   "sharp": [
+    80,
+    80,
+    30,
+    30,
+    80,
+    100,
+    0
+   ],
+   "seal": "low",
+   "craft": {
+    "upgrade": [
+     [
+      "Safi'jiiva Cortex",
+      8
+     ],
+     [
+      "Pulsing Dragonshell",
+      7
+     ],
+     [
+      "Safi'jiiva Hardhorn",
+      4
+     ],
+     [
+      "Safi'jiiva Hardclaw",
+      6
+     ]
+    ]
+   },
+   "maxed": false
+  },
+  {
+   "en": "Strong Ale",
+   "ko": "헤롱헤롱 맥주",
+   "type": "db",
+   "prev": null,
+   "rar": 10,
+   "atk": 392,
+   "aff": -15,
+   "df": 0,
+   "el": [
+    [
+     "paralysis",
+     120
+    ],
+    [
+     "sleep",
+     60
+    ]
+   ],
+   "slots": [
+    4,
+    4
+   ],
+   "sharp": [
+    80,
+    100,
+    40,
+    40,
+    140,
+    0,
+    0
+   ],
+   "craft": {
+    "create": [
+     [
+      "Monster Slogbone",
+      5
+     ],
+     [
+      "Tigrex Cortex",
+      3
+     ],
+     [
+      "Tigrex Hardfang",
+      2
+     ],
+     [
+      "Spirited Canteen Ticket",
+      1
+     ]
+    ]
+   },
+   "maxed": true
+  },
+  {
+   "en": "Master Ale",
+   "ko": "고주망태 맥주",
+   "type": "db",
+   "prev": "Strong Ale",
+   "rar": 11,
+   "atk": 420,
+   "aff": -15,
+   "df": 0,
+   "el": [
+    [
+     "paralysis",
+     150
+    ],
+    [
+     "sleep",
+     90
+    ]
+   ],
+   "slots": [
+    4,
+    4
+   ],
+   "sharp": [
+    40,
+    100,
+    40,
+    40,
+    180,
+    0,
+    0
+   ],
+   "craft": {
+    "upgrade": [
+     [
+      "Ultraplegia Sac",
+      3
+     ],
+     [
+      "Torpor Sac",
+      3
+     ],
+     [
+      "Conqueror's Seal",
+      1
+     ],
+     [
+      "Spirited Canteen Ticket",
+      1
+     ]
+    ]
+   },
+   "maxed": true
+  },
+  {
+   "en": "Xeno Martshu+",
+   "ko": "제노마르토슈+",
+   "type": "sa",
+   "prev": "Xeno Martshu",
+   "rar": 12,
+   "atk": 980,
+   "aff": 15,
+   "df": 0,
+   "el": [
+    [
+     "dragon",
+     270
+    ]
+   ],
+   "slots": [
+    4,
+    4
+   ],
+   "sharp": [
+    100,
+    80,
+    30,
+    30,
+    80,
+    80,
+    0
+   ],
+   "phial": "power",
+   "seal": "low",
+   "craft": {
+    "upgrade": [
+     [
+      "Safi'jiiva Cortex",
+      8
+     ],
+     [
+      "Pulsing Dragonshell",
+      7
+     ],
+     [
+      "Safi'jiiva Hardhorn",
+      4
+     ],
+     [
+      "Safi'jiiva Hardclaw",
+      6
+     ]
+    ]
+   },
+   "maxed": false
+  },
+  {
+   "en": "Xeno Ra'atz+",
+   "ko": "제노라츠+",
+   "type": "cb",
+   "prev": "Xeno Ra'atz",
+   "rar": 12,
+   "atk": 1008,
+   "aff": 15,
+   "df": 0,
+   "el": [
+    [
+     "dragon",
+     240
+    ]
+   ],
+   "slots": [
+    4,
+    4
+   ],
+   "sharp": [
+    90,
+    80,
+    30,
+    30,
+    80,
+    90,
+    0
+   ],
+   "phial": "impact",
+   "seal": "low",
+   "craft": {
+    "upgrade": [
+     [
+      "Safi'jiiva Cortex",
+      8
+     ],
+     [
+      "Pulsing Dragonshell",
+      7
+     ],
+     [
+      "Safi'jiiva Hardhorn",
+      4
+     ],
+     [
+      "Safi'jiiva Hardclaw",
+      6
+     ]
+    ]
+   },
+   "maxed": false
+  },
+  {
+   "en": "Black Eagle",
+   "ko": "다크 이글",
+   "type": "cb",
+   "prev": null,
+   "rar": 10,
+   "atk": 756,
+   "aff": 10,
+   "df": 0,
+   "el": [
+    [
+     "thunder",
+     210
+    ]
+   ],
+   "slots": [
+    1,
+    1
+   ],
+   "sharp": [
+    20,
+    50,
+    50,
+    50,
+    50,
+    100,
+    80
+   ],
+   "phial": "power element",
+   "craft": {
+    "create": [
+     [
+      "Nightshade Paolumu Thickfur",
+      4
+     ],
+     [
+      "Nightshade Paolumu Fellwing",
+      2
+     ],
+     [
+      "Nargacuga Blackfur+",
+      4
+     ],
+     [
+      "Black Eagle Blueprint",
+      2
+     ]
+    ]
+   },
+   "maxed": false
+  },
+  {
+   "en": "Black Lightning Eagle",
+   "ko": "뇌광의 다크 이글",
+   "type": "cb",
+   "prev": "Black Eagle",
+   "rar": 12,
+   "atk": 864,
+   "aff": 10,
+   "df": 0,
+   "el": [
+    [
+     "thunder",
+     270
+    ]
+   ],
+   "slots": [
+    1,
+    1
+   ],
+   "sharp": [
+    10,
+    10,
+    30,
+    50,
+    50,
+    100,
+    150
+   ],
+   "phial": "power element",
+   "craft": {
+    "upgrade": [
+     [
+      "Purecrystal",
+      2
+     ],
+     [
+      "Nargacuga Cutwing+",
+      4
+     ],
+     [
+      "Conqueror's Seal",
+      1
+     ],
+     [
+      "Black Eagle Blueprint",
+      3
+     ]
+    ]
+   },
+   "maxed": false
+  }
+ ]
+}

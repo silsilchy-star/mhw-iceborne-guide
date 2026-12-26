@@ -16,5 +16,6 @@ for(const [i,t] of a.entries()){
   assert.equal((html.match(/aria-current="step"/g)||[]).length,2);
   for(const j of [i-1,i+1]) if(a[j])assert(html.includes('#hunt-'+a[j].q.seg+'-'+a[j].key+'" data-road'));
 }
+for(const [i,t] of a.entries())if(i){const p=a[i-1].q,q=t.q,s=D.stages.map(x=>x.id);assert(s.indexOf(p.seg)<s.indexOf(q.seg)||p.seg===q.seg&&(p.rk[0]<=q.rk[0]),t.key);}
 assert.deepEqual(mem.done,{});
 console.log(a.length,'roadmap entries tested');

@@ -4175,3 +4175,903 @@ base_id,group,item_en,stack,percentage
 67841,A,Dragonbone Artifact,1,8
 67841,A,Carved Feystone,1,8
 67841,A,Sealed Feystone,1,6
+101,A,Armor Sphere,1,100
+101,A,Blue Mushroom,2,18
+101,A,Bitterbug,3,16
+101,A,Toadstool,2,15
+101,A,Mandragora,1,12
+102,A,Armor Sphere,1,100
+102,A,Bitterbug,3,12
+103,A,Armor Sphere,1,100
+103,A,Bitterbug,3,12
+201,A,Armor Sphere,1,100
+201,A,Bitterbug,3,12
+205,A,Armor Sphere,1,100
+205,A,Bitterbug,3,12
+301,A,Armor Sphere,1,100
+301,A,Nitroshroom,3,12
+301,A,Thunderbug,3,12
+302,A,Armor Sphere,1,100
+302,A,Nitroshroom,3,12
+302,A,Thunderbug,3,12
+305,A,Armor Sphere,1,100
+305,A,Bitterbug,3,12
+306,A,Armor Sphere+,1,100
+306,A,Bitterbug,3,12
+401,A,Armor Sphere+,1,100
+401,A,Ration,2,17
+401,A,Large Barrel,2,15
+401,A,Large Barrel Bomb,1,15
+401,A,Trap Tool,3,15
+405,A,Armor Sphere+,1,100
+405,A,Flashbug,2,12
+407,A,Armor Sphere+,1,100
+407,A,Dragonfell Berry,2,14
+407,A,Godbug,2,12
+408,A,Armor Sphere+,1,100
+408,A,Flashbug,2,12
+501,A,Armor Sphere+,1,100
+501,A,Dragonfell Berry,2,12
+501,A,Godbug,2,12
+502,A,Armor Sphere+,1,100
+502,A,Bitterbug,3,12
+503,A,Armor Sphere+,1,100
+503,A,Nitroshroom,3,12
+503,A,Thunderbug,3,12
+601,A,Armor Sphere+,2,100
+601,A,Thunderbug,3,10
+605,A,Armor Sphere+,2,100
+605,A,Thunderbug,3,10
+805,A,Streamstone,1,100
+806,A,Gleaming Streamstone,1,100
+806,A,Streamstone,1,13
+241,A,Armor Sphere,1,100
+241,A,Bitterbug,3,12
+151,A,Armor Sphere,1,100
+151,A,Blue Mushroom,2,18
+151,A,Bitterbug,3,16
+151,A,Toadstool,2,15
+151,A,Mandragora,1,12
+152,A,Armor Sphere,1,100
+152,A,Blue Mushroom,2,18
+152,A,Bitterbug,3,16
+152,A,Toadstool,2,15
+152,A,Mandragora,1,12
+153,A,Armor Sphere,1,100
+153,A,Blue Mushroom,2,18
+153,A,Bitterbug,3,16
+153,A,Toadstool,2,15
+153,A,Mandragora,1,12
+251,A,Armor Sphere,1,100
+251,A,Bitterbug,3,12
+252,A,Armor Sphere,1,100
+252,A,Bitterbug,3,12
+261,A,Armor Sphere,1,100
+261,A,Nitroshroom,3,15
+261,A,Thunderbug,3,12
+262,A,Armor Sphere,1,100
+262,A,Nitroshroom,2,18
+262,A,Fire Herb,3,16
+262,A,Thunderbug,2,15
+262,A,Might Seed,1,12
+263,A,Armor Sphere,1,100
+263,A,Nitroshroom,2,18
+263,A,Fire Herb,3,16
+263,A,Thunderbug,2,15
+263,A,Might Seed,1,12
+351,A,Armor Sphere,1,100
+351,A,Bitterbug,3,12
+352,A,Armor Sphere,1,100
+352,A,Bitterbug,3,12
+361,A,Armor Sphere,1,100
+361,A,Nitroshroom,3,12
+361,A,Thunderbug,3,12
+362,A,Armor Sphere,1,100
+362,A,Nitroshroom,3,12
+362,A,Thunderbug,3,12
+363,A,Armor Sphere,1,100
+363,A,Nitroshroom,2,18
+363,A,Fire Herb,3,16
+363,A,Thunderbug,2,15
+363,A,Might Seed,1,12
+364,A,Steel Egg,1,100
+364,A,Nitroshroom,2,18
+364,A,Fire Herb,3,16
+364,A,Thunderbug,2,15
+364,A,Might Seed,1,12
+365,A,Armor Sphere,1,100
+365,A,Nitroshroom,3,12
+365,A,Thunderbug,3,12
+331,A,Armor Sphere,1,100
+331,A,Ration,2,17
+331,A,Large Barrel,2,15
+331,A,Large Barrel Bomb,1,15
+331,A,Trap Tool,2,15
+331,A,Small Barrel,3,12
+332,A,Armor Sphere,1,100
+332,A,Ration,2,17
+332,A,Large Barrel,2,15
+332,A,Large Barrel Bomb,1,15
+332,A,Trap Tool,2,15
+332,A,Small Barrel,3,12
+333,A,Armor Sphere,1,100
+333,A,Ration,2,17
+333,A,Large Barrel,2,15
+333,A,Large Barrel Bomb,1,15
+333,A,Trap Tool,2,15
+333,A,Small Barrel,3,12
+451,A,Armor Sphere+,1,100
+451,A,Bitterbug,3,12
+452,A,Steel Egg,2,100
+452,A,Blue Mushroom,2,18
+452,A,Bitterbug,3,16
+452,A,Toadstool,2,15
+452,A,Mandragora,1,12
+461,A,Armor Sphere+,1,100
+461,A,Nitroshroom,3,15
+461,A,Thunderbug,3,12
+471,A,Armor Sphere+,1,100
+471,A,Snow Herb,3,16
+471,A,Flashbug,2,15
+471,A,Adamant Seed,1,12
+472,A,Armor Sphere+,1,100
+472,A,Flashbug,2,12
+473,A,Armor Sphere+,1,100
+473,A,Flashbug,2,12
+474,A,Armor Sphere+,1,100
+474,A,Snow Herb,3,16
+474,A,Flashbug,2,15
+474,A,Adamant Seed,1,12
+475,A,Armor Sphere+,1,100
+475,A,Flashbug,2,12
+481,A,Armor Sphere+,1,100
+481,A,Dragonfell Berry,2,18
+481,A,Parashroom,3,16
+481,A,Godbug,2,15
+481,A,Devil's Blight,1,12
+482,A,Armor Sphere+,1,100
+482,A,Dragonfell Berry,2,14
+482,A,Godbug,2,12
+483,A,Armor Sphere+,1,100
+483,A,Dragonfell Berry,2,14
+483,A,Godbug,2,12
+484,A,Armor Sphere+,1,100
+484,A,Dragonfell Berry,2,18
+484,A,Parashroom,3,16
+484,A,Godbug,2,15
+484,A,Devil's Blight,1,12
+5003,A,Snow Herb,3,16
+5003,A,Flashbug,2,15
+5003,A,Adamant Seed,1,12
+431,A,Armor Sphere+,1,100
+431,A,Ration,2,17
+431,A,Large Barrel,2,15
+431,A,Large Barrel Bomb,1,15
+431,A,Trap Tool,3,15
+432,A,Armor Sphere+,1,100
+432,A,Ration,2,17
+432,A,Large Barrel,2,15
+432,A,Large Barrel Bomb,1,15
+432,A,Trap Tool,3,15
+433,A,Armor Sphere+,1,100
+433,A,Ration,2,17
+433,A,Large Barrel,2,15
+433,A,Large Barrel Bomb,1,15
+433,A,Trap Tool,3,15
+434,A,Armor Sphere+,1,100
+434,A,Ration,2,17
+434,A,Large Barrel,2,15
+434,A,Large Barrel Bomb,1,15
+434,A,Trap Tool,3,15
+551,A,Armor Sphere+,1,100
+551,A,Bitterbug,3,12
+552,A,Armor Sphere+,1,15
+561,A,Armor Sphere+,1,100
+561,A,Nitroshroom,3,12
+561,A,Thunderbug,3,12
+571,A,Armor Sphere+,1,100
+571,A,Flashbug,2,12
+572,A,Armor Sphere+,1,14
+581,A,Armor Sphere+,1,100
+581,A,Dragonfell Berry,2,12
+581,A,Godbug,2,12
+582,A,Armor Sphere+,1,100
+582,A,Dragonfell Berry,2,12
+582,A,Godbug,2,12
+583,A,Steel Egg,3,100
+583,A,Dragonfell Berry,2,18
+583,A,Parashroom,3,16
+583,A,Godbug,2,15
+583,A,Devil's Blight,1,12
+531,A,Armor Sphere+,1,100
+531,A,Ration,2,17
+531,A,Large Barrel,2,15
+531,A,Large Barrel Bomb,1,15
+531,A,Trap Tool,3,15
+532,A,Armor Sphere+,1,100
+532,A,Ration,2,17
+532,A,Large Barrel,2,15
+532,A,Large Barrel Bomb,1,15
+532,A,Trap Tool,3,15
+533,A,Armor Sphere+,1,100
+533,A,Ration,2,17
+533,A,Large Barrel,2,15
+533,A,Large Barrel Bomb,1,15
+533,A,Trap Tool,3,15
+534,A,Armor Sphere+,1,100
+534,A,Ration,2,17
+534,A,Large Barrel,2,15
+534,A,Large Barrel Bomb,1,15
+534,A,Trap Tool,3,15
+651,A,Armor Sphere+,2,100
+652,A,Armor Sphere+,2,100
+653,A,Armor Sphere+,2,100
+654,A,Armor Sphere+,2,100
+655,A,Armor Sphere+,2,100
+656,A,Armor Sphere+,2,100
+661,A,Armor Sphere+,2,100
+661,A,Thunderbug,3,10
+662,A,Armor Sphere+,2,100
+662,A,Thunderbug,3,10
+663,A,Armor Sphere+,2,100
+663,A,Thunderbug,3,10
+665,A,Armor Sphere+,2,100
+665,A,Thunderbug,3,10
+666,A,Armor Sphere+,2,100
+666,A,Thunderbug,3,10
+667,A,Armor Sphere+,2,100
+667,A,Thunderbug,3,10
+671,A,Armor Sphere+,2,100
+671,A,Flashbug,2,10
+672,A,Armor Sphere+,2,100
+672,A,Flashbug,2,10
+681,A,Armor Sphere+,2,100
+681,A,Godbug,2,10
+682,A,Armor Sphere+,2,100
+682,A,Godbug,2,10
+683,A,Armor Sphere+,1,100
+683,A,Dragonfell Berry,4,18
+683,A,Parashroom,6,16
+683,A,Godbug,4,15
+683,A,Devil's Blight,2,12
+684,A,Armor Sphere+,1,100
+684,A,Dragonfell Berry,4,18
+684,A,Parashroom,6,16
+684,A,Godbug,4,15
+684,A,Devil's Blight,2,12
+691,A,Baitbug,4,18
+691,A,Chillshroom,6,16
+691,A,Devil's Blight,2,12
+692,A,Baitbug,4,18
+692,A,Chillshroom,6,16
+692,A,Devil's Blight,2,12
+694,A,Gajalaka Sketch,1,100
+694,A,Baitbug,4,18
+694,A,Chillshroom,6,16
+694,A,Devil's Blight,2,12
+631,A,Armor Sphere+,2,100
+631,A,Well-done Steak,2,15
+631,A,Large Barrel Bomb,2,13
+632,A,Armor Sphere+,2,100
+632,A,Well-done Steak,2,15
+632,A,Large Barrel Bomb,2,13
+633,A,Armor Sphere+,2,100
+633,A,Well-done Steak,2,15
+633,A,Large Barrel Bomb,2,13
+634,A,Armor Sphere+,2,100
+634,A,Well-done Steak,2,15
+634,A,Large Barrel Bomb,2,13
+635,A,Armor Sphere+,2,100
+635,A,Well-done Steak,2,15
+635,A,Large Barrel Bomb,2,13
+636,A,Armor Sphere+,2,100
+636,A,Well-done Steak,2,15
+636,A,Large Barrel Bomb,2,13
+637,A,Armor Sphere+,2,100
+637,A,Well-done Steak,2,15
+637,A,Large Barrel Bomb,2,13
+738,A,Ration,3,17
+738,A,Mega Barrel Bomb,1,16
+738,A,Large Barrel Bomb,2,13
+731,A,Ration,3,17
+731,A,Mega Barrel Bomb,1,16
+731,A,Large Barrel Bomb,2,13
+732,A,Ration,3,17
+732,A,Mega Barrel Bomb,1,16
+732,A,Large Barrel Bomb,2,13
+733,A,Ration,3,17
+733,A,Mega Barrel Bomb,1,16
+733,A,Large Barrel Bomb,2,13
+734,A,Ration,3,17
+734,A,Mega Barrel Bomb,1,16
+734,A,Large Barrel Bomb,2,13
+735,A,Ration,3,17
+735,A,Mega Barrel Bomb,1,16
+735,A,Large Barrel Bomb,2,13
+736,A,Ration,3,17
+736,A,Mega Barrel Bomb,1,16
+736,A,Large Barrel Bomb,2,13
+737,A,Ration,3,17
+737,A,Mega Barrel Bomb,1,16
+737,A,Large Barrel Bomb,2,13
+995,A,Gleaming Streamstone,2,13
+996,A,Streamstone Shard,1,100
+997,A,Streamstone,1,100
+998,A,Gleaming Streamstone,1,100
+961,A,Streamstone,1,100
+971,A,Gleaming Streamstone,1,100
+971,A,Streamstone,1,13
+50910,A,Leshen Claw,1,100
+50910,A,Cursed Bone,1,35
+50902,A,Streamstone,1,9
+50902,A,Gleaming Streamstone,1,7
+61605,A,Faux Ticket,1,100
+61605,A,Armor Sphere,1,21
+61605,A,Armor Sphere+,1,21
+61605,A,Golden Egg,1,13
+61605,A,Heavy Armor Sphere,1,7
+61103,A,Steel Egg,2,20
+61104,A,Bristly Crake Ticket,1,100
+61104,A,Silver Egg,1,12
+61105,A,Master Craftsman's Blueprint,1,100
+61105,A,Armor Sphere+,1,11
+61601,A,First Fleet Ticket,1,100
+61603,A,Faux Ticket,1,100
+61603,A,Golden Egg,1,12
+61604,A,Faux Ticket II,1,100
+61604,A,Golden Egg,1,17
+61606,A,Faux Ticket III,1,21
+61606,A,Voucher,1,9
+61607,A,Beetle Ticket,1,22
+67105,A,Ration,2,17
+67105,A,Large Barrel,2,15
+67105,A,Large Barrel Bomb,1,15
+67105,A,Trap Tool,2,15
+67105,A,Armor Sphere,1,12
+67821,A,Gold Melding Ticket,1,100
+67821,A,Silver Melding Ticket,1,35
+67821,A,Heavy Armor Sphere,1,20
+67821,A,Golden Egg,1,20
+67103,A,Mega Man Ticket,1,100
+67103,A,Large Barrel Bomb,2,15
+67103,A,Mega Barrel Bomb,1,15
+67608,A,Senu's Feather,1,100
+67606,A,Glamour Prism,1,100
+67610,A,Streamstone,1,13
+67610,A,Gleaming Streamstone,1,10
+66101,A,Armor Sphere,2,100
+66102,A,Armor Sphere+,2,100
+66106,A,Voucher,2,100
+66106,A,Voucher,1,55
+66106,A,Armor Sphere+,3,18
+64101,A,Armor Sphere+,3,100
+64101,A,Armor Sphere,2,45
+64101,A,Armor Sphere+,1,33
+64101,A,Armor Sphere+,2,19
+66103,A,Armor Sphere+,2,100
+66104,A,Armor Sphere+,2,15
+66105,A,Armor Sphere+,1,15
+65601,A,Armor Sphere+,1,11
+65602,A,Flash Pod,2,27
+65602,A,Well-done Steak,2,15
+65602,A,Armor Sphere+,1,11
+65603,A,Steel Egg,1,25
+65603,A,Silver Egg,1,12
+65603,A,Armor Sphere+,1,11
+65603,A,Golden Egg,1,5
+65604,A,Armor Sphere+,1,11
+64601,A,Armor Sphere+,1,45
+64601,A,Armor Sphere+,2,33
+62502,A,Streamstone,1,9
+62502,A,Gleaming Streamstone,1,7
+62503,A,Streamstone,1,9
+62503,A,Gleaming Streamstone,1,7
+62504,A,Streamstone,1,9
+62504,A,Gleaming Streamstone,1,7
+62505,A,Streamstone,1,9
+62505,A,Gleaming Streamstone,1,7
+62506,A,Streamstone,1,9
+62506,A,Gleaming Streamstone,1,7
+62511,A,Streamstone,1,9
+62511,A,Gleaming Streamstone,1,7
+62515,A,Streamstone,1,100
+62606,A,Streamstone,1,14
+62606,A,Gleaming Streamstone,1,11
+62607,A,Streamstone,1,9
+62607,A,Gleaming Streamstone,1,7
+65606,A,Blue Mushroom,4,16
+65606,A,Bitterbug,6,16
+65606,A,Toadstool,5,15
+65606,A,Mandragora,2,12
+65607,A,Baitbug,4,18
+65607,A,Chillshroom,6,16
+65607,A,Devil's Blight,2,12
+66610,A,Gleaming Streamstone,1,100
+63004,A,SFV Ticket,1,100
+63004,A,Earth Crystal,1,20
+63004,A,Monster Bone M,1,20
+63004,A,Large Barrel Bomb,1,14
+63004,A,Barroth Shell,1,13
+63004,A,Armor Sphere,1,12
+63004,A,Barroth Claw,1,11
+63004,A,Barroth Scalp,1,9
+63005,A,Potion,1,100
+63005,A,Lifepowder,1,25
+63005,A,Raw Meat,1,25
+63005,A,Antidote,1,15
+63006,A,Potion,1,100
+63006,A,Lifepowder,1,25
+63006,A,Raw Meat,1,25
+63006,A,Antidote,1,15
+63007,A,Potion,1,100
+63007,A,Lifepowder,1,25
+63007,A,Raw Meat,1,25
+63007,A,Antidote,1,15
+63008,A,Potion,1,100
+63008,A,Lifepowder,1,25
+63008,A,Raw Meat,1,25
+63008,A,Antidote,1,15
+63009,A,SFV Ticket,1,100
+63009,A,Earth Crystal,1,20
+63009,A,Monster Bone M,1,20
+63009,A,Large Barrel Bomb,1,14
+63009,A,Barroth Shell,1,13
+63009,A,Armor Sphere,1,12
+63009,A,Barroth Claw,1,11
+63009,A,Barroth Scalp,1,9
+63034,A,SFV Ticket III,1,100
+63034,A,Lifepowder,2,24
+63034,A,Hunter King Coin,1,22
+63034,A,Voucher,1,20
+63034,A,Mega Barrel Bomb,1,17
+63034,A,Ancient Potion,1,16
+63035,A,SFV Ticket III,1,100
+63035,A,Lifepowder,2,24
+63035,A,Hunter King Coin,1,22
+63035,A,Voucher,1,20
+63035,A,Mega Barrel Bomb,1,17
+63035,A,Ancient Potion,1,16
+63036,A,SFV Ticket III,1,100
+63036,A,Lifepowder,2,24
+63036,A,Hunter King Coin,1,22
+63036,A,Voucher,1,20
+63036,A,Mega Barrel Bomb,1,17
+63036,A,Ancient Potion,1,16
+63037,A,SFV Ticket II,1,100
+63037,A,Lifepowder,2,24
+63037,A,Large Barrel Bomb,1,23
+63037,A,Hunter King Coin,1,20
+63037,A,Voucher,1,16
+63037,A,Rathian Coin,1,16
+63038,A,SFV Ticket II,1,100
+63038,A,Lifepowder,2,24
+63038,A,Large Barrel Bomb,1,23
+63038,A,Hunter King Coin,1,20
+63038,A,Voucher,1,16
+63038,A,Rathian Coin,1,16
+63039,A,SFV Ticket II,1,100
+63039,A,Lifepowder,2,24
+63039,A,Large Barrel Bomb,1,23
+63039,A,Hunter King Coin,1,20
+63039,A,Voucher,1,16
+63039,A,Rathian Coin,1,16
+3101,A,Lifepowder,2,30
+3101,A,Well-done Steak,1,28
+3101,A,Voucher,1,13
+3101,A,Steel Egg,1,8
+3001,A,Lifepowder,2,30
+3001,A,Well-done Steak,1,23
+3001,A,Voucher,1,13
+3001,A,Steel Egg,1,8
+3002,A,Lifepowder,2,30
+3002,A,Voucher,1,18
+3002,A,Well-done Steak,1,13
+3002,A,Steel Egg,1,8
+3031,A,Lifepowder,3,30
+3031,A,Well-done Steak,1,21
+3031,A,Voucher,1,18
+3031,A,Steel Egg,1,10
+3032,A,Lifepowder,3,25
+3032,A,Well-done Steak,1,21
+3032,A,Voucher,1,18
+3032,A,Steel Egg,1,10
+3033,A,Lifepowder,3,25
+3033,A,Well-done Steak,1,21
+3033,A,Voucher,1,18
+3033,A,Steel Egg,2,10
+3034,A,Lifepowder,3,23
+3034,A,Voucher,1,21
+3034,A,Max Potion,1,15
+3034,A,Steel Egg,2,10
+3051,A,Lifepowder,3,27
+3051,A,Ancient Potion,1,21
+3051,A,Voucher,1,21
+3051,A,Steel Egg,3,10
+3052,A,Lifepowder,3,27
+3052,A,Ancient Potion,1,21
+3052,A,Voucher,1,21
+3052,A,Steel Egg,3,10
+63033,A,Lifepowder,3,11
+63033,A,Gajalaka Sketch,1,5
+63104,A,Well-done Steak,2,23
+63104,A,Lifepowder,3,22
+63104,A,Steel Egg,2,14
+63104,A,Voucher,1,13
+63105,A,Well-done Steak,2,23
+63105,A,Lifepowder,3,22
+63105,A,Steel Egg,2,14
+63105,A,Voucher,1,13
+63106,A,Well-done Steak,2,23
+63106,A,Lifepowder,3,22
+63106,A,Steel Egg,2,14
+63106,A,Voucher,1,13
+63101,A,Well-done Steak,2,23
+63101,A,Lifepowder,3,22
+63101,A,Steel Egg,2,14
+63101,A,Voucher,1,13
+63102,A,Well-done Steak,2,23
+63102,A,Lifepowder,3,22
+63102,A,Steel Egg,2,14
+63102,A,Voucher,1,13
+63103,A,Well-done Steak,2,23
+63103,A,Lifepowder,3,22
+63103,A,Steel Egg,2,14
+63103,A,Voucher,1,13
+63107,A,Well-done Steak,2,23
+63107,A,Lifepowder,3,22
+63107,A,Steel Egg,2,14
+63107,A,Voucher,1,13
+63108,A,Well-done Steak,2,23
+63108,A,Lifepowder,3,22
+63108,A,Steel Egg,2,14
+63108,A,Voucher,1,13
+63109,A,Max Potion,2,23
+63109,A,Voucher,2,20
+63109,A,Ancient Potion,2,16
+63109,A,Golden Egg,1,13
+63110,A,Well-done Steak,2,23
+63110,A,Lifepowder,3,22
+63110,A,Steel Egg,2,14
+63110,A,Voucher,1,13
+63130,A,Well-done Steak,2,23
+63130,A,Lifepowder,3,22
+63130,A,Steel Egg,2,14
+63130,A,Voucher,1,13
+63131,A,Well-done Steak,2,23
+63131,A,Lifepowder,3,22
+63131,A,Steel Egg,2,14
+63131,A,Voucher,1,13
+61101,A,Lifepowder,1,11
+63003,A,Trap Tool,3,16
+63003,A,Large Barrel,2,14
+63001,A,Well-done Steak,2,18
+63001,A,Lifepowder,3,18
+63001,A,Voucher,1,13
+63002,A,Well-done Steak,2,23
+63002,A,Lifepowder,3,22
+63002,A,Steel Egg,2,14
+63002,A,Voucher,1,13
+63031,A,Well-done Steak,2,18
+63031,A,Lifepowder,3,18
+63031,A,Voucher,1,13
+63032,A,Well-done Steak,2,23
+63032,A,Lifepowder,3,22
+63032,A,Steel Egg,2,14
+63032,A,Voucher,1,13
+63052,A,Max Potion,2,23
+63052,A,Voucher,2,20
+63052,A,Ancient Potion,2,16
+63052,A,Golden Egg,1,13
+1101,A,Gloamgrass Bud,1,13
+1102,A,Gloamgrass Bud,1,13
+1201,A,Gloamgrass Bud,1,13
+1202,A,Might Seed,2,13
+1401,A,Gloamgrass Bud,1,13
+1402,A,Dragonfell Berry,2,13
+1404,A,Dust of Life,1,33
+1404,A,Mega Barrel Bomb,1,20
+1404,A,Max Potion,1,13
+1404,A,Ration,4,13
+1405,A,Gloamgrass Bud,1,13
+1501,A,Heavy Armor Sphere,1,24
+1502,A,Devil's Blight,1,13
+1503,A,Heavy Armor Sphere,1,24
+1504,A,Heavy Armor Sphere,1,24
+1602,A,Heavy Armor Sphere,1,24
+1603,A,King Armor Sphere,1,100
+1604,A,King Armor Sphere,1,100
+1121,A,Gloamgrass Bud,1,13
+1122,A,Gloamgrass Bud,1,13
+1123,A,Gloamgrass Bud,1,13
+1124,A,Hot Pepper,2,13
+1124,A,Gloamgrass Bud,1,13
+1125,A,Gloamgrass Bud,2,13
+1151,A,Mandragora,1,13
+1152,A,Mandragora,1,13
+1153,A,Mandragora,1,13
+1154,A,Mandragora,1,13
+1155,A,Mandragora,1,13
+1161,A,Might Seed,2,13
+1162,A,Might Seed,2,13
+1163,A,Might Seed,2,13
+1164,A,Might Seed,2,13
+1181,A,Dragonfell Berry,2,13
+1191,A,Devil's Blight,1,13
+1192,A,Heavy Armor Sphere,1,100
+1192,A,Gloamgrass Bud,2,13
+1221,A,Gloamgrass Bud,1,13
+1222,A,Gloamgrass Bud,1,13
+1251,A,Mandragora,1,13
+1252,A,Mandragora,1,13
+1253,A,Mandragora,1,13
+1261,A,Might Seed,2,13
+1262,A,Might Seed,2,13
+1263,A,Might Seed,2,13
+1264,A,Heavy Armor Sphere,1,100
+1274,A,Heavy Armor Sphere,1,100
+1274,A,Gloamgrass Bud,2,13
+1281,A,Dragonfell Berry,2,13
+1282,A,Dragonfell Berry,2,13
+1282,A,Parashroom,3,13
+1291,A,Dragonvein Shard,1,21
+1291,A,Dragonvein Coal,1,16
+1323,A,Heavy Armor Sphere,2,100
+1323,A,Gloamgrass Bud,2,13
+1354,A,Heavy Armor Sphere,1,100
+1363,A,Heavy Armor Sphere,1,100
+1373,A,Heavy Armor Sphere,2,100
+1373,A,Gloamgrass Bud,2,13
+1383,A,Heavy Armor Sphere,1,100
+1395,A,Heavy Armor Sphere,1,100
+1421,A,Gloamgrass Bud,1,13
+1422,A,Gloamgrass Bud,1,13
+1423,A,Heavy Armor Sphere,2,100
+1451,A,Mandragora,1,13
+1452,A,Mandragora,1,13
+1461,A,Might Seed,2,13
+1462,A,Heavy Armor Sphere,2,100
+1462,A,Gourmet Voucher,1,8
+1481,A,Dragonfell Berry,2,13
+1482,A,Dragonfell Berry,2,13
+1483,A,Heavy Armor Sphere,2,100
+1491,A,Devil's Blight,1,13
+1492,A,Devil's Blight,1,13
+1521,A,Heavy Armor Sphere,1,24
+1551,A,Heavy Armor Sphere,1,24
+1552,A,Heavy Armor Sphere,1,24
+1561,A,Heavy Armor Sphere,1,24
+1562,A,Might Seed,2,13
+1571,A,Heavy Armor Sphere,1,24
+1572,A,Heavy Armor Sphere,1,24
+1581,A,Heavy Armor Sphere,1,24
+1591,A,Heavy Armor Sphere,1,24
+1592,A,Heavy Armor Sphere,1,24
+1593,A,Devil's Blight,1,13
+1594,A,Devil's Blight,1,13
+1605,A,Heavy Armor Sphere,1,24
+1631,A,King Armor Sphere,1,23
+1641,A,Heavy Armor Sphere,1,24
+1642,A,King Armor Sphere,1,16
+1651,A,King Armor Sphere,1,17
+1661,A,Heavy Armor Sphere,1,24
+1671,A,King Armor Sphere,1,16
+1691,A,Heavy Armor Sphere,1,24
+1692,A,King Armor Sphere,1,21
+51602,A,Heavy Armor Sphere,1,24
+51604,A,Mega Potion,5,21
+51604,A,Dust of Life,1,17
+51604,A,Max Potion,1,13
+51606,A,Heavy Armor Sphere,1,31
+51607,A,Heavy Armor Sphere,1,31
+51611,A,King Armor Sphere,1,24
+67802,A,Heavy Armor Sphere,1,24
+67803,A,King Armor Sphere,1,30
+61801,A,Mega Potion,5,26
+61801,A,Well-done Steak,2,26
+61801,A,Mega Nutrients,2,13
+61801,A,Tranq Bomb,3,13
+61801,A,Gourmet Voucher,1,5
+61801,A,Silver Egg,1,5
+61801,A,Hot Pepper,2,13
+61801,A,Gloamgrass Bud,1,13
+51605,A,Large Dracolite,1,100
+51605,A,Heavy Armor Sphere,1,20
+61805,A,Gloamgrass Bud,1,13
+61805,A,Hot Pepper,2,13
+61811,A,Gloamgrass Bud,1,13
+61811,A,Hot Pepper,2,13
+63142,A,Dust of Life,1,28
+63142,A,Ancient Potion,1,26
+63142,A,Golden Egg,1,13
+63142,A,Gourmet Voucher,1,12
+66801,A,Freezer Ticket,1,100
+66802,A,Dragonfell Berry,2,13
+66802,A,Parashroom,3,13
+66804,A,Might Seed,2,13
+66804,A,Nitroshroom,3,13
+61803,A,Wiggler Pot,1,100
+61802,A,Black Eagle Blueprint,1,100
+61812,A,Meaty Canteen Ticket,1,100
+61812,A,Well-done Steak,3,13
+61806,A,Heavy Armor Sphere,1,24
+61807,A,Heavy Armor Sphere,1,22
+66817,A,Heavy Armor Sphere,1,13
+67801,A,S.T.A.R.S. Badge,3,100
+67801,A,Heavy Armor Sphere,1,24
+67801,A,S.T.A.R.S. Badge,1,12
+61814,A,Heavy Armor Sphere,1,18
+66818,A,Heavy Armor Sphere,1,20
+66819,A,Heavy Armor Sphere,1,20
+66820,A,Heavy Armor Sphere,1,20
+66821,A,Heavy Armor Sphere,1,20
+66822,A,Heavy Armor Sphere,1,20
+61808,A,Buff Ticket,1,100
+61808,A,Heavy Armor Sphere,1,20
+61808,A,Mega Demondrug,1,18
+61808,A,Mega Armorskin,1,18
+61808,A,Gourmet Voucher,1,8
+67804,A,Buff Ticket+,1,100
+67804,A,Catalyst,7,20
+67804,A,Immunizer,5,15
+67804,A,Great Sushifish Scale,7,15
+67804,A,Mandragora,5,11
+67804,A,Godbug,5,11
+66824,A,Heavy Armor Sphere,1,20
+66825,A,Heavy Armor Sphere,1,20
+66832,A,Heavy Armor Sphere,1,20
+66826,A,Heavy Armor Sphere,2,100
+66827,A,Heavy Armor Sphere,2,100
+66833,A,Heavy Armor Sphere,1,31
+66828,A,Heavy Armor Sphere,2,100
+66829,A,Heavy Armor Sphere,2,100
+66830,A,Heavy Armor Sphere,2,100
+66831,A,Heavy Armor Sphere,2,100
+66836,A,King Armor Sphere,1,20
+67805,A,Shepherd Hare Ticket,1,100
+67805,A,Heavy Armor Sphere,1,15
+67806,A,Goldspring Ticket,1,100
+67806,A,Heavy Armor Sphere,1,31
+67807,A,Inner Eye Ticket,1,100
+67807,A,King Armor Sphere,1,15
+67808,A,Black Bandana,1,100
+67808,A,King Armor Sphere,1,21
+67809,A,Giant Dragonvein Coal,1,100
+67809,A,Dragonvein Coal,1,45
+67809,A,Dragonvein Coal Chunk,1,30
+67809,A,Zinogre Ticket,1,24
+67810,A,True Armor Sphere,1,100
+67810,A,Heavy Armor Sphere,1,45
+67810,A,King Armor Sphere,1,30
+67810,A,Brute Tigrex Ticket,1,24
+67811,A,Astral Melding Ticket,1,63
+67812,A,King Armor Sphere,1,24
+67813,A,King Armor Sphere,1,24
+67817,A,King Armor Sphere,1,24
+67818,A,Heavy Armor Sphere,1,21
+67819,A,King Armor Sphere,1,18
+67820,A,King Armor Sphere,1,30
+61809,A,Golden Egg,1,100
+61809,A,Silver Egg,1,17
+61809,A,Heavy Armor Sphere,1,16
+61809,A,King Armor Sphere,1,7
+64801,A,Heavy Armor Sphere,1,18
+64802,A,Heavy Armor Sphere,1,100
+64802,A,King Armor Sphere,1,8
+3171,A,Dust of Life,1,30
+3171,A,Max Potion,1,28
+3171,A,Silver Egg,1,13
+3171,A,Gourmet Voucher,1,8
+3071,A,Dust of Life,1,30
+3071,A,Max Potion,1,28
+3071,A,Silver Egg,1,13
+3071,A,Gourmet Voucher,1,8
+3072,A,Dust of Life,1,30
+3072,A,Max Potion,1,28
+3072,A,Silver Egg,1,13
+3072,A,Gourmet Voucher,1,8
+3073,A,Dust of Life,1,30
+3073,A,Ancient Potion,1,28
+3073,A,Gourmet Voucher,1,13
+3073,A,Golden Egg,1,8
+3074,A,Ancient Potion,1,25
+3074,A,Dust of Life,2,23
+3074,A,Gourmet Voucher,1,13
+3074,A,Golden Egg,1,8
+3091,A,Ancient Potion,1,28
+3091,A,Dust of Life,1,23
+3091,A,Gourmet Voucher,1,15
+3091,A,Golden Egg,1,13
+3092,A,Ancient Potion,1,25
+3092,A,Dust of Life,2,16
+3092,A,Gourmet Voucher,1,15
+3092,A,Golden Egg,1,13
+63071,A,Dust of Life,1,30
+63071,A,Max Potion,1,28
+63071,A,Silver Egg,1,13
+63071,A,Gourmet Voucher,1,8
+63072,A,Dust of Life,1,30
+63072,A,Max Potion,1,28
+63072,A,Silver Egg,1,13
+63072,A,Gourmet Voucher,1,8
+63073,A,Dust of Life,1,28
+63073,A,Ancient Potion,1,26
+63073,A,Golden Egg,1,13
+63073,A,Gourmet Voucher,1,12
+63074,A,Ancient Potion,2,23
+63074,A,Dust of Life,2,23
+63074,A,Golden Egg,1,18
+63074,A,Gourmet Voucher,1,15
+67822,A,Whetfish Fin,1,45
+67822,A,Whetfish Fin+,1,36
+67822,A,Might Seed,2,13
+67822,A,Nitroshroom,3,13
+67823,A,Herbivore Ticket I,1,100
+67823,A,Mega Potion,5,29
+67823,A,Well-done Steak,2,27
+67823,A,Mega Nutrients,2,16
+67823,A,Tranq Bomb,3,15
+67823,A,Gourmet Voucher,1,6
+67823,A,Silver Egg,1,6
+67823,A,Adamant Seed,2,13
+67824,A,Artemis's Notebook,1,100
+67824,A,Mega Potion,5,38
+67824,A,Ration,3,29
+67824,A,Max Potion,1,19
+67824,A,Ancient Potion,1,13
+67825,A,Mega Potion,5,38
+67825,A,Ration,3,29
+67825,A,Max Potion,1,19
+67825,A,Ancient Potion,1,13
+67826,A,Downy Crake Ticket II,1,100
+67826,A,Mega Potion,5,29
+67826,A,Well-done Steak,2,27
+67826,A,Mega Nutrients,2,16
+67826,A,Tranq Bomb,3,15
+67826,A,Gourmet Voucher,1,6
+67826,A,Silver Egg,1,6
+67826,A,Adamant Seed,2,13
+67827,A,Herbivore Ticket II,1,100
+67828,A,Scarf Ticket,1,100
+67828,A,Mega Potion,10,18
+67828,A,Mega Nutrients,5,18
+67828,A,Pitfall Trap,1,16
+67828,A,Shock Trap,1,16
+67828,A,Tranq Bomb,8,13
+67828,A,Gourmet Voucher,1,9
+67828,A,Golden Egg,1,9
+67829,A,Spirited Canteen Ticket,1,100
+67829,A,Well-done Steak,3,24
+67829,A,Ration,4,21
+67829,A,Gourmet Voucher,1,18
+67829,A,Dash Juice,1,13
+67830,A,Dust of Life,1,30
+67830,A,Max Potion,1,28
+67830,A,Silver Egg,1,13
+67830,A,Gourmet Voucher,1,8
+67831,A,Heavy Armor Sphere,2,100
+67831,A,Gloamgrass Bud,2,13
+67832,A,Azure Era Seal,1,100
+67832,A,Heavy Armor Sphere,1,21
+67833,A,Dust of Life,2,27
+67833,A,Max Potion,2,25
+67833,A,Silver Egg,1,19
+67833,A,Gourmet Voucher,1,8
+67835,A,Dust of Life,1,28
+67835,A,Ancient Potion,1,26
+67835,A,Golden Egg,1,13
+67835,A,Gourmet Voucher,1,12
+67836,A,Heavy Armor Sphere,1,19
+67837,A,Dust of Life,1,28
+67837,A,Ancient Potion,1,26
+67837,A,Golden Egg,1,13
+67837,A,Gourmet Voucher,1,12
+67838,A,Heavy Armor Sphere,1,31
+67839,A,Dust of Life,1,28
+67839,A,Ancient Potion,1,26
+67839,A,Golden Egg,1,13
+67839,A,Gourmet Voucher,1,12
+67840,A,Ancient Potion,2,23
+67840,A,Dust of Life,2,23
+67840,A,Golden Egg,1,18
+67840,A,Gourmet Voucher,1,15
+67841,A,Heavy Armor Sphere,1,31

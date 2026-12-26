@@ -32,6 +32,9 @@
     item: '<path d="M16 6h16M18 6v9L9 33c-2 5 1 9 6 9h18c5 0 8-4 6-9l-9-18V6"/><path d="M13 29h22"/>', star: '<path d="M24 5l6 12 13 2-10 9 3 14-12-7-12 7 3-14L5 19l13-2z" ' + f + '/>', walk: '<path d="M10 38c6-1 6-8 12-9s7-7 6-11"/><path d="M28 6c6 0 9 4 9 8 0 5-9 13-9 13s-9-8-9-13c0-4 3-8 9-8z"/>', link: '<path d="M20 28l8-8M17 21l-6 6a7 7 0 0010 10l6-6M31 27l6-6a7 7 0 00-10-10l-6 6"/>'
   };
   var art = window.HuntArt;
+  // 전용 그림이 없는 무기는 강화 전 무기나 같은 종류의 그림을 쓴다
+  if (art && window.MHW) { var byId = {}, rep = {}; window.MHW.weapons.forEach(function (w) { byId[w.id] = w; if (art.ids[w.id] && !rep[w.type]) rep[w.type] = art.ids[w.id]; });
+    window.MHW.weapons.forEach(function (w) { if (art.ids[w.id]) return; var p = w; while (p && !art.ids[p.id]) p = byId[p.prev]; art.ids[w.id] = p ? art.ids[p.id] : rep[w.type]; }); }
   function tile(id, fallback) {
     var a = (window.GuideArt && window.GuideArt[id]) || (art && art.ids[id]);
     if (!a) return fallback;

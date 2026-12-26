@@ -48,15 +48,24 @@
   "Clutch Claw Boost": "클러치 공격 강화",
   "Coldproof": "추위 내성",
   "Provoker": "양동 공격",
-  "Safe Landing": "낙법술"
+  "Safe Landing": "낙법술",
+  "Inheritance": "흑룡 전설 (2부위)",
+  "Transcendance": "흑룡 전설 (4부위)",
+  "Fun Fright's Gift": "호러나이트의 축복 (3부위)",
+  "Fun Fright's Gratitude": "호러나이트의 축복 (5부위)",
+  "Sizzling Gift": "정열의 축복 (3부위)",
+  "Sizzling Gratitude": "정열의 축복 (5부위)"
  },
  "bonus": {
   "Fatalis Legend": "흑룡 전설",
   "Fun Fright Blessing": "호러나이트의 축복",
-  "Sizzling Blessing": "정열의 축복"
+  "Sizzling Blessing": "정열의 축복",
+  "New World": "New World",
+  "Survivor": "서바이벌",
+  "Witcher's Knowledge": "위쳐의 마음가짐"
  },
  "armorset": {
-  "Azure Age α+": "← EX푸른빛무사α",
+  "Azure Age α+": "EX푸른빛무사α",
   "Dragon α+": "EX드래곤α",
   "Dragon β+": "EX드래곤β",
   "Artemis α+": "EX아르테미스α",
@@ -104,11 +113,11 @@
   "Velkhana Ticket": "빙룡 티켓"
  },
  "armor": {
-  "Artemis Coil α+": "EX아르테미스코일α",
-  "Artemis Greaves α+": "EX아르테미스그리브α",
-  "Artemis Guards α+": "EX아르테미스가드α",
-  "Artemis Head α+": "EX아르테미스헤드α",
-  "Artemis Mail α+": "EX아르테미스메일α",
+  "Artemis Coil α+": "EX아르테미스웨스트α",
+  "Artemis Greaves α+": "EX아르테미스레그α",
+  "Artemis Guards α+": "EX아르테미스암α",
+  "Artemis Head α+": "EX아르테미스페이스α",
+  "Artemis Mail α+": "EX아르테미스보디α",
   "Azure Age Geta α+": "EX푸른빛무사【신발】α",
   "Azure Age Hair α+": "EX푸른빛무사【반짝이는 헤어】α",
   "Azure Age Haori α+": "EX푸른빛무사【겉옷】α",
@@ -224,9 +233,13 @@
   "67838": "격앙 라잔 사냥",
   "67839": "상처 입은 얀가루루가 토벌",
   "67840": "모든 타겟 토벌",
-  "67841": "사납게 터지는 브라키디오스 토벌"
+  "67841": "사납게 터지는 브라키디오스 토벌",
+  "67807": "안-이슈왈다 토벌"
  },
  "quest_star": {
   "67821": 5
+ },
+ "charm": {
+  "Shaver Charm": "삭격의 호석"
  }
 }

@@ -1,7 +1,7 @@
 // A branch starts at a curated family boundary. Only prev links create arrows.
 function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
  const groups={
-  '수비대':[2082,2246,2650,2733],'광석':[89,262,677,756,289],'뼈':[119,292,710,784],'용골':[157,332,745,821],'흑강':[162,340,751,826],'곤충':[152,317],'공방':[167,169,2161,2163,1206,3134,2328,2731,1232,2804],
+  '수비대':[2082,2246,2650,2733],'광석':[89,262,677,756,289],'뼈':[119,292,710,784],'용골':[157,332,745,821],'흑강':[162,340,751,826],'곤충':[152,317],'공방':[167,169,2161,2163,1206,3134,2328,2731,1232,2804,30004,30008],
   17:[698,796],18:[104,283],19:[2670],20:[731],21:[134,309,720,770],22:[142,322,691,811],23:[129,300,742],24:[112,2688,780],25:[99,272],26:[726],27:[804],29:[148,279,687,776],30:[328,817],31:[115,2272,706,766],32:[305,737,792],33:[335,748],34:[160,338,824],35:[802],37:[127,277,704],38:[1152,1156,1166,1168],39:[315],40:[110,696],43:[97,270,685,764],44:[164,342,753],45:[828],46:[140,718,809],47:[166,344,755,830],49:[1194,1196,1197,1202,1204,1205,1228,1230,1231,1233,1235,1236],52:[1260],
   111:[2297,2752],112:[2133,2291,2701],113:[2140,2310,2788],114:[2705],115:[2672],116:[2098,2264,2681,2755],117:[2102,2260,2667,2750],118:[2107,2301,2707,2772],119:[2120,2269,2676,2777],120:[2147,2306,2711,2782],121:[2143,2662],122:[2129,2285,2717],123:[2136,2289,2697,2768],124:[2314,2792],125:[2118,2281,2694,2764],126:[2125,2262,2684],127:[2135,2784],128:[2153,2724,2785],130:[2095,2257,2660,2744],131:[2151,2318,2722,2796],132:[2092,2254,2665,2741],133:[2090,2295,2658],135:[2123,2271,2678,2779],136:[2111,2690],137:[2114,2274],138:[3116,3128,3160,3166],139:[3119,3131,3163,3169],142:[3118,3130,3162,3168],143:[3121,3133,3165,3171],144:[3238,3200,3210,3212],145:[3223,3225,3230,3231],146:[3240,3244,3254,3256]
  };
@@ -29,7 +29,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
  function info(w){
    const row=byId[w.id],sv=sharp(w),colors=['#df5646','#ee933d','#f7d84d','#8ac65c','#60bafa','#fff','#c497ff'];
    const stat=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
-   const stats=stat('공격력',w.atk)+stat('회심률',w.aff+'%')+stat('속성',elTxt(w))+stat('슬롯',w.slots.map(x=>'Lv.'+x).join(' · ')||'없음')+(w.phial?stat('병',PH[w.phial]+(w.phialPow?' '+w.phialPow:'')):'')+(w.df?stat('방어력','+'+w.df):'');
+   const stats=stat('공격력',w.atk)+stat('회심률',w.aff+'%')+stat('속성',elTxt(w))+stat('슬롯',w.slots.map(x=>'Lv.'+x).join(', ')||'없음')+(w.phial?stat('병',PH[w.phial]+(w.phialPow?' '+w.phialPow:'')):'')+(w.df?stat('방어력','+'+w.df):'');
    const material=([id,n])=>{
      const item=X[id],rank=w.rar>=9?'MR':w.rar>=5?'HR':'LR';
      const score=s=>(s[3]==='흔적 채집'?-200:0)+(s[1]===row.m?.id?200:0)+(s[2]===rank?100:0)+(s[0]==='l'?130:s[0]==='m'?60:0)+(s[0]==='m'?s[5]||0:0);
@@ -65,7 +65,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
    let family=byId[w.id],available=[];
    function draw(){
      const list=mobile.matches?[family].filter(Boolean):available;
-     board.innerHTML=list.map(r=>`<div class="wt-row ${r===byId[w.id]?'wt-on':''}"><div class="wt-label">${familyIcon(r)}<span>${E(r.name)}</span></div>${r.list.map((v,i)=>`${i?'<i>›</i>':''}<a href="${link(v)}" ${v===w?'aria-current="true"':''} class="${matches(r,v)?'hit':'context'}"><small>R${v.rar}</small>${art(v,60)}<b>${N(v)}</b></a>`).join('')}</div>`).join('')||'<p>검색 결과가 없습니다. 이름이나 등급을 바꿔 보세요.</p>';
+     board.innerHTML=list.map(r=>`<div class="wt-row ${r===byId[w.id]?'wt-on':''}"><div class="wt-label">${familyIcon(r)}<span>${E(r.name)}</span></div>${r.list.map((v,i)=>`${i?'<i>›</i>':''}<a href="${link(v)}" ${v===w?'aria-current="true"':''} class="${matches(r,v)?'hit':'context'}"><small>R${v.rar}</small>${art(v,60)}<b>${N(v)}</b></a>`).join('')}</div>`).join('')||'<p>검색 결과가 없습니다. 이름이나 등급을 바꾸십시오.</p>';
      const active=board.querySelector('[aria-current].hit')||board.querySelector('.hit');
      for(const row of board.querySelectorAll('.wt-row')){
        const hit=row.querySelector('[aria-current].hit')||row.querySelector('.hit');
@@ -81,7 +81,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
      state.q=input.value;state.rar=rar.value;
      available=rows.filter(r=>r.type===V.w&&r.list.some(v=>matches(r,v)));
      if(!available.includes(family))family=available[0];
-     pick.innerHTML=available.map((r,i)=>`<option value="${i}" ${family===r?'selected':''}>${E(r.name)} · ${N(r.list[0])}</option>`).join('');
+     pick.innerHTML=available.map((r,i)=>`<option value="${i}" ${family===r?'selected':''}>${E(r.name)} / ${N(r.list[0])}</option>`).join('');
      get('output').textContent=available.reduce((n,r)=>n+r.list.filter(v=>matches(r,v)).length,0)+'개';
      draw();
    }

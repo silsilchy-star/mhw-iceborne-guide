@@ -304,9 +304,6 @@ id,name_en,previous_en,rarity,skill1_name,skill1_level,skill2_name,skill2_level
 234,Fair Wind Charm,,3,Attack Boost,1,Divine Blessing,1
 304,Attack Charm V,Attack Charm IV,12,Attack Boost,5,,
 305,Windproof Charm V,Windproof Charm IV,12,Windproof,5,,
-306,Survival Charm I,,3,Survival Expert,1,,
-307,Survival Charm II,Survival Charm I,3,Survival Expert,2,,
-308,Survival Charm III,Survival Charm II,3,Survival Expert,3,,
 309,Master's Charm V,Master's Charm IV,12,Critical Eye,5,,
 310,Evasion Charm V,Evasion Charm IV,12,Evade Window,5,,
 311,Handicraft Charm V,Handicraft Charm IV,12,Handicraft,5,,

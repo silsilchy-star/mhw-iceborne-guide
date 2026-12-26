@@ -19,6 +19,8 @@ SRC = json.load(open(f'{ROOT}/source/item_sources.json')); byko = {i['ko']: i fo
 for k, v in SRC['fill'].items(): byko[k]['src'] = v['src']
 for n, v in enumerate(SRC['add'], 1001):
     assert not any(s[0] == 'q' and s[1] not in qid for s in v['src']), v
+    old = next((i for i in b['items'] if i['id'] == f'i{n}'), None)
+    if old: old['src'] = old['src'] + [s for s in v['src'] if s[0] != 'q' or s[1] not in {z[1] for z in old['src'] if z[0] == 'q'}]; old['ko'] = old['ko'] or v['ko']; continue
     b['items'].append({**{k: v[k] for k in ('en', 'ko', 'rar', 'src')}, 'id': f'i{n}', 'ord': None, **({} if v['ko'] else {'ja': v['ja']})})
 stages = [dict(id=k, t=v[0], sub=v[1], game=v[2], why=v[3], tip=v[4], note=E.STAGE_NOTE.get(k, [])) for k, v in E.STAGE.items()]
 W = {k: {**v, 'focus': [sid[f] for f in v['focus']]} for k, v in E.W.items()}

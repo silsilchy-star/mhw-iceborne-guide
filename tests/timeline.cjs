@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const c={window:{}};
-for(const f of ['data','art','timeline'])vm.runInNewContext(fs.readFileSync(__dirname+'/../docs/js/'+f+'.js','utf8'),c);
+const c={window:{},document:{addEventListener(){}}};
+for(const f of ['data','art','icons','timeline'])vm.runInNewContext(fs.readFileSync(__dirname+'/../docs/js/'+f+'.js','utf8'),c);
 const D=c.window.MHW,X=Object.fromEntries([...D.monsters,...D.quests,...D.items,...D.weapons].map(x=>[x.id,x]));
 const N=x=>(typeof x==='string'?X[x]:x).ko;
 const V={},T=c.makeTimeline({D,X,V,IC:{entry:N,m:N},E:String,N,sharp:w=>w.sharp||[],elTxt:()=>'',srcTx:String,PH:new Proxy({},{get:()=>''})});
