@@ -158,7 +158,7 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   T('커스텀 강화 후 방어력은 강화 최대보다 높음', D.armor.map(a => a.dx && a.dx <= a.df[1] && a.ko).concat(D.armor.filter(a => a.dx).length < 1670 && '값 부족'));
   T('따로 넣은 장비는 받는 방법이나 짝이 있음', D.sets.filter(s => s.x).map(s => !s.get && !s.twin && !D.armor.some(a => a.set === s.id && a.craft.length) && s.ko));
   T('여성, 남성 전용 짝은 성능이 같음', D.armor.filter(a => a.twin).map(a => { const b = ix[a.twin]; return (!b || JSON.stringify([a.part, a.rar, a.slots, so(a.sk), a.df, a.res]) !== JSON.stringify([b.part, b.rar, b.slots, so(b.sk), b.df, b.res])) && a.ko; }));
-  const files = fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => /^(hunt-road|timeline|map|layered|trial|icons|fx)\.js$/.test(f));
+  const files = fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => /^(hunt-road|timeline|map|layered|trial|icons|fx|hangul)\.js$/.test(f));
   T('모든 화면 문구에 가운뎃점 없음', files.flatMap(f => rd('../docs/js/' + f).split('\n').filter(l => !l.trim().startsWith('//') && !/replace\(\/\[/.test(l) && /[\u00b7\u30fb]/.test(l)).map(l => f + l.slice(0, 60))));
   T('움직임은 「동작 줄이기」를 지킴', [!/^\/\*[^]*?\*\/\s*@media\(prefers-reduced-motion:no-preference\)\{[^]*\}\s*$/.test(rd('../docs/css/motion.css'))]);
   { const c = rd('../docs/css/fx.css'), i = c.indexOf('@media(prefers-reduced-motion:no-preference)'); T('새 화면 동작도 「동작 줄이기」를 지킴', [i < 0 || /transition|animation|@keyframes/.test(c.slice(0, i))]); } }

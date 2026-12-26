@@ -138,7 +138,8 @@ function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK
     };
     input.oninput=()=>{
       let n=0;
-      panel.querySelectorAll('a').forEach(a=>{a.hidden=!a.textContent.replace(/\s/g,'').includes(input.value.replace(/\s/g,''));if(!a.hidden)n++;});
+      const all=[...panel.querySelectorAll('a')],hit=new Set(KO.sift(all,a=>a.textContent,input.value));
+      all.forEach(a=>{a.hidden=!hit.has(a);if(!a.hidden)n++;});
       panel.querySelector('p').hidden=n>0;
     };
     panel.onfocusout=e=>{if(e.relatedTarget && !panel.contains(e.relatedTarget) && e.relatedTarget!==trigger)close();};

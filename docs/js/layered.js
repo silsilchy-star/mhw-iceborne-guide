@@ -6,10 +6,10 @@ L.forEach(function (o) { ID[o.id] = o; });
 var G = [['w-gear', '하위와 상위 방어구 의상'], ['w-ev', '역전왕과 이벤트 의상'], ['w-fest', '아스테라 축제 의상'], ['w-col', '콜라보 의상'], ['w-dlc', '구매 특전'], ['i-story', '스토리와 격투대회 의상'], ['i-gear', '마스터 랭크 방어구 의상'], ['i-ev', '역전왕과 이벤트 의상'], ['i-fest', '세리에나 축제 의상'], ['i-col', '콜라보 의상'], ['i-dlc', '구매와 예약 특전']], GN = {}; G.forEach(function (g) { GN[g[0]] = g[1]; });
 var PART = { head: '머리', chest: '몸통', arms: '팔', waist: '허리', legs: '다리' }, PO = ['head', 'chest', 'arms', 'waist', 'legs'];
 var game = function (o) { return o.g[0] === 'w' ? '월드' : '아이스본'; }, name = function (o) { return o.ko || o.ja; };
-var norm = function (s) { return String(s || '').normalize('NFKC').toLowerCase().replace(/[\s\-「」【】『』()!?.,]/g, ''); };
+var norm = KO.norm;
 var GK = { 'α': '알파', 'β': '베타', 'γ': '감마' };
 L.forEach(function (o) { var s = o.set && X[o.set]; o.n = norm(name(o) + ' ' + name(o).replace(/[αβγ]/g, function (c) { return ' ' + GK[c]; }) + ' ' + o.ja + ' ' + (o.alias || '') + ' ' + (s ? nm(s) + ' ' + s.en : '') + ' ' + PO.map(function (p) { return o.p[p] ? nm(o.p[p]) : ''; }).join(' ')); });
-var got = function () { return mem.lay; }, hits = function () { var q = norm(U.q); return L.filter(function (o) { return (!q || o.n.indexOf(q) >= 0) && (U.f === 'all' || !!got()[o.ja] === (U.f === 'have')); }); };
+var got = function () { return mem.lay; }, hits = function () { return KO.sift(L, function (o) { return o.n; }, U.q).filter(function (o) { return (U.f === 'all' || !!got()[o.ja] === (U.f === 'have')); }); };
 // ── 그림
 function picture(o, small) {
   return '<img class="' + (small ? 'yth' : 'yfig') + '" alt="' + (small ? '' : E(name(o)) + ' 착용 모습') +
