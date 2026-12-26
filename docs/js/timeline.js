@@ -1,5 +1,5 @@
 // A branch starts at a curated family boundary. Only prev links create arrows.
-function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
+function makeTimeline({D,X,V,IC,E,N,PH,SEAL,sharp,elTxt,srcTx}){
  const groups={
   '수비대':[2082,2246,2650,2733],'광석':[89,262,677,756,289],'뼈':[119,292,710,784],'용골':[157,332,745,821],'흑강':[162,340,751,826],'곤충':[152,317],'공방':[167,169,2161,2163,1206,3134,2328,2731,1232,2804,30004,30008],
   17:[698,796],18:[104,283],19:[2670],20:[731],21:[134,309,720,770],22:[142,322,691,811],23:[129,300,742],24:[112,2688,780],25:[99,272],26:[726],27:[804],29:[148,279,687,776],30:[328,817],31:[115,2272,706,766],32:[305,737,792],33:[335,748],34:[160,338,824],35:[802],37:[127,277,704],38:[1152,1156,1166,1168],39:[315],40:[110,696],43:[97,270,685,764],44:[164,342,753],45:[828],46:[140,718,809],47:[166,344,755,830],49:[1194,1196,1197,1202,1204,1205,1228,1230,1231,1233,1235,1236],52:[1260],
@@ -29,7 +29,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,sharp,elTxt,srcTx}){
  function info(w){
    const row=byId[w.id],sv=sharp(w),colors=['#df5646','#ee933d','#f7d84d','#8ac65c','#60bafa','#fff','#c497ff'];
    const stat=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
-   const stats=stat('공격력',w.atk)+stat('회심률',w.aff+'%')+stat('속성',elTxt(w))+stat('슬롯',w.slots.map(x=>'Lv.'+x).join(', ')||'없음')+(w.phial?stat('병',PH[w.phial]+(w.phialPow?' '+w.phialPow:'')):'')+(w.df?stat('방어력','+'+w.df):'');
+   const stats=stat('공격력',w.atk)+stat('회심률',w.aff+'%')+stat('속성',elTxt(w))+stat('슬롯',w.slots.map(x=>'Lv.'+x).join(', ')||'없음')+(w.phial?stat('병',PH[w.phial]+(w.phialPow?' '+w.phialPow:'')):'')+(w.df?stat('방어력','+'+w.df):'')+(w.seal?stat('용봉력',SEAL[w.seal]):'')+(w.skset?stat('고유 스킬',N(w.skset)):'')+(w.bonus?stat('시리즈 스킬',N(w.bonus)):'');
    const material=([id,n])=>{
      const item=X[id],rank=w.rar>=9?'MR':w.rar>=5?'HR':'LR';
      const score=s=>(s[3]==='흔적 채집'?-200:0)+(s[1]===row.m?.id?200:0)+(s[2]===rank?100:0)+(s[0]==='l'?130:s[0]==='m'?60:0)+(s[0]==='m'?s[5]||0:0);

@@ -2,9 +2,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const c={window:{},document:{addEventListener(){}}};
 for(const f of ['hangul','data','art','icons','timeline'])vm.runInNewContext(fs.readFileSync(__dirname+'/../docs/js/'+f+'.js','utf8'),c);
 c.KO=c.window.KO;
-const D=c.window.MHW,X=Object.fromEntries([...D.monsters,...D.quests,...D.items,...D.weapons].map(x=>[x.id,x]));
+const D=c.window.MHW,X=Object.fromEntries([...D.skills,...D.bonuses,...D.monsters,...D.quests,...D.items,...D.weapons].map(x=>[x.id,x]));
 const N=x=>(typeof x==='string'?X[x]:x).ko;
-const V={},T=c.makeTimeline({D,X,V,IC:{entry:N,m:N},E:String,N,sharp:w=>w.sharp||[],elTxt:()=>'',srcTx:String,PH:new Proxy({},{get:()=>''})});
+const V={},T=c.makeTimeline({D,X,V,IC:{entry:N,m:N},E:String,N,sharp:w=>w.sharp||[],elTxt:()=>'',srcTx:String,SEAL:{low:'소',average:'중',high:'대'},PH:new Proxy({},{get:()=>''})});
 const seen=new Set();
 for(const r of T.rows){
  assert(r.key,r.list[0].id);

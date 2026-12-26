@@ -201,6 +201,9 @@ for x in rows:
     weap.append(w)
 # ── 장식품
 deco = [dict(id='d' + x['id'], en=x['name_en'], ko=name(kD, x['name_en'], 'deco'), slot=I(x['slot']), rar=I(x['rarity']), sk=sk(x)) for x in R('decoration_base')]
+RATE = json.load(open(f'{ROOT}/source/deco_rates.json', encoding='utf-8'))['list']
+for d in deco:
+    if any(RATE.get(d['en'], [])): d['rate'] = RATE[d['en']]
 # ── 몬스터
 wk = collections.defaultdict(list)
 for x in R('monster_weaknesses'): wk[x['name_en']].append(dict(form=x['form'], alt=x['alt_description'], el=[I(x[e]) if x[e] else None for e in ('fire','water','thunder','ice','dragon')], st=[I(x[e]) if x[e] else None for e in ('poison','sleep','paralysis','blast','stun')]))
