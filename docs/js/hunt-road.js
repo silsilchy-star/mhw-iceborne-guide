@@ -1,4 +1,4 @@
-// 사냥 진행의 탐색 위치는 완료 기록과 별도로 URL에만 보관한다.
+// 사냥 순서의 탐색 위치는 완료 기록과 별도로 URL에만 보관한다.
 function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK,ST,SI}) {
   const extras = 'q472 q482 q693 q791 q792 q752 q763 q50902 q67610 q1562 q66835 q66825 q1634 q1635 q1636 q67818 q51605'.split(' ');
   const order = q => q.id==='q51605' ? 163.5 : q.ord || 900 + q.rk[0];
