@@ -50,7 +50,7 @@ T('장식품 한두 개만 다른 조합을 따로 세지 않음', (() => { cons
 T('초과로 낭비되는 장식품 없음', all.map(b => { const s = SkillCalc.compute({ weapon: b.w, armor: b.arm, charm: b.c, decos: b.d.map(x => ix[x[2]]) }, db).skills; return b.d.some(d => { const z = ix[d[2]].sk; return z.length === 1 && s.find(x => x.id === z[0][0]).over >= z[0][1]; }) && b.id; }));
 T('화력 추정값 재계산 일치', all.filter((b, i) => i % 7 === 0).map(b => Math.abs(ENG.estimate(b.w, b.arm, b.c, b.d.map(x => ix[x[2]]), ENG.targetOf(b.p.m), b.p.T >= 100) - b.pw) > .02 && b.id));
 // ── 랭크 순서
-const rkq = q => ix[q].rk?.[0]; T('퀘스트마다 랭크 있음', D.quests.filter(q => ['story', 'free', 'special'].includes(q.cat) && !(q.rk && q.rk[0] > 0 && 'abcd'.includes(q.rk[1]))).map(q => q.id + q.ko));
+const rkq = q => ix[q].rk?.[0]; T('퀘스트마다 랭크 있음', D.quests.filter(q => ['story', 'free', 'special'].includes(q.cat) && !(q.rk && q.rk[0] > 0 && 'abcdk'.includes(q.rk[1]))).map(q => q.id + q.ko));
 T('임무 랭크가 선행 임무보다 낮아지지 않음', story.flatMap(q => (q.pre || []).map(p => rkq(p) > rkq(q.id) && p + '→' + q.id)));
 T('등급과 랭크 종류 일치', D.quests.map(q => q.rk && (q.rank === 'MR') !== (q.rk[0] > 1000) && q.id + q.ko));
 T('구간 첫 랭크가 뒤로 갈수록 낮아지지 않음', (() => { const f = seg.map(s => Math.min(...D.quests.filter(q => q.seg === s && ['story', 'special'].includes(q.cat)).map(q => q.rk[0]))); return f.map((v, i) => i && f[i - 1] > v && seg[i]); })());
