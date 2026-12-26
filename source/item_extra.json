@@ -1,0 +1,1768 @@
+{
+ "note": "장비 제작에 쓰이지 않는 아이템의 입수처. src 값은 data.js의 소재 입수처와 같은 형식. meld는 [조사 포인트, 연금치]",
+ "ref": ["https://game8.co/games/Monster-Hunter-World/archives/296139", "https://game8.co/games/Monster-Hunter-World/archives/306595", "https://mhworld.kiranico.com/ko/items", "https://mhworld.kiranico.com/ko/crafting", "https://mhworld.kiranico.com/ko/melder", "https://mhworld.kiranico.com/ko/provisions"],
+ "src": {
+  "Banishing Ball": [],
+  "Sunbloom": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l1",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Shinebloom": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [],
+    40
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [],
+    38
+   ],
+   [
+    "l",
+    "l1",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Goldbloom": [
+   [
+    "l",
+    "l1",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l1",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Gourmet Shroomcap": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l1",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Exquisite Shroomcap": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [],
+    40
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [],
+    38
+   ],
+   [
+    "l",
+    "l1",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Spirit Shroomcap": [
+   [
+    "l",
+    "l1",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l1",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Bauble Cactus": [
+   [
+    "l",
+    "l2",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l2",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Jewel Cactus": [
+   ["t", "채집 / 개밋둑의 황야 (확률 미확인)"]
+  ],
+  "Kingly Cactus": [
+   [
+    "l",
+    "l2",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l2",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Hardfruit": [
+   [
+    "l",
+    "l2",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l2",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Rockfruit": [
+   [
+    "l",
+    "l2",
+    "LR",
+    [],
+    40
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [],
+    38
+   ],
+   [
+    "l",
+    "l2",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Wildfruit": [
+   [
+    "l",
+    "l2",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l2",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Super Abalone": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Choice Abalone": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [],
+    40
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    38
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Precious Abalone": [
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Light Pearl": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Deep Pearl": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [],
+    40
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    38
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Innocent Pearl": [
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Forgotten Fossil": [
+   [
+    "l",
+    "l4",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Legendary Fossil": [
+   [
+    "l",
+    "l4",
+    "LR",
+    [],
+    40
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    38
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Mystical Fossil": [
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Underground Fruit": [
+   [
+    "l",
+    "l4",
+    "LR",
+    [],
+    80
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    65
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Tainted Fruit": [
+   [
+    "l",
+    "l4",
+    "LR",
+    [],
+    40
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    38
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Elysian Fruit": [
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    7
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Gaia Amber": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "Dragonvein Amber": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Ancient Amber": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Blue Beryl": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    55
+   ]
+  ],
+  "True Beryl": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    42
+   ]
+  ],
+  "Abyssal Beryl": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    14
+   ]
+  ],
+  "Sunkissed Grass": [
+   ["t", "고대수의 숲 채집 (확률 미확인)"]
+  ],
+  "Moonlit Mushroom": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l1",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Dragonbloom": [
+   [
+    "l",
+    "l2",
+    "LR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l2",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Divineapple": [
+   [
+    "l",
+    "l2",
+    "LR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l2",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Violet Abalone": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Platinum Pearl": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l3",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Wicked Fossil": [
+   [
+    "l",
+    "l4",
+    "LR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Heavenberry": [
+   [
+    "l",
+    "l4",
+    "LR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [],
+    100
+   ],
+   [
+    "l",
+    "l4",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Twilight Stone": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Noahstone": [
+   [
+    "l",
+    "l5",
+    "HR",
+    [],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Young Butterbur": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    65
+   ]
+  ],
+  "Exquisite Butterbur": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    38
+   ]
+  ],
+  "Millennium Butterbur": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    7
+   ]
+  ],
+  "Icebloom": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    65
+   ]
+  ],
+  "Moonlight Icebloom": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    38
+   ]
+  ],
+  "Snowpeak Icebloom": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    7
+   ]
+  ],
+  "Snow White": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Petalcryst": [
+   [
+    "l",
+    "l12",
+    "MR",
+    [],
+    100
+   ]
+  ],
+  "Crystalized Bone Shard": [
+   [
+    "l",
+    "l14",
+    "MR",
+    [],
+    30
+   ]
+  ],
+  "Crystalized Monster Bone": [
+   [
+    "l",
+    "l14",
+    "MR",
+    [],
+    20
+   ]
+  ],
+  "Crystalized Elder Dragon Bone": [
+   [
+    "l",
+    "l14",
+    "MR",
+    [],
+    25
+   ]
+  ],
+  "Sushifish Scale": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [1, 4, 9, 11, 14],
+    null
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [1, 4, 9, 11, 14],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "LR",
+    [1, 6, 10],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [1, 6, 10],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "LR",
+    [1, 6, 7, 11],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [1, 6, 7, 11],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "LR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "HR",
+    [1, 7, 8],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "MR",
+    [1, 7, 8],
+    null
+   ]
+  ],
+  "Gunpowderfish Scale": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [6, 7],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [6, 7],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "LR",
+    [9],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [9],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "HR",
+    [8],
+    null
+   ]
+  ],
+  "Great Gunpowderfish Scale": [
+   [
+    "l",
+    "l3",
+    "LR",
+    [6, 7],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [6, 7],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "LR",
+    [9],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [9],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "HR",
+    [8],
+    null
+   ]
+  ],
+  "Burst Arowana Scale": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [1, 11, 14],
+    null
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [1, 11, 14],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "LR",
+    [1, 10],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [1, 10],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "LR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "LR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "HR",
+    [8],
+    null
+   ]
+  ],
+  "Great Burst Arowana Scale": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [11, 14],
+    null
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [1, 11, 14],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "LR",
+    [1, 10],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [1, 10],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "LR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "LR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "HR",
+    [8],
+    null
+   ]
+  ],
+  "Bomb Arowana Scale": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [11, 14],
+    null
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [11, 14],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "LR",
+    [10],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [10],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "LR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "LR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "HR",
+    [8],
+    null
+   ]
+  ],
+  "Great Bomb Arowana Scale": [
+   [
+    "l",
+    "l1",
+    "LR",
+    [11, 14],
+    null
+   ],
+   [
+    "l",
+    "l1",
+    "HR",
+    [11, 14],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "LR",
+    [10],
+    null
+   ],
+   [
+    "l",
+    "l2",
+    "HR",
+    [10],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "LR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l3",
+    "HR",
+    [6],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "LR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l4",
+    "HR",
+    [9, 10],
+    null
+   ],
+   [
+    "l",
+    "l5",
+    "HR",
+    [8],
+    null
+   ]
+  ],
+  "Rare Steak": [
+   ["t", "바베큐 세트로 날고기를 덜 구웠을 때"]
+  ],
+  "Burnt Meat": [
+   ["t", "바베큐 세트로 날고기를 너무 오래 구웠을 때"]
+  ],
+  "Rolled-up Dung": [
+   ["t", "필드의 굴린 응가 채집 (구역 미확인)"]
+  ],
+  "Dung": [
+   ["t", "필드에 남은 몬스터의 대변 채집"]
+  ],
+  "Blossom Fireworks": [
+   ["t", "아스테라 축제【개화 특집】 참가 보수"]
+  ],
+  "Twilight Fireworks": [
+   ["t", "아스테라 축제【납량 특집】 참가 보수"]
+  ],
+  "Harvest Fireworks": [
+   ["t", "아스테라 축제【풍작 특집】 참가 보수"]
+  ],
+  "Star Fireworks": [
+   ["t", "아스테라 축제【반짝 특집】 참가 보수"]
+  ],
+  "Appreciation Fireworks": [
+   ["t", "아스테라 축제【감사 특집】 참가 보수"]
+  ],
+  "Rigid Dracolite": [
+   ["t", "입수처 미확인"]
+  ],
+  "Pure Dracolite": [
+   ["t", "입수처 미확인"]
+  ],
+  "Hoary Icebone": [
+   [
+    "l",
+    "l14",
+    "MR",
+    [16, 17],
+    50
+   ]
+  ],
+  "First Wyverian Print": [
+   ["t", "배포 바운티 보수 (환경 생물 포획 의뢰 등)"]
+  ],
+  "Deluxe First Wyverian Print": [
+   ["t", "배포 바운티 보수 (희귀 환경 생물 포획 의뢰 등)"]
+  ],
+  "Sublime First Wyverian Print": [
+   ["t", "입수처 미확인"]
+  ],
+  "Steel Wyverian Print": [
+   ["t", "입수처 미확인"]
+  ],
+  "Silver Wyverian Print": [
+   ["t", "입수처 미확인"]
+  ],
+  "Gold Wyverian Print": [
+   ["t", "입수처 미확인"]
+  ],
+  "Celestial Wyverian Print": [
+   ["t", "세리에나 증기 기관 관리소 보수 (확률 미확인)"],
+   ["t", "배포 바운티 보수"]
+  ],
+  "Steel Melding Ticket": [
+   ["t", "축제 기간 세리에나 증기 기관 관리소 보수 (확률 미확인)"]
+  ],
+  "Dragonforce Chunk": [
+   ["t", "무페토-지바에게서 떨어진 덩어리 / 임무 종료 후 감정"]
+  ],
+  "Golden Scale": [
+   ["t", "황금어 낚시"]
+  ],
+  "Golden Scale+": [
+   ["t", "도스황금어 낚시"]
+  ],
+  "Platinum Scale": [
+   ["t", "백금어 낚시"]
+  ],
+  "Platinum Scale+": [
+   ["t", "도스백금어 낚시"]
+  ],
+  "Gilded Scale": [
+   ["t", "미니금붕어 낚시"]
+  ],
+  "Gilded Scale+": [
+   ["t", "도스미니금붕어 낚시"]
+  ],
+  "Emerald Shell": [
+   ["t", "에메랄드 투구게를 차면 떨어짐"]
+  ],
+  "Gold Chip Fragment": [
+   ["t", "맘-타로트 특별 조사 중 흔적 채집"]
+  ],
+  "Gold Nugget Fragment": [
+   ["t", "맘-타로트 특별 조사 중 흔적 채집"]
+  ],
+  "Normal Ammo 1": [
+   ["t", "보우건의 기본 탄"]
+  ],
+  "Close-range Coating": [
+   ["t", "활의 기본 병"]
+  ],
+  "First-aid Med": [
+   ["t", "지급품"],
+   ["t", "가쟈부 갈무리"]
+  ],
+  "EZ Ration": [
+   ["t", "지급품"],
+   ["t", "가쟈부, 보와보와 갈무리"]
+  ],
+  "Throwing Knife": [
+   ["t", "지급품"],
+   ["t", "가쟈부, 보와보와 갈무리"]
+  ],
+  "Green Herb": [
+   ["t", "이벤트 퀘스트 「Code: Red」 전용"]
+  ],
+  "Red Herb": [
+   ["t", "이벤트 퀘스트 「Code: Red」 전용"]
+  ],
+  "Transparent Stone": [
+   ["t", "입수처 미확인"]
+  ],
+  "Decayed Scale": [
+   ["t", "입수처 미확인"]
+  ],
+  "Luminous Scale": [
+   ["t", "입수처 미확인"]
+  ],
+  "Bhernastone": [
+   ["t", "교역선에서 구입 (상품에 나왔을 때)"]
+  ],
+  "Dundormarin": [
+   ["t", "교역선에서 구입 (상품에 나왔을 때)"]
+  ],
+  "Loc Lac Ore": [
+   ["t", "교역선에서 구입 (상품에 나왔을 때)"]
+  ],
+  "Val Habar Quartz": [
+   ["t", "교역선에서 구입 (상품에 나왔을 때)"]
+  ],
+  "Minegardenite": [
+   ["t", "교역선에서 구입 (상품에 나왔을 때)"]
+  ],
+  "Steel Melding Feystone": [
+   ["t", "마카연금 / 임무 종료 후 감정"]
+  ],
+  "Silver Melding Feystone": [
+   ["t", "마카연금 / 임무 종료 후 감정"]
+  ],
+  "Gold Melding Feystone": [
+   ["t", "마카연금 / 임무 종료 후 감정"]
+  ],
+  "Astral Melding Feystone": [
+   ["t", "마카연금 / 임무 종료 후 감정"]
+  ],
+  "Warrior's Streamstone: Sword": [
+   ["t", "역전 개체 사냥 보수 (확률 미확인)"]
+  ],
+  "Hero's Streamstone: Sword": [
+   ["t", "역전 고룡 사냥 보수 (확률 미확인)"]
+  ],
+  "Warrior's Streamstone: Blade": [
+   ["t", "역전 개체 사냥 보수 (확률 미확인)"]
+  ],
+  "Hero's Streamstone: Blade": [
+   ["t", "역전 고룡 사냥 보수 (확률 미확인)"]
+  ],
+  "Warrior's Streamstone: Hammer": [
+   ["t", "역전 개체 사냥 보수 (확률 미확인)"]
+  ],
+  "Hero's Streamstone: Hammer": [
+   ["t", "역전 고룡 사냥 보수 (확률 미확인)"]
+  ],
+  "Warrior's Streamstone: Lance": [
+   ["t", "역전 개체 사냥 보수 (확률 미확인)"]
+  ],
+  "Hero's Streamstone: Lance": [
+   ["t", "역전 고룡 사냥 보수 (확률 미확인)"]
+  ],
+  "Warrior's Streamstone: Axe": [
+   ["t", "역전 개체 사냥 보수 (확률 미확인)"]
+  ],
+  "Hero's Streamstone: Axe": [
+   ["t", "역전 고룡 사냥 보수 (확률 미확인)"]
+  ],
+  "Warrior's Streamstone: Shaft": [
+   ["t", "역전 개체 사냥 보수 (확률 미확인)"]
+  ],
+  "Hero's Streamstone: Shaft": [
+   ["t", "역전 고룡 사냥 보수 (확률 미확인)"]
+  ],
+  "Warrior's Streamstone: Ranged": [
+   ["t", "역전 개체 사냥 보수 (확률 미확인)"]
+  ],
+  "Hero's Streamstone: Ranged": [
+   ["t", "역전 고룡 사냥 보수 (확률 미확인)"]
+  ],
+  "EZ Lifepowder": [
+   ["t", "지급품"]
+  ],
+  "EZ Dust of Life": [
+   ["t", "지급품"]
+  ],
+  "EZ Max Potion": [
+   ["t", "지급품"]
+  ],
+  "EZ Large Barrel Bomb": [
+   ["t", "지급품"]
+  ],
+  "EZ Shock Trap": [
+   ["t", "지급품"]
+  ],
+  "EZ Pitfall Trap": [
+   ["t", "지급품"]
+  ],
+  "EZ Herbal Powder": [
+   ["t", "지급품"]
+  ],
+  "EZ Demon Powder": [
+   ["t", "지급품"]
+  ],
+  "EZ Hardshell Powder": [
+   ["t", "지급품"]
+  ],
+  "EZ Flash Pod": [
+   ["t", "지급품"]
+  ],
+  "EZ Screamer Pod": [
+   ["t", "지급품"]
+  ],
+  "EZ Dung Pod": [
+   ["t", "지급품"]
+  ],
+  "EZ Farcaster": [
+   ["t", "지급품"]
+  ],
+  "EZ Tranq Bomb": [
+   ["t", "지급품"]
+  ]
+ },
+ "buy": {
+  "Lifepowder": 480,
+  "Hot Drink": 250,
+  "Normal Ammo 3": 5,
+  "Pierce Ammo 3": 12,
+  "Spread Ammo 3": 12,
+  "Recover Ammo 2": 15
+ },
+ "meld": {
+  "Mega Potion": [20, 10],
+  "Nulberry": [20, 10],
+  "Max Potion": [50, 30],
+  "Ancient Potion": [80, 100],
+  "Catalyst": [20, 30],
+  "Might Pill": [40, 50],
+  "Adamant Pill": [40, 50],
+  "Lifepowder": [30, 50],
+  "Dust of Life": [50, 80],
+  "Herbal Powder": [30, 50],
+  "Demon Powder": [40, 50],
+  "Hardshell Powder": [40, 50],
+  "Dash Juice": [80, 100],
+  "Mega Demondrug": [80, 100],
+  "Mega Armorskin": [80, 100],
+  "Farcaster": [20, 30],
+  "Tranq Bomb": [20, 30],
+  "Poisoned Meat": [40, 20],
+  "Tinged Meat": [40, 20],
+  "Drugged Meat": [40, 20],
+  "Mega Bounce Bomb": [40, 30],
+  "Mega Barrel Bomb": [80, 50],
+  "Pitfall Trap": [80, 50],
+  "Shock Trap": [20, 30],
+  "Flash Pod": [40, 20],
+  "Screamer Pod": [40, 20],
+  "Dung Pod": [40, 20],
+  "Banishing Ball": [100, 50],
+  "Blossom Fireworks": [20, 10],
+  "Twilight Fireworks": [20, 10],
+  "Harvest Fireworks": [20, 10],
+  "Star Fireworks": [20, 10],
+  "Appreciation Fireworks": [20, 10],
+  "Demon Ammo": [30, 50],
+  "Armor Ammo": [30, 50],
+  "Dragon Ammo": [50, 20],
+  "Rathian Spike": [100, 100],
+  "Rathian Spike+": [200, 100],
+  "Radobaan Marrow": [100, 100],
+  "Radobaan Medulla": [200, 100],
+  "Rathalos Marrow": [100, 100],
+  "Rathalos Medulla": [200, 100],
+  "Diablos Marrow": [100, 100],
+  "Blos Medulla": [200, 100],
+  "Uragaan Marrow": [100, 100],
+  "Bazelgeuse Fuse": [200, 100],
+  "Lightcrystal": [100, 100],
+  "Novacrystal": [200, 100],
+  "Firecell Stone": [200, 100],
+  "Dragonbone Relic": [200, 100],
+  "Elder Dragon Blood": [200, 100],
+  "Anjanath Plate": [200, 100],
+  "Rathian Plate": [200, 100],
+  "Odogaron Plate": [200, 100],
+  "Legiana Plate": [200, 100],
+  "Rathalos Plate": [200, 100],
+  "Bird Wyvern Gem": [300, 100],
+  "Wyvern Gem": [300, 100],
+  "Zorah Magdaros Gem": [300, 100],
+  "Rathian Ruby": [300, 100],
+  "Anjanath Gem": [300, 100],
+  "Legiana Gem": [300, 100],
+  "Odogaron Gem": [300, 100],
+  "Rathalos Ruby": [300, 100],
+  "Uragaan Ruby": [300, 100],
+  "Bazelgeuse Gem": [300, 100],
+  "Nergigante Gem": [300, 100],
+  "Vaal Hazak Gem": [300, 100],
+  "Teostra Gem": [300, 100],
+  "Daora Gem": [300, 100],
+  "Xeno'jiiva Gem": [300, 100],
+  "Deviljho Gem": [300, 100],
+  "Kulve Taroth Golden Glimstone": [300, 100],
+  "Lunastra Gem": [300, 100],
+  "Behemoth Great Horn": [300, 100],
+  "Mutagen": [300, 100],
+  "Purecrystal": [300, 100],
+  "Dragonbone Artifact": [300, 100],
+  "Fey Wyvern Gem": [400, 100],
+  "Large Wyvern Gem": [500, 100],
+  "Pure Dragon Blood": [300, 100],
+  "Large Elder Dragon Gem": [500, 100],
+  "Anjanath Mantle": [500, 100],
+  "Fulgur Anjanath Mantle": [500, 100],
+  "Rathian Mantle": [500, 100],
+  "Legiana Mantle": [500, 100],
+  "Odogaron Mantle": [500, 100],
+  "Ebony Odogaron Mantle": [500, 100],
+  "Rathalos Mantle": [500, 100],
+  "Diablos Hardhorn": [500, 100],
+  "Uragaan Pallium": [500, 100],
+  "Nargacuga Mantle": [500, 100],
+  "Tigrex Mantle": [500, 100],
+  "Glavenus Mantle": [500, 100],
+  "Brachydios Pallium": [500, 100],
+  "Zinogre Skymerald": [500, 100],
+  "Bazelgeuse Mantle": [500, 100],
+  "Deviljho Crook": [500, 100],
+  "Velkhana Crystal": [500, 100],
+  "Shara Ishvalda Gem": [500, 100],
+  "Rath Gleam": [500, 100],
+  "Stygian Zinogre Skymerald": [500, 100],
+  "Zionium Crystal": [500, 100],
+  "Rajang Heart": [500, 100],
+  "Immortal Reactor": [500, 100],
+  "Golden Dragonsphire": [500, 100],
+  "Azure Dragonsphire": [500, 100],
+  "Fierce Dragonvein Bone": [100, 120],
+  "Heavy Dragonvein Bone": [150, 160],
+  "Dragonvein Solidbone": [200, 240],
+  "Spiritvein Slogbone": [350, 160],
+  "Spiritvein Solidbone": [400, 240],
+  "Rugged Mane": [100, 120],
+  "Fragrant Poison Sac": [100, 120],
+  "Blinding Cathode": [100, 120],
+  "Flickering Flamepelt": [150, 160],
+  "King's Scale": [200, 240],
+  "Assassin Cutwing": [200, 240],
+  "Sinister Silverpelt": [250, 320],
+  "Charged Deathly Shocker": [250, 320],
+  "Azure Scale": [250, 320],
+  "Stormcall Steelwing": [300, 400],
+  "Colorful Plume": [100, 120],
+  "Muddy Crown": [100, 120],
+  "Queen's Scale": [150, 160],
+  "Obsidian Fur": [150, 160],
+  "Twisted Bravehorn": [200, 240],
+  "Smoldering Tailedge": [200, 240],
+  "Blackcurl Tyranthorn": [250, 320],
+  "Hellfire Mane": [300, 400],
+  "Azure Mane": [300, 400],
+  "Moonlight Scale": [300, 400],
+  "Dazzling Photophore+": [100, 120],
+  "Rubbery Shell": [150, 160],
+  "Pink Scale": [150, 160],
+  "Hydrated Sac": [150, 160],
+  "Smooth Icehide": [200, 240],
+  "Soulrender Talon": [250, 320],
+  "Solemn Azure Horn": [300, 400],
+  "Enchanting Finehide": [300, 400],
+  "Scorching Scale": [300, 400],
+  "Night Hood": [100, 120],
+  "Inkstained Oilshell+": [150, 160],
+  "Fatal Rendclaw": [200, 240],
+  "Strongman's Jaw": [200, 240],
+  "Honed Tailblade": [250, 320],
+  "Shuddering Darkjaw": [250, 320],
+  "Twilight Fang": [300, 400],
+  "Ancient Great Horn": [150, 160],
+  "Crackling Thunderpelt": [200, 240],
+  "Bloodstained Ebonhide": [300, 400],
+  "Aurora Crownhorn": [300, 400],
+  "Extinction Greathorn": [300, 400],
+  "Heavy Jaw": [100, 120],
+  "Incandescent Magmafin": [150, 160],
+  "Metallic Scute": [200, 240],
+  "Glossy Ebonshell": [200, 240],
+  "Crimson Blastscale": [300, 400],
+  "Bloodthirsty Glimmerpelt": [300, 400],
+  "Enticing Viperthorn": [150, 160],
+  "Coldblooded Icefang": [200, 240],
+  "Crystal Frozenhide": [250, 320],
+  "Gushing Dragonhold": [300, 400],
+  "Tempered Poison Sac": [350, 120],
+  "Tempered Cathode": [350, 120],
+  "Tempered Flamepelt": [400, 160],
+  "Tempered Red Scale": [450, 240],
+  "Tempered Cutwing": [450, 240],
+  "Tempered Silverpelt": [500, 320],
+  "Tempered Shocker": [500, 320],
+  "Tempered Azure Scale": [500, 320],
+  "Tempered Crown": [350, 120],
+  "Tempered Green Scale": [400, 160],
+  "Tempered Hide": [400, 160],
+  "Twisted Temperhorn": [450, 240],
+  "Tempered Tailedge": [450, 240],
+  "Blackcurl Temperhorn": [500, 320],
+  "Tempered Rubbery Shell": [400, 160],
+  "Tempered Pink Scale": [400, 160],
+  "Tempered Torrent Sac": [400, 160],
+  "Tempered Icehide": [450, 240],
+  "Tempered Talon": [450, 320],
+  "Tempered Oilshell+": [400, 160],
+  "Tempered Rendclaw": [450, 240],
+  "Tempered Jaw": [450, 240],
+  "Tempered Tailblade": [500, 320],
+  "Tempered Great Horn": [400, 160],
+  "Tempered Thunderpelt": [450, 240],
+  "Tempered Magmafin": [400, 160],
+  "Tempered Scute": [450, 240],
+  "Tempered Ebonshell": [450, 240],
+  "Tempered Viperthorn": [400, 160],
+  "Tempered Icefang": [450, 240],
+  "Tempered Frosthide": [500, 320],
+  "Silver Melding Ticket": [200, 100],
+  "Gold Melding Ticket": [500, 100],
+  "Spring Blossom Ticket": [100, 300],
+  "Summer Twilight Ticket": [100, 300],
+  "Autumn Harvest Ticket": [100, 300],
+  "Winter Star Ticket": [100, 300],
+  "Appreciation Ticket": [100, 300],
+  "Full Bloom Ticket": [200, 300],
+  "Sizzling Spice Ticket": [200, 300],
+  "Fun Fright Ticket": [200, 300],
+  "Joyful Ticket": [200, 300],
+  "Gratitude Ticket": [200, 300],
+  "VIP Full Bloom Ticket": [300, 300],
+  "VIP Sizzling Spice Ticket": [300, 300],
+  "VIP Fun Fright Ticket": [300, 300],
+  "VIP Joyful Ticket": [300, 300],
+  "VIP Gratitude Ticket": [300, 300]
+ },
+ "meldDeco": {
+  "방어주【1】": [1000, 100],
+  "내화주【1】": [500, 50],
+  "내수주【1】": [500, 50],
+  "내빙주【1】": [500, 50],
+  "내뢰주【1】": [500, 50],
+  "내룡주【1】": [500, 50],
+  "화염주【1】": [1000, 100],
+  "유수주【1】": [1000, 100],
+  "빙결주【1】": [1000, 100],
+  "뇌광주【1】": [1000, 100],
+  "파룡주【1】": [1000, 100],
+  "체력주【1】": [1000, 100],
+  "고적주【1】": [1000, 100],
+  "치유주【1】": [1000, 100],
+  "조복주【1】": [1000, 100],
+  "무격주【2】": [4000, 2000],
+  "강벽주【2】": [5000, 3000],
+  "강인주【2】": [5000, 3000],
+  "용봉주【3】": [5000, 3000],
+  "강궁주【2】": [6000, 4000],
+  "심안주【2】": [6000, 4000],
+  "양동주【3】": [8000, 5000],
+  "낙법주【3】": [8000, 5000],
+  "삭격주【3】": [8000, 5000]
+ }
+}

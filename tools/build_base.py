@@ -265,14 +265,20 @@ for x in R('tool_base'):
     for k, v in TL[n].items():
         if v: t[k] = dict(pts=v['pts'], mats=[[item(i), q] for i, q in v['mats']]) if k in ('give', 'ugive') else v
     tools.append(t)
+# 장비 제작에 쓰이지 않는 아이템도 모두 싣는다 (회복약, 탄, 병, 특산품 등)
+for n in base:
+    if kI.get(n): item(n)
+CAT = {'ammo': '탄, 병', 'hidden': '탄, 병', 'item': '아이템', 'account': '정산 아이템', 'supply': '지급품', 'trade': '환금 아이템', 'appraisal': '감정 아이템'}
 IT = []
 for n, i in list(items.items()):
     ss = []
     for s in src[n]:
         if s[0] == 'c': s = ['c', kI.get(s[1]) or s[1], kI.get(s[2]) or s[2] if s[2] else '', s[3]]
         ss.append(s)
-    IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(base.get(n, {}).get('rarity', '')), ord=iord.get(n), src=ss))
-out = dict(monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, tools=tools, locs=list(loc.values()))
+    b_ = base.get(n, {}); c_ = CAT.get(b_.get('subcategory')) or CAT.get(b_.get('category'))
+    IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(b_.get('rarity', '')), ord=iord.get(n), src=ss, **({'cat': c_} if c_ else {}), **{k: I(b_[v]) for k, v in (('max', 'carry_limit'), ('sell', 'sell_price'), ('pts', 'points')) if b_.get(v)}))
+mix = [[item(x['result']), item(x['first']), item(x['second']) if x['second'] else None, None if x['result'] == 'Screamer Pod' else I(x['quantity']), 0 if int(x['id']) < 29 or int(x['id']) in (99, 100, 101) else 1 if int(x['id']) < 50 or 50 < int(x['id']) < 55 else 2] for x in combo]
+out = dict(mix=mix, monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, tools=tools, locs=list(loc.values()))
 # 커스텀 강화까지 마친 최대 방어력
 AX = {x['name_en']: I(x['defense_augment_max']) for x in R('armor_base') if x['defense_augment_max']}; AX.update(json.load(open(f'{ROOT}/source/armor_max.json', encoding='utf-8'))['max'])
 for a in out['armor']:

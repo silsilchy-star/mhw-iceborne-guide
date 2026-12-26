@@ -168,4 +168,9 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   T('모든 화면 문구에 가운뎃점 없음', files.flatMap(f => rd('../docs/js/' + f).split('\n').filter(l => !l.trim().startsWith('//') && !/replace\(\/\[/.test(l) && /[\u00b7\u30fb]/.test(l)).map(l => f + l.slice(0, 60))));
   T('움직임은 「동작 줄이기」를 지킴', [!/^\/\*[^]*?\*\/\s*@media\(prefers-reduced-motion:no-preference\)\{[^]*\}\s*$/.test(rd('../docs/css/motion.css'))]);
   { const c = rd('../docs/css/fx.css'), i = c.indexOf('@media(prefers-reduced-motion:no-preference)'); T('새 화면 동작도 「동작 줄이기」를 지킴', [i < 0 || /transition|animation|@keyframes/.test(c.slice(0, i))]); } }
+{ const rd = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), head = rd('../source/item_base.csv').split(/\r?\n/).slice(1).filter(Boolean).map(l => (/^\d+,(?:"((?:[^"]|"")*)"|([^,]*))/.exec(l) || []).slice(1).find(v => v !== undefined)), en = new Set(D.items.map(i => i.en)), ix = Object.fromEntries(D.items.map(i => [i.id, i])), xi = JSON.parse(rd('../source/item_extra.json'));
+  const noKo = ['Watcher Lens', 'Nora Brave Trophy']; // PS4 한정 콜라보 소재. 한국어 이름을 확인하지 못함
+  T('아이템 명부에 빠진 아이템 없음', head.filter(x => x && !en.has(x) && !noKo.includes(x)));
+  T('조합 목록: 101건이 모두 이어지고 입수처에도 실림', [D.mix.length !== 101, ...D.mix.map(m => (!ix[m[0]] || !ix[m[1]] || (m[2] && !ix[m[2]]) || !(m[3] === null || m[3] > 0) || !ix[m[0]].src.some(s => s[0] === 'c')) && m.join())]);
+  T('마카연금 재료 수치가 자료와 같음', [...Object.entries(xi.meld).map(([k, v]) => !D.items.find(i => i.en === k)?.src.some(s => s[0] === 'a' && s[1] === v[0] && s[2] === v[1]) && k), ...Object.entries(xi.meldDeco).map(([k, v]) => D.decos.find(d => d.ko === k)?.meld?.join() !== v.join() && k)]); }
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);
