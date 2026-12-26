@@ -2591,12 +2591,11 @@ Zorah Magdaros,LR,Palico Bonus,Zorah Magdaros Heat Scale,1,15
 Zorah Magdaros,LR,Plunderblade,Dragonite Ore,1,55
 Zorah Magdaros,LR,Plunderblade,Zorah Magdaros Carapace,1,30
 Zorah Magdaros,LR,Plunderblade,Zorah Magdaros Heat Scale,1,15
-Zorah Magdaros,LR,Hunt (Bronze),Zorah Magdaros Heat Scale,1,100
 Zorah Magdaros,LR,Hunt (Bronze),Zorah Magdaros Ridge,1,24
 Zorah Magdaros,LR,Hunt (Bronze),Zorah Magdaros Heat Scale,1,21
 Zorah Magdaros,LR,Hunt (Bronze),Zorah Magdaros Pleura,1,18
 Zorah Magdaros,LR,Hunt (Bronze),Zorah Magdaros Magma,1,18
-Zorah Magdaros,LR,Hunt (Bronze),Zorah Magdaros Carapace,1,15
+Zorah Magdaros,LR,Hunt (Bronze),Zorah Magdaros Carapace,2,15
 Zorah Magdaros,LR,Hunt (Bronze),Lightcrystal,1,4
 Zorah Magdaros,HR,Wound Head,Zorah Magdaros Magma,1,67
 Zorah Magdaros,HR,Wound Head,Zorah Magdaros Magma,2,33
@@ -2614,13 +2613,12 @@ Zorah Magdaros,HR,Palico Bonus,Zorah Magdaros Heat Scale,1,15
 Zorah Magdaros,HR,Plunderblade,Dragonite Ore,1,55
 Zorah Magdaros,HR,Plunderblade,Zorah Magdaros Carapace,1,30
 Zorah Magdaros,HR,Plunderblade,Zorah Magdaros Heat Scale,1,15
-Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Heat Scale,1,100
-Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Ridge,1,23
-Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Heat Scale,1,20
+Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Ridge,1,24
+Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Heat Scale,1,21
 Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Pleura,1,18
-Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Magma,1,16
-Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Carapace,1,15
-Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Gem,1,8
+Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Magma,1,18
+Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Carapace,2,15
+Zorah Magdaros,HR,Hunt (Bronze),Zorah Magdaros Gem,1,4
 Dodogama,HR,Track,Dodogama Scale+,1,100
 Dodogama,HR,Carve / Capture,Dodogama Scale+,1,31
 Dodogama,HR,Carve / Capture,Dodogama Hide+,1,24

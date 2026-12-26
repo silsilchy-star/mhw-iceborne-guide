@@ -103,6 +103,16 @@ function makeFx(o) {
   function grow(sec, from) { var r = !RM.matches && pic(from); if (!r) return false; sec.style.transformOrigin = '0 0'; anim(sec, [{ transform: to(r, sec.getBoundingClientRect()), opacity: .35 }, { transform: 'none', opacity: 1 }], 280); return true; }
   function shrink(s, back) { var r = !RM.matches && pic(back); if (!r || !s.width) return; var g = document.createElement('div'); g.className = 'fxghost'; g.style.cssText = 'left:' + s.left + 'px;top:' + s.top + 'px;width:' + s.width + 'px;height:' + s.height + 'px'; document.body.appendChild(g); anim(g, [{ transform: 'none', opacity: .7 }, { transform: to(r, s), opacity: .15 }], 200, 'ease-in').onfinish = function () { g.remove(); }; }
 
+  // ── 스킬 출처: 스킬에 커서나 초점을 두면 그 스킬을 주는 부위와 장식품이 켜진다
+  var lit = null;
+  function origin(li) {
+    if (li === lit) return; lit = li; qa('.from').forEach(function (e) { e.classList.remove('from'); e.removeAttribute('data-from'); }); if (!li) return;
+    var id = li.dataset.k, mark = function (e, x, n) { var v = (x && x.sk || []).reduce(function (t, s) { return t + (s[0] === id ? s[1] : 0); }, 0) * n; if (v) { e.classList.add('from'); e.dataset.from = '+' + v; } };
+    qa('.ug[data-f]').forEach(function (e) { mark(e, o.X[e.dataset.f], 1); });
+    qa('.udeco li').forEach(function (e) { var b = q('[data-s]', e), n = q('b', e); if (b) mark(e, o.X[b.dataset.s], parseInt((n || {}).textContent, 10) || 1); });
+  }
+  ['pointerover', 'focusin'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.pointerType === 'touch' || !e.target.closest) return; origin(e.target.closest('.usk li[data-k]')); }); });
+
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.flip = {}; ui.rv = {}; ui.fel = '';
   return { parts: parts, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };

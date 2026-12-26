@@ -23,6 +23,8 @@
 .uh .btn[aria-pressed=true]{background:var(--accent);color:#fff}
 @media(pointer:coarse){.ufl{min-height:44px}}
 @media(max-width:760px){.ufl{grid-column:3;grid-row:2/4;align-self:center;min-height:44px;margin:0!important}.ug>.sl{justify-self:end}.ug.flip>.k{display:block;grid-column:1/3;grid-row:1}.ug.flip>.ub{grid-column:1/-1;grid-row:2}.ug.flip>.ufl{grid-column:3;grid-row:1}}
+/* 스킬 출처 */
+.udeco li{position:relative}.ug.from{background:var(--ac2);box-shadow:inset 0 0 0 2px var(--accent)}.ug.from::after{content:attr(data-from);position:absolute;top:8px;right:8px;min-width:30px;padding:1px 6px;border-radius:4px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;text-align:center}.udeco li.from{background:var(--ac2);box-shadow:0 0 0 2px var(--accent);border-radius:3px}.usk li:has(.lk:is(:hover,:focus-visible)){background:var(--ac2)}
 /* 선행 임무 연결도 */
 .gch{grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:14px 0;overflow:hidden;padding:4px 10px 12px}.ugate>p:last-child{padding:0 16px 14px}.gch li,.gch li.ok{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px;border:0;background:none;min-width:0}
 .gch .gn{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;border:4px solid #b9c7c4;background:var(--tile);overflow:hidden;margin-bottom:4px;flex:none}.gch .gn>*{width:100%!important;height:100%!important;display:block}
@@ -45,6 +47,7 @@
 .mustr{display:flex;align-items:center;gap:12px}.mustr .ring{grid-auto-flow:column;padding:0}.mustr .ring b{top:0}.mustr .ring span{font-size:16px;font-weight:700;align-self:center}
 .fxghost{position:fixed;z-index:90;pointer-events:none;background:var(--paper);border:2px solid #ab8952;transform-origin:0 0}
 @media(prefers-reduced-motion:no-preference){
+  .ug,.udeco li{transition:background-color .16s,box-shadow .16s}.ug.from::after{animation:fx-pop .2s ease-out}@keyframes fx-pop{from{transform:scale(.4);opacity:0}}
   .prk li{transition:transform .32s cubic-bezier(.2,.8,.3,1)}.prk u i{transition:width .3s,background-color .2s}
   .sliding>:is([aria-pressed=true],[aria-selected=true],[aria-current]){animation:fx-ink .3s}
   .upips .gain{animation:fx-gain .36s ease-out}.upips .lose{animation:fx-lose .36s ease-out}

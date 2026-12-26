@@ -21,7 +21,8 @@ def apply(b, src, ev):
         else:
             m = re.match(r'(HR|MR) (\d+)', str((ev.get(q['id']) or {}).get('req')))
             if m: q['rk'] = [enc(m[1], int(m[2])), 'd']
-    qr = {q['id']: q['rk'][0] for q in b['quests'] if 'rk' in q and q['cat'] != 'arena'}
+    # 배신 여부를 모르는 이벤트의 수주 랭크(k)는 표시만 하고 소재 입수 시점 계산에는 쓰지 않는다
+    qr = {q['id']: q['rk'][0] for q in b['quests'] if 'rk' in q and q['cat'] != 'arena' and not (q['rk'][1] == 'k' and q['cat'] in ('event', 'challenge'))}
     mon = {}
     for cats in (('story', 'free', 'special'), ('event', 'challenge')):
         new = collections.defaultdict(lambda: 9999)

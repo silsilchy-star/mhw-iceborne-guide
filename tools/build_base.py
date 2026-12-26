@@ -260,6 +260,11 @@ for n, i in list(items.items()):
         ss.append(s)
     IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(base.get(n, {}).get('rarity', '')), ord=iord.get(n), src=ss))
 out = dict(monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, locs=list(loc.values()))
+# 커스텀 강화까지 마친 최대 방어력
+AX = {x['name_en']: I(x['defense_augment_max']) for x in R('armor_base') if x['defense_augment_max']}; AX.update(json.load(open(f'{ROOT}/source/armor_max.json', encoding='utf-8'))['max'])
+for a in out['armor']:
+    v = AX.get(a['en'])
+    if v and v > a['df'][1]: a['dx'] = v
 import ranks
 ranks.apply(out, f'{ROOT}/source/ranks.json', json.load(open(f'{ROOT}/source/event_status.json')))
 # 행사 퀘스트의 랭크는 위에서 정해지므로 HR 16 이상을 여기서 한 번 더 뒤로 보낸다
