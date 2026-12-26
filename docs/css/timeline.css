@@ -106,4 +106,5 @@
 @container(min-width:640px){.wt-row{--count:4}}
 }
 @media(min-width:761px) and (max-width:815px){.wt-row a b{font-size:12px}}
-
+@media(max-width:760px),(pointer:coarse){.wt select,.wt input{font-size:16px}}
+@media(min-width:761px) and (max-width:1020px){.wt h1{width:100%}.wt header div{flex:1 0 380px}.wt input{flex:1 1 180px}}

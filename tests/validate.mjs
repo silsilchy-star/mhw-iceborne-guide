@@ -141,5 +141,6 @@ T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323'
   T('덧입기: 착용 이미지 269종', [new Set(proof.map(o => o.photo)).size !== L.length, ...proof.map((o,i) => (!o.photo.startsWith('https://') || o.photo !== L[i].photo) && o.ko)]);
   T('덧입기 문구에 가운뎃점 없음', [/[\u00b7\u30fb]/.test(fs.readFileSync(new URL('../docs/js/layered.js', import.meta.url), 'utf8')), ...L.map(o => /[\u00b7]/.test((o.ko || '') + (o.note || '')) && o.ko)]); }
 T('세팅 검증 결과 페이지와 CSV가 지금 세팅과 일치', [spawnSync(process.execPath, [fileURLToPath(new URL('../tools/trial.cjs', import.meta.url))], { stdio: 'ignore' }).status !== 0 && 'node tools/trial.cjs --write 필요']);
+T('구형 Safari가 읽지 못하는 정규식 없음', fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => f.endsWith('.js') && /\(\?<[=!]/.test(fs.readFileSync(new URL('../docs/js/' + f, import.meta.url), 'utf8'))));
 T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/community.json', 'source/boss.json'].filter(f => /[가-힣]−[가-힣]|무페토 지바|맘 타로트|제노 지바/.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'))));
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);
