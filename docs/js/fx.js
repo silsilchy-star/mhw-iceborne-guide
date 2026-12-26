@@ -30,6 +30,12 @@ function makeFx(o) {
     qa('[data-a=fel]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === el); }); q('.felno').textContent = n + '종'; q('.felnone').hidden = n > 0;
   }
 
+  // ── 순서 바꾸기: 카드가 이전 자리에서 새 자리로 미끄러진다
+  function slide(sel, key, change) {
+    var was = {}; qa(sel).forEach(function (e) { was[e.dataset[key]] = e.getBoundingClientRect(); }); change();
+    qa(sel).forEach(function (e) { var w = was[e.dataset[key]], r = e.getBoundingClientRect(); if (!w || (w.left === r.left && w.top === r.top) || (r.top > innerHeight && w.top > innerHeight)) return; anim(e, [{ transform: 'translate(' + (w.left - r.left) + 'px,' + (w.top - r.top) + 'px)' }, { transform: 'none' }], 380); });
+  }
+
   // ── 핵심 장비 카드 뒤집기
   function turn(card, on) {
     var set = function () { card.classList.toggle('flip', on); q('.ufl', card).setAttribute('aria-expanded', on); q('.ufl', card).textContent = on ? '장비 보기' : '소재 보기'; };
@@ -115,5 +121,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { parts: parts, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

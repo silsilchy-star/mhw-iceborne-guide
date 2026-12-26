@@ -257,6 +257,14 @@ for n, x in enumerate(XG['weapons'], 30001):
     for k in ('phial', 'seal'):
         if x.get(k): w[k] = x[k]
     WI[x['en'], x['type']] = w; weap.append(w)
+# ── 특수 장비 (복장, 연통). 입수와 강화 조건은 source/tools.json
+TL = json.load(open(f'{ROOT}/source/tools.json', encoding='utf-8'))['list']; kTL = {x['name_en']: x['name_ko'] for x in R('ko_tool')}; tools = []
+for x in R('tool_base'):
+    n = x['name_en']; t = dict(id='t' + x['id'], en=n.rstrip('+'), ko=kTL[n].rstrip('+'), type=x['tool_type'], dur=I(x['duration']), re=I(x['recharge']), slots=[v for v in (I(x['slot_1']), I(x['slot_2']), I(x['slot_3'])) if v])
+    if x['duration_upgraded']: t['durUp'] = I(x['duration_upgraded'])
+    for k, v in TL[n].items():
+        if v: t[k] = dict(pts=v['pts'], mats=[[item(i), q] for i, q in v['mats']]) if k in ('give', 'ugive') else v
+    tools.append(t)
 IT = []
 for n, i in list(items.items()):
     ss = []
@@ -264,7 +272,7 @@ for n, i in list(items.items()):
         if s[0] == 'c': s = ['c', kI.get(s[1]) or s[1], kI.get(s[2]) or s[2] if s[2] else '', s[3]]
         ss.append(s)
     IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(base.get(n, {}).get('rarity', '')), ord=iord.get(n), src=ss))
-out = dict(monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, locs=list(loc.values()))
+out = dict(monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, tools=tools, locs=list(loc.values()))
 # 커스텀 강화까지 마친 최대 방어력
 AX = {x['name_en']: I(x['defense_augment_max']) for x in R('armor_base') if x['defense_augment_max']}; AX.update(json.load(open(f'{ROOT}/source/armor_max.json', encoding='utf-8'))['max'])
 for a in out['armor']:
