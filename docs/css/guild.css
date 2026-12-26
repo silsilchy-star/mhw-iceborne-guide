@@ -109,10 +109,11 @@ main>.wrap{padding-top:20px}
 @media(min-width:761px){.lobby .brief{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px}.lobby .brief .row{max-width:360px;justify-content:flex-end}}
 @media(min-width:761px) and (max-width:980px){.lobby .brief .row{max-width:200px}.lobby .brief .btn{width:100%}}
 @media(max-width:760px){.top .brand small{display:none}.top #qres{position:fixed;top:60px;left:8px;right:8px;width:auto;max-height:60dvh}}
-/* 통합 검색: 글자 칸을 항상 확보하고, 입력하는 동안 단축키 표시가 글자와 지우기 단추를 가리지 않게 한다 */
-.searchin kbd{pointer-events:none}
-.top #q:focus,.top #q:not(:placeholder-shown){padding-right:8px}
-#q:focus~kbd,#q:not(:placeholder-shown)~kbd{display:none}
+/* 통합 검색: 글자 칸을 항상 확보하고, 단축키는 안내 문구로만 알려 글자를 가리지 않게 한다 */
+.top #q{padding-right:8px;text-overflow:ellipsis}
+/* 좁은 화면에서 검색하는 동안에는 옆 단추를 접어 글자 칸을 넓힌다 */
+@media(max-width:760px),(min-width:1371px) and (max-width:1500px){.top .bar:has(#q:focus) .guild-open{display:none}}
+@media(max-width:400px){.top .bar:has(#q:focus) .brand{display:none}}
 @media(min-width:761px){.top .searchbar{min-width:200px}}
 @media(min-width:1371px){.top .bar{max-width:1560px}}
 @media(min-width:1371px) and (max-width:1500px){.top .brand small{display:none}}
