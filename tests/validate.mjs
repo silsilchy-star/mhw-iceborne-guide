@@ -152,6 +152,7 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   T('스킬 설명은 한국어', D.skills.flatMap(s => s.lv.map(v => v && !/[가-힣]/.test(v) && s.en)));
   T('같은 이름의 호석 없음', (() => { const u = {}; return D.charms.map(c => { const r = u[c.ko]; u[c.ko] = 1; return r && c.ko; }); })());
   T('고친 값 유지: 방풍의 호석Ⅴ 소재, 안쟈나프 약점', [!JSON.stringify(ko('charms', '방풍의 호석Ⅴ').craft).includes('",3]'), ko('monsters', '안쟈나프').weak[0].el.join() !== '0,3,2,2,1']);
+  T('대형 몬스터 상태 이상, 함정 값', D.monsters.filter(m => m.large).map(m => (!m.sta || [0, 1, 2].some(i => !!m.sta['t' + i] !== m.traps[i])) && m.ko));
   T('나나-테스카토리 마스터 장비는 MR 50부터', D.weapons.concat(D.armor).filter(x => /^혼염의 .*-(염비|멸진)$|^EX엠프리스/.test(x.ko)).map(x => !(x.rk && x.rk[0] >= 1050) && x.ko + ' ' + x.rk));
   T('고친 값 유지: 봉인된 구슬 24%, 보수금', [!ko('items', '봉인된 구슬').src.some(s => s[1] === 'q67819' && s[3] === 24), D.quests.find(q => q.id === 'q67832').zenny !== 28800]);
   T('커스텀 강화 후 방어력은 강화 최대보다 높음', D.armor.map(a => a.dx && a.dx <= a.df[1] && a.ko).concat(D.armor.filter(a => a.dx).length < 1670 && '값 부족'));

@@ -216,10 +216,12 @@ ailv = {x['base_name_en']: x for x in R('monster_ailments')}
 hab = collections.defaultdict(list)
 for x in R('monster_habitats'):
     if x['map_en'] in loc: hab[x['base_name_en']].append(loc[x['map_en']]['id'])
+STA = json.load(open(f'{ROOT}/source/monster_status.json', encoding='utf-8'))['list']
 M = []
 for x in R('monster_base'):
     n = x['name_en']; mm = dict(id=mons[n], en=n, ko=name(kM, n, 'monster'), large=n in large, ords={r: mord.get((n, r)) for r in ('LR','HR','MR') if mord.get((n, r)) and any(s[0]=='m' and s[1]==mons[n] and s[2]==r for v in src.values() for s in v)} if n in large else {})
     if n in large: mm.update(weak=wk.get(n, []), hz=hz.get(n, []), ail={k: ailv[n][k] for k in ail.get(n, [])}, hab=hab.get(n, []), traps=[bool(x['pitfall_trap']), bool(x['shock_trap']), bool(x['vine_trap'])])
+    if n in STA: mm['sta'] = STA[n]
     M.append(mm)
 # ── 원자료에 빠진 장비 (source/extra_gear.json). 기존 id가 밀리지 않도록 가장 뒤에 붙인다
 XG = json.load(open(f'{ROOT}/source/extra_gear.json', encoding='utf-8')); aid = max(int(a['id'][1:]) for a in armor); ben = {b_['en']: b_ for b_ in bon.values()}

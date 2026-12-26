@@ -23,6 +23,9 @@
 .uh .btn[aria-pressed=true]{background:var(--accent);color:#fff}
 @media(pointer:coarse){.ufl{min-height:44px}}
 @media(max-width:760px){.ufl{grid-column:3;grid-row:2/4;align-self:center;min-height:44px;margin:0!important}.ug>.sl{justify-self:end}.ug.flip>.k{display:block;grid-column:1/3;grid-row:1}.ug.flip>.ub{grid-column:1/-1;grid-row:2}.ug.flip>.ufl{grid-column:3;grid-row:1}}
+/* 검색 결과와 상태 이상 표 */
+#qres mark{background:#ffe08a;color:inherit;border-radius:2px;padding:0 1px}.qhd{padding:10px 14px 4px;font-size:14px;font-weight:700;color:var(--sub)}
+.stt table{font-variant-numeric:tabular-nums}.stt td:first-child{font-weight:700}.rest>ul{margin-top:0}
 /* 스킬 출처 */
 .udeco li{position:relative}.ug.from{background:var(--ac2);box-shadow:inset 0 0 0 2px var(--accent)}.ug.from::after{content:attr(data-from);position:absolute;top:8px;right:8px;min-width:30px;padding:1px 6px;border-radius:4px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;text-align:center}.udeco li.from{background:var(--ac2);box-shadow:0 0 0 2px var(--accent);border-radius:3px}.usk li:has(.lk:is(:hover,:focus-visible)){background:var(--ac2)}
 /* 선행 임무 연결도 */
@@ -47,6 +50,8 @@
 .mustr{display:flex;align-items:center;gap:12px}.mustr .ring{grid-auto-flow:column;padding:0}.mustr .ring b{top:0}.mustr .ring span{font-size:16px;font-weight:700;align-self:center}
 .fxghost{position:fixed;z-index:90;pointer-events:none;background:var(--paper);border:2px solid #ab8952;transform-origin:0 0}
 @media(prefers-reduced-motion:no-preference){
+  #qres [role=option]{animation:q-in .18s ease-out both}#qres [role=option]:nth-child(2){animation-delay:.02s}#qres [role=option]:nth-child(3){animation-delay:.04s}#qres [role=option]:nth-child(n+4){animation-delay:.06s}@keyframes q-in{from{opacity:0;transform:translateY(-5px)}}
+  details.mini[open]>:not(summary){animation:q-in .2s ease-out}
   .ug,.udeco li{transition:background-color .16s,box-shadow .16s}.ug.from::after{animation:fx-pop .2s ease-out}@keyframes fx-pop{from{transform:scale(.4);opacity:0}}
   .prk li{transition:transform .32s cubic-bezier(.2,.8,.3,1)}.prk u i{transition:width .3s,background-color .2s}
   .sliding>:is([aria-pressed=true],[aria-selected=true],[aria-current]){animation:fx-ink .3s}
