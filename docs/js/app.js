@@ -392,10 +392,10 @@ function nextCard() {
   }
   return h + '</div></div>';
 }
-var HUNT_ROAD = makeHuntRoad({ D, X, E, N, IC, mem, V, rkTx, star, goalTx, qState, CAT, RK, ST, SI });
+var HUNT_ROAD = makeHuntRoad({ guideNext, D, X, E, N, IC, mem, V, rkTx, star, goalTx, qState, CAT, RK, ST, SI });
 function pageHunt() { var s = ST[SI[V.seg]], qs = D.quests.filter(function (q) { return q.seg === V.seg; }), story = qs.filter(function (q) { return q.cat === 'story'; }).sort(function (a, b) { return a.ord - b.ord || a.id.localeCompare(b.id); }), sp = qs.filter(function (q) { return q.cat === 'special'; }), fr = qs.filter(function (q) { return q.cat === 'free'; }), ev = qs.filter(function (q) { return q.cat === 'event' || q.cat === 'challenge'; }), groups = [], byR = function (a, b) { return (a.rk ? a.rk[0] : 9999) - (b.rk ? b.rk[0] : 9999) || (a.ord || 999) - (b.ord || 999); }; fr.sort(byR); ev.sort(byR); sp.sort(byR);
   story.forEach(function (q) { var g = groups[groups.length - 1]; if (g && g[0].ord === q.ord) g.push(q); else groups.push([q]); }); var dn = story.filter(function (q) { return mem.done[q.id]; }).length, ff = D.field.filter(function (f) { return f.seg === V.seg; });
-  var h = '<div class="wrap stack"><h1 class="ttl"><mark>' + E(s.t) + '</mark></h1>' + nextCard() + HUNT_ROAD.html() + stagePick(V.seg) + '<section class="card why">' + txt(s.why) + ul(s.note.map(B)) + '</section><div class="row"><b>필수 임무 ' + dn + '/' + story.length + '</b></div>';
+  var h = '<div class="wrap stack">' + HUNT_ROAD.html() + nextCard() + '<h2 class="ttl"><mark>' + E(s.t) + '</mark></h2>' + stagePick(V.seg) + '<section class="card why">' + txt(s.why) + ul(s.note.map(B)) + '</section><div class="row"><b>필수 임무 ' + dn + '/' + story.length + '</b></div>';
   if (!story.length) h += '<p class="keyline"><b>필수 임무가 없는 구간입니다.</b> 특별 임무와 이벤트 퀘스트는 모두 선택입니다.</p>';
   groups.forEach(function (g) { h += '<div class="grp">' + (g.length > 1 ? '<p><b>' + g.length + '건 모두 완료</b> / 순서 자유</p>' : '') + '<ul>' + g.map(qRow).join('') + ff.filter(function (f) { return g.some(function (q) { return q.id === f.after; }); }).map(fRow).join('') + '</ul></div>'; });
   if (sp.length) h += '<div class="grp"><p>특별 임무, 긴급임무, 특별조사 (선택)</p><ul>' + sp.map(qRow).join('') + '</ul></div>';

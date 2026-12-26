@@ -1,6 +1,6 @@
 .trail{scroll-margin-top:12px;min-width:0;padding:18px;background:var(--paper);border:1px solid #bcb399;border-radius:8px}
 .trail-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.trail-heading h2{margin:0;font-size:23px}.trail-heading span{color:#155444;font-weight:700}
+.trail-heading h1{margin:0;font-size:23px}
 .trail>p{margin:6px 0 14px}
 .trail-grid{display:grid;grid-template-columns:minmax(270px,30%) minmax(0,1fr);gap:16px}
 .trail-grid aside,.trail-focus{position:relative;min-width:0}
@@ -41,6 +41,39 @@
 .trail-loot button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-top:1px solid var(--line);min-height:48px}
 .trail-loot button b{margin-left:auto}.trail-loot .tile{width:36px;height:36px}
 .trail :focus-visible{outline:3px solid #d58a1c;outline-offset:-3px}
-@media(max-width:800px){.trail{padding:12px}.trail-grid{display:block}.trail-grid aside{display:none}.trail-mon .mi,.trail-mon .mi .tile{width:88px;height:88px}.trail-mon{gap:12px}.trail-detail{padding:12px}.trail-detail dl{grid-template-columns:74px minmax(0,1fr)}.trail-nav{grid-template-columns:44px minmax(0,1fr) 44px;padding:4px}.trail-nav>:is(a,button){min-height:52px}#trail-select{gap:3px 6px}#trail-select b{font-size:17px}#trail-select small{flex-basis:100%;font-size:12px}.trail-index a{gap:6px;padding:6px}.trail-index .mi,.trail-index .mi .tile{width:44px;height:44px}.trail-heading h2{font-size:19px}}
+@media(max-width:800px){.trail{padding:12px}.trail-grid{display:block}.trail-grid aside{display:none}.trail-mon .mi,.trail-mon .mi .tile{width:88px;height:88px}.trail-mon{gap:12px}.trail-detail{padding:12px}.trail-detail dl{grid-template-columns:74px minmax(0,1fr)}.trail-nav{grid-template-columns:44px minmax(0,1fr) 44px;padding:4px}.trail-nav>:is(a,button){min-height:52px}#trail-select{gap:3px 6px}#trail-select b{font-size:17px}#trail-select small{flex-basis:100%;font-size:12px}.trail-index a{gap:6px;padding:6px}.trail-index .mi,.trail-index .mi .tile{width:44px;height:44px}.trail-heading h1{font-size:19px}}
 
 .trail-nav>a{text-decoration:none}.trail-index a[aria-current=step] b{color:#124531}
+
+.trail{--pad:18px;background:#ede9db;padding:var(--pad)}
+.trail-heading{margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;padding:10px var(--pad);background:#173c34;border-radius:7px 7px 0 0}
+.trail-heading h1{color:#ffe398;line-height:1.25}
+.trail-heading :is(button,a),.trail-tools button{font:inherit;font-weight:750;min-height:44px;padding:6px 16px;border-radius:6px}
+.trail-heading :is(button,a){background:#ffdf94;color:#173c34;border:1px solid #d7ae5e}
+.trail-heading :is(button,a):hover{background:#fff1c9}
+.trail-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px;gap:6px;font-weight:700;color:#173c34}
+.trail-tools button{background:#fffcf4;border:1px solid #59786b;color:#173c34}
+.trail-tools button:hover{background:#d3e5d6}
+.trail-tools button[aria-pressed=true]{background:#185543;color:#fff}
+.trail-nav{background:#173c34}
+.trail-detail .row{display:flex;flex-wrap:wrap;gap:8px}
+.trail-detail .row .btn{flex:1 1 auto;min-height:46px}
+.trail-detail .row .btn:not(.pri){background:#dfead9;color:#183b31}
+.trail-detail summary{color:#174938;font-weight:750;padding:12px 0;border-top:1px solid #d1c9b5}
+.trail-compare label{flex-wrap:wrap}
+.trail-compare select{flex:1;min-width:0;max-width:100%;font:inherit;background:#fff;color:#193b33;border:1px solid #8e9d94;border-radius:4px;padding:8px;min-height:44px}
+.trail-compare [data-quest]{display:grid;gap:4px;justify-items:start;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.trail-compare strong{color:#075d4b}
+.trail-index a,.trail button,.trail-nav a{transition:background-color .14s,box-shadow .14s}
+.trail-index a:active,.trail button:active{box-shadow:inset 0 0 0 2px #cf9f48}
+@media(max-width:800px){
+ .trail{--pad:10px}
+ .trail-heading :is(button,a),.trail-tools button{font-size:14px;padding:6px 9px}
+ .trail-tools{font-size:14px;margin-top:8px}
+ .trail-detail .row label{width:100%}
+ .trail-detail .row .btn{padding:6px 8px;font-size:14px}
+ .trail-mon h3,#trail-select b{overflow-wrap:anywhere}
+ .trail-mon>div{min-width:0}
+}
+
+.trail-heading a{display:inline-flex;align-items:center;text-decoration:none}
