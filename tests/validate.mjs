@@ -156,5 +156,6 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   T('여성, 남성 전용 짝은 성능이 같음', D.armor.filter(a => a.twin).map(a => { const b = ix[a.twin]; return (!b || JSON.stringify([a.part, a.rar, a.slots, so(a.sk), a.df, a.res]) !== JSON.stringify([b.part, b.rar, b.slots, so(b.sk), b.df, b.res])) && a.ko; }));
   const files = fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => /^(hunt-road|timeline|map|layered|trial|icons)\.js$/.test(f));
   T('모든 화면 문구에 가운뎃점 없음', files.flatMap(f => rd('../docs/js/' + f).split('\n').filter(l => !l.trim().startsWith('//') && !/replace\(\/\[/.test(l) && /[\u00b7\u30fb]/.test(l)).map(l => f + l.slice(0, 60))));
-  T('움직임은 「동작 줄이기」를 지킴', [!/^\/\*[^]*?\*\/\s*@media\(prefers-reduced-motion:no-preference\)\{[^]*\}\s*$/.test(rd('../docs/css/motion.css'))]); }
+  T('움직임은 「동작 줄이기」를 지킴', [!/^\/\*[^]*?\*\/\s*@media\(prefers-reduced-motion:no-preference\)\{[^]*\}\s*$/.test(rd('../docs/css/motion.css'))]);
+  { const c = rd('../docs/css/fx.css'), i = c.indexOf('@media(prefers-reduced-motion:no-preference)'); T('새 화면 동작도 「동작 줄이기」를 지킴', [i < 0 || /transition|animation|@keyframes/.test(c.slice(0, i))]); } }
 console.log(`\n${n - bad}/${n} 통과 · 세팅 ${D.loadouts.length}개`); process.exit(bad ? 1 : 0);

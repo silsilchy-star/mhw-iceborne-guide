@@ -1,0 +1,109 @@
+// 화면 동작: 눈금자, 여정 선, 부위 순위, 거르기, 카드 뒤집기, 숫자와 선택 표시. 모양은 css/fx.css
+// 내용은 언제나 처음부터 화면에 있고, 「동작 줄이기」에서는 움직임 없이 바뀐다.
+function makeFx(o) {
+  var IC = o.IC, N = o.N, E = o.E, ui = o.ui, RM = matchMedia('(prefers-reduced-motion:reduce)');
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function anim(e, k, ms, ease) { return e && e.animate && !RM.matches ? e.animate(k, { duration: ms, easing: ease || 'cubic-bezier(.2,.8,.3,1)' }) : null; }
+
+  // ── 약한 부위 순위 [이름, 육질 열, 잘 통하는 기준]
+  var KIND = [['절단', 1, 45], ['타격', 2, 45], ['불', 4, 20], ['물', 5, 20], ['번개', 6, 20], ['얼음', 7, 20], ['용', 8, 20]];
+  function order(m, k) { return m.hz.map(function (z, i) { return [z[KIND[k][1]], i]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }); }
+  function parts(m) {
+    if (!m.hz.length) return '';
+    var pos = {}; order(m, 0).forEach(function (x, i) { pos[x[1]] = i; });
+    return '<div class="prk" data-m="' + m.id + '"><h3>약한 부위 순위</h3><div class="chips" role="group" aria-label="공격 종류">' + KIND.map(function (k, i) { return '<button type="button" data-a="part" data-k="' + i + '" aria-pressed="' + !i + '">' + k[0] + '</button>'; }).join('') + '</div>' +
+      '<ul style="--n:' + m.hz.length + '">' + m.hz.map(function (z, i) { return '<li' + (z[1] >= 45 ? ' class="hi"' : '') + ' style="--y:' + pos[i] + ';order:' + pos[i] + '"><span>' + E(z[0]) + '</span><u aria-hidden="true"><i style="width:' + Math.min(100, z[1]) + '%"></i></u><b>' + z[1] + '</b></li>'; }).join('') + '</ul>' +
+      '<p class="s sub"><b>주황색</b>: 잘 통하는 부위 (절단과 타격 45 이상, 속성 20 이상)</p></div>';
+  }
+  function part(b) {
+    var box = b.closest('.prk'), m = o.X[box.dataset.m], k = +b.dataset.k, li = qa('li', box);
+    qa('button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    order(m, k).forEach(function (x, i) { var e = li[x[1]]; e.style.setProperty('--y', i); e.style.order = i; e.classList.toggle('hi', x[0] >= KIND[k][2]); q('i', e).style.width = Math.min(100, x[0]) + '%'; q('b', e).textContent = x[0]; });
+  }
+
+  // ── 약점 속성으로 상대 거르기: 남는 칸이 제자리를 찾아 미끄러진다
+  function filter(el) {
+    var L = qa('.foes .foe-row button'), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect(); }), n = 0;
+    ui.fel = el; L.forEach(function (e) { e.hidden = !!el && e.dataset.el.split(' ').indexOf(el) < 0; if (!e.hidden) n++; });
+    L.forEach(function (e, i) { if (e.hidden) return; var r = e.getBoundingClientRect(), w = was[i]; if (w) { if (w.left !== r.left || w.top !== r.top) anim(e, [{ transform: 'translate(' + (w.left - r.left) + 'px,' + (w.top - r.top) + 'px)' }, { transform: 'none' }], 320); } else anim(e, [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], 240); });
+    qa('[data-a=fel]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === el); }); q('.felno').textContent = n + '종'; q('.felnone').hidden = n > 0;
+  }
+
+  // ── 핵심 장비 카드 뒤집기
+  function turn(card, on) {
+    var set = function () { card.classList.toggle('flip', on); q('.ufl', card).setAttribute('aria-expanded', on); q('.ufl', card).textContent = on ? '장비 보기' : '소재 보기'; };
+    if (card.classList.contains('flip') === on) return; ui.flip[card.dataset.f] = on;
+    var a = anim(card, [{ transform: 'none' }, { transform: 'perspective(700px) rotateY(88deg)' }], 110, 'ease-in');
+    if (!a) return set();
+    a.onfinish = function () { set(); anim(card, [{ transform: 'perspective(700px) rotateY(-88deg)' }, { transform: 'none' }], 170, 'ease-out'); };
+  }
+  function flip(b) { var c = b.closest('.ug'); turn(c, !ui.flip[c.dataset.f]); all(); }
+  function flipAll(b) { var on = b.getAttribute('aria-pressed') !== 'true'; qa('.ug[data-f]').forEach(function (c) { turn(c, on); }); all(); }
+  function all() { var b = q('[data-a=flipall]'); if (!b) return; var on = qa('.ug[data-f]').every(function (c) { return ui.flip[c.dataset.f]; }); b.setAttribute('aria-pressed', on); }
+
+  // ── 로드맵 눈금자
+  var ruler = null;
+  function rulerHtml(key, rows, at, phases) { // rows: {v, name, foe:[몬스터], n, ph}
+    ruler = { key: key, rows: rows }; var n = rows.length, i = Math.max(0, rows.findIndex(function (r) { return r.v === at; }));
+    return '<section class="card ruler" aria-label="랭크 눈금자"><div class="rsegs" aria-hidden="true">' + phases.map(function (p, k) { var c = rows.filter(function (r) { return r.ph === k; }).length; return c ? '<span data-ph="' + k + '" style="flex:' + c + '">' + p + '</span>' : ''; }).join('') + '</div><div class="rtick" aria-hidden="true" style="--n:' + Math.max(1, n - 1) + '"></div><input type="range" id="ruler" min="0" max="' + (n - 1) + '" value="' + i + '" aria-label="랭크 선택"><div class="rout"></div></section>';
+  }
+  function rulerDraw() {
+    var e = q('#ruler'); if (!e || !ruler) return; var r = ruler.rows[+e.value]; e.setAttribute('aria-valuetext', r.name); ui.rv[ruler.key] = r.v;
+    qa('.rsegs span').forEach(function (s) { s.classList.toggle('on', +s.dataset.ph === r.ph); });
+    q('.rout').innerHTML = '<div><b class="rval">' + r.name + '</b><span class="s sub">' + (r.n ? '임무 ' + r.n + '건' : '새 임무 없음') + '</span></div><div class="rfoe">' + (r.foe.length ? r.foe.slice(0, 4).map(function (m) { return '<button type="button" data-s="' + m.id + '">' + IC.m(m) + '<span>' + N(m) + '</span></button>'; }).join('') + (r.foe.length > 4 ? '<span class="s sub">외 ' + (r.foe.length - 4) + '종</span>' : '') : '<span class="s sub">새로 만나는 몬스터 없음</span>') + '</div><button type="button" class="btn pri" data-a="rgo" data-v="' + r.v + '">이 랭크로 이동</button>';
+  }
+
+  // ── 로드맵 여정 선: 읽은 만큼 이어진다. 스크롤은 가로채지 않는다
+  var tick = 0;
+  function journey() {
+    tick = 0; var j = q('.jour'); if (!j) return; var r = j.getBoundingClientRect(), y = innerHeight * .6 - r.top;
+    j.style.setProperty('--go', Math.max(0, Math.min(r.height, y)) + 'px'); qa('.rkc', j).forEach(function (c) { c.classList.toggle('pass', c.offsetTop + 20 <= y); });
+  }
+  addEventListener('scroll', function () { if (!tick && q('.jour')) tick = requestAnimationFrame(journey); }, { passive: true }); addEventListener('resize', journey);
+
+  // ── 진행도 고리
+  var seen = {};
+  function ring(id, label, done, total, cls, href) {
+    var c = 2 * Math.PI * 26, off = c * (1 - done / total), from = seen[id] == null ? c : seen[id]; seen[id] = off;
+    var h = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="26" style="--from:' + from.toFixed(1) + ';stroke-dasharray:' + c.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + (done ? '' : ';stroke:none') + '"/></svg><b>' + done + '/' + total + '</b><span>' + label + '</span>';
+    return href ? '<a class="ring ' + cls + '" href="' + href + '">' + h + '</a>' : '<div class="ring ' + cls + '">' + h + '</div>';
+  }
+
+  // ── 다시 그리기 전후를 비교해 선택 표시, 숫자, 스킬 칸, 고른 몬스터를 잇는다
+  var GROUP = '#nav,#main .uvars,#main .tabs,#main .useg', ON = '[aria-pressed=true],[aria-selected=true],[aria-current]', old = null;
+  function groups() { var c = {}; return qa(GROUP).map(function (g) { var k = g.id || g.className + g.getAttribute('aria-label'); c[k] = (c[k] || 0) + 1; return [k + c[k], g, q(ON, g)]; }).filter(function (x) { return x[2]; }); }
+  function box(e, g) { var a = e.getBoundingClientRect(), b = g.getBoundingClientRect(); return { l: a.left - b.left - g.clientLeft + g.scrollLeft, t: a.top - b.top - g.clientTop, w: a.width, h: a.height }; }
+  function before() {
+    old = { g: {}, n: {}, s: {}, foe: null }; if (RM.matches) return;
+    groups().forEach(function (x) { old.g[x[0]] = box(x[2], x[1]); }); qa('[data-roll]').forEach(function (e) { old.n[e.dataset.roll] = e.dataset.val; }); var sk = qa('.usk li[data-k]'); if (sk.length) { old.any = 1; sk.forEach(function (e) { old.s[e.dataset.k] = +e.dataset.v; }); }
+    if (picked && picked.isConnected) old.foe = picked.getBoundingClientRect(); picked = null;
+  }
+  function after() {
+    if (q('#ruler')) rulerDraw(); journey(); if (RM.matches || !old) return;
+    groups().forEach(function (x) { var a = old.g[x[0]], g = x[1], e = x[2]; if (!a || !e.offsetWidth) return; var b = box(e, g); if (Math.abs(a.t - b.t) > 2 || Math.abs(a.l - b.l) < 2) return;
+      var s = getComputedStyle(e), i = document.createElement('i'); i.className = 'fxbar'; i.setAttribute('aria-hidden', 'true'); i.style.cssText = 'top:' + b.t + 'px;height:' + b.h + 'px;left:' + b.l + 'px;width:' + b.w + 'px;background:' + s.backgroundColor + ';border-radius:' + s.borderRadius + ';border-bottom:' + s.borderBottom; g.appendChild(i); g.classList.add('sliding');
+      var l = Math.min(a.l, b.l), w = Math.max(a.l + a.w, b.l + b.w) - l; anim(i, [{ left: a.l + 'px', width: a.w + 'px' }, { left: l + 'px', width: w + 'px', offset: .45 }, { left: b.l + 'px', width: b.w + 'px' }], 300, 'ease-in-out');
+      setTimeout(function () { g.classList.remove('sliding'); setTimeout(function () { i.remove(); }, 160); }, 300); });
+    qa('[data-roll]').forEach(function (e) { var a = old.n[e.dataset.roll], b = e.dataset.val; if (a == null || a === b) return; roll(e, a, b); });
+    if (old.any) qa('.usk li[data-k]').forEach(function (e) { var a = old.s[e.dataset.k] || 0, b = +e.dataset.v; if (a !== b) qa('.upips i', e).forEach(function (p, i) { if (i >= a && i < b) p.classList.add('gain'); else if (i >= b && i < a) p.classList.add('lose'); }); });
+    var f = q('.foesum'); if (f && old.foe) { var r = f.getBoundingClientRect(), z = old.foe; f.style.transformOrigin = '0 0'; anim(f, [{ transform: 'translate(' + (z.left - r.left) + 'px,' + (z.top - r.top) + 'px) scale(' + z.width / r.width + ',' + z.height / r.height + ')', opacity: .3 }, { transform: 'none', opacity: 1 }], 300); }
+    old = null;
+  }
+  function roll(e, a, b) {
+    var html = e.innerHTML, pad = a.padStart(b.length, '0').slice(-b.length), tail = e.textContent.slice(b.length);
+    e.innerHTML = '<span class="vh">' + e.textContent + '</span><span aria-hidden="true">' + b.split('').map(function (d) { return '<span class="dg"><i style="--d:' + d + '">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>'; }).join('') + tail + '</span>';
+    qa('.dg i', e).forEach(function (i, k) { anim(i, [{ transform: 'translateY(' + -pad[k] * 10 + '%)' }, { transform: 'translateY(' + -b[k] * 10 + '%)' }], 380); }); setTimeout(function () { if (e.isConnected) e.innerHTML = html; }, 400);
+  }
+  var picked = null;
+
+  // ── 누른 그림에서 상세 창이 펼쳐지고, 닫으면 그 자리로 돌아간다
+  function pic(e) { var p = e && e.querySelector && (e.querySelector('.mi,.tile') || (e.closest && e.closest('.um,.trail-mon,.nstep') || e).querySelector('.mi,.tile')), r = p && p.getBoundingClientRect(); return r && r.width && r.bottom > 0 && r.top < innerHeight ? r : null; }
+  function to(r, s) { return 'translate(' + (r.left - s.left) + 'px,' + (r.top - s.top) + 'px) scale(' + r.width / s.width + ',' + r.height / s.height + ')'; }
+  function grow(sec, from) { var r = !RM.matches && pic(from); if (!r) return false; sec.style.transformOrigin = '0 0'; anim(sec, [{ transform: to(r, sec.getBoundingClientRect()), opacity: .35 }, { transform: 'none', opacity: 1 }], 280); return true; }
+  function shrink(s, back) { var r = !RM.matches && pic(back); if (!r || !s.width) return; var g = document.createElement('div'); g.className = 'fxghost'; g.style.cssText = 'left:' + s.left + 'px;top:' + s.top + 'px;width:' + s.width + 'px;height:' + s.height + 'px'; document.body.appendChild(g); anim(g, [{ transform: 'none', opacity: .7 }, { transform: to(r, s), opacity: .15 }], 200, 'ease-in').onfinish = function () { g.remove(); }; }
+
+  document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
+  ui.flip = {}; ui.rv = {}; ui.fel = '';
+  return { parts: parts, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+}
