@@ -112,6 +112,10 @@ T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323'
     const k = f.id + '-' + l.id, b = art.layers[k];
     return (!exists(k) || !b || !b.every(Number.isFinite) || b[2] <= 0 || b[3] <= 0) && k;
   })));
+  // 환경 생물: 이름과 구역이 모두 있고, 지도 필드의 구역은 지도 자료와 같아야 한다
+  const LF = D.items.filter(i => i.life);
+  T('환경 생물 98종의 이름, 종류, 구역', LF.length === 98 ? LF.map(i => (!/[가-힣]/.test(i.ko) || !i.life[0] || !Object.keys(i.life[3]).length || (i.life[1] && !i.life[2])) && i.ko) : ['수 ' + LF.length]);
+  T('환경 생물 구역이 지도와 일치', LF.flatMap(i => M.fields.filter(f => Object.keys(f.gather).length).map(f => { const a = (i.life[3][f.id] || []).join(), b = Object.keys(f.gather).map(Number).filter(z => (f.gather[z].life || []).some(n => M.items[n][2] === i.id)).sort((x, y) => x - y).join(); return a !== b && `${i.ko} ${f.id} ${a} / ${b}`; })));
   T('채집물 아이콘 할당', M.items.map(([name]) => (!Number.isInteger(art.icons[name]) || art.icons[name] < 0 || art.icons[name] >= 120) && name));
 
   T('월드맵: 필드 7곳과 층', ['l1:3', 'l2:3', 'l3:3', 'l4:3', 'l5:2', 'l12:2', 'l14:3'].filter(x => F[x.split(':')[0]]?.layers.length !== +x.split(':')[1]));
