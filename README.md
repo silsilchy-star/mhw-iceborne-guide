@@ -44,7 +44,8 @@ python3 tools/build_site.py
 python3 tools/build_maps.py   # 월드맵 자료(docs/js/maps.js). build_site.py 다음에 실행
 python3 tools/build_layered.py   # 덧입는 장비 자료와 사진 주소(docs/js/layered-data.js). build_site.py 다음에 실행
 node tests/validate.mjs
-node tests/browser.cjs   # 나눠서 동시에: PART=1부터 PART=4까지 환경 변수로 지정
+node tests/browser.cjs   # 나눠서 동시에: PART=1부터 PART=5까지 환경 변수로 지정
+node tests/qa.cjs   # 이용자 조작 회귀 검사
 ```
 
 `docs/`가 그대로 배포되는 정적 사이트다. 서버나 빌드 도구 없이 열린다.
