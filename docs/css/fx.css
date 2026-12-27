@@ -114,3 +114,15 @@
 @media(prefers-reduced-motion:no-preference){.life li{animation:lifein .34s cubic-bezier(.3,.9,.4,1) backwards;animation-delay:calc(var(--k)*35ms)}@keyframes lifein{from{opacity:0;transform:translateY(10px) scale(.97)}}
 .life button{transition:transform .18s,border-color .18s}.life button:hover{transform:translateY(-2px)}}
 .lifef{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;max-width:680px}.lifef label{display:grid;gap:4px}.lifef :is(input,select){width:100%;min-height:48px;box-sizing:border-box;padding:0 12px;font:inherit;color:inherit;background:var(--paper);border:1px solid #8fa09d;border-radius:4px}
+/* 식사 짜기, 현상금 */
+.dish{position:sticky;top:64px;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:10px 0;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px}.dish p{margin:0}
+.dishes{display:grid;grid-template-columns:repeat(6,34px);gap:5px}.dishes i{height:34px;display:grid;place-items:center;border:1px dashed #8fa09d;border-radius:50%;font-style:normal;font-weight:700;font-size:15px}.dishes i[class]{border:0;background:var(--fc);color:#fff}
+.fams,.fams ul,.fday,.bnt{list-style:none;margin:0;padding:0}.fams{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.fams>li{padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.fh{display:grid;grid-template-columns:1fr 44px 32px 44px;align-items:center}.fh b{font-size:17px}.fh output{text-align:center;font-weight:700;font-size:18px}.fh button{min-height:44px;font:700 20px/1 inherit;font-size:20px;color:inherit;background:none;border:1px solid #8fa09d;border-radius:6px;cursor:pointer}.fh button:disabled{opacity:.35;cursor:default}
+.fams u{display:block;height:6px;margin:8px 0;background:var(--line);border-radius:3px;overflow:hidden;text-decoration:none}.fams u i{display:block;height:100%;background:var(--fc);transform-origin:0 0}
+.fams ul li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;padding:5px 6px;border-left:3px solid transparent;font-size:15px}.fams em{font-style:normal;font-weight:700;color:var(--sub)}.fams ul .on{border-left-color:var(--fc);background:var(--memo);color:var(--ink)}.fams .on em{color:inherit}
+.c0{--fc:#b23a2a}.c1{--fc:#2f6f8f}.c2{--fc:#a3560f}.c3{--fc:#3f7340}.c4{--fc:#8a3f6b}.c5{--fc:#6a5a1f}.c6{--fc:#86610a}.c7{--fc:#4a5a8c}.c8{--fc:#1f6f63}
+.fday,.bnt{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.bnt{margin:8px 0}.fday li,.bnt>li{display:grid;gap:2px;align-content:start;padding:9px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px}.fday span,.bnt>li>span{font-size:15px}
+.bpay{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:auto}.bpay small{font-size:14px;color:var(--sub)}
+#bounty label{display:grid;gap:4px}#bq{border:1px solid #71827d;border-radius:4px;background:#fff;color:var(--ink);font:inherit;min-height:44px;padding:8px 12px;width:100%;max-width:420px}
+@media(max-width:560px){.dish{grid-template-columns:1fr}}

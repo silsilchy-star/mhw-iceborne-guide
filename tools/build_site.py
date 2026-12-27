@@ -1,5 +1,5 @@
 """build/base.json + build/loadouts.json + 편집 글 → docs/js/data.js"""
-import collections, json, os, sys, shutil, datetime
+import re, collections, json, os, sys, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import editorial as E
 from progress import ASSIGNED, MANUAL
@@ -66,6 +66,11 @@ bs = json.load(open(f'{ROOT}/source/boss.json')); br = json.load(open(f'{ROOT}/b
 out = dict(community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 iko = {i['ko']: i['id'] for i in out['items'] if i['ko']}  # 납품 의뢰: [이름, 조사 포인트, [[재료, 개수]], 얻는 것]
+cj = json.load(open(f'{ROOT}/source/canteen.json', encoding='utf-8')); lko = {i['ko']: i['id'] for i in out['items'] if i.get('life')}
+out['meal'] = {'skills': cj['skills'], 'foods': cj['foods']}
+def crit(t):  # 현상금 제목에 나온 환경 생물
+    k = re.sub(r' 포획$', '', t); return lko.get(k) or lko.get(k.replace('금관 ', ''))
+out['bounty'] = [[k, t, d, n, p, [[iko.get(i, i), c] for i, c in r], crit(t)] for k, t, d, n, p, r in cj['bounties']]
 out['deliv'] = [[n, p, [[iko[k], c] for k, c in m], g] for n, p, m, g in json.load(open(f'{ROOT}/source/deliveries.json', encoding='utf-8'))['list']]
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')

@@ -71,6 +71,7 @@ node tests/bot.cjs   # AI 길잡이 검사(가짜 응답 사용)
 - `source/item_sources.json`은 원자료에 입수처가 없던 소재 61종의 입수처와 덧입기 전용 소재 43종이다. `ev`는 근거 주소이며 `game`은 게임 속 아이템 설명이다. 퀘스트 확률은 `source/quest_rewards.csv`에 있는 값만 쓰고, 없으면 확률 미확인으로 표시한다. 인도하는 땅의 구역과 채집 등급은 GameWith 소재별 글을 따른다.
 - `source/extra_tables.json`은 Kiranico 한국어판에서 대조한 표다. 퀘스트 516건의 제한 시간, 인원, 실패 조건, 인원별 체력(`quest`), 채집점별 평소와 증식 중 확률(`gather`), 동료 탐험대 보수(`safari`), 레어도와 매각가(`values`), 콜라보 방어구 35부위의 소재(`craft`), 100% 확정 보수(`reward`). `gather`는 `build_base.py`가, 나머지는 `build_site.py`가 넣는다.
 - `source/weapon_unlock.json`은 Kiranico 한국어판 무기 표에서 옮긴 비용과 발생 조건이다. 형식은 `이름: [비용, [[q 임무|m 몬스터|i 소재, 값]]]`. 조건을 모두 채운 시점을 `build_base.py`와 `ranks.py`가 무기 해금 시점에 반영한다. 방어구와 호석의 발생 조건은 미확인이다.
+- `source/canteen.json`은 Kiranico 한국어판에서 옮긴 식사 스킬 56종, 식재료 114종, 현상금 184건이다. 원본의 ×1, ×2, ×3은 단계이고 필요한 식재료는 2개, 4개, 6개다.
 - `source/layered.json`은 월드부터 아이스본까지 의상 269종의 이름, 소재, 조사 포인트, 관련 퀘스트와 출처다. 화면은 `docs/js/layered.js`다.
 - 착용 화면은 [GameWith](https://gamewith.jp/mhw/86301) 266종과 Fextralife의 도베르β, 바누크, 아르테미스 방어구 외형 3종을 원본 URL로 표시한다(© CAPCOM). 외부 서버가 응답하지 않으면 출처 링크를 이용한다.
 - [MHW-Editor 게임 문구](https://github.com/Synthlight/MHW-Editor/tree/3c7b46c310d16bc505ab7c6262860e20c2b9ce00/Assets/ArmorData)의 jpn_armorData.json에서 【이름】衣装과 별도 표기된 鎧武者, 暁ノ武士【寂】, 暁ノ武士【誉】를 묶고 kor_armorData.json의 같은 키로 한국어 이름을 대조했다. 공백 차이는 무시했다. 267종의 키 1,207개와 PS4 전용 에일로이, 바누크의 빈 키 목록은 사진 주소와 함께 source/layered-proof.json에 기록했다.

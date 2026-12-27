@@ -86,6 +86,29 @@ function makeFx(o) {
     requestAnimationFrame(function run(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - p, 3); L.forEach(function (x, i) { x.textContent = Math.round(was[i] + (+x.dataset.n - was[i]) * e).toLocaleString(); }); if (p < 1 && L[0].isConnected) requestAnimationFrame(run); });
   }
 
+  // ── 식사 짜기: 식재료를 담으면 접시 칸이 차고 열린 스킬에 불이 들어온다
+  var DISH = 6, FAM = Object.keys(o.meal.foods), PRE = [['생명 보험', { '여행 준비': 6 }], ['근성', { '인내': 6 }], ['보수 늘리기', { '운수': 6 }], ['소재 늘리기', { '눈썰미': 6 }], ['폭탄 강화', { '폭죽 장인': 6 }], ['비우기', {}]];
+  function mealN() { return FAM.reduce(function (n, f) { return n + (ui.meal[f] || 0); }, 0); }
+  function mealSk(f) { return o.meal.skills.filter(function (s) { return s[1] === f; }).sort(function (a, b) { return a[2] - b[2]; }); }
+  function meal() {
+    var n = mealN();
+    return '<div class="meal"><div class="chips" role="group" aria-label="예시 식사">' + PRE.map(function (p, i) { return '<button type="button" data-a="meal" data-p="' + i + '">' + p[0] + '</button>'; }).join('') + '</div><div class="dish"><div class="dishes" aria-hidden="true">' + dish() + '</div><p role="status">' + mealTx() + '</p></div><ul class="fams">' + FAM.map(function (f, i) {
+      var k = ui.meal[f] || 0; return '<li data-f="' + f + '" class="c' + i + '"><div class="fh"><b>' + f + '</b><button type="button" data-a="meal" data-d="-1" aria-label="' + f + ' 빼기"' + (k ? '' : ' disabled') + '>−</button><output>' + k + '</output><button type="button" data-a="meal" data-d="1" aria-label="' + f + ' 담기"' + (n < DISH ? '' : ' disabled') + '>+</button></div><u aria-hidden="true"><i style="transform:scaleX(' + k / DISH + ')"></i></u><ul>' + mealSk(f).map(function (s) { return '<li data-n="' + s[2] + '"' + (k >= s[2] ? ' class="on"' : '') + '><em>' + s[2] + '개</em><span><b>' + s[0] + '</b> ' + E(s[3]) + '</span></li>'; }).join('') + '</ul></li>'; }).join('') + '</ul></div>';
+  }
+  function dish() { var a = []; FAM.forEach(function (f, i) { for (var k = 0; k < (ui.meal[f] || 0); k++) a.push('<i class="c' + i + '">' + f.slice(0, 1) + '</i>'); }); while (a.length < DISH) a.push('<i></i>'); return a.join(''); }
+  function mealTx() { var n = mealN(), on = []; FAM.forEach(function (f) { mealSk(f).forEach(function (s) { if ((ui.meal[f] || 0) >= s[2]) on.push(s[0]); }); }); return '<b>' + n + '/' + DISH + '개</b> ' + (on.length ? '열린 스킬: ' + on.join(', ') : '열린 스킬이 없습니다.'); }
+  function eat(b) {
+    var box = b.closest('.meal'), was = {}, old = mealN(); FAM.forEach(function (f) { was[f] = ui.meal[f] || 0; });
+    if (b.dataset.p) ui.meal = Object.assign({}, PRE[+b.dataset.p][1]); else { var f = b.closest('[data-f]').dataset.f, k = was[f] + +b.dataset.d; if (k < 0 || old + +b.dataset.d > DISH) return; ui.meal[f] = k; }
+    var n = mealN(), prev = qa('.dishes i', box).map(function (e) { return e.className; }); q('.dishes', box).innerHTML = dish(); q('[role=status]', box).innerHTML = mealTx();
+    qa('.dishes i', box).forEach(function (e, i) { if (e.className !== prev[i]) anim(e, e.className ? [{ transform: 'translateY(-26px) scale(.6)', opacity: 0 }, { transform: 'translateY(3px) scale(1.08)', opacity: 1, offset: .7 }, { transform: 'none' }] : [{ transform: 'scale(1.3)' }, { transform: 'none' }], 340); });
+    qa('.fams>li', box).forEach(function (li) {
+      var f = li.dataset.f, k = ui.meal[f] || 0, bar = q('u i', li), B = qa('.fh button', li); q('output', li).textContent = k; bar.style.transform = 'scaleX(' + k / DISH + ')'; if (k !== was[f]) anim(bar, [{ transform: 'scaleX(' + was[f] / DISH + ')' }, { transform: bar.style.transform }], 300);
+      B[0].disabled = !k; B[1].disabled = n >= DISH; if (document.activeElement === document.body && li.contains(b)) (B[0].disabled ? B[1] : B[0]).focus();
+      qa('ul li', li).forEach(function (s) { var on = k >= +s.dataset.n, had = s.classList.contains('on'); s.classList.toggle('on', on); if (on && !had) anim(s, [{ transform: 'translateX(-8px)' }, { transform: 'none' }], 300); });
+    });
+  }
+
   // ── 약점 속성으로 상대 거르기: 남는 칸이 제자리를 찾아 미끄러진다
   function filter(el) {
     var L = qa('.foes .foe-row button'), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect(); }), n = 0;
@@ -184,6 +207,6 @@ function makeFx(o) {
   ['pointerover', 'focusin'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.pointerType === 'touch' || !e.target.closest) return; origin(e.target.closest('.usk li[data-k]')); }); });
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
-  ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }
