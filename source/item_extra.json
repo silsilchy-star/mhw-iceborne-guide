@@ -1,6 +1,9 @@
 {
  "note": "장비 제작에 쓰이지 않는 아이템의 입수처. src 값은 data.js의 소재 입수처와 같은 형식. meld는 [조사 포인트, 연금치]",
  "ref": ["https://game8.co/games/Monster-Hunter-World/archives/296139", "https://game8.co/games/Monster-Hunter-World/archives/306595", "https://mhworld.kiranico.com/ko/items", "https://mhworld.kiranico.com/ko/crafting", "https://mhworld.kiranico.com/ko/melder", "https://mhworld.kiranico.com/ko/provisions"],
+ "refItem": {"Jewel Cactus": ["https://game8.co/games/Monster-Hunter-World/archives/306765"], "Rigid Dracolite": ["https://game8.jp/mhw/306908", "https://game8.jp/mhw/306670", "https://steamcommunity.com/app/582010/discussions/0/1863867970694367227/"], "First Wyverian Print": ["https://mhworld.kiranico.com/ko/bounties", "https://game8.jp/mhw/198038"], "Deluxe First Wyverian Print": ["https://mhworld.kiranico.com/ko/bounties", "https://game8.jp/mhw/201811"], "Sublime First Wyverian Print": ["https://mhworld.kiranico.com/ko/bounties", "https://game8.co/games/Monster-Hunter-World/archives/292418", "https://game8.jp/mhw/322706"], "Steel Wyverian Print": ["https://game8.co/games/Monster-Hunter-World/archives/292418", "https://game8.jp/mhw/201798"], "Silver Wyverian Print": ["https://game8.jp/mhw/201806", "https://steamcommunity.com/app/582010/discussions/0/1734339624800273217/"], "Gold Wyverian Print": ["https://game8.co/games/Monster-Hunter-World/archives/292418", "https://game8.jp/mhw/201809"], "Decayed Scale": ["https://mhworld.kiranico.com/ko/items/omW6l/sseogeun-yongbineul", "https://game8.co/games/Monster-Hunter-World/archives/306774"], "Luminous Scale": ["https://mhworld.kiranico.com/ko/items/eg6Zl/banjjag-yongbineul"], "Sunkissed Grass": ["https://mhworld.kiranico.com/ko/items/o7dMr/baegyangco"]},
+ "maxNote": "MHWorldData에 비어 있는 소지 한도. 출처: Kiranico 한국어 아이템 페이지 (용자의 용맥석: 인은 mhw-db.com/items)",
+ "max": {"Warrior's Streamstone: Sword": 10, "Warrior's Streamstone: Blade": 10, "Warrior's Streamstone: Hammer": 10, "Warrior's Streamstone: Lance": 10, "Warrior's Streamstone: Axe": 10, "Warrior's Streamstone: Shaft": 10, "Warrior's Streamstone: Ranged": 10, "Hero's Streamstone: Sword": 10, "Hero's Streamstone: Blade": 10, "Hero's Streamstone: Hammer": 10, "Hero's Streamstone: Lance": 10, "Hero's Streamstone: Axe": 10, "Hero's Streamstone: Shaft": 10, "Hero's Streamstone: Ranged": 10, "Transparent Stone": 10, "Sunbloom": 20, "Shinebloom": 10, "Goldbloom": 10, "Gourmet Shroomcap": 20, "Exquisite Shroomcap": 10, "Spirit Shroomcap": 10, "Bauble Cactus": 20, "Kingly Cactus": 10, "Hardfruit": 20, "Rockfruit": 10, "Wildfruit": 10, "Super Abalone": 20, "Choice Abalone": 10, "Precious Abalone": 10, "Light Pearl": 20, "Deep Pearl": 10, "Innocent Pearl": 10, "Forgotten Fossil": 20, "Legendary Fossil": 10, "Mystical Fossil": 10, "Underground Fruit": 20, "Tainted Fruit": 10, "Elysian Fruit": 10, "Gaia Amber": 20, "Dragonvein Amber": 10, "Ancient Amber": 10, "Blue Beryl": 20, "True Beryl": 10, "Abyssal Beryl": 10, "Sunkissed Grass": 10, "Moonlit Mushroom": 20, "Dragonbloom": 10, "Divineapple": 10, "Violet Abalone": 20, "Platinum Pearl": 10, "Wicked Fossil": 10, "Heavenberry": 10, "Twilight Stone": 10, "Noahstone": 10, "Decayed Scale": 10, "Luminous Scale": 10, "Young Butterbur": 20, "Exquisite Butterbur": 10, "Millennium Butterbur": 10, "Icebloom": 20, "Moonlight Icebloom": 10, "Snowpeak Icebloom": 10, "Snow White": 10, "Petalcryst": 10, "EZ Lifepowder": 3, "EZ Dust of Life": 2, "EZ Large Barrel Bomb": 2, "EZ Herbal Powder": 3, "EZ Demon Powder": 3, "EZ Hardshell Powder": 3, "Green Herb": 10, "Red Herb": 10, "Mixed Herb (G+R)": 1},
  "src": {
   "Banishing Ball": [],
   "Sunbloom": [
@@ -151,7 +154,9 @@
    ]
   ],
   "Jewel Cactus": [
-   ["t", "채집 / 개밋둑의 황야 (확률 미확인)"]
+   ["l", "l2", "LR", [4, 5, 6, 8, 9, 10], null],
+   ["l", "l2", "HR", [4, 5, 6, 8, 9, 10], null],
+   ["l", "l2", "MR", [4, 5, 6, 8, 9, 10], null]
   ],
   "Kingly Cactus": [
    [
@@ -576,7 +581,9 @@
    ]
   ],
   "Sunkissed Grass": [
-   ["t", "고대수의 숲 채집 (확률 미확인)"]
+   ["l", "l1", "LR", [], 100],
+   ["l", "l1", "HR", [], 100],
+   ["l", "l1", "MR", [], 100]
   ],
   "Moonlit Mushroom": [
    [
@@ -1304,7 +1311,8 @@
    ["t", "아스테라 축제【감사 특집】 참가 보수"]
   ],
   "Rigid Dracolite": [
-   ["t", "입수처 미확인"]
+   ["t", "임무 「돌아올 수 없는 골짜기」 첫 클리어 보수"],
+   ["t", "무페토-지바 임무 「붉은 용」 보수 (확률 미확인)"]
   ],
   "Pure Dracolite": [
    ["t", "입수처 미확인"]
@@ -1319,22 +1327,23 @@
    ]
   ],
   "First Wyverian Print": [
-   ["t", "배포 바운티 보수 (환경 생물 포획 의뢰 등)"]
+   ["t", "바운티 「조사협력: 핑크파렉스 포획」 등 환경 생물 포획 보수"]
   ],
   "Deluxe First Wyverian Print": [
-   ["t", "배포 바운티 보수 (희귀 환경 생물 포획 의뢰 등)"]
+   ["t", "바운티 「조사협력: 신대륙의 주인 포획」, 「조사협력: 환상의 새 포획」 보수"]
   ],
   "Sublime First Wyverian Print": [
-   ["t", "입수처 미확인"]
+   ["t", "바운티 「조사협력: 글래스파렉스 포획」, 「조사협력: 껴입기펭귄 포획」 보수 (1개)"],
+   ["t", "바운티 「조사협력: 수수께끼의 물고기 포획」, 「조사협력: 미지의 생물 포획」 보수 (3개)"]
   ],
   "Steel Wyverian Print": [
-   ["t", "입수처 미확인"]
+   ["t", "배포 바운티 보수 (주마다 바뀜)"]
   ],
   "Silver Wyverian Print": [
-   ["t", "입수처 미확인"]
+   ["t", "배포 바운티 보수 (주마다 바뀜)"]
   ],
   "Gold Wyverian Print": [
-   ["t", "입수처 미확인"]
+   ["t", "배포 바운티 보수 (주마다 바뀜)"]
   ],
   "Celestial Wyverian Print": [
    ["t", "세리에나 증기 기관 관리소 보수 (확률 미확인)"],
@@ -1401,10 +1410,10 @@
    ["t", "입수처 미확인"]
   ],
   "Decayed Scale": [
-   ["t", "입수처 미확인"]
+   ["l", "l12", "MR", [], 83]
   ],
   "Luminous Scale": [
-   ["t", "입수처 미확인"]
+   ["l", "l12", "MR", [], 17]
   ],
   "Bhernastone": [
    ["t", "교역선에서 구입 (상품에 나왔을 때)"]
