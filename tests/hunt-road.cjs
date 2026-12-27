@@ -12,7 +12,7 @@ for(const [i,t] of a.entries()){
   assert(c.window.HuntArt.ids[t.m.id]); V.seg=t.q.seg;V.huntKey=t.key;
   const html=road.html();
   assert(!/undefined|NaN|null/.test(html),t.key);
-  assert(html.includes('<h3>'+t.m.ko+'</h3>'));
+  assert(html.includes('<h3 aria-level="2">'+t.m.ko+'</h3>'));
   assert.equal((html.match(/aria-current="step"/g)||[]).length,2);
   for(const j of [i-1,i+1]) if(a[j])assert(html.includes('#hunt-'+a[j].q.seg+'-'+a[j].key+'" data-road'));
 }

@@ -47,7 +47,7 @@ function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK
       if(required && t.q.cat!=="story")return;
       if(t.q.seg!==last){
         last=t.q.seg;
-        rows+='<h4>'+(last[0]==='W'?'월드':'아이스본')+' / '+E(ST[SI[last]].t)+'</h4>';
+        rows+='<h4 aria-level="2">'+(last[0]==='W'?'월드':'아이스본')+' / '+E(ST[SI[last]].t)+'</h4>';
       }
       rows+='<a data-road href="'+address(t)+'" '+(k===i?'aria-current="step"':'')+'><small>'+number(k)+'</small>'+IC.m(t.m)+'<span><b>'+N(t.m)+'</b><small>'+info(t)+'</small></span>'+(mem.done[t.q.id]?'<span class="trail-ok" aria-label="완료">✓</span>':'')+'</a>';
     });
@@ -79,7 +79,7 @@ function makeHuntRoad({guideNext,D,X,E,N,IC,mem,V,rkTx,star,goalTx,qState,CAT,RK
     <div class="trail-index">${steps.map((t,k)=>required && t.q.cat!=="story"?"":'<a data-road href="'+address(t)+'" '+(k===i?'aria-current="step"':'')+'><small>'+number(k)+'</small>'+IC.m(t.m)+'<span><b>'+N(t.m)+'</b><small>'+info(t)+' / '+N(t.q)+'</small></span></a>').join('')}</div><p hidden>일치하는 사냥이 없습니다.</p></div>
     </div>
     <article class="trail-detail"><div class="trail-mon"><button data-s="${m.id}" aria-label="${N(m)} 상세 정보">${IC.m(m)}</button>
-    <div><small>${info(current)}</small><h3>${N(m)}</h3><span class="badge ${status[1]}">${status[0]}</span></div></div>
+    <div><small>${info(current)}</small><h3 aria-level="2">${N(m)}</h3><span class="badge ${status[1]}">${status[0]}</span></div></div>
     <dl><dt>퀘스트</dt><dd><button class="lk" data-s="${q.id}">${N(q)}</button></dd>
     <dt>목표</dt><dd>${E(goalTx(q))}</dd>
     <dt>수주 조건</dt><dd>${[...new Set(conditions)].join('<br>')}</dd>

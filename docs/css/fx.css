@@ -140,3 +140,8 @@
 .cbar{display:grid;grid-template-columns:48px minmax(0,1fr) 34px;gap:8px;align-items:center}.cbar u{height:8px;background:var(--line);border-radius:4px;overflow:hidden;text-decoration:none}.cbar i{display:block;height:100%;background:var(--accent);transform-origin:0 0}.cbar b{text-align:right}
 @media(prefers-reduced-motion:no-preference){.cbar i{animation:cbar .5s cubic-bezier(.2,.8,.3,1) backwards}@keyframes cbar{from{transform:scaleX(0)}}}
 #main{overflow-x:clip}/* 확대 동작 중에도 가로로 밀리지 않게 */
+/* 몬스터 넘기기 */
+.foesum{touch-action:pan-y}.fstep{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px}.fstep button{min-height:44px;padding:6px 14px;font:inherit;font-weight:600;color:inherit;background:var(--paper);border:1px solid #8fa09d;border-radius:4px;cursor:pointer}.fstep button:hover{border-color:var(--accent)}
+/* 내용이 오기 전에도 자리를 잡아 화면이 밀리지 않게 한다 */
+#main:empty{min-height:100vh}@media(max-width:760px){.nav:empty{height:63px}}.nav:empty::before{content:none}
+@media(max-width:760px){.mbar .mseg{flex:1 1 0;min-width:0}.mbar .mseg button{flex:1 1 auto;padding-inline:4px;white-space:nowrap}}

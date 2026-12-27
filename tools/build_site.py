@@ -33,6 +33,7 @@ for k, v in XI['add'].items(): byen[k]['src'] += v
 for k, v in XI['meld'].items(): byen[k]['src'].append(['a', *v])
 for d in b['decos']:
     if d['ko'] in XI['meldDeco']: d['meld'] = XI['meldDeco'][d['ko']]
+    if d['en'] in ('Diversion Jewel 3', 'Acrobat Jewel 3', 'Shaver Jewel 3'): d['rq'] = 1  # 자료마다 레어도가 달라(9, 10, 11) 미확인으로 표시
 # 퀘스트 제한 시간과 체력, 확정 보수, 동료 탐험대, 콜라보 방어구의 부위별 소재, 레어도와 매각가 (source/extra_tables.json)
 XT = json.load(open(f'{ROOT}/source/extra_tables.json', encoding='utf-8')); byko = {i['ko']: i for i in b['items'] if i['ko']}
 for k, v in XT['quest'].items(): Q[k]['x'] = v  # [제한 시간, 인원, 실패까지 힘이 다하는 횟수(모르면 null), 그 밖의 실패 조건, [[몬스터, 1인, 2인, 3~4인 체력]]]

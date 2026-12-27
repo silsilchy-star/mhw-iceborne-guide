@@ -123,6 +123,18 @@ function makeFx(o) {
     if (r) { var c = q('.kettle', box).getBoundingClientRect(), g = document.createElement('span'); g.className = 'drop'; g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'left:' + (r.left + r.width / 2 - 9) + 'px;top:' + (r.top + r.height / 2 - 9) + 'px'; document.body.append(g); var f = anim(g, [{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (c.left + c.width / 2 - r.left - r.width / 2) + 'px,' + (c.top + 8 - r.top - r.height / 2) + 'px) scale(.6)', opacity: .9 }], 420, 'cubic-bezier(.5,-.2,.8,.6)'); f.onfinish = f.oncancel = function () { g.remove(); }; }
   }
 
+  // ── 몬스터 넘기기: 단추를 누르거나 카드를 좌우로 밀면 거르고 남은 몬스터 사이를 돈다
+  var stepD = 0;
+  function foeStep(d) { var L = qa('.foe-row button').filter(function (e) { return !e.hidden; }), i = L.findIndex(function (e) { return e.getAttribute('aria-pressed') === 'true'; }); if (!L.length || (L.length < 2 && i === 0)) return null; stepD = d; picked = null; return L[i < 0 ? (d > 0 ? 0 : L.length - 1) : (i + d + L.length) % L.length].dataset.m; }
+  function foeIn() { var d = stepD, f = q('.foesum'); stepD = 0; if (!d || !f) return; var b = q('[data-a=foestep][data-d="' + d + '"]', f); if (b) b.focus({ preventScroll: true }); var on = q('.foe-row [aria-pressed=true]'), row = q('.foe-row'); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; anim(f, [{ transform: 'translateX(' + d * 60 + 'px)', opacity: .2 }, { transform: 'none', opacity: 1 }], 280); }
+  (function () {
+    var f = null, x = 0, y = 0, dx = 0, on = false;
+    function end(e) { if (!f) return; var g = f, go = on && e.type === 'pointerup' && Math.abs(dx) > 60, b = go && q('[data-a=foestep][data-d="' + (dx < 0 ? 1 : -1) + '"]', g), was = g.style.transform; f = null; g.style.transform = ''; if (b) b.click(); else if (on) anim(g, [{ transform: was }, { transform: 'none' }], 200); if (on) { var stop = function (z) { z.stopPropagation(); z.preventDefault(); }; if (!b) { addEventListener('click', stop, { capture: true, once: true }); setTimeout(function () { removeEventListener('click', stop, true); }, 50); } } on = false; }
+    document.addEventListener('pointerdown', function (e) { var c = e.pointerType !== 'mouse' && e.isPrimary && e.target.closest('.foesum'); if (!c || !q('.fstep', c) || e.target.closest('.chips')) return; f = c; x = e.clientX; y = e.clientY; dx = 0; on = false; });
+    document.addEventListener('pointermove', function (e) { if (!f || !e.isPrimary) return; dx = e.clientX - x; if (!on) { if (Math.abs(e.clientY - y) > 14 && Math.abs(e.clientY - y) > Math.abs(dx)) { f = null; return; } if (Math.abs(dx) < 12) return; on = true; } if (!RM.matches) f.style.transform = 'translateX(' + dx * .6 + 'px)'; });
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  })();
+
   // ── 약점 속성으로 상대 거르기: 남는 칸이 제자리를 찾아 미끄러진다
   function filter(el) {
     var L = qa('.foes .foe-row button'), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect(); }), n = 0;
@@ -195,7 +207,7 @@ function makeFx(o) {
     });
   }
   function after() {
-    tabs(); if (q('#ruler')) rulerDraw(); journey(); if (RM.matches || !old) return;
+    tabs(); foeIn(); if (q('#ruler')) rulerDraw(); journey(); if (RM.matches || !old) return;
     groups().forEach(function (x) { var a = old.g[x[0]], g = x[1], e = x[2]; if (!a || !e.offsetWidth) return; var b = box(e, g); if (Math.abs(a.t - b.t) > 2 || Math.abs(a.l - b.l) < 2) return;
       var s = getComputedStyle(e), i = document.createElement('i'); i.className = 'fxbar'; i.setAttribute('aria-hidden', 'true'); i.style.cssText = 'top:' + b.t + 'px;height:' + b.h + 'px;left:' + b.l + 'px;width:' + b.w + 'px;background:' + s.backgroundColor + ';border-radius:' + s.borderRadius + ';border-bottom:' + s.borderBottom; g.appendChild(i); g.classList.add('sliding');
       var l = Math.min(a.l, b.l), w = Math.max(a.l + a.w, b.l + b.w) - l; anim(i, [{ left: a.l + 'px', width: a.w + 'px' }, { left: l + 'px', width: w + 'px', offset: .45 }, { left: b.l + 'px', width: b.w + 'px' }], 300, 'ease-in-out');
@@ -230,5 +242,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }
