@@ -81,6 +81,19 @@ function makeFx(o) {
     qa('.gdp i', body).forEach(function (e, i) { if (e.animate && !RM.matches) e.animate([{ transform: 'scaleY(.2)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: i * 60, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' }); });
   }
 
+  // ── 금관 판정: 잰 크기를 넣거나 막대를 움직이면 표시가 따라가며 최소 금관, 은관, 최대 금관을 가린다
+  function crownR(m) { var a = m.size[0] * .92, b = m.size[2] * 1.06; return [a, b, function (v) { return Math.max(0, Math.min(100, (v - a) / (b - a) * 100)); }]; }
+  function crownV(m, v) { var s = m.size; return v <= s[0] ? ['최소 금관', 1] : v >= s[2] ? ['최대 금관', 1] : v >= s[1] ? ['은관', 1] : ['금관 아님', 0]; }
+  function crownTx(m, v) { var r = crownV(m, v), s = m.size, f = function (n) { return (Math.ceil(n * 10) / 10).toLocaleString() + 'cm'; }; return '<b class="' + (r[1] ? 'pos' : '') + '">' + r[0] + '</b>' + (r[0] === '금관 아님' || r[0] === '은관' ? ' <small class="sub">최소까지 ' + f(v - s[0]) + ', 최대까지 ' + f(s[2] - v) + '</small>' : ''); }
+  function crown(m) {
+    var s = m.size, R = crownR(m), mid = Math.round((s[0] + s[1]) / 2), z = function (a, b, c, t) { return '<i class="' + c + '" style="left:' + R[2](a).toFixed(2) + '%;width:' + (R[2](b) - R[2](a)).toFixed(2) + '%"></i>'; };
+    return '<div class="crw" data-m="' + m.id + '"><dl><div><dt>최소 금관</dt><dd>' + s[0].toLocaleString() + 'cm 이하</dd></div><div><dt>은관</dt><dd>' + s[1].toLocaleString() + 'cm 이상</dd></div><div><dt>최대 금관</dt><dd>' + s[2].toLocaleString() + 'cm 이상</dd></div></dl>' +
+      '<div class="crb"><div class="crz" aria-hidden="true">' + z(R[0], s[0], 'g') + z(s[1], s[2], 's') + z(s[2], R[1], 'g') + '<u style="left:' + R[2](mid).toFixed(2) + '%"></u></div><input type="range" class="crr" min="' + Math.floor(R[0]) + '" max="' + Math.ceil(R[1]) + '" step="1" value="' + mid + '" aria-label="몬스터 크기 막대"></div>' +
+      '<label>잰 크기 (cm)<input type="number" class="crn" inputmode="decimal" min="1" step="0.01" value="' + mid + '"></label><output class="cro" aria-live="polite">' + crownTx(m, mid) + '</output></div>';
+  }
+  function crownIn(r) { qa('.bnt>li', r).slice(0, 12).forEach(function (e, i) { if (e.animate && !RM.matches) e.animate([{ opacity: .2, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: i * 25, fill: 'backwards' }); }); }
+  document.addEventListener('input', function (e) { var b = e.target.closest && e.target.closest('.crw'); if (!b) return; var m = o.X[b.dataset.m], v = parseFloat(e.target.value), out = q('.cro', b); if (!(v > 0)) { out.textContent = '크기를 입력하십시오.'; return; } var w = q(e.target.className === 'crr' ? '.crn' : '.crr', b), was = crownV(m, +(b.dataset.v || 0) || (m.size[0] + m.size[1]) / 2)[0]; w.value = v; b.dataset.v = v; q('.crz u', b).style.left = crownR(m)[2](v).toFixed(2) + '%'; out.innerHTML = crownTx(m, v); if (crownV(m, v)[0] !== was) anim(q('b', out), [{ transform: 'scale(1.35)' }, { transform: 'none' }], 260); });
+
   // ── 무기 파생 단계: 단계를 누르면 선이 차오르고 공격력과 비용이 그 단계 값으로 바뀐다
   function sum(c, k) { var i = k, t = 0; while (i > 0 && !(c[i].craft.create && c[i].craft.create.length)) i--; for (var j = i; j <= k; j++) { if (c[j].cost == null) return null; t += c[j].cost; } return t; }
   function stepBody(c, k) {
@@ -260,5 +273,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

@@ -10,7 +10,8 @@
  "ail": {
   "m140": {"roar": "large", "wind": "?", "tremor": "small", "fireblight": "TRUE", "dragonblight": "TRUE"},
   "m142": {"roar": "large", "tremor": "small", "thunderblight": "TRUE"},
-  "m143": {"roar": "large", "wind": "small", "blastblight": "TRUE"}
+  "m143": {"roar": "large", "wind": "small", "fireblight": "TRUE", "blastblight": "TRUE"}
  },
- "_ail": "m140 https://game8.co/games/Monster-Hunter-World/archives/292602 와 https://mhw-db.com (풍압 크기는 표기가 달라 미확인), m142 https://game8.co/games/Monster-Hunter-World/archives/292601 , m143 https://game8.co/games/Monster-Hunter-World/archives/292600 과 https://altema.jp/mhw/hazeruburaki"
+ "ailCut": {"m35": ["fireblight"]},
+ "_ail": "m140 https://game8.co/games/Monster-Hunter-World/archives/292602 와 https://mhw-db.com (풍압 크기는 표기가 달라 미확인), m142와 m143 https://game8.co/games/Monster-Hunter-World/archives/292600 , https://game8.co/games/Monster-Hunter-World/archives/292601 (검색 결과로 확인. 어느 주소가 어느 몬스터인지는 열어 보지 못함), m143 https://altema.jp/mhw/hazeruburaki . ailCut은 Kiranico 공격 표와 mhw-db에 모두 없는 피해"
 }

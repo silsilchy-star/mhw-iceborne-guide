@@ -64,6 +64,10 @@ ver = ev.get('_checked')
 PX = json.load(open(f'{ROOT}/source/patch_quests_monsters.json', encoding='utf-8'))  # 추천 계산에 쓰지 않도록 여기서 덧붙인다
 for m in b['monsters']:
     if m['id'] in PX['ail']: assert not m['ail'], m['id']; m['ail'] = PX['ail'][m['id']]
+    for k in PX['ailCut'].get(m['id'], []): del m['ail'][k]  # 원자료의 잘못
+CR = json.load(open(f'{ROOT}/source/crowns.json', encoding='utf-8'))
+for m in b['monsters']:
+    if m['id'] in CR['size']: m['size'] = CR['size'][m['id']]; m['cr'] = CR['quests'].get(m['id'], [])
 for i in PX['ps4']: Q[i]['ev']['ps4'] = 1
 for q in PX['quests']: b['quests'].append(dict(cat='event', rank='MR', star=6, type='hunt', others=[], seg='I06', ord=155, zenny=None, rk=[1024, 'd'], ev=dict(st='on', req='MR 24 이상', src=PX['_source'][0], ps4=1), **q))
 com = json.load(open(f'{ROOT}/source/community.json'))
