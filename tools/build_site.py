@@ -27,6 +27,8 @@ XI = json.load(open(f'{ROOT}/source/item_extra.json', encoding='utf-8')); byen =
 for k, v in XI['src'].items():
     if not byen[k]['src']: byen[k]['src'] = v
 for k, v in XI['buy'].items(): byen[k]['src'].append(['b', v])
+for k, v in XI['max'].items(): byen[k].setdefault('max', v)
+for k, v in XI['add'].items(): byen[k]['src'] += v
 for k, v in XI['meld'].items(): byen[k]['src'].append(['a', *v])
 for d in b['decos']:
     if d['ko'] in XI['meldDeco']: d['meld'] = XI['meldDeco'][d['ko']]
