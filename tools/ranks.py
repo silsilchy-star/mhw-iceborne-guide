@@ -33,6 +33,11 @@ def apply(b, src, ev):
     en = {m['id']: m['en'] for m in b['monsters']}; miss = {s[1] for i in b['items'] for s in i['src'] if s[0] == 'm' and s[3].startswith('인도하는 땅') and en[s[1]] not in GL}
     if miss: print('지대 레벨을 모르는 몬스터', sorted(en[m] for m in miss))
     # 소재: 가장 먼저 얻을 수 있는 랭크. 역전 개체에서만 나오면 지대 레벨 조건 표시
+    # 채집: 하위 필드와 용결정의 땅은 그 필드의 첫 퀘스트가 열리는 랭크부터
+    op = {}
+    for q in b['quests']:
+        if q['cat'] == 'story' and q['id'] in qr: op[q['loc']] = min(op.get(q['loc'], 9999), qr[q['id']])
+    gather = lambda l, r: SMALL_LOC.get(l) or (CLS['MR'] if r == 'MR' else max(CLS.get(r or 'LR', 1), op.get(l, 1)))
     it = {}
     for i in b['items']:
         o = []
@@ -43,7 +48,7 @@ def apply(b, src, ev):
                 if gl and not lvl: continue
                 o.append((max(1024 if en[s[1]] in GL else v, LV[lvl]) if gl else v, int(tp)))
             elif s[0] == 'q' and s[1] in qr: o.append((qr[s[1]], 0))
-            elif s[0] == 'l': o.append((SMALL_LOC.get(s[1], CLS.get(s[2] or 'LR', 1)), 0))
+            elif s[0] == 'l': o.append((gather(s[1], s[2]), 0))
             elif s[0] == 'b': o.append((1, 0))
             elif s[0] == 't': o.append((1024, 1) if '인도하는 땅' in s[1] else (1002, 0) if '소형' in s[1] else (1024, 0))
         if o: it[i['id']] = min(o)

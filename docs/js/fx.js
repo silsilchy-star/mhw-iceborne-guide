@@ -46,6 +46,23 @@ function makeFx(o) {
     var k = 0; L.forEach(function (e, i) { if (e.hidden) return; var t = e.getBoundingClientRect().top; if (was[i] == null) anim(e, [{ transform: 'translateX(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 200 + 24 * Math.min(k++, 8)); else if (was[i] !== t) anim(e, [{ transform: 'translateY(' + (was[i] - t) + 'px)' }, { transform: 'none' }], 300); });
   }
 
+  // ── 퀘스트 체력: 인원을 바꾸면 막대와 숫자가 함께 늘고 준다
+  var PPL = ['1인', '2인', '3~4인'];
+  function hpHtml(x, link) {
+    var L = x.x[4], n = x.x[1] > 2 ? 3 : x.x[1], top = Math.max.apply(null, L.map(function (r) { return Math.max(r[1], r[2], r[3]); })), k = Math.min(ui.ppl || 0, n - 1), flat = L.every(function (r) { return r[1] === r[2] && r[2] === r[3]; });
+    var goal = x.goals.map(function (g) { return g.m; }); L = L.slice().sort(function (a, b) { return (goal.indexOf(b[0]) >= 0) - (goal.indexOf(a[0]) >= 0); });
+    return '<div class="hpx"><h3>몬스터 체력</h3>' + (n > 1 && !flat ? '<div class="chips" role="group" aria-label="참가 인원">' + PPL.slice(0, n).map(function (t, i) { return '<button type="button" data-a="ppl" data-v="' + i + '" aria-pressed="' + (i === k) + '">' + t + '</button>'; }).join('') + '</div>' : '') + '<ul>' + L.map(function (r) {
+      return '<li data-h="' + r.slice(1).join() + '"' + (goal.indexOf(r[0]) < 0 ? ' class="etc"' : '') + '><span>' + link(r[0]) + (goal.indexOf(r[0]) < 0 ? ' <small class="sub">난입</small>' : '') + (n > 1 && !flat ? '<span class="vh"> (' + PPL.slice(0, n).map(function (t, i) { return t + ' ' + r[i + 1].toLocaleString(); }).join(', ') + ')</span>' : '') + '</span><b>' + r[k + 1].toLocaleString() + '</b><i aria-hidden="true"><u style="transform:scaleX(' + (r[k + 1] / top).toFixed(4) + ')"></u></i></li>'; }).join('') + '</ul></div>';
+  }
+  function ppl(b) {
+    var box = b.closest('.hpx'), k = +b.dataset.v, L = qa('li', box), top = 0, t0 = 0, D0; ui.ppl = k;
+    qa('.chips button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    var R = L.map(function (e) { var h = e.dataset.h.split(',').map(Number); top = Math.max(top, h[0], h[1], h[2]); return { n: q('b', e), u: q('u', e), from: +q('b', e).textContent.replace(/,/g, ''), to: h[k] }; });
+    R.forEach(function (r) { var a = r.u.style.transform, z = 'scaleX(' + (r.to / top).toFixed(4) + ')'; r.u.style.transform = z; D0 = anim(r.u, [{ transform: a }, { transform: z }], 420); if (!D0) r.n.textContent = r.to.toLocaleString(); });
+    var id = box.hpId = (box.hpId || 0) + 1;
+    if (D0) requestAnimationFrame(function step(t) { if (box.hpId !== id) return; t0 = t0 || t; var p = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - p, 3); R.forEach(function (r) { r.n.textContent = Math.round(r.from + (r.to - r.from) * e).toLocaleString(); }); if (p < 1) requestAnimationFrame(step); });
+  }
+
   // ── 약점 속성으로 상대 거르기: 남는 칸이 제자리를 찾아 미끄러진다
   function filter(el) {
     var L = qa('.foes .foe-row button'), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect(); }), n = 0;
@@ -145,5 +162,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

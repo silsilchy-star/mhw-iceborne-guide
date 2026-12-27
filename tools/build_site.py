@@ -33,6 +33,18 @@ for k, v in XI['add'].items(): byen[k]['src'] += v
 for k, v in XI['meld'].items(): byen[k]['src'].append(['a', *v])
 for d in b['decos']:
     if d['ko'] in XI['meldDeco']: d['meld'] = XI['meldDeco'][d['ko']]
+# 퀘스트 제한 시간과 체력, 확정 보수, 동료 탐험대, 콜라보 방어구의 부위별 소재, 레어도와 매각가 (source/extra_tables.json)
+XT = json.load(open(f'{ROOT}/source/extra_tables.json', encoding='utf-8')); byko = {i['ko']: i for i in b['items'] if i['ko']}
+for k, v in XT['quest'].items(): Q[k]['x'] = v  # [제한 시간, 인원, 실패까지 힘이 다하는 횟수(모르면 null), 그 밖의 실패 조건, [[몬스터, 1인, 2인, 3~4인 체력]]]
+for k, i, n in XT['reward']:
+    L_ = byko[k]['src']; o = [s for s in L_ if s[0] == 'q' and s[1] == i and s[2] == n]
+    L_[:] = [s for s in L_ if not (s[0] == 'q' and s[1] == i and s[3] == 100 and s[2] != n)]
+    if o: o[0][3] = 100
+    else: L_.append(['q', i, n, 100])
+for k, *v in XT['safari']: byko[k]['src'].append(['p', *v])
+for k, (r, s) in XT['values'].items(): byko[k]['rar'] = r; byko[k].update({'sell': s} if s else {})
+arm = {a['ko']: a for a in b['armor']}
+for k, v in XT['craft'].items(): arm[k]['craft'] = [[byko[n]['id'], c] for n, c in v]
 stages = [dict(id=k, t=v[0], sub=v[1], game=v[2], why=v[3], tip=v[4], note=E.STAGE_NOTE.get(k, [])) for k, v in E.STAGE.items()]
 W = {k: {**v, 'focus': [sid[f] for f in v['focus']]} for k, v in E.W.items()}
 tips = {t: {s: E.tip(t, s) for s in E.STAGE} for t in E.W}

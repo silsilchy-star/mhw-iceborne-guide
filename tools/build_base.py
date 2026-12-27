@@ -93,6 +93,12 @@ for (it, q, n), p in qg.items():
     q = Q['q' + q]; add(it, q['ord'] + 1 if q['ord'] and q['cat'] in ('story','free','special') else None, ['q', q['id'], n, p])
 for x in R('item_base'):
     if I(x['buy_price']): add(x['name_en'], 10, ['b', I(x['buy_price'])])
+# 채집점별 확률: [아이템, 필드, 랭크, 채집점, 평소 확률, 증식 중 확률]. 원자료에 없는 조합은 새로 넣는다
+XT = json.load(open(f'{ROOT}/source/extra_tables.json', encoding='utf-8')); EN = {v: k for k, v in kI.items()}; LE = {v['id']: k for k, v in loc.items()}
+for n, l, rk, node, p, up in XT['gather']:
+    it = EN[n]; t = next((s for s in src[it] if s[0] == 'l' and s[1] == l and s[2] == rk), None); k = LE[l]
+    if not t: t = ['l', l, rk, [], max(p, up)]; add(it, max(LOC.get(k, 150), {'LR': 0, 'HR': 50, 'MR': 100}[rk]), t)
+    t[5:] = [node, p, up]
 combo = R('item_combination_list')
 for _ in range(3):
     for x in combo:
