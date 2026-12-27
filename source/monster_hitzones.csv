@@ -262,7 +262,9 @@ Uragaan,Body,50,45,45,0,30,5,15,30,0
 Uragaan,Back,22,24,10,0,15,0,10,15,0
 Uragaan,Forearms,25,30,20,0,15,0,10,15,0
 Uragaan,Hindlegs,45,40,20,0,15,0,10,15,0
-Uragaan,Tail,25,25,15,0,15,0,10,15,0
+Uragaan,Tail (Top),25,25,15,0,15,0,10,15,0
+Uragaan,Tail (Bottom),35,30,25,0,25,5,10,20,0
+Uragaan,Tail Tip,25,25,15,0,35,0,15,25,0
 Azure Rathalos,Head,60,65,55,0,15,15,20,30,100
 Azure Rathalos,Neck,30,35,25,0,5,5,10,20,0
 Azure Rathalos,Body,22,22,20,0,5,5,10,20,0
@@ -378,10 +380,13 @@ Xeno'jiiva,Tail Tip (Critical State),90,90,60,15,30,30,30,15,0
 Behemoth,Horns,20,30,5,15,50,35,40,85,100
 Behemoth,Horns (Broken),10,15,5,5,10,5,5,25,100
 Behemoth,Head,60,55,50,0,25,10,10,5,100
-Behemoth,Forelegs,50,40,45,5,10,5,5,15,0
+Behemoth,Forelegs (Wounded),50,40,45,5,10,5,5,15,0
 Behemoth,Hindlegs,30,55,10,0,10,10,25,5,0
 Behemoth,Tail,45,25,15,25,5,15,5,5,0
-Behemoth,Behind,50,25,35,25,20,20,20,10,0
+Behemoth,Tail Tip,50,25,35,25,20,20,20,10,0
+Behemoth,Forelegs,50,40,15,5,10,5,5,15,0
+Behemoth,Body,15,22,8,0,5,5,5,0,0
+Behemoth,Back,22,15,5,0,0,0,0,0,0
 Leshen,Head,65,65,60,25,0,15,10,15,100
 Leshen,Torso,45,45,45,20,0,10,5,10,0
 Leshen,Arms,45,45,50,20,0,10,5,10,0
@@ -669,7 +674,8 @@ Silver Rathalos,Body,22,22,20,0,15,10,10,0,0
 Silver Rathalos,Back,22,22,20,0,20,15,5,0,0
 Silver Rathalos,Wings,50,45,40,0,25,15,10,0,0
 Silver Rathalos,Legs,38,38,32,0,10,10,5,0,0
-Silver Rathalos,Tail,18,18,16,0,10,5,5,0,0
+Silver Rathalos,Tail (Unnamed),18,18,16,0,10,5,5,0,0
+Silver Rathalos,Tail,25,25,20,0,10,5,5,0,0
 Silver Rathalos,Tail Tip,55,50,45,0,10,10,5,0,0
 Rajang,Head,60,62,45,0,5,0,30,0,100
 Rajang,Forelegs,43,43,35,0,5,0,15,0,0
@@ -728,6 +734,12 @@ Safi'jiiva,Tail,21,34,15,20,20,20,20,20,0
 Safi'jiiva,Tail (SCritical),65,55,35,25,25,25,25,25,0
 Safi'jiiva,Upper Tail,18,34,3,1,1,1,1,1,0
 Safi'jiiva,Upper Tail (SCritical),24,55,10,3,3,3,3,3,0
+Safi'jiiva,Chest (Broken),38,38,15,10,10,10,10,10,0
+Safi'jiiva,Wings (Broken),25,35,45,15,15,15,15,15,0
+Safi'jiiva,Wing Tips (Broken),25,25,12,15,15,15,15,15,0
+Safi'jiiva,Webbing (Broken),25,25,12,5,5,5,5,5,0
+Safi'jiiva,Tail Tip (Broken),46,40,20,20,20,20,20,20,0
+Safi'jiiva,Tail (Broken),20,40,7,1,1,1,1,1,0
 Furious Rajang,Head,55,57,45,0,5,0,20,0,100
 Furious Rajang,Head (Rampage),60,62,50,0,5,0,20,0,100
 Furious Rajang,Body,30,35,20,0,5,0,10,0,0
@@ -768,6 +780,13 @@ Alatreon,Wings (Dragon),35,35,25,8,6,6,8,11,0
 Alatreon,Arms (Dragon),60,60,20,10,8,8,10,14,0
 Alatreon,Legs (Dragon),40,40,25,8,6,6,8,11,0
 Alatreon,Tail (Dragon),40,35,40,5,4,4,5,7,0
+Alatreon,Head (No Element),85,85,30,13,10,10,13,13,100
+Alatreon,Neck (No Element),85,85,30,13,10,10,13,13,0
+Alatreon,Body (No Element),20,25,45,7,5,5,7,7,0
+Alatreon,Wings (No Element),35,35,25,17,13,13,17,17,0
+Alatreon,Arms (No Element),60,60,20,20,16,16,20,20,0
+Alatreon,Legs (No Element),40,40,25,17,13,13,17,17,0
+Alatreon,Tail (No Element),40,35,40,10,8,8,10,10,0
 Frostfang Barioth,Head,65,70,55,20,10,15,0,15,100
 Frostfang Barioth,Back,30,30,25,5,5,5,0,5,0
 Frostfang Barioth,Stomach,38,38,25,10,0,5,0,5,0

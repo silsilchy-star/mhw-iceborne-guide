@@ -3809,8 +3809,6 @@ Kulve Taroth,HR,Break Horns,Kulve Taroth Golden Glimstone,1,3
 Kulve Taroth,HR,Wound Tail,Kulve Taroth Golden Tailshell,1,71
 Kulve Taroth,HR,Wound Tail,Kulve Taroth Golden Tailshell,2,26
 Kulve Taroth,HR,Wound Tail,Kulve Taroth Golden Glimstone,1,3
-Kulve Taroth,HR,Gold Plating Carved,Kulve Taroth Golden Shell,1,
-Kulve Taroth,HR,Gold Plating Carved,Kulve Taroth Golden Glimstone,1,
 Kulve Taroth,HR,Siege Progress,Golden Fragment,1,29
 Kulve Taroth,HR,Siege Progress,Advanced Armor Sphere,1,22
 Kulve Taroth,HR,Siege Progress,Fucium Ore,1,22
@@ -5731,3 +5729,67 @@ Kulve Taroth,MR,Wound Tail,Golden Dragonsphire,1,3
 Kulve Taroth,MR,Siege Progress,Kulve Taroth Golden Nugget+,1,56
 Kulve Taroth,MR,Siege Progress,Kulve Taroth Golden Scale+,1,27
 Kulve Taroth,MR,Siege Progress,Kulve Taroth Golden Shell+,1,17
+Safi'jiiva,MR,Palico Bonus,Safi'jiiva Shard,1,50
+Safi'jiiva,MR,Palico Bonus,Safi'jiiva Cortex,1,28
+Scarred Yian Garuga,MR,Carve / Capture,Garuga Shard,1,32
+Scarred Yian Garuga,MR,Carve / Capture,Garuga Cortex,1,24
+Scarred Yian Garuga,MR,Carve / Capture,Garuga Silverpelt,1,19
+Scarred Yian Garuga,MR,Carve / Capture,Garuga Fellwing,1,11
+Scarred Yian Garuga,MR,Carve / Capture,Fancy Beak,1,9
+Scarred Yian Garuga,MR,Wound Head,Garuga Auricle,1,70
+Scarred Yian Garuga,MR,Wound Head,Garuga Silverpelt,1,30
+Scarred Yian Garuga,MR,Wound Beak,Fancy Beak,1,65
+Scarred Yian Garuga,MR,Wound Beak,Garuga Shard,1,35
+Scarred Yian Garuga,MR,Wound Back,Garuga Silverpelt,1,70
+Scarred Yian Garuga,MR,Wound Back,Garuga Cortex,1,30
+Scarred Yian Garuga,MR,Wound Wings,Garuga Fellwing,1,65
+Scarred Yian Garuga,MR,Wound Wings,Garuga Cortex,1,35
+Kulve Taroth,HR,Part Carve (Max),Kulve Taroth Golden Shell,1,61
+Kulve Taroth,HR,Part Carve (Max),Kulve Taroth Golden Spiralhorn,1,40
+Kulve Taroth,HR,Part Carve (Max),Dissolved Weapon,1,5
+Kulve Taroth,HR,Part Carve (Max),Melded Weapon,1,57
+Kulve Taroth,HR,Part Carve (Max),Sublimated Weapon,1,3
+Kulve Taroth,HR,Part Carve (Max),Kulve Taroth Golden Nugget,1,70
+Kulve Taroth,HR,Part Carve (Max),Kulve Taroth Golden Scale,1,66
+Kulve Taroth,HR,Part Carve (Max),Kulve Taroth Golden Glimstone,1,1
+Kulve Taroth,HR,Part Carve (Max),Dragon Treasure,1,22
+Kulve Taroth,HR,Part Carve (Max),Kulve Taroth Golden Tailshell,1,35
+Kulve Taroth,HR,Track,Kulve Taroth Golden Scale,1,100
+Kulve Taroth,MR,Track,Kulve Taroth Golden Scale+,1,100
+Kulve Taroth,MR,Part Carve (Max),Kulve Taroth Golden Scale+,1,50
+Kulve Taroth,MR,Part Carve (Max),Kulve Taroth Golden Shell+,1,66
+Kulve Taroth,MR,Part Carve (Max),Kulve Taroth Golden Tailshell+,1,21
+Kulve Taroth,MR,Part Carve (Max),Golden Dragonsphire,1,5
+Kulve Taroth,MR,Part Carve (Max),Kulve Taroth Golden Spiralhorn+,1,95
+Kulve Taroth,MR,Part Carve (Max),Kulve Taroth Golden Nugget+,1,90
+Kulve Taroth,MR,Part Carve (Max),Old Dragon Treasure,1,22
+Kulve Taroth,MR,Bandit Mantle,Giant Scale,1,70
+Kulve Taroth,MR,Bandit Mantle,Magnificent Scale,1,30
+Shara Ishvalda,MR,Palico Bonus,Shara Ishvalda Tenderscale,1,50
+Shara Ishvalda,MR,Palico Bonus,Shara Ishvalda Boulderplate,1,28
+Anteka,MR,Body Carve,Anteka Antler,1,70
+Anteka,MR,Body Carve,Prized Pelt,1,65
+Popo,MR,Body Carve,Raw Meat,1,70
+Popo,MR,Body Carve,Prized Pelt,1,30
+Leshen,HR,Bandit Mantle,Lustrous Scale,1,70
+Leshen,HR,Bandit Mantle,Glimmering Scale,1,30
+Velkhana,MR,Palico Bonus,Crystal Shard,1,50
+Velkhana,MR,Palico Bonus,Velkhana Cortex,1,28
+Raging Brachydios,MR,Track,Indestructible Ebonshell,1,100
+Beotodus,MR,Palico Bonus,Beotodus Shard,1,50
+Beotodus,MR,Palico Bonus,Beotodus Grandfin,1,28
+Nightshade Paolumu,MR,Palico Bonus,Large Wyvern Tear,1,22
+Cortos,MR,Body Carve,Cortos Hardclaw,1,65
+Cortos,MR,Body Carve,Wingdrake Finehide,1,35
+Boaboa,MR,Body Carve,First-aid Med+,1,60
+Boaboa,MR,Body Carve,EZ Ration,1,40
+Boaboa,MR,Body Carve,Throwing Knife,1,40
+Boaboa,MR,Body Carve,Paralysis Knife,1,35
+Boaboa,MR,Body Carve,Poison Knife,1,35
+Boaboa,MR,Body Carve,Sleep Knife,1,35
+Furious Rajang,MR,Break Horns,Rajang Hardhorn,1,70
+Furious Rajang,MR,Break Horns,Ghoulish Gold Gorer,1,30
+Ruiner Nergigante,MR,Palico Bonus,Immortal Shard,1,28
+Wulg,MR,Body Carve,Wulg Thickfur,1,65
+Wulg,MR,Body Carve,Tough Claw,1,35
+Fulgur Anjanath,MR,Palico Bonus,Fulgur Anjanath Shard,1,50

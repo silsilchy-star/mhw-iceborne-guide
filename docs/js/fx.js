@@ -22,6 +22,30 @@ function makeFx(o) {
     order(m, k).forEach(function (x, i) { var e = li[x[1]]; e.style.setProperty('--y', i); e.style.order = i; e.classList.toggle('hi', x[0] >= KIND[k][2]); q('i', e).style.width = Math.min(100, x[0]) + '%'; q('b', e).textContent = x[0]; });
   }
 
+  // ── 육질 표: 상태를 고르면 그 상태의 줄만 남고, 아이스본 값은 기본 값과의 차이를 함께 보인다
+  var PLACE = ['위', '아래', '구분 미확인']; // 상태가 아니라 위치를 적은 괄호
+  function states(z) { var p = /\(([^)]*)\)$/.exec(z[0]); p = p ? p[1].split(', ').filter(function (x) { return PLACE.indexOf(x) < 0; }) : []; return p.length ? p : ['기본']; }
+  function zrow(z, base) {
+    var cell = function (i) { var d = base ? z[i] - base[i] : 0; return '<td' + (z[i] >= (i < 3 ? 45 : 20) ? ' class="hi"' : '') + '>' + z[i] + (d ? '<small class="' + (d < 0 ? 'dn' : 'up') + '">' + (d < 0 ? '−' : '+') + Math.abs(d) + '</small>' : '') + '</td>'; };
+    return '<tr' + (base === undefined ? ' data-z="' + E(states(z).join('|')) + '"' : ' data-z="ib" hidden') + '><td>' + E(z[0]) + (base === undefined ? '' : ' <small class="ibt">아이스본</small>') + '</td>' + [1, 2, 4, 5, 6, 7, 8].map(cell).join('') + '</tr>';
+  }
+  // 좌우로 나뉜 기본 줄이나 이름이 조금 다른 줄도 같은 부위로 찾는다
+  function like(m, n) { return [n, '왼쪽 ' + n, '왼쪽 뒷' + n, '앞' + n].map(function (k) { return m.hz.filter(function (y) { return y[0] === k; })[0]; }).filter(Boolean)[0] || null; }
+  function zones(m) {
+    var ks = []; m.hz.forEach(function (z) { states(z).forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); });
+    var b = (ks.length > 1 ? ks.map(function (k) { return [k, k]; }) : []).concat(m.hx ? [['ib', '아이스본 값']] : []);
+    return '<div class="zn"><h3>육질</h3>' + (b.length ? '<div class="chips" role="group" aria-label="육질 상태">' + [['', '전체']].concat(b).map(function (k, i) { return '<button type="button" data-a="zone" data-v="' + E(k[0]) + '" aria-pressed="' + !i + '">' + E(k[1]) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="tw" tabindex="0" role="region" aria-label="육질 표"><table><thead><tr><th>부위</th><th>절단</th><th>타격</th><th>불</th><th>물</th><th>번개</th><th>얼음</th><th>용</th></tr></thead><tbody>' + m.hz.map(function (z) { return zrow(z); }).join('') +
+      (m.hx || []).map(function (z) { return zrow(z, like(m, z[0])); }).join('') + '</tbody></table></div>' +
+      (m.hx ? '<p class="s sub znote" hidden><b>작은 숫자</b>: 기본 값과의 차이<br>자료에 아이스본 표시가 붙은 값입니다. 적용되는 상황은 「미확인」</p>' : '') + '</div>';
+  }
+  function zone(b) {
+    var box = b.closest('.zn'), v = b.dataset.v, L = qa('tbody tr', box), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect().top; });
+    qa('.chips button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    L.forEach(function (e) { var k = e.dataset.z; e.hidden = v ? k.split('|').indexOf(v) < 0 : k === 'ib'; }); var n = q('.znote', box); if (n) n.hidden = v !== 'ib';
+    var k = 0; L.forEach(function (e, i) { if (e.hidden) return; var t = e.getBoundingClientRect().top; if (was[i] == null) anim(e, [{ transform: 'translateX(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 200 + 24 * Math.min(k++, 8)); else if (was[i] !== t) anim(e, [{ transform: 'translateY(' + (was[i] - t) + 'px)' }, { transform: 'none' }], 300); });
+  }
+
   // ── 약점 속성으로 상대 거르기: 남는 칸이 제자리를 찾아 미끄러진다
   function filter(el) {
     var L = qa('.foes .foe-row button'), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect(); }), n = 0;
@@ -121,5 +145,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

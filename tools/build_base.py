@@ -147,6 +147,8 @@ for x in R('armor_base'):
              res=[I(x['defense_' + e]) for e in ('fire','water','thunder','ice','dragon')], craft=craft(c), ord=cord(c))
     if x['gender'] != 'both': a['gender'] = x['gender']
     armor.append(a)
+for a in armor:  # 역전왕 맘-타로트 이벤트에서만 만드는 γ는 다른 γ 방어구처럼 시점을 정하지 않는다
+    if a['ko'].startswith('맘가이라') and a['ko'].endswith('γ'): a['ord'] = None
 # 소재 없이 받는 방어구(source/armor_start.json). free가 붙은 부위는 계산기가 「빠른 진행」에만 쓴다
 nid = max(int(a['id'][1:]) for a in armor)
 for x in json.load(open(f'{ROOT}/source/armor_start.json'))['sets']:
@@ -219,12 +221,15 @@ ailv = {x['base_name_en']: x for x in R('monster_ailments')}
 # 출현 필드와 휴식처. [필드, 구역, 출처 수(1은 한 곳뿐, 0은 미확인)]
 HAB = json.load(open(f'{ROOT}/source/habitat.json', encoding='utf-8'))['list']
 hab = {n: [[loc[l]['id'], v['rest'], v['src']] for l, v in f.items()] for n, f in HAB.items()}
+EXT = json.load(open(f'{ROOT}/source/monster_extra.json', encoding='utf-8'))
 STA = json.load(open(f'{ROOT}/source/monster_status.json', encoding='utf-8'))['list']
 M = []
 for x in R('monster_base'):
     n = x['name_en']; mm = dict(id=mons[n], en=n, ko=name(kM, n, 'monster'), large=n in large, ords={r: mord.get((n, r)) for r in ('LR','HR','MR') if mord.get((n, r)) and any(s[0]=='m' and s[1]==mons[n] and s[2]==r for v in src.values() for s in v)} if n in large else {})
     if n in large: mm.update(weak=wk.get(n, []), hz=hz.get(n, []), ail={k: ailv[n][k] for k in ail.get(n, [])}, hab=hab.get(n, []), traps=[bool(x['pitfall_trap']), bool(x['shock_trap']), bool(x['vine_trap'])])
     if n in STA: mm['sta'] = STA[n]
+    if n in EXT['hx']: mm['hx'] = [[part(z[0]), *z[1:]] for z in EXT['hx'][n]]
+    if n in EXT['rage']: mm['rage'] = EXT['rage'][n]
     M.append(mm)
 # ── 원자료에 빠진 장비 (source/extra_gear.json). 기존 id가 밀리지 않도록 가장 뒤에 붙인다
 XG = json.load(open(f'{ROOT}/source/extra_gear.json', encoding='utf-8')); aid = max(int(a['id'][1:]) for a in armor); ben = {b_['en']: b_ for b_ in bon.values()}

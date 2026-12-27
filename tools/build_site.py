@@ -16,7 +16,8 @@ for q in b['quests']:
 sid = {s['en']: s['id'] for s in b['skills']}
 # 원자료에 입수처가 없는 소재와 덧입기 전용 소재. 기존 id 뒤에 붙인다
 SRC = json.load(open(f'{ROOT}/source/item_sources.json')); byko = {i['ko']: i for i in b['items']}; qid = {q['id'] for q in b['quests']}
-for k, v in SRC['fill'].items(): byko[k]['src'] = v['src']
+for k, v in SRC['fill'].items():  # 원자료에 확률이 있으면 그대로 두고, 확률을 모르는 설명은 뺀다
+    old = [s for s in byko[k]['src'] if s[0] != 't']; byko[k]['src'] = old + [s for s in v['src'] if not (old and s[0] == 't' and '확률 미확인' in s[1]) and s not in old]
 for n, v in enumerate(SRC['add'], 1001):
     assert not any(s[0] == 'q' and s[1] not in qid for s in v['src']), v
     old = next((i for i in b['items'] if i['id'] == f'i{n}'), None)
@@ -46,6 +47,8 @@ uni = json.load(open(f'{ROOT}/build/universal.json')); ad = f'{ROOT}/source/adop
 bs = json.load(open(f'{ROOT}/source/boss.json')); br = json.load(open(f'{ROOT}/build/boss.json')); boss = dict(info={m: {**i, 'need': [[sid[n], z] for n, z in i['need']], 'rec': [sid[n] for n in i.get('rec', [])]} for m, i in bs['info'].items()}, gate=bs['gate'], bands=bs['bands'], rows=br)
 out = dict(community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
+iko = {i['ko']: i['id'] for i in out['items'] if i['ko']}  # 납품 의뢰: [이름, 조사 포인트, [[재료, 개수]], 얻는 것]
+out['deliv'] = [[n, p, [[iko[k], c] for k, c in m], g] for n, p, m, g in json.load(open(f'{ROOT}/source/deliveries.json', encoding='utf-8'))['list']]
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')
 for n in ('engine', 'concepts'): shutil.copy(f'{ROOT}/tools/{n}.js', f'{ROOT}/docs/js/{n}.js')

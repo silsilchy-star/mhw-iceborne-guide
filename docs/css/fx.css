@@ -11,6 +11,9 @@
 .prk ul{position:relative;height:calc(var(--n)*32px);margin:0;padding:0;list-style:none}
 .prk li{position:absolute;left:0;right:0;top:0;height:32px;transform:translateY(calc(var(--y)*32px));display:grid;grid-template-columns:minmax(84px,34%) minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:15px;line-height:1.15}
 .prk u{display:block;height:14px;background:#e3e9e7;border-radius:2px;text-decoration:none;overflow:hidden}.prk u i{display:block;height:100%;background:#8fb0a9}.prk .hi u i{background:#c2571f}.prk li b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.prk .hi b{color:#a3420f;font-weight:800}
+/* 육질 상태 전환과 분노 */
+.zn .chips{margin:0 0 8px;gap:4px}.zn .chips button{padding-inline:11px}.zn tr[hidden]{display:none}.zn td small{margin-left:3px;font-size:12px;font-weight:600}.zn td .ibt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.zn .dn{color:#8a3a12}.zn .up{color:#1d5f55}
+.rage{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin:8px 0}.rage div{padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}.rage dt{font-size:14px;color:var(--sub)}.rage dd{margin:0}.rage b{font-size:18px;font-variant-numeric:tabular-nums}.rage .hi b{color:#a3420f}.rage small{display:block;font-size:13px}
 /* 몬스터 선택: 거르기와 요약 */
 .fel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.fel .chips{margin:0;gap:6px}.foe-row button[hidden]{display:none}.felnone{padding:14px 0}
 .foesum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;margin-top:4px;padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
