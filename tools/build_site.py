@@ -71,6 +71,9 @@ out['meal'] = {'skills': cj['skills'], 'foods': cj['foods']}
 def crit(t):  # 현상금 제목에 나온 환경 생물
     k = re.sub(r' 포획$', '', t); return lko.get(k) or lko.get(k.replace('금관 ', ''))
 out['bounty'] = [[k, t, d, n, p, [[iko.get(i, i), c] for i, c in r], crit(t)] for k, t, d, n, p, r in cj['bounties']]
+xj = json.load(open(f'{ROOT}/source/extras.json', encoding='utf-8')); gid = {**{d['ko']: d['id'] for d in out['decos'] if d.get('ko')}, **iko}; gi = lambda n: gid.get(n, n)
+out['meld'] = {'out': [[gi(n), p, v] for n, p, v in xj['meld']['out']], 'mat': [[gi(n), v] for n, v in xj['meld']['mat']], 'lists': xj['meld']['lists']}
+out['cat'] = xj['cat']; out['pend'] = [[n, [[gi(i), c] for i, c in m], w] for n, m, w in xj['pendants']]
 out['deliv'] = [[n, p, [[iko[k], c] for k, c in m], g] for n, p, m, g in json.load(open(f'{ROOT}/source/deliveries.json', encoding='utf-8'))['list']]
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')

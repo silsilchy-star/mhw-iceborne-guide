@@ -109,6 +109,20 @@ function makeFx(o) {
     });
   }
 
+  // ── 연금 솥: 재료를 누르면 솥으로 떨어지고 연금치만큼 차오른다
+  function potSum() { var t = 0; Object.keys(ui.pot.m).forEach(function (k) { t += ui.pot.m[k][0] * ui.pot.m[k][1]; }); return t; }
+  function potTx(t) { var x = o.meld.out[ui.pot.o]; return '연금치 <b data-n="' + t + '">' + t.toLocaleString() + '</b> / ' + x[2].toLocaleString() + (t >= x[2] ? ' <strong>연금치 충족</strong>' : ', ' + (x[2] - t).toLocaleString() + ' 부족'); }
+  function potIn() { var K = Object.keys(ui.pot.m); return K.length ? K.map(function (k) { return '<button type="button" data-a="pot" data-i="' + E(k) + '" data-d="-1" aria-label="' + E(o.anyN(k)) + ' 1개 빼기">' + E(o.anyN(k)) + ' ×' + ui.pot.m[k][1] + ' <span aria-hidden="true">−</span></button>'; }).join('') + '<button type="button" data-a="pot" data-d="0">모두 비우기</button>' : '<span class="s sub">아래에서 재료를 누르십시오.</span>'; }
+  function pot() { var t = potSum(), x = o.meld.out[ui.pot.o]; return '<div class="pot' + (t >= x[2] ? ' full' : '') + '"><div class="kettle" aria-hidden="true"><i style="transform:scaleY(' + Math.min(1, t / x[2]).toFixed(3) + ')"></i></div><div><p class="ld"><b>' + E(o.anyN(x[0])) + '</b> <small class="sub">조사 포인트 ' + x[1].toLocaleString() + '</small></p><p role="status">' + potTx(t) + '</p><div class="chips potin">' + potIn() + '</div></div></div>'; }
+  function brew(b) {
+    var box = q('.pot'), x = o.meld.out[ui.pot.o], m = ui.pot.m, k = b.dataset.i, was = potSum(), d = b.dataset.d, liq = q('.kettle i', box), a = liq.style.transform;
+    if (d === '0') ui.pot.m = {}; else if (d) { if (!--m[k][1]) delete m[k]; } else { m[k] = m[k] || [+b.dataset.v, 0]; m[k][1]++; }
+    var t = potSum(), r = !d && !RM.matches && b.getBoundingClientRect(); liq.style.transform = 'scaleY(' + Math.min(1, t / x[2]).toFixed(3) + ')'; anim(liq, [{ transform: a }, { transform: liq.style.transform }], 420);
+    box.classList.toggle('full', t >= x[2]); q('[role=status]', box).innerHTML = potTx(t); var L = qa('[role=status] [data-n]', box); tween(L, [was]); q('.potin', box).innerHTML = potIn();
+    if (d) (qa('.potin button', box).filter(function (y) { return y.dataset.i === k; })[0] || q('.potin button', box) || q('#po')).focus();
+    if (r) { var c = q('.kettle', box).getBoundingClientRect(), g = document.createElement('span'); g.className = 'drop'; g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'left:' + (r.left + r.width / 2 - 9) + 'px;top:' + (r.top + r.height / 2 - 9) + 'px'; document.body.append(g); var f = anim(g, [{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (c.left + c.width / 2 - r.left - r.width / 2) + 'px,' + (c.top + 8 - r.top - r.height / 2) + 'px) scale(.6)', opacity: .9 }], 420, 'cubic-bezier(.5,-.2,.8,.6)'); f.onfinish = f.oncancel = function () { g.remove(); }; }
+  }
+
   // ── 약점 속성으로 상대 거르기: 남는 칸이 제자리를 찾아 미끄러진다
   function filter(el) {
     var L = qa('.foes .foe-row button'), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect(); }), n = 0;
@@ -207,6 +221,6 @@ function makeFx(o) {
   ['pointerover', 'focusin'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.pointerType === 'touch' || !e.target.closest) return; origin(e.target.closest('.usk li[data-k]')); }); });
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
-  ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }
