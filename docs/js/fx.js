@@ -186,8 +186,16 @@ function makeFx(o) {
     groups().forEach(function (x) { old.g[x[0]] = box(x[2], x[1]); }); qa('[data-roll]').forEach(function (e) { old.n[e.dataset.roll] = e.dataset.val; }); var sk = qa('.usk li[data-k]'); if (sk.length) { old.any = 1; sk.forEach(function (e) { old.s[e.dataset.k] = +e.dataset.v; }); }
     if (picked && picked.isConnected) old.foe = picked.getBoundingClientRect(); picked = null;
   }
+  // 좌우로 넘기는 단추 줄: 보던 위치를 이어 가며 고른 단추를 가운데로 옮기고, 더 있는 쪽을 흐리게 보인다
+  var tabX = {};
+  function tabs() {
+    qa('.grow .tabs').forEach(function (g) {
+      var k = g.getAttribute('aria-label'), e = q(ON, g), edge = function () { tabX[k] = g.scrollLeft; g.classList.toggle('ml', g.scrollLeft > 2); g.classList.toggle('mr', g.scrollLeft + g.clientWidth < g.scrollWidth - 2); };
+      g.scrollLeft = tabX[k] || 0; if (e) g.scrollTo({ left: e.offsetLeft - (g.clientWidth - e.offsetWidth) / 2, behavior: RM.matches ? 'auto' : 'smooth' }); g.addEventListener('scroll', edge, { passive: true }); edge();
+    });
+  }
   function after() {
-    if (q('#ruler')) rulerDraw(); journey(); if (RM.matches || !old) return;
+    tabs(); if (q('#ruler')) rulerDraw(); journey(); if (RM.matches || !old) return;
     groups().forEach(function (x) { var a = old.g[x[0]], g = x[1], e = x[2]; if (!a || !e.offsetWidth) return; var b = box(e, g); if (Math.abs(a.t - b.t) > 2 || Math.abs(a.l - b.l) < 2) return;
       var s = getComputedStyle(e), i = document.createElement('i'); i.className = 'fxbar'; i.setAttribute('aria-hidden', 'true'); i.style.cssText = 'top:' + b.t + 'px;height:' + b.h + 'px;left:' + b.l + 'px;width:' + b.w + 'px;background:' + s.backgroundColor + ';border-radius:' + s.borderRadius + ';border-bottom:' + s.borderBottom; g.appendChild(i); g.classList.add('sliding');
       var l = Math.min(a.l, b.l), w = Math.max(a.l + a.w, b.l + b.w) - l; anim(i, [{ left: a.l + 'px', width: a.w + 'px' }, { left: l + 'px', width: w + 'px', offset: .45 }, { left: b.l + 'px', width: b.w + 'px' }], 300, 'ease-in-out');

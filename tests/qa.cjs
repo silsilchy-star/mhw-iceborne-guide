@@ -17,7 +17,7 @@ const ok = (n, c, x) => { c ? pass++ : fail++; console.log((c ? 'ok   ' : 'FAIL 
     const p = await mk(); await G(p, '#uni-ls-U4-comm');
     const r = await p.evaluate(() => {
       const D = MHW, X = new Set(), ids = [], bad = { exc: [], word: [], title: [], dead: [], empty: [] }, S = document.querySelector('.sheet-b'); let err = '';
-      ['monsters', 'quests', 'items', 'skills', 'bonuses', 'sets', 'armor', 'charms', 'weapons', 'decos', 'tools'].forEach(k => D[k].forEach(x => { X.add(x.id); ids.push(x.id); }));
+      ['monsters', 'quests', 'items', 'skills', 'bonuses', 'sets', 'armor', 'charms', 'weapons', 'decos', 'tools', 'locs'].forEach(k => D[k].forEach(x => { X.add(x.id); ids.push(x.id); }));
       addEventListener('error', e => { err = e.message; });
       for (const id of ids) {
         err = ''; S.innerHTML = ''; history.replaceState(null, '', '#uni-ls-U4-comm--' + id); dispatchEvent(new Event('hashchange'));
