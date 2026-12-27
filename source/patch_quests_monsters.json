@@ -1,0 +1,16 @@
+{
+ "_note": "MHWorldData에 없는 퀘스트와 몬스터 공격 정보. ps4는 CAPCOM 일정표에 「PS4버전 한정 배포 퀘스트」로 적힌 것. 보수금, 제한 시간, 체력은 근거가 없어 넣지 않는다.",
+ "_source": ["https://game.capcom.com/world/kr/schedule-master.html", "https://game.capcom.com/world/kr/schedule.html", "https://game.capcom.com/world/us/schedule-master.html"],
+ "ps4": ["q67101", "q67102", "q67607"],
+ "quests": [
+  {"id": "q69001", "ko": "얼어붙은 야생 속으로", "en": "Into the Frozen Wilds", "loc": "l12", "obj": "진오우거 사냥", "objEn": "Hunt a Zinogre", "goals": [{"m": "m132", "n": 1}]},
+  {"id": "q69002", "ko": "생존자", "en": "The Survivor", "loc": "l12", "obj": "진오우거 아종 사냥", "objEn": "Hunt a Stygian Zinogre", "goals": [{"m": "m139", "n": 1}]},
+  {"id": "q69003", "ko": "파이어 브레이크", "en": "Firebreak", "loc": "l5", "obj": "미친 이블조 사냥", "objEn": "Hunt a Savage Deviljho", "goals": [{"m": "m129", "n": 1}], "pre": ["q69002"]}
+ ],
+ "ail": {
+  "m140": {"roar": "large", "wind": "?", "tremor": "small", "fireblight": "TRUE", "dragonblight": "TRUE"},
+  "m142": {"roar": "large", "tremor": "small", "thunderblight": "TRUE"},
+  "m143": {"roar": "large", "wind": "small", "blastblight": "TRUE"}
+ },
+ "_ail": "m140 https://game8.co/games/Monster-Hunter-World/archives/292602 와 https://mhw-db.com (풍압 크기는 표기가 달라 미확인), m142 https://game8.co/games/Monster-Hunter-World/archives/292601 , m143 https://game8.co/games/Monster-Hunter-World/archives/292600 과 https://altema.jp/mhw/hazeruburaki"
+}

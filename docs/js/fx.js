@@ -63,6 +63,24 @@ function makeFx(o) {
     if (D0) requestAnimationFrame(function step(t) { if (box.hpId !== id) return; t0 = t0 || t; var p = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - p, 3); R.forEach(function (r) { r.n.textContent = Math.round(r.from + (r.to - r.from) * e).toLocaleString(); }); if (p < 1) requestAnimationFrame(step); });
   }
 
+  // ── 공격 대비: 몬스터의 공격을 누르면 막는 스킬과 필요한 레벨, 지금 세팅의 레벨을 보여 준다
+  var SZ = { small: '(소)', large: '(대)', extreme: '(특대)', '?': '(크기 미확인)' }, GD = { roar: ['포효', 's9', { small: 3, large: 5 }], wind: ['풍압', 's10', { small: 3, large: 5, extreme: ['s121', 1] }], tremor: ['진동', 's11', { small: 1, large: 3 }], defense_down: ['방어력 DOWN', 's8', 3], fireblight: ['불속성 피해', 's25', 3], waterblight: ['물속성 피해', 's25', 3], thunderblight: ['번개속성 피해', 's25', 3], iceblight: ['얼음속성 피해', 's25', 3], dragonblight: ['용속성 피해', 's25', 3], blastblight: ['폭파 피해', 's6', 3], regional: ['지형 효과'], poison: ['독', 's1', 3], sleep: ['수면', 's3', 3], paralysis: ['마비', 's2', 3], bleed: ['열상', 's7', 3], stun: ['기절', 's4', 3], mud: ['진흙', 's5', 1], effluvia: ['독기', 's101', 3] };
+  function guardOf(m, k) { var g = GD[k], v = m.ail[k], n = g[2], s = g[1]; if (n && typeof n === 'object') { n = n[v]; if (n && n.length) { s = n[0]; n = n[1]; } } return { name: g[0] + (SZ[v] || ''), s: s, n: n || 0, tx: v }; }
+  function guardBody(m, k, have) {
+    var g = guardOf(m, k); if (!g.n) return '<p class="s"><b>' + g.name + '</b>: ' + (g.tx === '?' ? '자료마다 크기가 달라 필요한 레벨은 미확인입니다.' : '막는 스킬은 미확인입니다.') + '</p>';
+    var now = have ? Math.min(have[g.s] || 0, 9) : null, p = ''; for (var i = 1; i <= g.n; i++) p += '<i style="--i:' + i + '"' + (now >= i && have ? ' class="on"' : '') + '></i>';
+    return '<p>' + o.li(g.s) + ' <b>Lv' + g.n + '</b> <span class="gdp" aria-hidden="true">' + p + '</span></p><p class="s">' + E(o.X[g.s].lv[g.n - 1]) + '</p>' + (have ? '<p class="s"><b class="' + (now >= g.n ? 'pos' : 'neg') + '">' + (now >= g.n ? '대비 완료' : '대비 부족') + '</b> / 지금 보는 세팅 Lv' + now + '</p>' : '');
+  }
+  function guard(m) {
+    var A = Object.keys(m.ail || {}); if (!A.length) return ''; var have = o.have();
+    return '<div class="gd" data-m="' + m.id + '"><h3>공격 대비</h3><div class="chips" role="group" aria-label="몬스터의 공격">' + A.map(function (k, i) { var g = guardOf(m, k), ok = have && g.n && (have[g.s] || 0) >= g.n; return '<button type="button" data-a="guard" data-k="' + k + '" aria-pressed="' + !i + '">' + g.name + (ok ? ' <span aria-label="대비 완료">✓</span>' : '') + '</button>'; }).join('') + '</div><div class="gdb" aria-live="polite">' + guardBody(m, A[0], have) + '</div></div>';
+  }
+  function guardPick(b) {
+    var box = b.closest('.gd'), body = q('.gdb', box); qa('.chips button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    body.innerHTML = guardBody(o.X[box.dataset.m], b.dataset.k, o.have()); anim(body, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 220);
+    qa('.gdp i', body).forEach(function (e, i) { if (e.animate && !RM.matches) e.animate([{ transform: 'scaleY(.2)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: i * 60, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' }); });
+  }
+
   // ── 무기 파생 단계: 단계를 누르면 선이 차오르고 공격력과 비용이 그 단계 값으로 바뀐다
   function sum(c, k) { var i = k, t = 0; while (i > 0 && !(c[i].craft.create && c[i].craft.create.length)) i--; for (var j = i; j <= k; j++) { if (c[j].cost == null) return null; t += c[j].cost; } return t; }
   function stepBody(c, k) {
@@ -242,5 +260,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

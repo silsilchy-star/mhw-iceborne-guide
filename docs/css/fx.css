@@ -145,3 +145,5 @@
 /* 내용이 오기 전에도 자리를 잡아 화면이 밀리지 않게 한다 */
 #main:empty{min-height:100vh}@media(max-width:760px){.nav:empty{height:63px}}.nav:empty::before{content:none}
 @media(max-width:760px){.mbar .mseg{flex:1 1 0;min-width:0}.mbar .mseg button{flex:1 1 auto;padding-inline:4px;white-space:nowrap}}
+/* 공격 대비 */
+.gd{margin:12px 0}.gd h3{margin:0 0 8px}.gdb{margin-top:8px;padding:10px 12px;min-height:104px;background:var(--soft);border:1px solid var(--line);border-radius:4px}.gdb p{margin:0 0 4px}.gdp{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.gdp i{width:9px;height:18px;border:1px solid #6d807d;border-radius:2px}.gdp i.on{background:var(--accent);border-color:var(--accent)}

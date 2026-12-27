@@ -72,6 +72,7 @@ node tests/bot.cjs   # AI 길잡이 검사(가짜 응답 사용)
 - `source/extra_tables.json`은 Kiranico 한국어판에서 대조한 표다. 퀘스트 516건의 제한 시간, 인원, 실패 조건, 인원별 체력(`quest`), 채집점별 평소와 증식 중 확률(`gather`), 동료 탐험대 보수(`safari`), 레어도와 매각가(`values`), 콜라보 방어구 35부위의 소재(`craft`), 100% 확정 보수(`reward`). `gather`는 `build_base.py`가, 나머지는 `build_site.py`가 넣는다.
 - `source/weapon_unlock.json`은 Kiranico 한국어판 무기 표에서 옮긴 비용과 발생 조건이다. 형식은 `이름: [비용, [[q 임무|m 몬스터|i 소재, 값]]]`. 조건을 모두 채운 시점을 `build_base.py`와 `ranks.py`가 무기 해금 시점에 반영한다. 방어구와 호석의 발생 조건은 미확인이다.
 - 양동주【3】, 낙법주【3】, 삭격주【3】은 자료마다 레어도가 달라(MHWorldData 11, mhw-db 9, 삭격주는 Monster Hunter Wiki 10) 「미확인」으로 표시한다.
+- `source/patch_quests_monsters.json`은 원자료에 없는 PS4 전용 퀘스트 3건과 몬스터 3종의 공격 정보, PS4 전용 표시다. 근거 주소를 함께 적었고 추천 계산에는 쓰지 않는다.
 - `source/canteen.json`은 Kiranico 한국어판에서 옮긴 식사 스킬 56종, 식재료 114종, 현상금 184건이다. 원본의 ×1, ×2, ×3은 단계이고 필요한 식재료는 2개, 4개, 6개다.
 - `source/extras.json`은 Kiranico 한국어판에서 옮긴 마카연금(결과물 236종, 재료 357종), 동반자 장비 414종, 치장품 183종이다. 동반자 장비의 생산 소재는 미확인이다.
 - `source/layered.json`은 월드부터 아이스본까지 의상 269종의 이름, 소재, 조사 포인트, 관련 퀘스트와 출처다. 화면은 `docs/js/layered.js`다.

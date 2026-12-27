@@ -61,6 +61,11 @@ VR = json.load(open(f'{ROOT}/build/variants.json'))
 pairs = [{k: r[k] for k in ('seg', 'm', 'q', 'T', 'R', 'main')} for r in VR if r['type'] == 'ls']
 lo = [dict(id='-'.join((l['type'], l['stage'], l['v'])), w=l['type'], seg=l['stage'], v=l['v'], label=l['label'] if not (l['fallback'] and l['v'] == 'alt') else '대체 무기', q=l['quest'], T=l['T'], mon=l['target'], weapon=l['w'], armor=l['arm'], charm=l['charm'], decos=l['decos']) for l in L]
 ver = ev.get('_checked')
+PX = json.load(open(f'{ROOT}/source/patch_quests_monsters.json', encoding='utf-8'))  # 추천 계산에 쓰지 않도록 여기서 덧붙인다
+for m in b['monsters']:
+    if m['id'] in PX['ail']: assert not m['ail'], m['id']; m['ail'] = PX['ail'][m['id']]
+for i in PX['ps4']: Q[i]['ev']['ps4'] = 1
+for q in PX['quests']: b['quests'].append(dict(cat='event', rank='MR', star=6, type='hunt', others=[], seg='I06', ord=155, zenny=None, rk=[1024, 'd'], ev=dict(st='on', req='MR 24 이상', src=PX['_source'][0], ps4=1), **q))
 com = json.load(open(f'{ROOT}/source/community.json'))
 uni = json.load(open(f'{ROOT}/build/universal.json')); ad = f'{ROOT}/source/adoption.json'; adopt = json.load(open(ad)) if os.path.exists(ad) else {}
 bs = json.load(open(f'{ROOT}/source/boss.json')); br = json.load(open(f'{ROOT}/build/boss.json')); boss = dict(info={m: {**i, 'need': [[sid[n], z] for n, z in i['need']], 'rec': [sid[n] for n in i.get('rec', [])]} for m, i in bs['info'].items()}, gate=bs['gate'], bands=bs['bands'], rows=br)
