@@ -182,6 +182,17 @@ TY = {'long-sword':'ls','dual-blades':'db','switch-axe':'sa','charge-blade':'cb'
 wid = {(x['name_en'], x['weapon_type']): 'w' + x['id'] for x in R('weapon_base')}
 weap = []; wo = {}
 rows = R('weapon_base'); bykey = {(x['name_en'], x['weapon_type']): x for x in rows}
+# 생산 목록에 나오는 조건: 임무 달성, 몬스터 사냥, 소재 입수를 모두 채워야 한다 (source/weapon_unlock.json)
+UL = json.load(open(f'{ROOT}/source/weapon_unlock.json', encoding='utf-8')); koi = {}
+for n in iord: koi.setdefault(kI.get(n) or n, n)
+mfirst = {}
+for q in Q.values():
+    if q['ord'] and q['cat'] in ('story', 'free', 'special'):
+        for g in q['goals']: mfirst[g['m']] = min(mfirst.get(g['m'], 999), q['ord'])
+def gate(ko, o):
+    if o is None or ko not in UL: return o
+    for k, v in UL[ko][1]: o = max(o, (Q[v]['ord'] if k == 'q' else mfirst.get(v, 0) if k == 'm' else iord.get(koi.get(v)) or 0) or 0)
+    return o
 def word(k, seen=()):
     if k in wo: return wo[k]
     if k in seen: return None
@@ -191,7 +202,7 @@ def word(k, seen=()):
     if u and u[0] is not None and pv in bykey:
         p = word(pv, seen + (k,))
         if p is not None: o = min(o if o is not None else 999, max(p, u[0]))
-    wo[k] = o; return o
+    o = gate(name(kW, (norm(k[0]), k[1]), 'weapon'), o); wo[k] = o; return o
 for x in rows:
     k = (x['name_en'], x['weapon_type']); t = TY[k[1]]
     el = [[x[f'element{i}'].lower(), I(x[f'element{i}_attack'])] for i in (1, 2) if x[f'element{i}']]
@@ -267,7 +278,7 @@ for n, x in enumerate(XG['weapons'], 30001):
     w = dict(id=f'w{n}', en=x['en'], ko=x['ko'], type=x['type'], prev=pv['id'] if pv else None, rar=x['rar'], atk=x['atk'], raw=round(x['atk'] / ML[x['type']]), aff=x['aff'], df=x['df'], el=x['el'], hidden=False, slots=x['slots'], sharp=x['sharp'], sharpMax=x['maxed'], craft=c, ord=o)
     for k in ('phial', 'seal'):
         if x.get(k): w[k] = x[k]
-    WI[x['en'], x['type']] = w; weap.append(w)
+    w['ord'] = gate(x['ko'], o); WI[x['en'], x['type']] = w; weap.append(w)
 # ── 특수 장비 (복장, 연통). 입수와 강화 조건은 source/tools.json
 TL = json.load(open(f'{ROOT}/source/tools.json', encoding='utf-8'))['list']; kTL = {x['name_en']: x['name_ko'] for x in R('ko_tool')}; tools = []
 for x in R('tool_base'):
@@ -299,7 +310,7 @@ for a in out['armor']:
     v = AX.get(a['en'])
     if v and v > a['df'][1]: a['dx'] = v
 import ranks
-ranks.apply(out, f'{ROOT}/source/ranks.json', json.load(open(f'{ROOT}/source/event_status.json')))
+ranks.apply(out, f'{ROOT}/source/ranks.json', json.load(open(f'{ROOT}/source/event_status.json')), UL)
 # 행사 퀘스트의 랭크는 위에서 정해지므로 HR 16 이상을 여기서 한 번 더 뒤로 보낸다
 for q in out['quests']:
     if q['rank'] == 'HR' and q['seg'] in ('W05', 'W06', 'W07') and q.get('rk') and q['rk'][0] >= 16: q['seg'], q['ord'] = 'W08', max(q['ord'], 79)

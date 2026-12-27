@@ -29,7 +29,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,SEAL,sharp,elTxt,srcTx}){
  function info(w){
    const row=byId[w.id],sv=sharp(w),colors=['#df5646','#ee933d','#f7d84d','#8ac65c','#60bafa','#fff','#c497ff'];
    const stat=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
-   const stats=stat('공격력',w.atk)+stat('회심률',w.aff+'%')+stat('속성',elTxt(w))+stat('슬롯',w.slots.map(x=>'Lv.'+x).join(', ')||'없음')+(w.phial?stat('병',PH[w.phial]+(w.phialPow?' '+w.phialPow:'')):'')+(w.df?stat('방어력','+'+w.df):'')+(w.seal?stat('용봉력',SEAL[w.seal]):'')+(w.skset?stat('고유 스킬',N(w.skset)):'')+(w.bonus?stat('시리즈 스킬',N(w.bonus)):'');
+   const stats=stat('공격력',w.atk)+stat('회심률',w.aff+'%')+stat('속성',elTxt(w))+stat('슬롯',w.slots.map(x=>'Lv.'+x).join(', ')||'없음')+(w.phial?stat('병',PH[w.phial]+(w.phialPow?' '+w.phialPow:'')):'')+(w.cost?stat('비용',w.cost.toLocaleString()+'z'):'')+(w.df?stat('방어력','+'+w.df):'')+(w.seal?stat('용봉력',SEAL[w.seal]):'')+(w.skset?stat('고유 스킬',N(w.skset)):'')+(w.bonus?stat('시리즈 스킬',N(w.bonus)):'');
    const material=([id,n])=>{
      const item=X[id],rank=w.rar>=9?'MR':w.rar>=5?'HR':'LR';
      const score=s=>(s[3]==='흔적 채집'?-200:0)+(s[1]===row.m?.id?200:0)+(s[2]===rank?100:0)+(s[0]==='l'?130:s[0]==='m'?60:0)+(s[0]==='m'?s[5]||0:0);
@@ -45,6 +45,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,SEAL,sharp,elTxt,srcTx}){
    return `<div class="wt-hero"><button data-s="${w.id}" aria-label="${N(w)} 상세">${art(w,112)}</button><div><small>${D.W[w.type].ko}　/　RARE ${w.rar}</small><h2>${N(w)}</h2><button data-s="${w.id}">무기 상세 보기 ↗</button></div></div>
    <dl>${stats}</dl><div class="wt-sharp">예리도 <span role="img" aria-label="기본 예리도 ${sv.map((v,i)=>v?'빨강 주황 노랑 초록 파랑 하양 보라'.split(' ')[i]+v:'').join(' ')}">${sv.map((v,i)=>'<i style="width:'+v/4+'%;background:'+colors[i]+'"></i>').join('')}</span></div>
    ${w.prev?`<div class="wt-path">선행 무기<a href="${link(X[w.prev])}">‹ ${N(w.prev)}</a></div>`:''}
+   ${w.cond?`<h3>발생 조건<small>모두 충족</small></h3>${w.cond.map(c=>`<button class="wt-mat" data-s="${c[1]}">${IC.entry(X[c[1]])||(c[0]==='m'?IC.m(X[c[1]]):'')}<span><b>${N(X[c[1]])}</b><small>${{q:'임무 달성',m:'사냥',i:'입수'}[c[0]]}</small></span><strong>›</strong></button>`).join('')}`:''}
    ${recipe('upgrade','강화 소재')}${recipe('create','직접 생산 소재')}${special}
    ${!w.cat?'<p>소재를 누르면 다른 입수처와 획득 방법을 볼 수 있습니다.</p>':''}
    ${next.length?`<h3>다음 강화</h3>${next.map(v=>`<a class="wt-next" href="${link(v)}">${N(v)} ›</a>`).join('')}`:''}`;

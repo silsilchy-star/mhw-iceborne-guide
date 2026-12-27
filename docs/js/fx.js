@@ -63,6 +63,29 @@ function makeFx(o) {
     if (D0) requestAnimationFrame(function step(t) { if (box.hpId !== id) return; t0 = t0 || t; var p = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - p, 3); R.forEach(function (r) { r.n.textContent = Math.round(r.from + (r.to - r.from) * e).toLocaleString(); }); if (p < 1) requestAnimationFrame(step); });
   }
 
+  // ── 무기 파생 단계: 단계를 누르면 선이 차오르고 공격력과 비용이 그 단계 값으로 바뀐다
+  function sum(c, k) { var i = k, t = 0; while (i > 0 && !(c[i].craft.create && c[i].craft.create.length)) i--; for (var j = i; j <= k; j++) { if (c[j].cost == null) return null; t += c[j].cost; } return t; }
+  function stepBody(c, k) {
+    var w = c[k], t = sum(c, k), z = function (n) { return n == null ? '미확인' : '<b data-n="' + n + '">' + n.toLocaleString() + '</b>z'; };
+    return '<p class="rtn">' + (k + 1) + '단계 ' + o.li(w.id) + ' <small class="sub">레어 ' + w.rar + '</small></p><dl><div><dt>공격력</dt><dd><b data-n="' + w.atk + '">' + w.atk.toLocaleString() + '</b></dd></div><div><dt>이 단계 비용</dt><dd>' + z(w.cost) + '</dd></div><div><dt>합계 비용</dt><dd>' + z(t) + '</dd></div></dl><p class="s">속성: ' + o.elTxt(w) + '</p>' + (w.cond ? '<p class="s"><b>발생 조건:</b> ' + w.cond.map(function (y) { return (o.condOk(y) ? '✓ ' : '') + E(o.condTx(y)); }).join(', ') + '</p>' : '');
+  }
+  function route(c, w) {
+    var k = c.indexOf(w), n = c.length; if (n < 2) return w.cost ? '<p class="s"><b>비용:</b> ' + w.cost.toLocaleString() + 'z</p>' : '';
+    return '<div class="rt" data-w="' + w.id + '" style="--n:' + n + '"><div class="rts" role="group" aria-label="강화 단계"><i aria-hidden="true"><u style="transform:scaleX(' + (k / (n - 1)).toFixed(4) + ')"></u></i>' + c.map(function (y, i) { return '<button type="button" data-a="step" data-i="' + i + '" aria-pressed="' + (i === k) + '" class="' + (i <= k ? 'on' : '') + '" aria-label="' + (i + 1) + '단계 ' + E(N(y).replace(/<[^>]+>/g, '')) + '"><span>' + (i + 1) + '</span></button>'; }).join('') + '</div><div class="rtb" aria-live="polite">' + stepBody(c, k) + '</div></div>';
+  }
+  function step(b) {
+    var box = b.closest('.rt'), c = [], w = o.X[box.dataset.w], k = +b.dataset.i, body = q('.rtb', box), u = q('.rts u', box), a = u.style.transform, was = qa('[data-n]', body).map(function (e) { return +e.dataset.n; });
+    while (w) { c.unshift(w); w = o.X[w.prev]; } var old = +q('.rts [aria-pressed=true]', box).dataset.i; if (old === k) return;
+    qa('.rts button', box).forEach(function (x, i) { x.setAttribute('aria-pressed', i === k); x.classList.toggle('on', i <= k); });
+    u.style.transform = 'scaleX(' + (k / (c.length - 1)).toFixed(4) + ')'; anim(u, [{ transform: a }, { transform: u.style.transform }], 320);
+    body.innerHTML = stepBody(c, k); anim(body, [{ transform: 'translateX(' + (k > old ? 16 : -16) + 'px)', opacity: .2 }, { transform: 'none', opacity: 1 }], 260);
+    var L = qa('[data-n]', body); if (L.length === was.length) tween(L, was);
+  }
+  function tween(L, was) {
+    if (RM.matches) return; var t0 = 0;
+    requestAnimationFrame(function run(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - p, 3); L.forEach(function (x, i) { x.textContent = Math.round(was[i] + (+x.dataset.n - was[i]) * e).toLocaleString(); }); if (p < 1 && L[0].isConnected) requestAnimationFrame(run); });
+  }
+
   // ── 약점 속성으로 상대 거르기: 남는 칸이 제자리를 찾아 미끄러진다
   function filter(el) {
     var L = qa('.foes .foe-row button'), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect(); }), n = 0;
@@ -162,5 +185,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

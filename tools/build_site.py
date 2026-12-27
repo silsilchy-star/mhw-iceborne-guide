@@ -44,6 +44,12 @@ for k, i, n in XT['reward']:
 for k, *v in XT['safari']: byko[k]['src'].append(['p', *v])
 for k, (r, s) in XT['values'].items(): byko[k]['rar'] = r; byko[k].update({'sell': s} if s else {})
 arm = {a['ko']: a for a in b['armor']}
+# 무기의 생산/강화 비용과 발생 조건 (source/weapon_unlock.json). 감정 무기의 상위와 마스터는 이름이 같아 넣지 않는다
+UL = json.load(open(f'{ROOT}/source/weapon_unlock.json', encoding='utf-8'))
+for w in b['weapons']:
+    if w['ko'] in UL and w.get('cat') != 'Kulve':
+        c, u = UL[w['ko']]; w['cost'] = c
+        if u: w['cond'] = [[k, byko[i]['id'] if k == 'i' else i] for k, i in u]
 for k, v in XT['craft'].items(): arm[k]['craft'] = [[byko[n]['id'], c] for n, c in v]
 stages = [dict(id=k, t=v[0], sub=v[1], game=v[2], why=v[3], tip=v[4], note=E.STAGE_NOTE.get(k, [])) for k, v in E.STAGE.items()]
 W = {k: {**v, 'focus': [sid[f] for f in v['focus']]} for k, v in E.W.items()}

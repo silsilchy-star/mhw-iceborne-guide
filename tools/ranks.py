@@ -13,7 +13,7 @@ GL = {'Anjanath': (1, 5), 'Fulgur Anjanath': (2, 5), 'Velkhana': (5, 7), 'Savage
 'Brachydios': (2, 6), 'Barioth': (2, 6), 'Barroth': (1, 4), 'Rajang': (3, 7), 'Radobaan': (1, 4), 'Rathian': (1, 5), 'Pink Rathian': (2, 5), 'Gold Rathian': (6, 7), 'Rathalos': (2, 5), 'Azure Rathalos': (3, 6), 'Silver Rathalos': (6, 7),
 'Legiana': (2, 5), 'Shrieking Legiana': (3, 6)}
 enc = lambda r, n: n + (1000 if r == 'MR' else 0)
-def apply(b, src, ev):
+def apply(b, src, ev, unlock={}):
     """b의 퀘스트에 rk=[값, 근거], 아이템 기반으로 무기·방어구·호석에 rk=[값, 지대레벨조건]을 붙인다."""
     R = json.load(open(src))['quests']
     for q in b['quests']:
@@ -62,6 +62,12 @@ def apply(b, src, ev):
     def mat(rows):
         v = [it.get(i) for i, _ in rows]
         return None if not v or None in v else (max(x[0] for x in v), max(x[1] for x in v))
+    # 무기의 발생 조건: 임무 달성, 몬스터 사냥, 소재 입수를 모두 채워야 생산 목록에 나온다
+    first = lambda m: min([v for (i, _), v in mon.items() if i == m] or [1])
+    def gate(x, o):
+        if not o or x.get('cat') or x.get('ko') not in unlock: return o
+        v = [(qr.get(i, 1), 0) if k == 'q' else (first(i), 0) if k == 'm' else it.get(nid.get(i), (1, 0)) for k, i in unlock[x['ko']][1]]
+        return max([o[0]] + [y[0] for y in v]), max([o[1]] + [y[1] for y in v])
     X = {x['id']: x for k in ('weapons', 'charms') for x in b[k]}; memo = {}
     def tree(x, seen=()):
         if x['id'] in memo: return memo[x['id']]
@@ -69,7 +75,7 @@ def apply(b, src, ev):
         if x['craft'].get('upgrade') and x.get('prev') in X and x['id'] not in seen:
             p, u = tree(X[x['prev']], seen + (x['id'],)), mat(x['craft']['upgrade'])
             if p and u: o.append((max(p[0], u[0]), max(p[1], u[1])))
-        o = [v for v in o if v]; memo[x['id']] = min(o) if o else None; return memo[x['id']]
+        o = [v for v in o if v]; memo[x['id']] = gate(x, min(o)) if o else None; return memo[x['id']]
     for k in ('weapons', 'charms'):
         for x in b[k]:
             v = tree(x)
