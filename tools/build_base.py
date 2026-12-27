@@ -277,6 +277,9 @@ for n, i in list(items.items()):
         ss.append(s)
     b_ = base.get(n, {}); c_ = CAT.get(b_.get('subcategory')) or CAT.get(b_.get('category'))
     IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(b_.get('rarity', '')), ord=iord.get(n), src=ss, **({'cat': c_} if c_ else {}), **{k: I(b_[v]) for k, v in (('max', 'carry_limit'), ('sell', 'sell_price'), ('pts', 'points')) if b_.get(v)}))
+# 환경 생물: 포획용 그물이나 낚시로 잡는 생물. life = [종류, 희귀 여부, 잡는 요령, 필드별 구역]
+for e in json.load(open(f'{ROOT}/source/endemic.json', encoding='utf-8'))['list']:
+    IT.append(dict(id=item(e['en']), en=e['en'], ko=e['ko'], rar=None, ord=None, src=[['t', '낚시로 잡기' if e['kind'] == '물고기' else '포획용 그물로 잡기']], cat='환경 생물', life=[e['kind'], e['rare'], e['tip'], e['hab']]))
 mix = [[item(x['result']), item(x['first']), item(x['second']) if x['second'] else None, None if x['result'] == 'Screamer Pod' else I(x['quantity']), 0 if int(x['id']) < 29 or int(x['id']) in (99, 100, 101) else 1 if int(x['id']) < 50 or 50 < int(x['id']) < 55 else 2] for x in combo]
 out = dict(mix=mix, monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, tools=tools, locs=list(loc.values()))
 # 커스텀 강화까지 마친 최대 방어력

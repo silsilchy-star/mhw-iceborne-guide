@@ -6,6 +6,7 @@ S = json.loads((R / 'source/maps.json').read_text(encoding='utf8'))
 D = json.loads(re.search(r'=\s*(\{.*\})', (R / 'docs/js/data.js').read_text(encoding='utf8'), re.S).group(1))
 KO = {r['name_en']: r['name_ko'] for r in csv.DictReader(open(R / 'source/ko_item.csv', encoding='utf8')) if r['name_ko']}
 IID = {i['en']: i['id'] for i in D['items'] if i['en']}
+LID = {i['ko']: i['id'] for i in D['items'] if i.get('life')}
 MID = {m['en']: m['id'] for m in D['monsters']}
 LOC = {l['id']: l for l in D['locs']}
 G = lambda s: [x.strip() for x in s.split(',')]
@@ -30,7 +31,7 @@ def item(e, life=False):
     else:
         c, ko, en = WHERE.get(e, 'ore'), KO.get(e, '?' + e), e
     index[e, life] = len(items)
-    items.append([ko, c, IID.get(en, 0), en])
+    items.append([ko, c, LID.get(ko, 0) if life else IID.get(en, 0), en])
     return index[e, life]
 # 지점 기호 -> 이 지점에서 나올 수 있는 이름(구역 목록에 있는 것만 남긴다)
 PT = {'Hg': ['Herb'], 'Hb': ['Antidote Herb'], 'Hf': ['Flowfern'], 'Hi': ['Ivy'], 'Ho': ['Fire Herb'], 'Hc': ['Sleep Herb'], 'Hs': ['Snow Herb'], 'Kn': ['Needleberry'], 'Kb': ['Latchberry'],
