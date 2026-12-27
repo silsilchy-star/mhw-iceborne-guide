@@ -45,6 +45,7 @@
 .rtick{height:14px;margin:4px 10px 0;border-bottom:2px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc((100% - 1px)/var(--n)))}
 #ruler{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:grab;touch-action:pan-y}
 .rout{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:72px}.rout>div:first-child{display:grid}.rval{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.rfoe{display:flex;gap:8px;align-items:center;overflow:hidden}.rfoe button{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-weight:600;text-align:left;line-height:1.25}.rfoe button:hover{background:var(--soft)}.rfoe .mi{width:44px;height:44px;border-radius:4px;overflow:hidden;background:var(--tile);flex:none}
+@media(min-width:761px) and (max-width:1020px){.rout{grid-template-columns:100px minmax(0,1fr) auto;min-height:150px}.rfoe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.rout{grid-template-columns:minmax(0,1fr) auto;min-height:172px;align-content:start}.rfoe{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;align-content:start;min-height:52px}.rsegs span{font-size:12px;letter-spacing:-.05em}}
 /* 로드맵 여정 선 */
 .jour{position:relative;display:grid;gap:12px;padding-left:66px}.jour::before,.jour::after{content:"";position:absolute;left:23px;top:0;width:6px;border-radius:3px}.jour::before{bottom:0;background:#c6d1ce}.jour::after{height:var(--go,0px);background:#c98a1b}
@@ -79,12 +80,25 @@
 .ugate .say>ul:last-child{margin-bottom:0;padding-bottom:14px}
 
 .mixl{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.mixl.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.mixl li{padding:6px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
-.mx{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:40px}.mx i{font-style:normal;font-weight:700;opacity:.7}.mxr{font-weight:700}
+.mixl li{padding:4px 9px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.mixl li{container-type:inline-size}
+/* 재료, 재료, 결과물의 자리를 모든 줄에서 맞춘다. 그림은 이름 뒤에 두어 글자 시작선이 어긋나지 않게 한다 */
+.mx{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 18px minmax(0,1.1fr);align-items:center;gap:0 6px;min-height:44px}.mx i:not(.tile){font-style:normal;font-weight:700;color:var(--sub);text-align:center}.mxr{font-weight:700}
+.mxa{grid-column:1}.mxb{grid-column:3}.mxe{grid-column:4}.mxr{grid-column:5}.mx.one .mxa{grid-column:1/4}
+.mx .lk{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;max-width:100%;line-height:1.3}.mx .lk>*{order:1;flex:none;width:24px;height:24px;margin:0}
+.mx .hit .lk{padding-inline:6px;margin-inline:-6px;max-width:calc(100% + 12px);border-radius:4px;background:var(--memo);color:var(--ink)}
+@container(max-width:330px){.mx{column-gap:4px}.mx .lk{gap:4px}.mx .lk>*{width:20px;height:20px}}
+@container(max-width:285px){.mx{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr)}.mx .mxe{grid-column:1;grid-row:2;justify-self:start;width:18px}.mx .mxr{grid-column:1/-1;grid-row:2;padding-left:26px}.mx.one .mxa{grid-column:1}.mx.one .mxe{grid-column:2;grid-row:1}.mx.one .mxr{grid-column:3;grid-row:1;padding:0}}
+/* 입수처 묶음 */
+.sheet-b h4{font-size:16px;line-height:1.4}.sheet-b h4+ul{margin-top:4px}.sheet-b h3+h4{margin-top:8px}
+.mat.src li{align-items:center;min-height:44px;padding:2px 0}.mat .lk{min-height:44px}.mat.src .lk{flex:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.mat.src .lk>*{margin:0;flex:none}
+.tools .lk{display:inline-flex;align-items:center;min-height:44px}.tools .lk>*{flex:none}.chips+.tools{margin-top:12px}
+#mixr>p+h3{margin-top:4px}#mixr>ul+h3{margin-top:20px}
 .mixl.steps{counter-reset:s}.mixl.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;align-items:center}.mixl.steps li::before{content:counter(s);font-weight:700}
-#mix label{display:grid;gap:4px}#mq{font:inherit;min-height:44px;padding:8px 12px;width:100%;max-width:420px}
+#mix label{display:grid;gap:4px}#mq{border:1px solid #71827d;border-radius:4px;background:#fff;color:var(--ink);font:inherit;min-height:44px;padding:8px 12px;width:100%;max-width:420px}
 @media(prefers-reduced-motion:no-preference){.mxa{animation:mxa .42s cubic-bezier(.3,.9,.4,1) backwards;animation-delay:calc(var(--k,0)*70ms)}.mxb{animation:mxb .42s cubic-bezier(.3,.9,.4,1) backwards;animation-delay:calc(var(--k,0)*70ms)}.mxr{animation:mxr .34s ease-out backwards;animation-delay:calc(var(--k,0)*70ms + .2s)}
-.mixl li :is(.mxa,.mxb,.mxe,.mxr){transition:translate .2s}.mixl li:hover .mxa{translate:3px}.mixl li:hover .mxb{translate:-3px}.mixl li:hover .mxe{translate:4px}}
+.mixl li :is(.mxa,.mxb,.mxe,.mxr){transition:translate .2s}.mixl li:hover .mxa{translate:3px}.mixl li:hover .mxb{translate:-3px}.mixl li:hover .mxe{translate:4px}.typing :is(.mxa,.mxb,.mxr){animation:none}.typing .hit .lk{animation:mxh .3s ease-out}}
+@keyframes mxh{from{background-color:transparent}}
 @keyframes mxa{from{transform:translateX(-14px)}}@keyframes mxb{from{transform:translateX(14px)}}@keyframes mxr{0%{transform:scale(.86)}60%{transform:scale(1.06)}}
 /* 환경 생물 목록 */
 .life{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
