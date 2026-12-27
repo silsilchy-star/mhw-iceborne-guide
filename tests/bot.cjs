@@ -1,0 +1,51 @@
+// 사용: node tests/bot.cjs  (Playwright 필요) AI 길잡이 검사. 실제 Claude 대신 정해진 답을 돌려주는 가짜를 쓴다
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const R = path.join(__dirname, '..', 'docs'), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml' }; let pass = 0, fail = 0;
+const ok = (n, c, x) => { c ? pass++ : fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : ' :: ' + JSON.stringify(x).slice(0, 900))); };
+const fake = () => {
+  window.CALLS = []; const s = (input, o = {}) => new Promise((res, rej) => { const c = { input, o }; CALLS.push(c); c.text = t => o.onText && o.onText({ text: t, delta: t }); c.ok = t => { c.text(t); res({ text: t, truncated: false }); }; c.no = code => rej({ code, message: code }); if (o.signal) o.signal.addEventListener('abort', () => c.no('cancelled')); });
+  s.limits = async () => window.NOTOOLS ? { maxPromptBytes: 262144 } : { maxPromptBytes: 262144, tools: { maxCount: 16 } }; window.claude = { use: async n => window.NOBOT ? null : n === 'sample' ? s : null };
+};
+(async () => {
+  const srv = http.createServer((q, r) => { const p = path.join(R, q.url.split('?')[0].replace(/\/$/, '/index.html')); fs.readFile(p, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': (T[path.extname(p)] || 'text/plain') + '; charset=utf-8' }); r.end(b); }); }).listen(0);
+  const B = 'http://127.0.0.1:' + srv.address().port + '/', br = await chromium.launch(), KEY = 'mhw-iceborne-guide.v1', shot = process.env.SHOT;
+  const mk = async (o = {}, flag, save) => { const c = await br.newContext({ viewport: { width: 1280, height: 900 }, ...o }); await c.route(/^https:\/\//, r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"/>' })); const p = await c.newPage(); p.setDefaultTimeout(8000); p.errs = []; p.req = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('request', r => p.req.push(r.url())); if (flag !== 'none') { if (flag) await p.addInitScript(f => { window[f] = 1; }, flag); await p.addInitScript(fake); } if (save) await p.addInitScript(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [KEY, save]); return p; };
+  const me = { v: 1, started: true, stage: 'I02', weapon: 'ls', hr: 40, mr: 3, done: {} };
+  for (const f of ['none', 'NOBOT']) { const p = await mk({}, f); await p.goto(B); await p.waitForTimeout(600); ok(f === 'none' ? '공개 사이트에서는 길잡이 파일도 받지 않음' : 'Claude를 쓸 수 없는 화면에서는 단추를 숨김', !await p.$('#bot') && !p.req.some(u => /bot\.(js|css)/.test(u)) && !p.errs.length, p.errs); await p.context().close(); }
+  const p = await mk({}, null, me); await p.goto(B + '#hunt-I02'); await p.waitForSelector('#bot.ready'); await p.click('.bfab');
+  ok('창을 열면 상황에 맞는 예시 질문', await p.$$eval('.bch button', b => b.length === 4 && b.every(x => x.textContent.length > 5)));
+  if (shot) { await p.waitForTimeout(500); await p.screenshot({ path: shot + '/b1.png' }); }
+  const last = f => p.evaluate(f), ask = async q => { const n = await p.evaluate(() => CALLS.length); await p.fill('#botq', q); await p.keyboard.press('Enter'); await p.waitForFunction(n => CALLS.length > n, n); };
+  await ask('벨리오로스 약점이랑 필요한 랭크 알려줘');
+  ok('지시문에 내 구간과 랭크, 질문 속 이름 후보가 들어감', await last(() => { const i = CALLS.at(-1).input, t = i.map(x => x.content).join(); return i[0].role === 'user' && i.at(-1).role === 'user' && /진행 구간 I02/.test(t) && /MR 3/.test(t) && /벨리오로스 \/ 몬스터/.test(t) && CALLS.at(-1).o.tools.length === 4 && !('cache' in CALLS.at(-1).o && CALLS.at(-1).o.cache !== false); }));
+  const tool = (n, i) => p.evaluate(async ([n, i]) => { try { return String(await CALLS.at(-1).o.tools.find(t => t.name === n).execute(i, {})); } catch (e) { return 'ERR ' + e.message; } }, [n, i]);
+  const ID = await p.evaluate(() => { const f = (k, n) => MHW[k].find(x => x.ko === n).id; return { beri: f('monsters', '벨리오로스'), red: f('quests', '붉은 용') }; });
+  let r = await tool('search_notebook', { query: '벨리오' }); ok('찾기 도구: ID와 이름', r.includes(ID.beri + ' / 벨리오로스 / 몬스터'), r);
+  r = await tool('read_entries', { ids: [ID.beri] }); ok('상세 도구: 약점과 육질을 글로', /약점 속성/.test(r) && /육질/.test(r) && !/<\w|undefined|null/.test(r), r);
+  ok('확인 중인 자료를 표시', /벨리오로스/.test(await p.textContent('.bst')));
+  r = await tool('read_entries', { ids: [ID.red] }); ok('상세 도구: 선행 조건', /MR 24/.test(r) && /선행|정찰/.test(r), r);
+  ok('없는 ID와 구간은 오류로 알려 줌', /^ERR/.test(await tool('read_entries', { ids: ['m99999', 'constructor'] })) && /^ERR/.test(await tool('hunt_order', { stage: 'constructor' })) && /^ERR/.test(await tool('gear_sets', { weapon: 'constructor', stage: 'I02' })));
+  // 모든 자료와 모든 세팅이 깨지지 않고 한도(32KB) 안에 드는지
+  r = await p.evaluate(() => { const bad = [], T = MHWBOT.tools, sz = s => new Blob([s]).size, ck = (k, s) => { if (sz(s) > 31000 || /undefined|NaN|\[object|<\/?\w+[ >]/.test(s) || s.length < 20) bad.push([k, sz(s), (/.{20}(undefined|NaN|\[object|<\/?\w+[ >]).{10}/.exec(s) || [])[0]]); }; let n = 0;
+    ['monsters', 'quests', 'items', 'skills', 'bonuses', 'sets', 'decos', 'charms', 'tools'].forEach(k => MHW[k].forEach(x => { n++; ck(x.id, T[1].execute({ ids: [x.id] })); }));
+    [MHW.weapons, MHW.armor].forEach(a => a.forEach((x, i) => { if (i % 5 === 0) { n++; ck(x.id, T[1].execute({ ids: [x.id] })); } }));
+    MHW.stages.forEach(s => { n++; ck(s.id, T[3].execute({ stage: s.id })); Object.keys(MHW.W).forEach(w => { n++; ck(w + s.id, T[2].execute({ weapon: w, stage: s.id })); }); }); return { n, bad: bad.slice(0, 8), c: bad.length }; });
+  ok('도구 결과 ' + r.n + '건: 깨진 글 없음, 크기 한도 안', !r.c, r);
+  await p.click('.bnew', { force: true, timeout: 500 }).catch(() => {}); await p.click('.bsend'); await p.waitForSelector('.bsend:not(.stop)'); await ask('벨리오로스 약점'); await tool('read_entries', { ids: [ID.beri, ID.red] }); await tool('gear_sets', { weapon: 'ls', stage: 'I02' });
+  await p.evaluate(id => CALLS.at(-1).ok('**[[' + id + ']]의 약점은 불속성입니다.**\n- 벨리오로스[[' + id + ']]는 빙벽에 붙습니다 <img src=x onerror=alert(1)>\n- 없는 자료 [[m99999]] [[constructor]] [[javascript:x]]\n- 불 · 용\n- 화면: [[#hunt-I02]] [[#setup-ls-zzz-basic]]'), ID.beri);
+  await p.waitForSelector('.bsrc'); r = await p.evaluate(() => { const t = document.querySelector('.bm:last-child .btx'); return { h: t.innerHTML, t: t.textContent, b: t.querySelectorAll('button[data-s]').length, a: t.querySelectorAll('a').length, img: t.querySelectorAll('img').length, src: document.querySelector('.bsrc').textContent }; });
+  ok('답의 이름은 단추, 없는 ID와 태그는 무해하게', r.b === 2 && r.a === 1 && !r.img && !/벨리오로스벨리오로스|\[\[|·|m99999|constructor/.test(r.t), r);
+  ok('확인한 자료 목록', /벨리오로스/.test(r.src) && /붉은 용/.test(r.src), r.src);
+  if (shot) { await p.waitForTimeout(500); await p.screenshot({ path: shot + '/b2.png' }); }
+  await p.click('.btx button[data-s]'); await p.waitForSelector('#sheet:not([hidden]) #sheet-t'); ok('이름을 누르면 상세 창, 길잡이는 뒤로', /벨리오로스/.test(await p.textContent('#sheet-t')) && await p.evaluate(() => document.querySelector('#bot').inert)); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('#bot').inert); ok('상세 창을 닫아도 대화 유지', await p.isVisible('.bsrc'));
+  await ask('그럼 추천 세팅은?'); ok('앞선 대화를 이어 보냄', await last(() => CALLS.at(-1).input.some(x => x.role === 'assistant') && CALLS.at(-1).input.length === 4));
+  await p.evaluate(() => CALLS.at(-1).text('**세')); await p.click('.bsend'); await p.waitForSelector('.bsend:not(.stop)'); ok('멈추기', /멈췄습니다/.test(await p.textContent('.bm:last-child')));
+  await ask('아무 자료도 안 보고 답해'); await p.evaluate(() => CALLS.at(-1).ok('그렇습니다.')); await p.waitForSelector('.bm:last-child .bwarn'); ok('자료를 열지 않은 답에는 주의 표시', /자료를 열지 않고/.test(await p.textContent('.bm:last-child')));
+  await ask('한도'); await p.evaluate(() => CALLS.at(-1).no('rate_limited')); await p.waitForSelector('.bsend:not(.stop)'); ok('한도 안내 후 다시 물을 수 있음', /한도/.test(await p.textContent('.bm:last-child')) && await p.isEnabled('#botq'));
+  await ask('거절'); await p.evaluate(() => CALLS.at(-1).no('not_granted')); await p.waitForFunction(() => document.querySelector('#botq').disabled); ok('허용하지 않으면 더 묻지 않음', true);
+  ok('다른 저장 기록을 만들지 않음', await p.evaluate(k => Object.keys(localStorage).every(x => x === k), KEY)); ok('콘솔 오류 없음', !p.errs.length, p.errs);
+  await p.keyboard.press('Escape'); await p.context().close();
+  const q = await mk({}, 'NOTOOLS', me); await q.goto(B); await q.waitForSelector('#bot.ready'); await q.click('.bfab'); await q.fill('#botq', '벨리오로스 약점'); await q.keyboard.press('Enter'); await q.waitForFunction(() => CALLS.length); r = await q.evaluate(() => { const c = CALLS[0], t = c.input.map(x => x.content).join('\n'); return [!c.o.tools, /약점 속성/.test(t), /범용 세팅/.test(t), new Blob([t]).size]; }); ok('도구가 없는 앱에서는 자료를 함께 보냄', r[0] && r[1] && r[2] && r[3] < 200000, r); await q.context().close();
+  for (const [w, h] of [[360, 740], [390, 844], [740, 360], [768, 1024]]) { const m = await mk({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }, null, me); await m.goto(B + '#hunt-I02'); await m.waitForSelector('#bot.ready'); const f = await m.evaluate(() => { const b = document.querySelector('.bfab').getBoundingClientRect(), e = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); const n = document.querySelector('.nav').getBoundingClientRect(); return !!e.closest('.bfab') && (b.bottom <= n.top || b.top >= n.bottom); }); if (shot && w === 390) await m.screenshot({ path: shot + '/m0.png' }); await m.tap('.bfab'); await m.waitForTimeout(400); const g = await m.evaluate(() => { const b = document.querySelector('#botp').getBoundingClientRect(), s = document.querySelector('.bsend').getBoundingClientRect(); return [b.left >= 0 && b.right <= innerWidth + 1 && b.top >= 0 && b.bottom <= innerHeight + 1, s.bottom <= innerHeight, document.documentElement.scrollWidth <= innerWidth]; }); if (shot && w === 390) await m.screenshot({ path: shot + '/m1.png' }); ok(w + '×' + h + ': 단추가 가려지지 않고 창이 화면 안', f && g.every(Boolean), [f, g]); await m.context().close(); }
+  await br.close(); srv.close(); console.log('\n' + pass + '/' + (pass + fail) + ' 통과'); process.exit(fail ? 1 : 0);
+})();

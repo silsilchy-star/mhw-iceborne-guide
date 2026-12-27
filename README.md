@@ -46,9 +46,15 @@ python3 tools/build_layered.py   # 덧입는 장비 자료와 사진 주소(docs
 node tests/validate.mjs
 node tests/browser.cjs   # 나눠서 동시에: PART=1부터 PART=5까지 환경 변수로 지정
 node tests/qa.cjs   # 이용자 조작 회귀 검사
+node tests/bot.cjs   # AI 길잡이 검사(가짜 응답 사용)
 ```
 
 `docs/`가 그대로 배포되는 정적 사이트다. 서버나 빌드 도구 없이 열린다.
+
+## AI 길잡이 (시험판)
+- **Claude 아티팩트에서만** 켜진다(`docs/js/bot.js`). 공개 사이트에서는 파일도 받지 않는다. API 키는 어디에도 넣지 않는다.
+- 수첩의 상세 창과 세팅, 사냥 순서를 도구로 읽고 답한다. 질문은 보는 사람의 Claude 사용량을 쓴다.
+- 대화는 저장하지 않는다.
 
 ## 추가 이미지
 - 방어구와 소재, 장식품, 퀘스트는 [Kiranico](https://mhworld.kiranico.com/ko/)의 한국어 이름과 대조했다. © CAPCOM. 이미지가 없는 방어구 11개는 해당 부위의 등급 아이콘을 쓴다. 가디언α, 수비대α도 같다. 세트 대표 이미지는 상의 또는 첫 부위다.

@@ -696,4 +696,7 @@ $('#logo').innerHTML = IC.p('logo'); $('#sicon').innerHTML = IC.p('search'); $('
 $('#foot').innerHTML = '<div><p><b>빛기의 사냥 수첩</b>은 팬이 만든 <b>비공식 공략집</b>입니다. 명칭과 게임 자료의 권리는 CAPCOM에 있습니다.</p><details class="mini"><summary>이미지와 자료 출처</summary><p>방어구와 소재, 몬스터, 퀘스트 이미지는 <a href="https://mhworld.kiranico.com/ko/">Kiranico</a>에서 확인했습니다. 무기 종류와 부위, 호석, 스킬 및 메뉴 아이콘은 <a href="https://github.com/gatheringhallstudios/MHWorldDatabase">MHWorldDatabase</a>의 자료를 활용했습니다. <a href="licenses/MHWorldDatabase.txt">MIT 라이선스</a> / <a href="https://monsterhunterworld.wiki.fextralife.com/Accursed+Chain">렉스체인 계통 이미지</a></p></details><p><a href="#about">검증 기준과 미확인 목록</a> / 자료: MHWorldData (MIT)</p></div>';
 addEventListener('storage', function (e) { if (e.key === KEY) { load(); render(true); } });
 route();
+// AI 길잡이: Claude 아티팩트에서만 켠다. 공개 사이트에서는 파일도 받지 않는다
+if (window.claude && window.claude.use) window.claude.use('sample').then(function (ask) { if (!ask) return; var c = document.createElement('link'), j = document.createElement('script'); c.rel = 'stylesheet'; c.href = 'css/bot.css?v=1'; j.src = 'js/bot.js?v=1';
+  j.onload = function () { window.MHWBOT = window.MHWBot({ D: D, X: X, E: E, nm: nm, IC: IC, ST: ST, SI: SI, V: V, mem: mem, UV: UV, BT: BT, bandOf: bandOf, build: build, calc: calc, find: find, norm: norm, star: star, rkTx: rkTx, goalTx: goalTx, sheet: sheetHtml }, ask); }; document.head.append(c, j); }, function () {});
 })();
