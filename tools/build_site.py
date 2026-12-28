@@ -81,7 +81,9 @@ for q in PX['quests']: b['quests'].append(dict(cat='event', rank='MR', star=6, t
 com = json.load(open(f'{ROOT}/source/community.json'))
 uni = json.load(open(f'{ROOT}/build/universal.json')); ad = f'{ROOT}/source/adoption.json'; adopt = json.load(open(ad)) if os.path.exists(ad) else {}
 bs = json.load(open(f'{ROOT}/source/boss.json')); br = json.load(open(f'{ROOT}/build/boss.json')); boss = dict(info={m: {**i, 'need': [[sid[n], z] for n, z in i['need']], 'rec': [sid[n] for n in i.get('rec', [])]} for m, i in bs['info'].items()}, gate=bs['gate'], bands=bs['bands'], rows=br)
-out = dict(community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
+HR = json.load(open(f'{ROOT}/source/hunt_rank.json', encoding='utf-8'))
+assert all(m in {x['id'] for x in b['monsters']} for t in ('top', 'low') for w in HR[t] for m in w['m'])
+out = dict(pop={k: v for k, v in HR.items() if k[0] != '_'}, community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 iko = {i['ko']: i['id'] for i in out['items'] if i['ko']}  # 납품 의뢰: [이름, 조사 포인트, [[재료, 개수]], 얻는 것]
 cj = json.load(open(f'{ROOT}/source/canteen.json', encoding='utf-8')); lko = {i['ko']: i['id'] for i in out['items'] if i.get('life')}
