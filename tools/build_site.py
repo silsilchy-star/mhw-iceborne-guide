@@ -42,6 +42,14 @@ for k, i, n in XT['reward']:
     L_[:] = [s for s in L_ if not (s[0] == 'q' and s[1] == i and s[3] == 100 and s[2] != n)]
     if o: o[0][3] = 100
     else: L_.append(['q', i, n, 100])
+# 임무별 전체 보수표와 랭크 포인트, 보급물자 (source/quest_rewards_full.json). 앞에서 만든 보수는 이 표로 바꾼다
+QF = json.load(open(f'{ROOT}/source/quest_rewards_full.json', encoding='utf-8'))['quests']; BOX = []
+for i in b['items']: i['src'] = [s for s in i['src'] if not (s[0] == 'q' and s[1] in QF)]
+for k, v in QF.items():
+    for i, n, p in v['r']: byko[i]['src'].append(['q', k, n, p])
+    s = [[byko[i]['id'], n, c] for i, n, c in v['s']]
+    if s not in BOX: BOX.append(s)
+    Q[k]['bx'] = BOX.index(s); Q[k]['hrp'] = v['p']
 for k, *v in XT['safari']: byko[k]['src'].append(['p', *v])
 for k, (r, s) in XT['values'].items(): byko[k]['rar'] = r; byko[k].update({'sell': s} if s else {})
 arm = {a['ko']: a for a in b['armor']}
@@ -83,7 +91,7 @@ uni = json.load(open(f'{ROOT}/build/universal.json')); ad = f'{ROOT}/source/adop
 bs = json.load(open(f'{ROOT}/source/boss.json')); br = json.load(open(f'{ROOT}/build/boss.json')); boss = dict(info={m: {**i, 'need': [[sid[n], z] for n, z in i['need']], 'rec': [sid[n] for n in i.get('rec', [])]} for m, i in bs['info'].items()}, gate=bs['gate'], bands=bs['bands'], rows=br)
 HR = json.load(open(f'{ROOT}/source/hunt_rank.json', encoding='utf-8'))
 assert all(m in {x['id'] for x in b['monsters']} for t in ('top', 'low') for w in HR[t] for m in w['m'])
-out = dict(pop={k: v for k, v in HR.items() if k[0] != '_'}, community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
+out = dict(box=BOX, pop={k: v for k, v in HR.items() if k[0] != '_'}, community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 iko = {i['ko']: i['id'] for i in out['items'] if i['ko']}  # 납품 의뢰: [이름, 조사 포인트, [[재료, 개수]], 얻는 것]
 cj = json.load(open(f'{ROOT}/source/canteen.json', encoding='utf-8')); lko = {i['ko']: i['id'] for i in out['items'] if i.get('life')}

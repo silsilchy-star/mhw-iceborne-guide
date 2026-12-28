@@ -7,17 +7,15 @@ function makeBoard(o) {
   var MARK = { 사냥: 'M5 4l13 13M3 6l3-3M16 19l3-3M19 4L6 17M18 3l3 3M5 16l3 3', 토벌: 'M12 3a8 7 0 0 0-8 7c0 3 1.500 4.500 3 5.500V19h10v-3.500c1.500-1 3-2.500 3-5.500a8 7 0 0 0-8-7zM8.500 10.500h1.500M14 10.500h1.500M10.500 19v-2.500M13.500 19v-2.500', 포획: 'M3 7c6 3 12 3 18 0M3 7l3 12h12l3-12M8 8.500l2 10.500M16 8.500L14 19M4.500 13c5 2 10 2 15 0', 납품: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9', 유인: 'M3 12h13M11 6l6 6-6 6M20 5v14' };
   function mark(v) { return '<svg class="bdm" viewBox="0 0 24 24" aria-hidden="true"><path d="' + MARK[v] + '"/></svg>'; }
   function verb(q) { return q.type === 'deliver' ? '납품' : /유인/.test(q.obj || '') ? '유인' : /포획/.test(q.obj || '') ? '포획' : /토벌/.test(q.obj || '') ? '토벌' : '사냥'; }
-  function start() { var r = mem.mr ? 'MR' : mem.hr >= 11 ? 'HR' : mem.hr ? 'LR' : V.seg && V.seg[0] === 'I' ? 'MR' : V.seg >= 'W05' ? 'HR' : 'LR'; S = { r: r, star: 0, kind: '', ok: false, q: '', pg: 0 }; }
-  // 보상: 같은 소재가 여러 칸에 있으면 확률이 가장 높은 칸을 쓴다
-  var RW = null;
-  function rewards(id) { if (!RW) { RW = {}; D.items.forEach(function (i) { i.src.forEach(function (s) { if (s[0] !== 'q') return; var m = RW[s[1]] = RW[s[1]] || {}, c = m[i.id]; if (!c || s[3] > c[2]) m[i.id] = [i.id, s[2], s[3]]; }); }); } return Object.keys(RW[id] || {}).map(function (k) { return RW[id][k]; }).sort(function (a, b) { return b[2] - a[2] || (X[b[0]].rar || 0) - (X[a[0]].rar || 0); }); }
-  function rwLi(r) { return '<li>' + o.li(r[0]) + '<span>' + (r[1] > 1 ? '×' + r[1] + ' ' : '') + '<b class="' + (r[2] === 100 ? 'sure' : '') + '">' + (r[2] === 100 ? '확정' : r[2] + '%') + '</b></span></li>'; }
+  function start() { var r = mem.mr ? 'MR' : mem.hr >= 11 ? 'HR' : mem.hr ? 'LR' : V.seg && V.seg[0] === 'I' ? 'MR' : V.seg >= 'W05' ? 'HR' : 'LR'; S = { r: r, star: 0, kind: '', ok: false, pt: false, q: '', pg: 0 }; }
+  var rewards = o.QX.rewards, rwLi = o.QX.li;
   function many(q) { return q.goals.reduce(function (a, g) { return a + g.n; }, 0) > 1; }
   function pool() { return ALL.filter(function (q) { return q.rank === S.r; }).sort(function (a, b) { return a.star - b.star || (a.rk ? a.rk[0] : 9999) - (b.rk ? b.rk[0] : 9999) || nm(a).localeCompare(nm(b), 'ko'); }); }
   function rows() {
     var L = pool(); if (S.star) L = L.filter(function (q) { return q.star === S.star; });
     if (S.kind) L = L.filter(function (q) { var it = q.type === 'deliver' || q.type === 'assignment'; return S.kind === 'item' ? it : !it && (S.kind === 'many') === many(q); });
     if (S.ok) L = L.filter(function (q) { return can(q) === true; });
+    if (S.pt) L = L.slice().sort(function (a, b) { return (b.hrp || 0) - (a.hrp || 0); });
     if (S.q) L = o.sift(L, function (q) { return [nm(q), o.goalTx(q)].concat(q.goals.map(function (g) { return nm(g.m); }), rewards(q.id).map(function (r) { return nm(r[0]); })).join('/'); }, S.q);
     return L;
   }
@@ -36,7 +34,7 @@ function makeBoard(o) {
     var et = (q.others || []).filter(function (m) { return !q.goals.some(function (g) { return g.m === m; }); });
     return '<div class="bdg"><span class="bdv v-' + ({ 사냥: 'h', 토벌: 's', 포획: 'c', 납품: 'd', 유인: 'g' })[v] + '">' + mark(v) + v + '</span><ul>' + h + '</ul></div><p class="bdo">' + E(o.goalTx(q)) + (q.goals.length && /모든 타겟/.test(o.goalTx(q)) ? ' <small>' + q.goals.map(function (g) { return E(nm(g.m)) + (g.n > 1 ? ' ' + g.n + '마리' : ''); }).join(', ') + '</small>' : '') + '</p>' + (et.length ? '<small>난입: ' + et.map(function (m) { return E(nm(m)); }).join(', ') + '</small>' : '');
   }
-  function limits(q) { return q.x ? '<span class="bdl"><span>' + q.x[0] + '분</span><span>' + (q.x[1] > 1 ? '최대 ' + q.x[1] + '명' : '1명') + '</span>' + (q.x[2] ? '<span>수레 ' + q.x[2] + '회 실패</span>' : '') + '</span>' : ''; }
+  function limits(q) { return q.x ? '<span class="bdl"><span>' + q.x[0] + '분</span><span>' + (q.x[1] > 1 ? '최대 ' + q.x[1] + '명' : '1명') + '</span>' + (q.x[2] ? '<span>수레 ' + q.x[2] + '회 실패</span>' : '') + (q.hrp ? '<span>포인트 ' + q.hrp.toLocaleString() + '</span>' : '') + '</span>' : ''; }
   function row(q) {
     var R = rewards(q.id), dn = !!mem.done[q.id];
     return '<li class="bdq' + (dn ? ' done' : '') + '" id="b-' + q.id + '"><div class="c1"><span class="bds">' + o.star(q) + '</span><h3><button type="button" class="bdn" data-s="' + q.id + '">' + E(nm(q)) + '</button></h3><small>' + E(nm(q.loc)) + (q.cat === 'event' ? '' : ' / ' + o.CAT[q.cat]) + '</small>' + limits(q) +
@@ -47,7 +45,7 @@ function makeBoard(o) {
     var L = rows(), n = Math.max(1, Math.ceil(L.length / PER)); S.pg = Math.min(S.pg, n - 1); var stars = {}; pool().forEach(function (q) { stars[q.star] = (stars[q.star] || 0) + 1; });
     var pager = function (w) { return n > 1 ? '<div class="bdpg" role="group" aria-label="게시판 넘기기 ' + w + '"><button type="button" data-a="bd" data-k="pg" data-v="-1"' + (S.pg ? '' : ' disabled') + ' aria-label="앞 장">◀</button><b>' + (S.pg + 1) + ' / ' + n + '</b><button type="button" data-a="bd" data-k="pg" data-v="1"' + (S.pg < n - 1 ? '' : ' disabled') + ' aria-label="다음 장">▶</button></div>' : ''; };
     return '<div class="bdf"><div class="bdst" role="group" aria-label="별 수">' + [0].concat(Object.keys(stars).map(Number)).map(function (s) { return '<button type="button" data-a="bd" data-k="star" data-v="' + s + '" aria-pressed="' + (S.star === s) + '">' + (s ? (S.r === 'MR' ? 'M★' : '★') + s + ' <small>' + stars[s] + '</small>' : '전체') + '</button>'; }).join('') + '</div>' +
-      '<div class="bdst" role="group" aria-label="목표 종류">' + KINDS.map(function (k) { return '<button type="button" data-a="bd" data-k="kind" data-v="' + k[0] + '" aria-pressed="' + (S.kind === k[0]) + '">' + k[1] + '</button>'; }).join('') + '<button type="button" data-a="bd" data-k="ok" data-v="1" aria-pressed="' + S.ok + '">내가 수주 가능한 것만</button></div></div>' +
+      '<div class="bdst" role="group" aria-label="목표 종류">' + KINDS.map(function (k) { return '<button type="button" data-a="bd" data-k="kind" data-v="' + k[0] + '" aria-pressed="' + (S.kind === k[0]) + '">' + k[1] + '</button>'; }).join('') + '<button type="button" data-a="bd" data-k="ok" data-v="1" aria-pressed="' + S.ok + '">내가 수주 가능한 것만</button><button type="button" data-a="bd" data-k="pt" data-v="1" aria-pressed="' + S.pt + '">랭크 포인트 많은 순</button></div></div>' +
       (S.ok && mem.hr == null && mem.mr == null ? '<p class="bdmsg">HR과 MR을 입력하면 가려 드립니다. <button type="button" class="btn" data-s="x-rank">내 진행도 입력</button></p>' : '') +
       '<div class="bdtop"><p role="status"><b>' + L.length + '건</b>' + (L.length ? ' 중 ' + (S.pg * PER + 1) + '~' + Math.min(L.length, S.pg * PER + PER) : '') + '</p>' + pager('위') + '</div>' +
       '<div class="bdh" aria-hidden="true"><span>퀘스트 명</span><span>수주 조건</span><span>클리어 조건</span><span>보상</span></div>' + (L.length ? '<ul class="bdq0">' + L.slice(S.pg * PER, S.pg * PER + PER).map(row).join('') + '</ul>' : '<p class="bdmsg">조건에 맞는 이벤트 퀘스트가 없습니다.</p>') + '<div class="bdtop end">' + pager('아래') + '</div>';
@@ -66,7 +64,7 @@ function makeBoard(o) {
     var k = t.dataset.k, v = t.dataset.v, low = !!t.closest('.end');
     if (k === 'pg') { S.pg += +v; draw(+v); var top = document.getElementById('bdl'); if (low || top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start' }); var s = '#bdl [data-k=pg][data-v="' + v + '"]', n = document.querySelector(s + ':not(:disabled)') || document.querySelector('#bdl [data-k=pg]:not(:disabled)'); if (n) n.focus({ preventScroll: true }); return; }
     S.pg = 0; if (k === 'r') { if (S.r !== v) { S.r = v; S.star = 0; } document.querySelectorAll('.bdts button').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); draw(0); return; }
-    if (k === 'star') S.star = +v; else if (k === 'kind') S.kind = v; else S.ok = !S.ok;
+    if (k === 'star') S.star = +v; else if (k === 'kind') S.kind = v; else if (k === 'pt') S.pt = !S.pt; else S.ok = !S.ok;
     draw(0); var f = document.querySelector('#bdl [data-k="' + k + '"][data-v="' + v + '"]'); if (f) f.focus({ preventScroll: true });
   }
   function find(v) { S.q = v; S.pg = 0; document.getElementById('bdl').innerHTML = list(); }

@@ -42,7 +42,8 @@
  "q61805": {
   "st": "on",
   "req": "MR 4 이상",
-  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+  "src": "https://game.capcom.com/world/kr/schedule-master.html",
+  "d": "외부 자료에는 MR 3 이상으로 표기"
  },
  "q61811": {
   "st": "on",
@@ -97,7 +98,8 @@
  "q67828": {
   "st": "on",
   "req": "MR 3 이상",
-  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+  "src": "https://game.capcom.com/world/kr/schedule-master.html",
+  "d": "외부 자료에는 MR 4 이상으로 표기"
  },
  "q66809": {
   "st": "on",
@@ -127,7 +129,8 @@
  "q67829": {
   "st": "on",
   "req": "MR 7 이상",
-  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+  "src": "https://game.capcom.com/world/kr/schedule-master.html",
+  "d": "외부 자료에는 MR 9 이상으로 표기"
  },
  "q66812": {
   "st": "on",
@@ -142,7 +145,8 @@
  "q61806": {
   "st": "on",
   "req": "MR 17 이상",
-  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+  "src": "https://game.capcom.com/world/kr/schedule-master.html",
+  "d": "CAPCOM 일정표에는 M★4로 표기"
  },
  "q61812": {
   "st": "on",
@@ -242,7 +246,8 @@
  "q66835": {
   "st": "on",
   "req": "MR 24 이상",
-  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+  "src": "https://game.capcom.com/world/kr/schedule-master.html",
+  "d": "CAPCOM 일정표에는 「조건 없음」, 외부 자료에는 MR 24 이상으로 표기"
  },
  "q66836": {
   "st": "on",
@@ -347,12 +352,14 @@
  "q67839": {
   "st": "on",
   "req": "MR 23 이상",
-  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+  "src": "https://game.capcom.com/world/kr/schedule-master.html",
+  "d": "CAPCOM 일정표에는 M★5로 표기"
  },
  "q67840": {
   "st": "on",
   "req": "MR 23 이상",
-  "src": "https://game.capcom.com/world/kr/schedule-master.html"
+  "src": "https://game.capcom.com/world/kr/schedule-master.html",
+  "d": "CAPCOM 일정표에는 M★5로 표기"
  },
  "q67105": {
   "st": "on",
@@ -687,7 +694,8 @@
  "q63107": {
   "st": "on",
   "req": "HR 16 이상",
-  "src": "https://game.capcom.com/world/kr/schedule.html"
+  "src": "https://game.capcom.com/world/kr/schedule.html",
+  "d": "CAPCOM 일정표에는 필드가 특수 격투장으로 표기"
  },
  "q63109": {
   "st": "on",
