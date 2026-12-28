@@ -152,7 +152,7 @@
 @media(prefers-reduced-motion:reduce){.crz u{transition:none}}
 .crq li{flex-wrap:wrap}.crq li>span:first-child{flex:1 1 12em;min-width:0}.crq .crp{margin-left:auto}
 /* 부위 내구도 */
-.tgh{margin-top:18px}.tgh li{grid-template-columns:minmax(104px,38%) minmax(0,1fr) 48px}.tgh i{transform-origin:left}.mul{display:block}
+.tgh{margin-top:18px}.tgh li{grid-template-columns:minmax(104px,38%) minmax(0,1fr) 48px}.tgh i{transform-origin:left}.mul{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--sub,#5d574b)}.mul em{font-style:normal;font-weight:700;color:var(--ink,#1d1a14);display:inline-block;border-radius:3px;padding:0 3px;font-variant-numeric:tabular-nums}
 
 .zn th:has(.zs){padding:0}.zs{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;gap:2px;padding-right:4px;width:100%;min-width:42px;min-height:44px;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}.zs::after{content:'';width:0;height:0;border:4px solid transparent;border-top-color:currentColor;margin-top:4px;opacity:.35}.zs:hover::after{opacity:.8}.zs:focus-visible{outline:2px solid currentColor;outline-offset:-3px}[aria-sort=descending]>.zs::after{opacity:1;transform:scale(1.35)}.zn td.zk{box-shadow:inset 0 0 0 99px rgba(201,138,27,.13)}
 @media(prefers-reduced-motion:no-preference){.zs::after{transition:opacity .16s,transform .16s}}

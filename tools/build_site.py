@@ -98,9 +98,10 @@ for m in b['monsters']:
     for k, o in (('part', 'tough'), ('sever', 'cut'), ('gl', 'gl')):
         if m['id'] in MP[k]: m[o] = MP[k][m['id']]
     if m['id'] in PX['rock']: m['rock'] = PX['rock'][m['id']]
-for q in b['quests']:  # 체력 줄 끝에 [공격력 배율, 부위 배율]을 붙인다
+QM = json.load(open(f'{ROOT}/source/quest_mul.json', encoding='utf-8'))['mul']
+for q in b['quests']:  # 체력 줄 끝에 배율 10칸을 붙인다(순서는 quest_mul.json의 _note)
     for r in (q.get('x') or [0] * 5)[4] or []:
-        r += MP['mul'].get(q['id'], {}).get(r[0], [])
+        d = QM.get(q['id'], {}); r += d.get(f'{r[0]}@{r[1]}') or d.get(r[0], [])
 CR = json.load(open(f'{ROOT}/source/crowns.json', encoding='utf-8'))
 for m in b['monsters']:
     if m['id'] in CR['size']: m['size'] = CR['size'][m['id']]; m['cr'] = CR['quests'].get(m['id'], [])

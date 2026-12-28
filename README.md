@@ -51,7 +51,7 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 | 검사 | 확인하는 것 |
 |---|---|
 | `tools/audit_source.py` | `source/`의 원자료 표 20종, 21,162줄이 `data.js`에 빠짐없이 같은 값으로 실렸는지. 일부러 바꾼 값은 `source/audit_known.json`에 이유와 바꾼 값을 적는다 |
-| `tools/compare_kiranico.py` | 받아 둔 Kiranico 페이지와 `data.js`를 모든 칸에서 비교. 결과(`source/coverage.json`)는 「검증 기준」 화면의 원문 대조율에 나온다. 페이지가 저장소에 없으므로 `all.mjs`에는 들어 있지 않다. `a/`(방어구 세트), `w/`(무기), `i/`(아이템), `m/`(몬스터)와 `decos.html`, `armor.html`을 담은 폴더를 넘긴다 |
+| `tools/compare_kiranico.py` | 받아 둔 Kiranico 페이지와 `data.js`를 모든 칸에서 비교. 결과(`source/coverage.json`)는 「검증 기준」 화면의 원문 대조율에 나온다. 페이지가 저장소에 없으므로 `all.mjs`에는 들어 있지 않다. `a/`(방어구 세트), `w/`(무기), `i/`(아이템), `m/`(몬스터), `q/`(임무), `p/`(스킬, 조합, 납품 등 목록)와 `decos.html`, `armor.html`을 담은 폴더를 넘긴다 |
 | `tests/audit-self.py` | 표마다 값 하나를 일부러 틀리게 해서 위 대조 도구가 잡아내는지 |
 | `tests/validate.mjs` | 자료끼리의 모순, 해금 조건, 고친 값 유지 |
 | `tests/browser.cjs`, `qa.cjs`, `bot.cjs` | 화면 동작. `browser.cjs`는 `PART=1`부터 `PART=6`까지 나눌 수 있다 |
@@ -83,7 +83,7 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 - `source/weapon_unlock.json`은 Kiranico 한국어판 무기 표에서 옮긴 비용과 발생 조건이다. 형식은 `이름: [비용, [[q 임무|m 몬스터|i 소재, 값]]]`. 조건을 모두 채운 시점을 `build_base.py`와 `ranks.py`가 무기 해금 시점에 반영한다. 방어구와 호석의 발생 조건은 미확인이다.
 - 양동주【3】, 낙법주【3】, 삭격주【3】은 자료마다 레어도가 달라(MHWorldData 11, mhw-db 9, 삭격주는 Monster Hunter Wiki 10) 「미확인」으로 표시한다.
 - `source/patch_quests_monsters.json`은 원자료에 없는 PS4 전용 퀘스트 3건과 몬스터 3종의 공격 정보, PS4 전용 표시다. 근거 주소를 함께 적었고 추천 계산에는 쓰지 않는다.
-- `source/monster_parts.json`은 Kiranico 한국어판의 부위 내구도, 꼬리 절단 값, 인도하는 땅 지대 Lv1 체력, 임무별 공격력과 부위 배율이다. 절단 값이 있는 50종은 꼬리 갈무리 소재가 있는 50종과 일치한다. 최종 계산식은 확인하지 못해 계산하지 않는다.
+- `source/monster_parts.json`은 Kiranico 한국어판의 부위 내구도, 꼬리 절단 값, 인도하는 땅 지대 Lv1 체력이다. `source/quest_mul.json`은 임무 500개의 몬스터 1,384줄에 걸리는 인원별 배율(공격력, 부위, 기절, 기력 감소, 올라타기)이다. 절단 값이 있는 50종은 꼬리 갈무리 소재가 있는 50종과 일치한다. 최종 계산식은 확인하지 못해 계산하지 않는다.
 - `docs/js/board.js`는 이벤트 퀘스트 게시판이다. `source/event_status.json`에서 배포 중(on)과 2주 교대(rot)인 퀘스트만 싣는다. 판과 문양은 직접 그렸으며 게임 화면을 쓰지 않는다.
 - `source/monster_rewards_fix.json`은 몬스터 소재표 보완이다. 조건별 확률 합계는 100%여야 한다. 맘-타로트, 가우시카, 보와보와는 부위나 개체마다 표가 달라 가장 높은 확률만 싣고 그렇게 적는다.
 - `source/quest_rewards_full.json`은 임무 516건의 전체 보수표, 랭크 포인트(원문의 HR 값), 보급물자다. 확률 칸은 합계가 100%이며, 같은 소재가 확정과 확률로 두 번 나오는 것도 그대로 싣는다.

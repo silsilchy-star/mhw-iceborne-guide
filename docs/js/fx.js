@@ -72,17 +72,22 @@ function makeFx(o) {
 
   // ── 퀘스트 체력: 인원을 바꾸면 막대와 숫자가 함께 늘고 준다
   var PPL = ['1인', '2인', '3~4인'];
+  // 배율: [이름, 1명, 2명, 3~4명일 때 쓰는 칸]
+  var MUL = [['공격력', 4, 6, 6], ['부위', 5, 7, 8], ['기절', 9, 10, 10], ['기력 감소', 11, 12, 12], ['올라타기', 13, 13, 13]];
+  function mulOf(r, k) { return MUL.map(function (m) { return r[m[k + 1]]; }); }
   function hpHtml(x, link) {
-    var L = x.x[4], n = x.x[1] > 2 ? 3 : x.x[1], top = Math.max.apply(null, L.map(function (r) { return Math.max(r[1], r[2], r[3]); })), k = Math.min(ui.ppl || 0, n - 1), flat = L.every(function (r) { return r[1] === r[2] && r[2] === r[3]; });
+    var L = x.x[4], n = x.x[1] > 2 ? 3 : x.x[1], top = Math.max.apply(null, L.map(function (r) { return Math.max(r[1], r[2], r[3]); })), k = Math.min(ui.ppl || 0, n - 1), flat = L.every(function (r) { return r[1] === r[2] && r[2] === r[3] && mulOf(r, 0).join() === mulOf(r, 1).join() && mulOf(r, 1).join() === mulOf(r, 2).join(); });
     var goal = x.goals.map(function (g) { return g.m; }); L = L.slice().sort(function (a, b) { return (goal.indexOf(b[0]) >= 0) - (goal.indexOf(a[0]) >= 0); });
     return '<div class="hpx"><h3>몬스터 체력</h3>' + (n > 1 && !flat ? '<div class="chips" role="group" aria-label="참가 인원">' + PPL.slice(0, n).map(function (t, i) { return '<button type="button" data-a="ppl" data-v="' + i + '" aria-pressed="' + (i === k) + '">' + t + '</button>'; }).join('') + '</div>' : '') + '<ul>' + L.map(function (r) {
-      return '<li data-h="' + r.slice(1, 4).join() + '"' + (goal.indexOf(r[0]) < 0 ? ' class="etc"' : '') + '><span>' + link(r[0]) + (goal.indexOf(r[0]) < 0 ? ' <small class="sub">난입</small>' : '') + (n > 1 && !flat ? '<span class="vh"> (' + PPL.slice(0, n).map(function (t, i) { return t + ' ' + r[i + 1].toLocaleString(); }).join(', ') + ')</span>' : '') + (r[4] ? '<small class="sub mul">공격력 ×' + r[4] + ', 부위 ×' + r[5] + '</small>' : '') + '</span><b>' + r[k + 1].toLocaleString() + '</b><i aria-hidden="true"><u style="transform:scaleX(' + (r[k + 1] / top).toFixed(4) + ')"></u></i></li>'; }).join('') + '</ul></div>';
+      return '<li data-h="' + r.slice(1, 4).join() + '" data-m="' + [0, 1, 2].map(function (i) { return mulOf(r, i).join(); }).join('|') + '"' + (goal.indexOf(r[0]) < 0 ? ' class="etc"' : '') + '><span>' + link(r[0]) + (goal.indexOf(r[0]) < 0 ? ' <small class="sub">난입</small>' : '') + (n > 1 && !flat ? '<span class="vh"> (' + PPL.slice(0, n).map(function (t, i) { return t + ' ' + r[i + 1].toLocaleString(); }).join(', ') + ')</span>' : '') + '</span><b>' + r[k + 1].toLocaleString() + '</b><i aria-hidden="true"><u style="transform:scaleX(' + (r[k + 1] / top).toFixed(4) + ')"></u></i><small class="mul">' + mulOf(r, k).map(function (v, i) { return '<span>' + MUL[i][0] + ' <em>×' + v + '</em></span>'; }).join(' ') + '</small></li>'; }).join('') + '</ul><p class="s sub">×는 이 임무의 배율입니다. 최종 계산식은 미확인입니다.</p></div>';
   }
   function ppl(b) {
     var box = b.closest('.hpx'), k = +b.dataset.v, L = qa('li', box), top = 0, t0 = 0, D0; ui.ppl = k;
     qa('.chips button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     var R = L.map(function (e) { var h = e.dataset.h.split(',').map(Number); top = Math.max(top, h[0], h[1], h[2]); return { n: q('b', e), u: q('u', e), from: +q('b', e).textContent.replace(/,/g, ''), to: h[k] }; });
     R.forEach(function (r) { var a = r.u.style.transform, z = 'scaleX(' + (r.to / top).toFixed(4) + ')'; r.u.style.transform = z; D0 = anim(r.u, [{ transform: a }, { transform: z }], 420); if (!D0) r.n.textContent = r.to.toLocaleString(); });
+    // 배율: 바뀐 값만 잠깐 짚어 준다
+    L.forEach(function (e) { var m = e.dataset.m.split('|')[k].split(','); qa('.mul em', e).forEach(function (t, i) { var v = '×' + m[i], up = +m[i] > +t.textContent.slice(1); if (t.textContent === v) return; t.textContent = v; anim(t, [{ background: up ? '#f6cfa0' : '#bfe5cf', transform: 'translateY(' + (up ? 5 : -5) + 'px)' }, { background: up ? '#f6cfa0' : '#bfe5cf', transform: 'none', offset: .3 }, { background: 'transparent', transform: 'none' }], 1000); }); });
     var id = box.hpId = (box.hpId || 0) + 1;
     if (D0) requestAnimationFrame(function step(t) { if (box.hpId !== id) return; t0 = t0 || t; var p = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - p, 3); R.forEach(function (r) { r.n.textContent = Math.round(r.from + (r.to - r.from) * e).toLocaleString(); }); if (p < 1) requestAnimationFrame(step); });
   }

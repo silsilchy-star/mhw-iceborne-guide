@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 import lxml.html as H
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = sys.argv[1].rstrip('/') + '/'
 D = json.loads(open(f'{ROOT}/docs/js/data.js', encoding='utf-8').read().split('=', 1)[1].rstrip().rstrip(';'))
-X = {x['id']: x for k in ('items', 'skills', 'armor', 'sets', 'bonuses') for x in D[k]}; nm = lambda i: X[i]['ko']
+X = {x['id']: x for k in ('items', 'skills', 'armor', 'sets', 'bonuses', 'locs', 'decos', 'weapons', 'charms') for x in D[k]}; nm = lambda i: X[i]['ko'] if i in X else i
 T = lambda e: re.sub(r'\s+', ' ', e.text_content()).strip(); raw = lambda e: H.tostring(e, encoding='unicode')
 num = lambda s: int(re.sub(r'[^\d-]', '', s) or 0); slots = lambda e: sorted(map(int, re.findall(r'slot_size_(\d)', raw(e))), reverse=True)
 def pages(d):
@@ -98,7 +98,7 @@ for i in D['items']:
     elif i['ko'] in K: bad.append((i['ko'], me, K[i['ko']]))
 put('아이템 레어도와 가격', ok, len(D['items']), bad)
 # 육질: 값 묶음이 원문에 있는지. 부위 이름은 원문이 영어라 --names로 따로 본다
-Mo = {m['ko']: m for m in D['monsters']}; ok = n = 0; bad = []; seen = set()
+MO = {m['id']: m['ko'] for m in D['monsters']}; ok = n = 0; bad = []; seen = set()
 KH = defaultdict(set)
 for t, d in pages('m'):
     for x in d.xpath('//table'):
@@ -112,7 +112,77 @@ for m in D['monsters']:
         for z in KH[m['ko']] - {tuple(z[1:]) for z in m['hz'] + m.get('hx', [])}:
             if any(z): bad.append((m['ko'], '원문에만 있음', z))
 put('몬스터 육질', ok, n, bad)
-for b in BAD[:60]: print('  ', *b)
+# 임무: 목표, 필드, 랭크, 보수금, 시간, 인원, 보수 표. 수레 횟수는 원문이 9번으로 적은 특수 임무를 미확인으로 두어 비교하지 않는다
+zz = lambda s: re.sub(r'[\s.。]', '', s); qn = lambda s: re.sub(r'^MHW ?이벤트 ?[:：] ?', '', s).strip()
+QP = defaultdict(list); ok = 0; bad = []; hn = hk = 0; hb = []; F = json.load(open(f'{ROOT}/source/quest_rewards_full.json', encoding='utf-8'))['quests']
+for t, d in pages('q'):
+    tb = d.xpath('//table'); m = re.match(r'(M?)★(\d+) (.*)', t)
+    if len(tb) < 2 or not m: continue
+    I = [T(r) for r in tb[0].xpath('.//tr')]; L = defaultdict(list); cur = None
+    for r in tb[1].xpath('.//tr'):
+        c = [T(x) for x in r.xpath('./*')]
+        if len(c) == 1: cur = c[0]; L[cur].append({})
+        elif c[0].isdigit(): L[cur][-1][int(c[0])] = [num(c[1])] + [float(x.lstrip('×')) for x in c[2:]]
+    R = Counter((re.sub(r' ×\d+$', '', c[0]), int(c[1][:-1])) for x in tb[2:] for r in x.xpath('.//tr') for c in [[T(y) for y in r.xpath('./*')]] if len(c) == 2 and re.fullmatch(r'\d+%', c[1]) and not re.search(r'[\d.]+cm$', c[0]))
+    g = lambda p, i=1: next((m_[i] for m_ in (re.search(p, x) for x in I) if m_), None); rk = next((m_ for m_ in (re.search(r'^(HR|MR) ?(\d+) 이상', x) for x in I) if m_), None)
+    QP[(qn(m[3]), m[1], int(m[2]))].append(([I[0], I[1], num(g(r'^([\d,]+)z 보수금') or ''), (int(rk[2]) + 1000 * (rk[1] == 'MR')) if rk else 1, num(g(r'제한시간은 (\d+)분') or ''), num(g(r'(\d)명까지') or '1')], L, R))
+for q in D['quests']:
+    P = QP.get((qn(q['ko']), 'M' if q['rank'] == 'MR' else '', q['star']))
+    if not P or not q.get('x'): continue
+    me = [q['obj'], X[q['loc']]['ko'], q['zenny'], (q.get('rk') or [None])[0], q['x'][0], q['x'][1]]; r = Counter((a[0], a[2]) for a in F.get(q['id'], {}).get('r', []))
+    if any(p[0] == me and p[2] == r for p in P): ok += 1
+    else: bad.append((q['ko'], me, [p[0] for p in P]))
+    for a in q['x'][4]:  # 체력 3칸과 배율 10칸
+        hn += 1
+        if any(v and [v[1][0], v[2][0], v[4][0], v[1][1], v[1][3], v[2][1], v[2][3], v[4][3], v[1][6], v[2][6], v[1][7], v[2][7], v[1][8]] == a[1:] for p in P for v in p[1].get(MO[a[0]], [])): hk += 1
+        else: hb.append((q['ko'], MO[a[0]], a))
+put('임무 조건과 보수', ok, len(D['quests']), bad); put('임무 몬스터의 체력과 배율', hk, hn, hb)
+# 스킬과 시리즈 스킬의 단계별 효과. 원문이 「발동」이라고만 적은 단계는 비교하지 못한 것으로 센다
+P = lambda f: H.parse(f'{S}p/{f}.html').getroot().xpath('//table'); td = lambda r: [T(x) for x in r.xpath('./td')]
+K = {}; ok = n = 0; bad = []
+for r in P('skilltrees')[0].xpath('.//tr'):
+    c = td(r)
+    if len(c) == 1: cur = c[0].replace(' ▣', ''); K.setdefault(cur, {})
+    elif len(c) == 2: K[cur][int(c[0][2:])] = c[1]
+sub = {i for b in D['bonuses'] for i, _ in b['eff']}
+for k, L in [(s['ko'], dict(enumerate(s['lv'], 1))) for s in D['skills'] if s['id'] not in sub or s['ko'] in K] + [(b['ko'], {l: X[i]['lv'][0] for i, l in b['eff']}) for b in D['bonuses']]:
+    for l, x in L.items():
+        n += 1; o = K.get(k, {}).get(l)
+        if o and zz(o) == zz(x): ok += 1
+        elif o is None: bad.append((k, l, x, o))
+put('스킬과 시리즈 스킬의 효과', ok, n, bad)
+# 조합, 납품 의뢰, 현상금. 이름은 원문 표기를 그대로 쓴다
+ref = lambda s: tuple(sorted((a.strip(), int(b)) for a, b in re.findall(r'(.+?) ×(\d+)', s))); mats = lambda L: tuple(sorted((nm(i), k) for i, k in L)); bad = []
+O = {(c[0].replace('자동 ', ''), tuple(sorted(x.strip() for x in c[2].split('＋')))) for c in map(td, P('crafting')[0].xpath('.//tr'))}
+M = [(nm(m[0]) + (f' ×{m[3]}' if m[3] > 1 else ''), tuple(sorted(nm(i) for i in m[1:3] if i))) for m in D['mix']]; bad += [m for m in M if m not in O]
+O = {(c[0], num(c[1]), ref(c[2]), c[3]) for x in P('deliveries') for c in map(td, x.xpath('.//tr'))}; M2 = [(d[0], d[1], mats(d[2]), d[3]) for d in D['deliv']]; bad += [m for m in M2 if m not in O]
+O = set()
+for c in map(td, P('bounties')[0].xpath('.//tr')): m = re.search(r'진행 상황 (\d+) ([\d,]+)pts', c[1]); O.add((re.sub(r'\W', '', c[0]), int(m[1]), num(m[2]), ref(c[2])))
+M3 = [(re.sub(r'\W', '', ('' if b[0] == '그밖' else b[0]) + (b[1] or '') + b[2]), b[3], b[4], mats(b[5])) for b in D['bounty']]; bad += [m for m in M3 if m not in O]
+n = len(M) + len(M2) + len(M3); put('조합, 납품 의뢰, 현상금', n - len(bad), n, bad)
+# 식사 스킬과 식재료, 동반자 장비, 특수 장비 슬롯, 연금
+O = {c[0]: zz(c[2]) for c in map(td, P('catskills')[0].xpath('.//tr[td]'))}; bad = [s for s in D['meal']['skills'] if O.get(s[0]) != zz(s[3])]; cur = None; O = set()
+for x, g in zip(P('foods'), ('고기', '어패류', '채소', None)):
+    for r in x.xpath('.//tr'):
+        c = [T(y) for y in r.xpath('./*')]
+        if len(c) == 1: cur = c[0]
+        else: O.add((cur if g else None, g, c[0]))
+M = [(a, g, f) for a, G in D['meal']['foods'].items() for g, L in G.items() for f in L]; bad += [m for m in M if m not in O and not any(o[2] == m[2] and o[1] is None for o in O)]
+n = len(D['meal']['skills']) + len(M); put('식사 스킬과 식재료', n - len(bad), n, bad)
+CW = {}; CA = {}
+for r in P('catseries')[0].xpath('.//tr'):
+    c = td(r); m = re.match(r'(.+?) (\d+)/(\d+)(.*)', c[1])
+    if m: v = m[4].split(); CW.setdefault(m[1], (int(m[2]), int(m[3]), *[next((num(x) for x in v if re.fullmatch(p, x)), 0) for p in (r'[+-]?\d+%', r'[+-]\d+', r'[\d,]+')]))
+    for x in re.findall(r'(\S.*?) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+)(?= |$)', c[2]): CA.setdefault(x[0], tuple(map(int, x[1:])))
+bad = [w for w in D['cat']['weapons'] if CW.get(w[0]) != (*w[1:5], w[5][1] if w[5] else 0)] + [a for a in D['cat']['armor'] if CA.get(a[0]) != (a[2], *a[3])]; n = len(D['cat']['weapons']) + len(D['cat']['armor']); put('동반자 장비 수치', n - len(bad), n, bad)
+O = {T(r.xpath('./td')[0]): slots(r) for r in P('specialtools')[0].xpath('.//tr')}; bad = [t['ko'] for t in D['tools'] if O.get(t['ko']) != sorted(t['slots'], reverse=True)]; put('특수 장비 슬롯', len(D['tools']) - len(bad), len(D['tools']), bad)
+A_, B_ = P('melder'); O = {c[0].replace('３', '3'): (num(c[1]), num(c[2])) for c in map(td, A_.xpath('.//tr')) if len(c) == 3 and c[0]}; bad = [o for o in D['meld']['out'] if O.get(nm(o[0])) != tuple(o[1:3])]; O = defaultdict(list); cur = None
+for r in B_.xpath('.//tr'):
+    c = [T(x) for x in r.xpath('./*')]
+    if len(c) == 1: cur = c[0]
+    else: O[cur].append(num(c[0]))
+bad += [m for m in D['meld']['mat'] if O.get(nm(m[0])) != [x[0] for x in m[1]]]; n = len(D['meld']['out']) + len(D['meld']['mat']); put('마카연금', n - len(bad), n, bad)
+for b in BAD[:90]: print('  ', *b)
 if '--write' in sys.argv:
     p = f'{ROOT}/source/coverage.json'; C = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'list': {}}
     for k, v in OUT.items(): C['list'][k] = [*v, *(C['list'].get(k, [0, 0, ''])[2:] or [''])]
