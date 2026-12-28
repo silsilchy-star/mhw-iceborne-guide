@@ -201,6 +201,8 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   T('움직임은 「동작 줄이기」를 지킴', [!/^\/\*[^]*?\*\/\s*@media\(prefers-reduced-motion:no-preference\)\{[^]*\}\s*$/.test(rd('../docs/css/motion.css'))]);
   { const c = rd('../docs/css/fx.css'), i = c.indexOf('@media(prefers-reduced-motion:no-preference)'); T('새 화면 동작도 「동작 줄이기」를 지킴', [i < 0 || /transition|animation|@keyframes/.test(c.slice(0, i))]); } }
 { const rd = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), head = rd('../source/item_base.csv').split(/\r?\n/).slice(1).filter(Boolean).map(l => (/^\d+,(?:"((?:[^"]|"")*)"|([^,]*))/.exec(l) || []).slice(1).find(v => v !== undefined)), en = new Set(D.items.map(i => i.en)), ix = Object.fromEntries(D.items.map(i => [i.id, i])), xi = JSON.parse(rd('../source/item_extra.json'));
+  T('고친 값 유지: 무페토-지바 파괴 후 앞발과 뒷발의 속성 육질', [['앞다리', 20], ['앞발', 10], ['뒷다리', 20], ['뒷발', 15]].map(([p, v]) => { const z = D.monsters.find(m => m.ko === '무페토-지바').hz.find(z => z[0] === p + ' (파괴 후)'); return !(z && z.slice(4, 9).every(x => x === v)) && p; }));
+  T('원문 대조율: 일치가 전체를 넘지 않고, 남은 차이에는 이유가 있음', D.cover.list.map(x => (!(x[1] > 0 && x[1] <= x[2]) || (x[1] < x[2] && !x[3])) && x[0]));
   T('육질이 없는 몬스터 없음', D.monsters.map(m => (!m.hz || !m.hz.length || m.hz.some(z => z.length !== 10 || z.slice(1).some(v => !Number.isInteger(v)))) && m.ko));
   const noKo = ['Watcher Lens', 'Nora Brave Trophy']; // PS4 한정 콜라보 소재. 한국어 이름을 확인하지 못함
   T('아이템 명부에 빠진 아이템 없음', head.filter(x => x && !en.has(x) && !noKo.includes(x)));

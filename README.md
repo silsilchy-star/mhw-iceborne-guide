@@ -51,6 +51,7 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 | 검사 | 확인하는 것 |
 |---|---|
 | `tools/audit_source.py` | `source/`의 원자료 표 20종, 21,162줄이 `data.js`에 빠짐없이 같은 값으로 실렸는지. 일부러 바꾼 값은 `source/audit_known.json`에 이유와 바꾼 값을 적는다 |
+| `tools/compare_kiranico.py` | 받아 둔 Kiranico 페이지와 `data.js`를 모든 칸에서 비교. 결과(`source/coverage.json`)는 「검증 기준」 화면의 원문 대조율에 나온다. 페이지가 저장소에 없으므로 `all.mjs`에는 들어 있지 않다. `a/`(방어구 세트), `w/`(무기), `i/`(아이템), `m/`(몬스터)와 `decos.html`, `armor.html`을 담은 폴더를 넘긴다 |
 | `tests/audit-self.py` | 표마다 값 하나를 일부러 틀리게 해서 위 대조 도구가 잡아내는지 |
 | `tests/validate.mjs` | 자료끼리의 모순, 해금 조건, 고친 값 유지 |
 | `tests/browser.cjs`, `qa.cjs`, `bot.cjs` | 화면 동작. `browser.cjs`는 `PART=1`부터 `PART=6`까지 나눌 수 있다 |

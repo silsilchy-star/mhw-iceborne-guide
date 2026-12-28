@@ -58,6 +58,10 @@ for x in __import__('csv').DictReader(open(f'{ROOT}/source/monster_hitzones.csv'
     SZ.setdefault(x['base_name_en'], []).append([{'Head': '머리', 'Body': '몸통', 'Horn': '뿔', 'Head / Body': '머리, 몸통'}.get(x['hitzone_en'], x['hitzone_en'])] + [int(x[c] or 0) for c in ('cut', 'impact', 'shot', 'fire', 'water', 'thunder', 'ice', 'dragon', 'ko')])
 for m in b['monsters']:
     if not m['large']: m['hz'] = SH.get(m['ko']) or SZ[m['en']]; assert all(z[0].split(' (')[0] in ('머리', '몸통', '뿔', '머리, 몸통') for z in m['hz']), m['ko']
+# 육질 보완 (source/hitzone_fix.json)
+for n, F in json.load(open(f'{ROOT}/source/hitzone_fix.json', encoding='utf-8'))['fix'].items():
+    m = next(m for m in b['monsters'] if m['ko'] == n); assert set(F) <= {z[0] for z in m['hz']}, n
+    m['hz'] = [y for z in m['hz'] for y in F.get(z[0], [z])]
 # 임무별 전체 보수표와 랭크 포인트, 보급물자 (source/quest_rewards_full.json). 앞에서 만든 보수는 이 표로 바꾼다
 QF = json.load(open(f'{ROOT}/source/quest_rewards_full.json', encoding='utf-8'))['quests']; BOX = []
 for i in b['items']: i['src'] = [s for s in i['src'] if not (s[0] == 'q' and s[1] in QF)]
@@ -119,6 +123,7 @@ xj = json.load(open(f'{ROOT}/source/extras.json', encoding='utf-8')); gid = {**{
 out['meld'] = {'out': [[gi(n), p, v] for n, p, v in xj['meld']['out']], 'mat': [[gi(n), v] for n, v in xj['meld']['mat']], 'lists': xj['meld']['lists']}
 out['cat'] = xj['cat']; out['pend'] = [[n, [[gi(i), c] for i, c in m], w] for n, m, w in xj['pendants']]
 out['deliv'] = [[n, p, [[iko[k], c] for k, c in m], g] for n, p, m, g in json.load(open(f'{ROOT}/source/deliveries.json', encoding='utf-8'))['list']]
+cv = json.load(open(f'{ROOT}/source/coverage.json', encoding='utf-8')); out['cover'] = {'date': cv['date'], 'list': [[k, *v] for k, v in cv['list'].items()]}
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')
 for n in ('engine', 'concepts'): shutil.copy(f'{ROOT}/tools/{n}.js', f'{ROOT}/docs/js/{n}.js')
