@@ -49,9 +49,19 @@ function makeFx(o) {
     var ks = []; m.hz.forEach(function (z) { states(z).forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); });
     var b = (ks.length > 1 ? ks.map(function (k) { return [k, k]; }) : []).concat(m.hx ? [['ib', '아이스본 값']] : []);
     return '<div class="zn"><h3>육질</h3>' + (b.length ? '<div class="chips" role="group" aria-label="육질 상태">' + [['', '전체']].concat(b).map(function (k, i) { return '<button type="button" data-a="zone" data-v="' + E(k[0]) + '" aria-pressed="' + !i + '">' + E(k[1]) + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="tw" tabindex="0" role="region" aria-label="육질 표"><table><thead><tr><th>부위</th><th>절단</th><th>타격</th><th>불</th><th>물</th><th>번개</th><th>얼음</th><th>용</th></tr></thead><tbody>' + m.hz.map(function (z) { return zrow(z); }).join('') +
+      '<div class="tw" tabindex="0" role="region" aria-label="육질 표"><table><thead><tr><th>부위</th>' + ['절단', '타격', '불', '물', '번개', '얼음', '용'].map(function (k, i) { return '<th aria-sort="none"><button type="button" class="zs" data-a="zsort" data-k="' + (i + 1) + '" title="' + k + ' 높은 순으로 정렬">' + k + '</button></th>'; }).join('') + '</tr></thead><tbody>' + m.hz.map(function (z) { return zrow(z); }).join('') +
       (m.hx || []).map(function (z) { return zrow(z, like(m, z[0])); }).join('') + '</tbody></table></div>' +
       (m.hx ? '<p class="s sub znote" hidden><b>작은 숫자</b>: 기본 값과의 차이<br>자료에 아이스본 표시가 붙은 값입니다. 적용되는 상황은 「미확인」</p>' : '') + '</div>';
+  }
+  // 열 이름을 누르면 그 값이 높은 부위부터 줄이 자리를 옮긴다. 한 번 더 누르면 원래 순서로 돌아간다
+  function zoneSort(b) {
+    var th = b.parentNode, tb = q('tbody', b.closest('table')), on = th.getAttribute('aria-sort') !== 'descending', k = +b.dataset.k, L = qa('tr', tb);
+    var was = L.map(function (e) { return e.getBoundingClientRect().top; }); L.forEach(function (e, i) { if (!e.dataset.i) e.dataset.i = i + 1; });
+    var at = function (e) { return parseInt(e.cells[k].textContent, 10); };
+    qa('th[aria-sort]', b.closest('tr')).forEach(function (e) { e.setAttribute('aria-sort', e === th && on ? 'descending' : 'none'); });
+    L.slice().sort(function (x, y) { return (on ? at(y) - at(x) : 0) || x.dataset.i - y.dataset.i; }).forEach(function (e) { tb.appendChild(e); });
+    qa('td.zk', tb).forEach(function (e) { e.classList.remove('zk'); }); if (on) L.forEach(function (e) { e.cells[k].classList.add('zk'); });
+    L.forEach(function (e, i) { var t = e.getBoundingClientRect().top; if (!e.hidden && t !== was[i]) anim(e, [{ transform: 'translateY(' + (was[i] - t) + 'px)' }, { transform: 'none' }], 340); });
   }
   function zone(b) {
     var box = b.closest('.zn'), v = b.dataset.v, L = qa('tbody tr', box), was = L.map(function (e) { return e.hidden ? null : e.getBoundingClientRect().top; });
@@ -287,5 +297,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, tough: tough, toughSort: toughSort, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, zoneSort: zoneSort, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, tough: tough, toughSort: toughSort, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

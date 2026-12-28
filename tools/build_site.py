@@ -52,6 +52,12 @@ for m, r, _, c, t in MF:
 for i in b['items']:  # 개체마다 표가 다른 소형 몬스터는 가장 높은 확률만 실려 있다
     for s in i['src']:
         if s[0] == 'm' and s[2] == 'MR' and s[3] == '본체 갈무리' and s[1] in (MI['가우시카'], MI['보와보와']): s[3] = '본체 갈무리(개체별 최고)'
+# 소형 몬스터 육질: 기본 자료(build_base.py)는 대형만 싣는다. 원자료에 없는 종은 source/small_hitzones.json
+SH = json.load(open(f'{ROOT}/source/small_hitzones.json', encoding='utf-8'))['list']; SZ = {}
+for x in __import__('csv').DictReader(open(f'{ROOT}/source/monster_hitzones.csv', encoding='utf-8')):
+    SZ.setdefault(x['base_name_en'], []).append([{'Head': '머리', 'Body': '몸통', 'Horn': '뿔', 'Head / Body': '머리, 몸통'}.get(x['hitzone_en'], x['hitzone_en'])] + [int(x[c] or 0) for c in ('cut', 'impact', 'shot', 'fire', 'water', 'thunder', 'ice', 'dragon', 'ko')])
+for m in b['monsters']:
+    if not m['large']: m['hz'] = SH.get(m['ko']) or SZ[m['en']]; assert all(z[0].split(' (')[0] in ('머리', '몸통', '뿔', '머리, 몸통') for z in m['hz']), m['ko']
 # 임무별 전체 보수표와 랭크 포인트, 보급물자 (source/quest_rewards_full.json). 앞에서 만든 보수는 이 표로 바꾼다
 QF = json.load(open(f'{ROOT}/source/quest_rewards_full.json', encoding='utf-8'))['quests']; BOX = []
 for i in b['items']: i['src'] = [s for s in i['src'] if not (s[0] == 'q' and s[1] in QF)]

@@ -43,11 +43,20 @@ python3 tools/adoption.py   # 공략 채택률
 python3 tools/build_site.py
 python3 tools/build_maps.py   # 월드맵 자료(docs/js/maps.js). build_site.py 다음에 실행
 python3 tools/build_layered.py   # 덧입는 장비 자료와 사진 주소(docs/js/layered-data.js). build_site.py 다음에 실행
-node tests/validate.mjs
-node tests/browser.cjs   # 나눠서 동시에: PART=1부터 PART=5까지 환경 변수로 지정
-node tests/qa.cjs   # 이용자 조작 회귀 검사
-node tests/bot.cjs   # AI 길잡이 검사(가짜 응답 사용)
+node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --quick이면 전체 화면 열기, 무작위 조작, 화면 밀림을 뺀다
 ```
+
+`tests/all.mjs`가 돌리는 검사는 하나씩 따로 실행할 수도 있다.
+
+| 검사 | 확인하는 것 |
+|---|---|
+| `tools/audit_source.py` | `source/`의 원자료 표 20종, 21,162줄이 `data.js`에 빠짐없이 같은 값으로 실렸는지. 일부러 바꾼 값은 `source/audit_known.json`에 이유와 바꾼 값을 적는다 |
+| `tests/audit-self.py` | 표마다 값 하나를 일부러 틀리게 해서 위 대조 도구가 잡아내는지 |
+| `tests/validate.mjs` | 자료끼리의 모순, 해금 조건, 고친 값 유지 |
+| `tests/browser.cjs`, `qa.cjs`, `bot.cjs` | 화면 동작. `browser.cjs`는 `PART=1`부터 `PART=6`까지 나눌 수 있다 |
+| `tests/crawl.cjs` | 모든 화면과 상세 창을 열어 빈 값, 표현, 넘침, 겹친 id |
+| `tests/monkey.cjs` | 무작위 조작 중 오류 |
+| `tests/shift.cjs` | 느린 기기에서 화면 밀림 |
 
 `docs/`가 그대로 배포되는 정적 사이트다. 서버나 빌드 도구 없이 열린다.
 

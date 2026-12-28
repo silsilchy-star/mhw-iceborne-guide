@@ -1,0 +1,51 @@
+{
+"item_base": {
+ "Watcher Lens": ["PS4 한정 콜라보 소재. 한국어 이름 미확인", "없음"],
+ "Nora Brave Trophy": ["PS4 한정 콜라보 소재. 한국어 이름 미확인", "없음"]
+},
+"weapon_base": {
+ "트윈플레임 db": ["원자료에 빠진 두 속성을 채움 (source/ko_extra.json)", [10, 322, 10, 0, [["poison", 270], ["fire", 270]], [1]]],
+ "쌍검 류노츠가이 db": ["원자료에 빠진 두 속성을 채움 (source/ko_extra.json)", [10, 336, 10, 0, [["poison", 300], ["fire", 300]], [1]]],
+ "게키류노츠가이 db": ["원자료에 빠진 두 속성을 채움 (source/ko_extra.json)", [12, 378, 15, 0, [["poison", 360], ["fire", 360]], [2]]]
+},
+"monster_hitzones": {
+ "케스토돈": ["암컷과 수컷을 나눔 (source/small_hitzones.json)", [[35, 35, 35, 25, 40, 25, 40, 10, 100], [50, 50, 50, 25, 40, 25, 40, 10, 100], [80, 80, 80, 25, 40, 25, 40, 10, 0], [80, 80, 80, 25, 40, 25, 40, 10, 0]]]
+},
+"quest_base": {
+ "베테랑 헌터의 철학 q67821": ["별 수를 고침 (source/ko_extra.json의 quest_star)", ["MR", 5, 36000]]
+},
+"같은 이름 armor": {
+ "다이버스노": ["원문에서도 하위와 상위 머리 이름이 같음", 2]
+},
+"monster_rewards": {
+ "네르기간테/HR/뿔 파괴/멸진룡의 큰뿔/1/97": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "네르기간테/HR/뿔 파괴/멸진룡의 보옥/1/3": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "모두를 멸하는 네르기간테/MR/뿔 파괴/섬멸의 억센큰뿔/1/97": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "모두를 멸하는 네르기간테/MR/뿔 파괴/고룡의 대보옥/1/3": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "라잔/MR/뿔 파괴/금사자의 억센뿔/1/100": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "라잔/MR/퀘스트 보수/금사자의 중어금니/1/32": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "라잔/MR/퀘스트 보수/금사자의 흑황모/1/23": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "무페토-지바/MR/뿔 파괴/명적룡의 억센뿔/1/93": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "무페토-지바/MR/뿔 파괴/지오니움 결정체/1/7": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "격앙 라잔/MR/뿔 파괴/나찰의 금강뿔/1/100": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "밀라보레아스/MR/뿔 파괴/흑룡의 사안/1/100": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "가우시카/MR/본체 갈무리/가우시카의 뿔/1/70": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "가우시카/MR/본체 갈무리/극상의 모피/1/65": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "보와보와/MR/본체 갈무리/그레이트 응급약/1/60": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "보와보와/MR/본체 갈무리/지급전용 휴대 식량/1/40": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "보와보와/MR/본체 갈무리/투척나이프/1/40": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "보와보와/MR/본체 갈무리/마비투척나이프/1/35": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "보와보와/MR/본체 갈무리/독투척나이프/1/35": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false],
+ "보와보와/MR/본체 갈무리/수면투척나이프/1/35": ["원문 표로 바꿈 (source/monster_rewards_fix.json)", false]
+},
+"quest_rewards": {
+ "q63051/격룡왕코인/1/5": ["원문 임무 보수표로 바꿈 (source/quest_rewards_full.json)", false],
+ "q66835/봉인된 구슬/1/1": ["원문 임무 보수표로 바꿈 (source/quest_rewards_full.json)", false],
+ "q66835/봉인된 구슬/1/100": ["원문 임무 보수표로 바꿈 (source/quest_rewards_full.json)", false],
+ "q67806/중갑옥/1/19": ["원문 임무 보수표로 바꿈 (source/quest_rewards_full.json)", false],
+ "q67834/영웅왕코인/1/1": ["원문 임무 보수표로 바꿈 (source/quest_rewards_full.json)", false]
+},
+"item_combination_list": {
+ "슬링어 음폭탄 40": ["한 번에 3개로 고침 (tools/build_base.py)", false]
+}
+}
