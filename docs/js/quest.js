@@ -20,5 +20,21 @@ function makeQuest(o) {
     if (!on || RM.matches || !u.animate) return; var y = t.getBoundingClientRect().bottom - 30, x = t.getBoundingClientRect().left + 40;
     [].forEach.call(u.children, function (e, i) { var r = e.getBoundingClientRect(); e.animate([{ opacity: 0, transform: 'translate(' + (x - r.left - 30) + 'px,' + (y - r.top) + 'px) scale(.3)' }, { opacity: 1, transform: 'translate(0,-8px) scale(1.03)', offset: .75 }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 140 + i * 60, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' }); });
   }
-  return { rewards: rewards, li: li, html: html, open: open };
+  // 몇 번이면 나올까: 한 번에 p%일 때 n번 안에 한 번 이상 나올 확률은 1-(1-p)^n
+  var SR = [], si = 0, tn = 10;
+  function need(p, c) { return Math.ceil(Math.log(1 - c) / Math.log(1 - p / 100) - 1e-9); }
+  function out() {
+    var p = SR[si][1], v = (1 - Math.pow(1 - p / 100, tn)) * 100;
+    return '<p class="trv" role="status"><b>' + (v > 99.9 && v < 100 ? '99.9' : v.toFixed(1)) + '%</b> <span>' + tn + '번 안에 한 번 이상 나올 확률</span></p><div class="trb" aria-hidden="true"><i style="transform:scaleX(' + (v / 100).toFixed(4) + ')"></i></div><p class="s">절반 확률 <b>' + need(p, .5) + '번</b>, 90% 확률 <b>' + need(p, .9) + '번</b></p>';
+  }
+  function tries(x) {
+    var seen = {}; SR = x.src.filter(function (s) { return (s[0] === 'm' && s[5] < 100 || s[0] === 'q' && s[3] > 0 && s[3] < 100) && !/최고/.test(s[3]); }).map(function (s) { return s[0] === 'm' ? [o.nm(s[1]) + ' ' + o.RK[s[2]] + ' / ' + s[3], s[5]] : ['「' + o.nm(s[1]) + '」 보수', s[3]]; }).sort(function (a, b) { return b[1] - a[1]; }).filter(function (r) { return seen[r[0]] ? 0 : seen[r[0]] = 1; }).slice(0, 20);
+    if (!SR.length) return ''; si = 0; tn = 10;
+    return '<h3>몇 번이면 나올까</h3><div class="tri"><label>입수처<select data-tri="s">' + SR.map(function (r, i) { return '<option value="' + i + '">' + E(r[0]) + ' ' + r[1] + '%</option>'; }).join('') + '</select></label><label>뽑는 횟수<input type="range" data-tri="n" min="1" max="100" value="10"></label><div class="tro">' + out() + '</div><p class="s sub">보수 한 칸, 갈무리 한 번을 1회로 셉니다.</p></div>';
+  }
+  document.addEventListener('input', function (e) {
+    var k = e.target.dataset && e.target.dataset.tri; if (!k) return; if (k === 's') si = +e.target.value; else tn = +e.target.value;
+    var b = e.target.closest('.tri').querySelector('.tro'), i = b.querySelector('i'), f = getComputedStyle(i).transform; b.innerHTML = out(); i = b.querySelector('i'); if (!RM.matches && i.animate) i.animate([{ transform: f }, { transform: i.style.transform }], { duration: 260, easing: 'ease-out' });
+  });
+  return { tries: tries, rewards: rewards, li: li, html: html, open: open };
 }

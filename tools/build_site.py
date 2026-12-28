@@ -42,6 +42,16 @@ for k, i, n in XT['reward']:
     L_[:] = [s for s in L_ if not (s[0] == 'q' and s[1] == i and s[3] == 100 and s[2] != n)]
     if o: o[0][3] = 100
     else: L_.append(['q', i, n, 100])
+# 몬스터 소재표 보완 (source/monster_rewards_fix.json): 바꿀 조건을 모두 지운 뒤 원문 표를 넣는다
+MF = json.load(open(f'{ROOT}/source/monster_rewards_fix.json', encoding='utf-8'))['tables']; MI = {m['ko']: m['id'] for m in b['monsters']}
+drop = {(MI[m], r, c) for m, r, c, _, _ in MF if c}
+for i in b['items']: i['src'] = [s for s in i['src'] if not (s[0] == 'm' and (s[1], s[2], s[3]) in drop)]
+for m, r, _, c, t in MF:
+    assert sum(x[2] for x in t) == 100, (m, c)
+    for i, n, p in t: byko[i]['src'].append(['m', MI[m], r, c, n, p])
+for i in b['items']:  # 개체마다 표가 다른 소형 몬스터는 가장 높은 확률만 실려 있다
+    for s in i['src']:
+        if s[0] == 'm' and s[2] == 'MR' and s[3] == '본체 갈무리' and s[1] in (MI['가우시카'], MI['보와보와']): s[3] = '본체 갈무리(개체별 최고)'
 # 임무별 전체 보수표와 랭크 포인트, 보급물자 (source/quest_rewards_full.json). 앞에서 만든 보수는 이 표로 바꾼다
 QF = json.load(open(f'{ROOT}/source/quest_rewards_full.json', encoding='utf-8'))['quests']; BOX = []
 for i in b['items']: i['src'] = [s for s in i['src'] if not (s[0] == 'q' and s[1] in QF)]

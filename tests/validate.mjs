@@ -171,6 +171,9 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   { const g = {}; D.items.forEach(i => i.src.forEach(s => { if (s[0] === 'q') (g[s[1]] = g[s[1]] || []).push(s); })); const F = JSON.parse(fs.readFileSync(new URL('../source/quest_rewards_full.json', import.meta.url), 'utf8')).quests;
     T('임무 보수: 확률 칸 합계가 100%', Object.entries(F).flatMap(([k, v]) => { const L = g[k] || [], z = L.reduce((a, s) => a + s[3], 0); return [L.length !== v.r.length && k + '칸', z % 100 && k + ' ' + z, L.length && !L.some(s => s[3] === 100) && k + '확정']; }));
     T('임무 보급물자와 랭크 포인트', D.quests.flatMap(q => F[q.id] ? [!(q.hrp >= 0) && q.id, !D.box[q.bx] && q.id, D.box[q.bx]?.some(s => !ix[s[0]] || !(s[1] > 0 && s[2] > 0)) && q.id] : [q.bx != null && q.id])); }
+  { const g = {}; D.items.forEach(i => i.src.forEach(s => { if (s[0] === 'm') { const k = s.slice(1, 4).join('/'); g[k] = (g[k] || 0) + s[5]; } }));
+    T('몬스터 소재표: 조건별 확률 합계가 100%', Object.entries(g).filter(([k, v]) => v !== 100 && !/최고\)$/.test(k) && !(v === 200 && /외투 파괴$/.test(k))).map(([k, v]) => k + ' ' + v));
+    T('눈 파괴와 양쪽 뿔 파괴를 뿔 파괴와 구분', [['흑룡의 사안', '눈 파괴'], ['멸진룡의 보옥', '양쪽 뿔 파괴'], ['환조룡옥', '갈무리/포획']].map(([k, c]) => !ko('items', k).src.some(s => s[3] === c) && k)); }
   T('격투대회와 챌린지의 확정 보수는 100%', [['디노코인', 'q3073'], ['쿠루루코인', 'q3001'], ['격투왕코인', 'q63001'], ['영웅왕코인', 'q63073']].map(([k, q]) => !ko('items', k).src.some(s => s[0] === 'q' && s[1] === q && s[3] === 100) && k));
   T('마스터 랭크 광석과 뼈: 채집점과 확률', ['엘트라이트광석', '완강한 중골', '멜랑주광석', '그라시스메탈', '얼어붙은 빙골'].map(k => !ko('items', k).src.some(s => s[0] === 'l' && s[2] === 'MR' && s[5] && s[6] > 0) && k));
   T('동료 탐험대 보수: 필드, 난이도, 확률', D.items.flatMap(i => i.src.filter(s => s[0] === 'p' && !(ix[s[1]] && s[3] <= s[4] && s[5] > 0 && s[6] > 0 && s[6] <= 100)).map(s => i.ko + s)).concat(D.items.filter(i => i.src.some(s => s[0] === 'p')).length < 300 && '아이템 수'));
