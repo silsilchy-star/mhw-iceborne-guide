@@ -22,6 +22,20 @@ function makeFx(o) {
     order(m, k).forEach(function (x, i) { var e = li[x[1]]; e.style.setProperty('--y', i); e.style.order = i; e.classList.toggle('hi', x[0] >= KIND[k][2]); q('i', e).style.width = Math.min(100, x[0]) + '%'; q('b', e).textContent = x[0]; });
   }
 
+  // ── 부위 내구도: 순서를 바꾸면 막대가 자리를 옮기고, 꼬리 절단 값은 같은 눈금에 따로 보인다
+  function tough(m) {
+    if (!m.tough) return ''; var L = m.tough.map(function (p) { return [p[0], p[1], 0]; }); if (m.cut) L.push(['꼬리 절단', m.cut, 1]);
+    var top = Math.max.apply(null, L.map(function (x) { return x[1]; })), all = m.cut ? o.cuts() : [], less = all.filter(function (v) { return v < m.cut; }).length, same = all.filter(function (v) { return v === m.cut; }).length;
+    return '<div class="prk tgh"><h3>부위 내구도</h3><p class="s"><b>숫자가 작을수록 빨리 부서집니다.</b>' + (m.cut ? ' 꼬리는 <b>절단 공격으로만 쌓이는 값 ' + m.cut.toLocaleString() + '</b>을 따로 채워야 잘립니다. (자를 수 있는 ' + all.length + '종 중 ' + (less + 1) + '번째로 작음' + (same > 1 ? ', 같은 값 ' + same + '종' : '') + ')' : ' 원문에 꼬리 절단 값이 없습니다.') + '</p>' +
+      '<div class="chips" role="group" aria-label="부위 순서"><button type="button" data-a="tough" data-k="0" aria-pressed="true">부위 순서</button><button type="button" data-a="tough" data-k="1" aria-pressed="false">작은 순서</button></div>' +
+      '<ul style="--n:' + L.length + '">' + L.map(function (x, i) { return '<li data-v="' + x[1] + '"' + (x[2] ? ' class="hi"' : '') + ' style="--y:' + i + ';order:' + i + '"><span>' + E(x[0]) + '</span><u aria-hidden="true"><i style="width:' + (x[1] / top * 100).toFixed(1) + '%"></i></u><b>' + x[1].toLocaleString() + '</b></li>'; }).join('') + '</ul>' +
+      '<p class="s sub">배율을 곱하기 전의 기본값입니다. 임무별 부위 배율은 퀘스트 상세에 있으며, 최종 계산식은 미확인입니다.</p></div>';
+  }
+  function toughSort(b) {
+    var box = b.closest('.tgh'), li = qa('li', box), k = +b.dataset.k; qa('button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    li.map(function (e, i) { return [k ? +e.dataset.v : i, i]; }).sort(function (a, c) { return a[0] - c[0] || a[1] - c[1]; }).forEach(function (x, y) { var e = li[x[1]]; e.style.setProperty('--y', y); e.style.order = y; if (e.animate && !RM.matches) q('i', e).animate([{ transform: 'scaleX(.3)' }, { transform: 'none' }], { duration: 360, delay: y * 28, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' }); });
+  }
+
   // ── 육질 표: 상태를 고르면 그 상태의 줄만 남고, 아이스본 값은 기본 값과의 차이를 함께 보인다
   var PLACE = ['위', '아래', '구분 미확인']; // 상태가 아니라 위치를 적은 괄호
   function states(z) { var p = /\(([^)]*)\)$/.exec(z[0]); p = p ? p[1].split(', ').filter(function (x) { return PLACE.indexOf(x) < 0; }) : []; return p.length ? p : ['기본']; }
@@ -52,7 +66,7 @@ function makeFx(o) {
     var L = x.x[4], n = x.x[1] > 2 ? 3 : x.x[1], top = Math.max.apply(null, L.map(function (r) { return Math.max(r[1], r[2], r[3]); })), k = Math.min(ui.ppl || 0, n - 1), flat = L.every(function (r) { return r[1] === r[2] && r[2] === r[3]; });
     var goal = x.goals.map(function (g) { return g.m; }); L = L.slice().sort(function (a, b) { return (goal.indexOf(b[0]) >= 0) - (goal.indexOf(a[0]) >= 0); });
     return '<div class="hpx"><h3>몬스터 체력</h3>' + (n > 1 && !flat ? '<div class="chips" role="group" aria-label="참가 인원">' + PPL.slice(0, n).map(function (t, i) { return '<button type="button" data-a="ppl" data-v="' + i + '" aria-pressed="' + (i === k) + '">' + t + '</button>'; }).join('') + '</div>' : '') + '<ul>' + L.map(function (r) {
-      return '<li data-h="' + r.slice(1).join() + '"' + (goal.indexOf(r[0]) < 0 ? ' class="etc"' : '') + '><span>' + link(r[0]) + (goal.indexOf(r[0]) < 0 ? ' <small class="sub">난입</small>' : '') + (n > 1 && !flat ? '<span class="vh"> (' + PPL.slice(0, n).map(function (t, i) { return t + ' ' + r[i + 1].toLocaleString(); }).join(', ') + ')</span>' : '') + '</span><b>' + r[k + 1].toLocaleString() + '</b><i aria-hidden="true"><u style="transform:scaleX(' + (r[k + 1] / top).toFixed(4) + ')"></u></i></li>'; }).join('') + '</ul></div>';
+      return '<li data-h="' + r.slice(1, 4).join() + '"' + (goal.indexOf(r[0]) < 0 ? ' class="etc"' : '') + '><span>' + link(r[0]) + (goal.indexOf(r[0]) < 0 ? ' <small class="sub">난입</small>' : '') + (n > 1 && !flat ? '<span class="vh"> (' + PPL.slice(0, n).map(function (t, i) { return t + ' ' + r[i + 1].toLocaleString(); }).join(', ') + ')</span>' : '') + (r[4] ? '<small class="sub mul">공격력 ×' + r[4] + ', 부위 ×' + r[5] + '</small>' : '') + '</span><b>' + r[k + 1].toLocaleString() + '</b><i aria-hidden="true"><u style="transform:scaleX(' + (r[k + 1] / top).toFixed(4) + ')"></u></i></li>'; }).join('') + '</ul></div>';
   }
   function ppl(b) {
     var box = b.closest('.hpx'), k = +b.dataset.v, L = qa('li', box), top = 0, t0 = 0, D0; ui.ppl = k;
@@ -73,7 +87,7 @@ function makeFx(o) {
   }
   function guard(m) {
     var A = Object.keys(m.ail || {}); if (!A.length) return ''; var have = o.have();
-    return '<div class="gd" data-m="' + m.id + '"><h3>공격 대비</h3><div class="chips" role="group" aria-label="몬스터의 공격">' + A.map(function (k, i) { var g = guardOf(m, k), ok = have && g.n && (have[g.s] || 0) >= g.n; return '<button type="button" data-a="guard" data-k="' + k + '" aria-pressed="' + !i + '">' + g.name + (ok ? ' <span aria-label="대비 완료">✓</span>' : '') + '</button>'; }).join('') + '</div><div class="gdb" aria-live="polite">' + guardBody(m, A[0], have) + '</div></div>';
+    return '<div class="gd" data-m="' + m.id + '"><h3>공격 대비</h3><div class="chips" role="group" aria-label="몬스터의 공격">' + A.map(function (k, i) { var g = guardOf(m, k), ok = have && g.n && (have[g.s] || 0) >= g.n; return '<button type="button" data-a="guard" data-k="' + k + '" aria-pressed="' + !i + '">' + g.name + (ok ? ' <span aria-label="대비 완료">✓</span>' : '') + '</button>'; }).join('') + '</div><div class="gdb" aria-live="polite">' + guardBody(m, A[0], have) + '</div>' + (m.rock ? '<p class="s"><b>그 밖</b>: ' + E(m.rock) + '</p>' : '') + '</div>';
   }
   function guardPick(b) {
     var box = b.closest('.gd'), body = q('.gdb', box); qa('.chips button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
@@ -273,5 +287,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { slide: slide, parts: parts, zones: zones, zone: zone, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, tough: tough, toughSort: toughSort, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

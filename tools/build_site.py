@@ -65,6 +65,14 @@ PX = json.load(open(f'{ROOT}/source/patch_quests_monsters.json', encoding='utf-8
 for m in b['monsters']:
     if m['id'] in PX['ail']: assert not m['ail'], m['id']; m['ail'] = PX['ail'][m['id']]
     for k in PX['ailCut'].get(m['id'], []): del m['ail'][k]  # 원자료의 잘못
+MP = json.load(open(f'{ROOT}/source/monster_parts.json', encoding='utf-8'))
+for m in b['monsters']:
+    for k, o in (('part', 'tough'), ('sever', 'cut'), ('gl', 'gl')):
+        if m['id'] in MP[k]: m[o] = MP[k][m['id']]
+    if m['id'] in PX['rock']: m['rock'] = PX['rock'][m['id']]
+for q in b['quests']:  # 체력 줄 끝에 [공격력 배율, 부위 배율]을 붙인다
+    for r in (q.get('x') or [0] * 5)[4] or []:
+        r += MP['mul'].get(q['id'], {}).get(r[0], [])
 CR = json.load(open(f'{ROOT}/source/crowns.json', encoding='utf-8'))
 for m in b['monsters']:
     if m['id'] in CR['size']: m['size'] = CR['size'][m['id']]; m['cr'] = CR['quests'].get(m['id'], [])

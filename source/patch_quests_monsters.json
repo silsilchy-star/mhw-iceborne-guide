@@ -12,6 +12,7 @@
   "m142": {"roar": "large", "tremor": "small", "thunderblight": "TRUE"},
   "m143": {"roar": "large", "wind": "small", "fireblight": "TRUE", "blastblight": "TRUE"}
  },
+ "rock": {"m38": "바위 던지기: 바위에 따라 불, 물, 얼음 속성 피해", "m112": "바위 던지기: 바위에 따라 불, 물, 얼음 속성 피해", "m119": "바위 던지기: 바위에 따라 불, 물, 얼음 속성 피해", "m129": "바위 던지기: 바위에 따라 불, 물, 얼음 속성 피해", "m135": "바위 던지기: 바위에 따라 불, 물, 얼음 속성 피해", "m30": "일부 물기 공격에 마비 (조건 미확인)", "m124": "일부 물기 공격에 마비 (조건 미확인)"},
  "ailCut": {"m35": ["fireblight"]},
  "_ail": "m140 https://game8.co/games/Monster-Hunter-World/archives/292602 와 https://mhw-db.com (풍압 크기는 표기가 달라 미확인), m142와 m143 https://game8.co/games/Monster-Hunter-World/archives/292600 , https://game8.co/games/Monster-Hunter-World/archives/292601 (검색 결과로 확인. 어느 주소가 어느 몬스터인지는 열어 보지 못함), m143 https://altema.jp/mhw/hazeruburaki . ailCut은 Kiranico 공격 표와 mhw-db에 모두 없는 피해"
 }

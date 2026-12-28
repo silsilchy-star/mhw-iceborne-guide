@@ -151,3 +151,5 @@
 .crw{display:grid;gap:10px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:4px}.crw dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}.crw dt{font-size:14px}.crw dd{margin:0;font-weight:700;overflow-wrap:anywhere}.crb{position:relative}.crz{position:relative;height:18px;background:var(--line);border-radius:9px;overflow:hidden}.crz i{position:absolute;top:0;bottom:0}.crz .g{background:#d9a520}.crz .s{background:#9fb0b5}.crz u{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink);transition:left .18s ease-out}.crr{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent)}.cro{min-height:28px;font-size:18px}.cro b{display:inline-block}.crp{white-space:nowrap}.bnt .crp{font-size:14px}
 @media(prefers-reduced-motion:reduce){.crz u{transition:none}}
 .crq li{flex-wrap:wrap}.crq li>span:first-child{flex:1 1 12em;min-width:0}.crq .crp{margin-left:auto}
+/* 부위 내구도 */
+.tgh{margin-top:18px}.tgh li{grid-template-columns:minmax(104px,38%) minmax(0,1fr) 48px}.tgh i{transform-origin:left}.mul{display:block}
