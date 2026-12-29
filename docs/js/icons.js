@@ -28,7 +28,7 @@
     arms: '<path d="M14 6h16l2 20-4 6v10H16V32l-4-6z"/><path d="M13 24h18M21 32v9"/>', waist: '<path d="M7 13h34v8H7zM12 21l-4 19h12l4-14 4 14h12l-4-19"/>', legs: '<path d="M13 6h12l-1 20 2 8 12 3v5H13l1-14z"/><path d="M14 26h10"/>',
     charm: '<path d="M14 5l10 14L34 5"/><path d="M24 19l10 9-10 15-10-15z"/>', deco: '<path d="M12 8h24l8 11-20 23L4 19z"/><path d="M4 19h40M17 19l7 22 7-22-7-11z" stroke-width="2"/>',
     search: '<circle cx="21" cy="21" r="13"/><path d="M31 31l11 11"/>', x: '<path d="M11 11l26 26M37 11L11 37"/>', check: '<path d="M8 25l11 12L41 11" stroke-width="6"/>', left: '<path d="M30 8L14 24l16 16"/>', right: '<path d="M18 8l16 16-16 16"/>', up: '<path d="M24 41V8M10 21L24 7l14 14"/>', down: '<path d="M9 17l15 15 15-15"/>',
-    setup: '<path d="M8 41L34 10M30 8l11-1-1 11M7 33l8 8M18 20L8 8"/>', layered: '<path d="M17 7l7 5 7-5 11 7-5 9-5-3v21H16V20l-5 3-5-9z"/><path d="M24 12v29M20 41h8"/>', map: '<path d="M5 11l12-5 14 6 12-5v30l-12 5-14-6-12 5zM17 6v30M31 12v30"/>', hunt: '<path d="M9 6h26a4 4 0 014 4v32H13a4 4 0 01-4-4z"/><path d="M16 17l3 3 5-6M28 17h5M16 30l3 3 5-6M28 30h5"/>', farm: '<path d="M24 5l5 12 13 1-10 8 3 13-11-7-11 7 3-13L6 18l13-1z"/>',
+    setup: '<path d="M8 41L34 10M30 8l11-1-1 11M7 33l8 8M18 20L8 8"/>', dex: '<path d="M7 8c6-2 12-1 17 3 5-4 11-5 17-3v31c-6-2-12-1-17 3-5-4-11-5-17-3zM24 11v31"/><path d="M31 21c4-3 6 1 3 5-2 2-4 1-4-1M13 19h6M13 26h6" stroke-width="2.4"/>', layered: '<path d="M17 7l7 5 7-5 11 7-5 9-5-3v21H16V20l-5 3-5-9z"/><path d="M24 12v29M20 41h8"/>', map: '<path d="M5 11l12-5 14 6 12-5v30l-12 5-14-6-12 5zM17 6v30M31 12v30"/>', hunt: '<path d="M9 6h26a4 4 0 014 4v32H13a4 4 0 01-4-4z"/><path d="M16 17l3 3 5-6M28 17h5M16 30l3 3 5-6M28 30h5"/>', farm: '<path d="M24 5l5 12 13 1-10 8 3 13-11-7-11 7 3-13L6 18l13-1z"/>',
     smoke: '<path d="M17 42h14l-2-16H19z"/><path d="M24 21c-6-4 5-7 0-14M33 22c-4-3 3-5 0-10M15 22c-4-3 3-5 0-10"/>',
     item: '<path d="M16 6h16M18 6v9L9 33c-2 5 1 9 6 9h18c5 0 8-4 6-9l-9-18V6"/><path d="M13 29h22"/>', star: '<path d="M24 5l6 12 13 2-10 9 3 14-12-7-12 7 3-14L5 19l13-2z" ' + f + '/>', walk: '<path d="M10 38c6-1 6-8 12-9s7-7 6-11"/><path d="M28 6c6 0 9 4 9 8 0 5-9 13-9 13s-9-8-9-13c0-4 3-8 9-8z"/>', link: '<path d="M20 28l8-8M17 21l-6 6a7 7 0 0010 10l6-6M31 27l6-6a7 7 0 00-10-10l-6 6"/>'
   };
@@ -48,11 +48,13 @@
   }, true);
   var wpn; function WPN() { if (!wpn) { wpn = {}; window.MHW.weapons.forEach(function (w) { wpn[w.id] = w; }); } return wpn; }
   var fr; function frees() { if (!fr) { fr = {}; window.MHW.armor.concat(window.MHW.sets).forEach(function (a) { if (a.free || !(window.GuideArt && window.GuideArt[a.id])) fr[a.id] = a; }); } return fr; }
+  var lf; function LF() { if (!lf) { lf = {}; window.MHW.items.forEach(function (i) { if (i.life) lf[i.id] = i; }); } return lf; }
   function entry(x) {
     if (!x) return '';
     var id = x.id || x, f = frees()[id];
     if (/^t\d/.test(id)) return s(P[/^t(3|12|18)$/.test(id) ? 'smoke' : 'layered']);
     // 그림이 없는 방어구는 부위 등급 아이콘을 쓴다. 세트는 상의
+    if (window.DexArt && LF()[id]) return '<i class="ic dxic" aria-hidden="true">' + window.DexArt.svg(LF()[id]) + '</i>';
     return f ? kind(f.part || 'chest', f.rar || 6).replace('tile ty', 'tile ty in') : tile(id, '');
   }
   function symbol(k) {

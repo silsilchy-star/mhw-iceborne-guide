@@ -169,7 +169,7 @@ def wrap(css, used):
 
 def main():
     used, out, roots = set(), {}, {}
-    order = ['site', 'guild', 'hunt-road', 'timeline', 'motion', 'board', 'fx', 'bot']
+    order = ['site', 'guild', 'hunt-road', 'timeline', 'motion', 'board', 'fx', 'dex', 'bot']
     for f in order:
         p = os.path.join(R, f + '.css'); src = open(p, encoding='utf8').read(); raw = unwrap(src); out[p] = (src, wrap(raw, used))
         for m in re.finditer(r':root\{([^{}]*)\}', raw):

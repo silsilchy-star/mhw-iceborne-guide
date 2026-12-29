@@ -300,8 +300,9 @@ for n, i in list(items.items()):
     b_ = base.get(n, {}); c_ = CAT.get(b_.get('subcategory')) or CAT.get(b_.get('category'))
     IT.append(dict(id=i, en=n, ko=name(kI, n, 'item'), rar=I(b_.get('rarity', '')), ord=iord.get(n), src=ss, **({'cat': c_} if c_ else {}), **{k: I(b_[v]) for k, v in (('max', 'carry_limit'), ('sell', 'sell_price'), ('pts', 'points')) if b_.get(v)}))
 # 환경 생물: 포획용 그물이나 낚시로 잡는 생물. life = [종류, 희귀 여부, 잡는 요령, 필드별 구역]
+# dx = {r 레어도, ib 아이스본 생물, t 시간대, w 날씨, d 자료마다 다른 항목, q 다른 조건, h 잡는 요령, x 자료 차이, s 근거, b 목록에 적는 짧은 조건}. t와 w는 []이면 가리지 않고, 없거나 null이면 미확인
 for e in json.load(open(f'{ROOT}/source/endemic.json', encoding='utf-8'))['list']:
-    IT.append(dict(id=item(e['en']), en=e['en'], ko=e['ko'], rar=None, ord=None, src=[['t', '낚시로 잡기' if e['kind'] == '물고기' else '포획용 그물로 잡기']], cat='환경 생물', life=[e['kind'], e['rare'], e['tip'], e['hab']]))
+    IT.append(dict(id=item(e['en']), en=e['en'], ko=e['ko'], rar=None, ord=None, src=[['t', '낚시로 잡기' if e['kind'] == '물고기' else '포획용 그물로 잡기']], cat='환경 생물', life=[e['kind'], e['rare'], e['tip'], e['hab']], dx={'r': e['rar'], 'ib': e['ib'], **e.get('cond', {})}))
 mix = [[item(x['result']), item(x['first']), item(x['second']) if x['second'] else None, 3 if x['result'] == 'Screamer Pod' else I(x['quantity']), 0 if int(x['id']) < 29 or int(x['id']) in (99, 100, 101) else 1 if int(x['id']) < 50 or 50 < int(x['id']) < 55 else 2] for x in combo]
 out = dict(mix=mix, monsters=M, quests=list(Q.values()), items=IT, skills=list(skills.values()), bonuses=list(bon.values()), sets=sets, armor=armor, charms=charm, weapons=weap, decos=deco, tools=tools, locs=list(loc.values()))
 # 커스텀 강화까지 마친 최대 방어력

@@ -8,7 +8,7 @@ var kind = function (id) { return KIND[id.replace(/\d.*$/, '')] || '자료'; }, 
 var BLOCK = /^(LI|TR|P|H\d|DT|DD|DIV|SECTION|SUMMARY|UL|BR)$/;
 function plain(html) {
   var doc = new DOMParser().parseFromString(html, 'text/html'), out = '';
-  (function walk(n) { if (n.nodeType === 3) { out += n.nodeValue; return; } if (n.nodeType !== 1 || /^(SVG|IMG|SCRIPT|INPUT|SELECT)$/i.test(n.tagName) || n.dataset.a === 'inspect' || n.classList.contains('gpic')) return;
+  (function walk(n) { if (n.nodeType === 3) { out += n.nodeValue; return; } if (n.nodeType !== 1 || /^(SVG|IMG|SCRIPT|INPUT|SELECT)$/i.test(n.tagName) || n.dataset.a === 'inspect' || n.classList.contains('gpic') || n.classList.contains('dxs')) return;
     if (BLOCK.test(n.tagName)) out += '\n'; n.childNodes.forEach(walk); var id = n.dataset.s; if (id && isId(id)) out += '[[' + id + ']]'; if (/^T[DH]$/.test(n.tagName)) out += ' | '; if (BLOCK.test(n.tagName)) out += '\n'; })(doc.body);
   return out.replace(/[ \t]+/g, ' ').replace(/ ?\n[ \n]*/g, '\n').trim(); }
 function cut(t, n) { return t.length > n ? t.slice(0, n) + '\n(뒷부분 생략. 여기에 없는 내용은 없다고 단정하지 말 것)' : t; }

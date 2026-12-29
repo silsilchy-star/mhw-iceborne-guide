@@ -115,6 +115,7 @@ assert all(m in {x['id'] for x in b['monsters']} for t in ('top', 'low') for w i
 out = dict(box=BOX, pop={k: v for k, v in HR.items() if k[0] != '_'}, community=com, uni=uni, boss=boss, adopt=adopt, meta=dict(built=str(datetime.date.today()), eventChecked=ver, issues={k: v for k, v in iss.items() if k.startswith('ko:')}), stages=stages, W=W, tips=tips, farm=farm, field=field, pairs=pairs, loadouts=lo, **b)
 os.makedirs(f'{ROOT}/docs/js', exist_ok=True)
 iko = {i['ko']: i['id'] for i in out['items'] if i['ko']}  # 납품 의뢰: [이름, 조사 포인트, [[재료, 개수]], 얻는 것]
+out['dexsrc'] = json.load(open(f'{ROOT}/source/endemic.json', encoding='utf-8'))['cond_src']
 cj = json.load(open(f'{ROOT}/source/canteen.json', encoding='utf-8')); lko = {i['ko']: i['id'] for i in out['items'] if i.get('life')}
 out['meal'] = {'skills': cj['skills'], 'foods': cj['foods']}
 def crit(t):  # 현상금 제목에 나온 환경 생물
