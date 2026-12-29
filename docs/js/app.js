@@ -724,7 +724,7 @@ qr.addEventListener('mousedown', function (e) { e.preventDefault(); }); qr.addEv
 // 첫 검색이 늦지 않도록 한가할 때 목록을 미리 만든다
 (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(index, { timeout: 4000 });
 document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' || e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (sheetOn) return; qi.focus(); qi.select(); } else if (e.key === 'Escape' && sheetOn) dismiss(); else if (e.key === 'Tab' && sheetOn) { var f = $$('button,a[href],input,summary,[tabindex="0"]', $('#sheet')).filter(function (x) { return x.checkVisibility ? x.checkVisibility() : x.offsetParent; }), a = document.activeElement; if (e.shiftKey && (a === f[0] || a === $('#sheet section'))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } });
-var DEX = MHWDex({ D: D, X: X, E: E, N: N, IC: IC, V: V, mem: mem, save: save, url: url, li: li, say: say, zones: lifeSec });
+var DEX = MHWDex({ D: D, X: X, E: E, N: N, nm: nm, IC: IC, V: V, mem: mem, save: save, url: url, li: li, say: say, zones: lifeSec, spots: function (id) { return MAP.spots(id); } });
 var LAY = MHWLayeredPage({ X: X, best: best, E: E, N: N, nm: nm, IC: IC, V: V, mem: mem, save: save, url: url, star: star, rkTx: rkTx, qState: qState, title: function () { document.title = LAY.title() + ' — 빛기의 사냥 수첩'; } });
 var THEME = MHWTheme({ mem: mem, save: save });
 var PHOTO = MHWGearPhoto({ D: D, X: X, E: E, nm: nm, IC: IC, credit: LAY.credit });
