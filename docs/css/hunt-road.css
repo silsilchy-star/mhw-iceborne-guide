@@ -11,7 +11,7 @@
 .trail [hidden]{display:none!important}
 .trail-index a:hover{background:var(--b_e6ebd7,#e6ebd7)}
 .trail-index a[aria-current]{background:var(--b_d6ead5,#d6ead5);box-shadow:inset 5px 0 #196647}
-.trail-index small{display:block;font-size:13px;color:var(--t_455950,#455950);margin-top:2px;font-variant-numeric:tabular-nums}
+.trail-index small{display:block;font-size:14px;color:var(--t_455950,#455950);margin-top:2px;font-variant-numeric:tabular-nums}
 .trail-index b{font-size:16px;line-height:1.3}
 .trail-index .mi,.trail-index .mi .tile{height:56px;width:56px;flex:none}
 .trail-ok{margin-left:auto;color:var(--t_126447,#126447);font-weight:800}
@@ -41,7 +41,7 @@
 .trail-loot button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-top:1px solid var(--line);min-height:48px}
 .trail-loot button b{margin-left:auto}.trail-loot .tile{width:36px;height:36px}
 .trail :focus-visible{outline:3px solid var(--e_d58a1c,#d58a1c);outline-offset:-3px}
-@media(max-width:800px){.trail{padding:12px}.trail-grid{display:block}.trail-grid aside{display:none}.trail-mon .mi,.trail-mon .mi .tile{width:88px;height:88px}.trail-mon{gap:12px}.trail-detail{padding:12px}.trail-detail dl{grid-template-columns:74px minmax(0,1fr)}.trail-nav{grid-template-columns:44px minmax(0,1fr) 44px;padding:4px}.trail-nav>:is(a,button){min-height:52px}#trail-select{gap:3px 6px}#trail-select b{font-size:17px}#trail-select small{flex-basis:100%;font-size:12px}.trail-index a{gap:6px;padding:6px}.trail-index .mi,.trail-index .mi .tile{width:44px;height:44px}.trail-heading h1{font-size:19px}}
+@media(max-width:800px){.trail{padding:12px}.trail-grid{display:block}.trail-grid aside{display:none}.trail-mon .mi,.trail-mon .mi .tile{width:88px;height:88px}.trail-mon{gap:12px}.trail-detail{padding:12px}.trail-detail dl{grid-template-columns:74px minmax(0,1fr)}.trail-nav{grid-template-columns:44px minmax(0,1fr) 44px;padding:4px}.trail-nav>:is(a,button){min-height:52px}#trail-select{gap:3px 6px}#trail-select b{font-size:17px}#trail-select small{flex-basis:100%;font-size:13px}.trail-index a{gap:6px;padding:6px}.trail-index .mi,.trail-index .mi .tile{width:44px;height:44px}.trail-heading h1{font-size:19px}}
 
 .trail-nav>a{text-decoration:none}.trail-index a[aria-current=step] b{color:var(--t_124531,#124531)}
 

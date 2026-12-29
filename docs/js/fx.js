@@ -98,7 +98,7 @@ function makeFx(o) {
   function guardBody(m, k, have) {
     var g = guardOf(m, k); if (!g.n) return '<p class="s"><b>' + g.name + '</b>: ' + (g.tx === '?' ? '자료마다 크기가 달라 필요한 레벨은 미확인입니다.' : '막는 스킬은 미확인입니다.') + '</p>';
     var now = have ? Math.min(have[g.s] || 0, 9) : null, p = ''; for (var i = 1; i <= g.n; i++) p += '<i style="--i:' + i + '"' + (now >= i && have ? ' class="on"' : '') + '></i>';
-    return '<p>' + o.li(g.s) + ' <b>Lv' + g.n + '</b> <span class="gdp" aria-hidden="true">' + p + '</span></p><p class="s">' + E(o.X[g.s].lv[g.n - 1]) + '</p>' + (have ? '<p class="s"><b class="' + (now >= g.n ? 'pos' : 'neg') + '">' + (now >= g.n ? '대비 완료' : '대비 부족') + '</b> / 지금 보는 세팅 Lv' + now + '</p>' : '');
+    return '<p>' + o.li(g.s) + ' <b>Lv' + g.n + '</b>' + (have ? ' <span class="gdp" aria-hidden="true">' + p + '</span>' : '') + '</p><p class="s">' + E(o.X[g.s].lv[g.n - 1]) + '</p>' + (have ? '<p class="s"><b class="' + (now >= g.n ? 'pos' : 'neg') + '">' + (now >= g.n ? '대비 완료' : '대비 부족') + '</b> / 지금 보는 세팅 Lv' + now + '</p>' : '');
   }
   function guard(m) {
     var A = Object.keys(m.ail || {}); if (!A.length) return ''; var have = o.have();
