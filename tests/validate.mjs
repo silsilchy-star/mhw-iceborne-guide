@@ -115,6 +115,10 @@ T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323'
   // 환경 생물: 이름과 구역이 모두 있고, 지도 필드의 구역은 지도 자료와 같아야 한다
   const LF = D.items.filter(i => i.life);
   T('환경 생물 98종의 이름, 종류, 구역', LF.length === 98 ? LF.map(i => (!/[가-힣]/.test(i.ko) || !i.life[0] || !Object.keys(i.life[3]).length || (i.life[1] && !i.life[2])) && i.ko) : ['수 ' + LF.length]);
+  { const O = ['수수께끼의 구슬', '빛나는 구슬', '낡은 구슬', '풍화된 구슬', '태고의 구슬', '각인된 구슬', '봉인된 구슬'].map(n => D.items.find(i => i.ko === n)), R = D.decos.filter(d => d.rate);
+    T('장식주: 구슬마다 감정 확률의 합이 100%', O.map((o, i) => { const s = R.reduce((n, d) => n + d.rate[i], 0); return Math.abs(s - 100) > 1 && o.ko + s; }));
+    T('장식주: 희귀도와 입수 방법', [D.decos.length !== 405, ...D.decos.map(d => (!d.sk.length || !(d.rar >= 5 && d.rar <= 12) || (d.rate && d.rate.length !== 7)) && d.ko)]);
+    T('장식주: 구슬 입수처가 모두 이어짐', O.flatMap(o => o.src.map(s => (s[0] === 'q' || s[0] === 'm') && !ix[s[1]] && !D.quests.some(q => q.id === s[1]) && !D.monsters.some(m => m.id === s[1]) && o.ko + s[1]))); }
   { const w = {}, src = D.dexsrc, TM = ['dawn', 'day', 'dusk', 'night'], qn = new Set(D.quests.map(q => q.ko)); new Function('window', fs.readFileSync(new URL('../docs/js/dex-art.js', import.meta.url), 'utf8'))(w);
     T('생태 도감: 98종 모두 그림이 있고 서로 다름', [...LF.map(i => !w.DexArt.has(i.en) && i.ko), new Set(LF.map(i => w.DexArt.svg({ en: i.en, id: 'x' }))).size !== 98, LF.some(i => /undefined|NaN/.test(w.DexArt.svg(i)))]);
     T('생태 도감: 희귀 30종의 출현 조건과 근거', [LF.filter(i => i.life[1]).length !== 30, ...LF.filter(i => i.life[1]).map(i => { const c = i.dx; return (!('t' in c) || !('w' in c) || !(c.q.length + c.h.length) || !c.s.length) && i.ko; })]);
@@ -203,7 +207,7 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   T('커스텀 강화 후 방어력은 강화 최대보다 높음', D.armor.map(a => a.dx && a.dx <= a.df[1] && a.ko).concat(D.armor.filter(a => a.dx).length < 1670 && '값 부족'));
   T('따로 넣은 장비는 받는 방법이나 짝이 있음', D.sets.filter(s => s.x).map(s => !s.get && !s.twin && !D.armor.some(a => a.set === s.id && a.craft.length) && s.ko));
   T('여성, 남성 전용 짝은 성능이 같음', D.armor.filter(a => a.twin).map(a => { const b = ix[a.twin]; return (!b || JSON.stringify([a.part, a.rar, a.slots, so(a.sk), a.df, a.res]) !== JSON.stringify([b.part, b.rar, b.slots, so(b.sk), b.df, b.res])) && a.ko; }));
-  const files = fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => /^(hunt-road|timeline|map|layered|trial|icons|fx|hangul|dex|dex-art)\.js$/.test(f));
+  const files = fs.readdirSync(new URL('../docs/js/', import.meta.url)).filter(f => /^(hunt-road|timeline|map|layered|trial|icons|fx|hangul|dex|dex-art|jewel)\.js$/.test(f));
   T('모든 화면 문구에 가운뎃점 없음', files.flatMap(f => rd('../docs/js/' + f).split('\n').filter(l => !l.trim().startsWith('//') && !/replace\(\/\[/.test(l) && /[\u00b7\u30fb]/.test(l)).map(l => f + l.slice(0, 60))));
   T('움직임은 「동작 줄이기」를 지킴', [!/^\/\*[^]*?\*\/\s*@media\(prefers-reduced-motion:no-preference\)\{[^]*\}\s*$/.test(rd('../docs/css/motion.css'))]);
   { const c = rd('../docs/css/fx.css'), i = c.indexOf('@media(prefers-reduced-motion:no-preference)'); T('새 화면 동작도 「동작 줄이기」를 지킴', [i < 0 || /transition|animation|@keyframes/.test(c.slice(0, i))]); } }
