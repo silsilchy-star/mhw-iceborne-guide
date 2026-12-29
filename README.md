@@ -96,7 +96,7 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 - `source/canteen.json`은 Kiranico 한국어판에서 옮긴 식사 스킬 56종, 식재료 114종, 현상금 184건이다. 원본의 ×1, ×2, ×3은 단계이고 필요한 식재료는 2개, 4개, 6개다.
 - `source/extras.json`은 Kiranico 한국어판에서 옮긴 마카연금(결과물 236종, 재료 357종), 동반자 장비 414종, 치장품 183종이다. 동반자 장비의 생산 소재는 미확인이다.
 - `docs/js/jewel.js`는 장식주 파밍 화면이다. 구슬별 감정 확률(`source/deco_rates.json`)에 퀘스트 보수와 조사 보수 확률을 곱해 유리한 곳을 고른다. 퀘스트는 확정 보수와 추첨 한 칸, 조사는 보라색 보수 한 칸만 계산하므로 예상 횟수는 실제보다 많게 나온다. 보수 칸 수의 자료가 없기 때문이다.
-- `docs/js/dex.js`는 생태 도감이다. 번호는 게임 아이템 목록 순서이고 `source/endemic.json`의 `cond`가 출현 조건이다. 자료끼리 다르면 한쪽을 고르지 않고 「자료마다 다름」과 그 내용을 적는다. 위치 지도는 월드맵과 같은 `docs/js/maps.js`의 구역을 쓰고, 구역 안의 자리는 자료에 있는 것만 `cond.p`에 적는다. 그림 98종은 `docs/js/dex-art.js`에서 직접 그렸으며 게임 화면을 쓰지 않는다.
+- `docs/js/dex.js`는 생태 도감이다. 번호는 게임 아이템 목록 순서이고 `source/endemic.json`의 `cond`가 출현 조건이다. 자료끼리 다르면 한쪽을 고르지 않고 「자료마다 다름」과 그 내용을 적는다. 위치 지도는 월드맵과 같은 `docs/js/maps.js`의 구역을 쓰고, 구역 안의 자리는 자료에 있는 것만 `cond.p`에 적는다. 환경 생물 98종의 게임 화면과 렌더 이미지는 `docs/art/endemic/`에 있고, 이름별 연결은 `docs/js/dex-art.js`, 이미지 출처는 [환경 생물 이미지 자료](docs/licenses/endemic.md)에 기록한다.
 - `source/layered.json`은 월드부터 아이스본까지 의상 269종의 이름, 소재, 조사 포인트, 관련 퀘스트와 출처다. 화면은 `docs/js/layered.js`다.
 - 착용 화면은 [GameWith](https://gamewith.jp/mhw/86301) 266종과 Fextralife의 도베르β, 바누크, 아르테미스 방어구 외형 3종을 원본 URL로 표시한다(© CAPCOM). 외부 서버가 응답하지 않으면 출처 링크를 이용한다.
 - [MHW-Editor 게임 문구](https://github.com/Synthlight/MHW-Editor/tree/3c7b46c310d16bc505ab7c6262860e20c2b9ce00/Assets/ArmorData)의 jpn_armorData.json에서 【이름】衣装과 별도 표기된 鎧武者, 暁ノ武士【寂】, 暁ノ武士【誉】를 묶고 kor_armorData.json의 같은 키로 한국어 이름을 대조했다. 공백 차이는 무시했다. 267종의 키 1,207개와 PS4 전용 에일로이, 바누크의 빈 키 목록은 사진 주소와 함께 source/layered-proof.json에 기록했다.
