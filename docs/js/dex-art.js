@@ -104,7 +104,7 @@
  function image(x){
    var key=files[x.en];
    if(!key)return '';
-   return '<img class="dxart" decoding="async" src="art/endemic/'+key+'.webp" alt="'+x.en.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">';
+   return '<img class="dxart" decoding="async" src="art/endemic/'+key+'.webp?v=2" alt="'+x.en.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">';
  }
  function photo(x){
    return '<button type="button" class="dxzoom" aria-label="생물 이미지 확대" aria-haspopup="dialog">'+image(x)+'<span>확대 ↗</span></button>';
@@ -119,7 +119,21 @@
    d.setAttribute('aria-label',img.alt+' 확대');
    d.innerHTML='<div><strong></strong><button autofocus type="button" class="btn">닫기 ×</button></div>';
    d.querySelector('strong').textContent=img.alt;
-   d.appendChild(img.cloneNode(true));
+   var view=img.cloneNode(true);
+   d.appendChild(view);
+   if(img.alt==='Tsuchinoko'){
+     var swap=document.createElement('button'),room=false;
+     swap.type='button';swap.className='btn';swap.textContent='마이하우스에서 보기';
+     swap.style.cssText='display:block;margin:8px auto 0';
+     view.style.maxHeight='calc(92dvh - 144px)';
+     swap.addEventListener('click',function(ev){
+       ev.stopPropagation();room=!room;
+       view.src=room?'art/endemic/tsuchinoko-room.webp':img.src;
+       view.alt=room?'마이하우스에 배치한 환상뱀 두 마리':'환상뱀 근접 사진';
+       swap.textContent=room?'근접 사진 보기':'마이하우스에서 보기';
+     });
+     d.appendChild(swap);
+   }
    d.addEventListener('click',function(ev){if(ev.target===d||ev.target.closest('button'))d.close()});
    d.addEventListener('keydown',function(ev){ev.stopPropagation()});
    d.addEventListener('close',function(){d.remove();if(target.isConnected)target.focus({preventScroll:true})});

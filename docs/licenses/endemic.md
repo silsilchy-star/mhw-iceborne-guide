@@ -19,12 +19,12 @@ Monster Hunter World 및 Iceborne의 게임 이미지와 렌더 자료. 게임 �
 |흔들흔들|Wiggler|[WebP](../art/endemic/wiggler.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Wiggler)|
 |흔들흔들 퀸|Wiggler Queen|[WebP](../art/endemic/wiggler-queen.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Wiggler_Queen)|
 |하늘의 해파리|Flying Meduso|[WebP](../art/endemic/flying-meduso.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Flying_Meduso)|
-|금빛 비늘 박쥐|Gold Scalebat|[WebP](../art/endemic/gold-scalebat.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Gold_Scalebat)|
+|금빛 비늘 박쥐|Gold Scalebat|[WebP](../art/endemic/gold-scalebat.webp)|[Hatena Blog](https://monsterhunteraaa.hatenablog.com/entry/2018/04/24/163631)|
 |금박 투구게|Gold Helmcrab|[WebP](../art/endemic/gold-helmcrab.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Gold_Helmcrab)|
 |순금 투구게|Shiny Gold Helmcrab|[WebP](../art/endemic/shiny-gold-helmcrab.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Shiny_Gold_Helmcrab)|
 |동 만두게|Copper Calappa|[WebP](../art/endemic/copper-calappa.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Copper_Calappa)|
 |금 만두게|Gold Calappa|[WebP](../art/endemic/gold-calappa.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Gold_Calappa)|
-|환상뱀|Tsuchinoko|[WebP](../art/endemic/tsuchinoko.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Tsuchinoko)|
+|환상뱀|Tsuchinoko|[WebP](../art/endemic/tsuchinoko.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Tsuchinoko) · [마이하우스 사진](https://monsterhunteraaa.hatenablog.com/entry/2018/04/24/151347)|
 |미니텐더|Cactuar Cutting|[WebP](../art/endemic/cactuar-cutting.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Cactuar_Cutting)|
 |미니 꽃잎텐더|Flowering Cactuar Cutting|[WebP](../art/endemic/flowering-cactuar-cutting.webp)|[MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/Flowering_Cactuar_Cutting)|
 |사보텐더|Cactuar|[WebP](../art/endemic/cactuar.webp)|[GameWith](https://gamewith.jp/mhw/article/show/152477)|
