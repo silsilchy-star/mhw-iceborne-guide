@@ -77,5 +77,5 @@ document.addEventListener('click', function (e) { var t = e.target.closest('[dat
 document.addEventListener('change', function (e) { var k = e.target.dataset && e.target.dataset.lyk; if (!k) return; if (e.target.checked) got()[ID[k].ja] = 1; else delete got()[ID[k].ja]; A.save(); lists(); });
 document.addEventListener('input', function (e) { if (e.target.id !== 'yq') return; U.q = e.target.value; clearTimeout(tm); tm = setTimeout(function () { if (!box || !box.isConnected) return; lists(true); var h = hits(); if (norm(U.q) && h.length && h.indexOf(ID[V.ly]) < 0) select(h[0].id); }, 120); });
 document.addEventListener('keydown', function (e) { if (e.isComposing || !box || !box.isConnected) return; var b = e.target.closest && e.target.closest('.ybtn,.yrow'); if (!b) return; var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; var a = [].slice.call(b.parentNode.querySelectorAll('[data-v]')), n = a[a.indexOf(b) + d]; if (n) { e.preventDefault(); n.focus(); select(n.dataset.v); } });
-return { html: html, mount: mount, uses: uses, title: function () { return (ID[V.ly] ? name(ID[V.ly]) + ' ' : '') + '덧입는 장비'; }, list: L };
+return { html: html, mount: mount, uses: uses, title: function () { return (ID[V.ly] ? name(ID[V.ly]) + ' ' : '') + '덧입는 장비'; }, list: L, credit: photoCredit };
 };

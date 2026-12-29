@@ -67,12 +67,14 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 - 대화는 저장하지 않는다.
 
 ## 추가 이미지
-- 방어구와 소재, 장식품, 퀘스트는 [Kiranico](https://mhworld.kiranico.com/ko/)의 한국어 이름과 대조했다. © CAPCOM. 이미지가 없는 방어구 11개는 해당 부위의 등급 아이콘을 쓴다. 가디언α, 수비대α도 같다. 세트 대표 이미지는 상의 또는 첫 부위다.
+- 방어구와 소재, 장식품, 퀘스트는 [Kiranico](https://mhworld.kiranico.com/ko/)의 한국어 이름과 대조했다. © CAPCOM. 이미지가 없는 방어구는 해당 부위의 등급 아이콘을 쓴다. 원본 파일 이름은 대소문자만 다른 것이 있어(b2fLP와 b2flP 등) 받을 때 덮어쓰지 않게 한다. 세트 대표 이미지는 상의 또는 첫 부위다.
 - 호석, 스킬 및 메뉴에는 [MHWorldDatabase](https://github.com/gatheringhallstudios/MHWorldDatabase/tree/1c7b972f29161e618c2019f260958e02bcdb2cf4/app/src/main/res)의 아이콘을 변환해 사용했다. MIT 고지는 docs/licenses/MHWorldDatabase.txt에 있다. 호석은 레어도별, 스킬은 MHWorldData의 색상별로 구분한다. 확인과 방향 기호는 글자다.
 - docs/js/guide-art.js는 항목 ID를 시트 이름과 8열 기준 인덱스에 연결한다. source/guide-art.json은 각 칸의 출처다. PNG는 https://cdn.kiranico.net/file/kiranico/mhworld-web/ 아래의 경로이고 나머지는 Android 리소스 이름 및 적용한 색상이다.
 - 밀라 태도 2종은 Kiranico의 제작 화면 이미지를 사용했다. 카서스체인은 [Fextralife](https://monsterhunterworld.wiki.fextralife.com/Accursed+Chain)의 렉스체인 계통 이미지로 대체했다. 이 세 항목은 guide-art.js가 art.js보다 우선한다.
 
-현재 화면은 무기 그림 대신 종류 아이콘을 쓴다. 아래 무기 그림은 `docs/layout-w04.html`에서만 쓴다.
+목록과 세팅 화면은 무기 그림 대신 종류 아이콘을 쓴다. 무기 그림은 장비 상세 창(`docs/js/gear-photo.js`)과 `docs/layout-w04.html`에서 쓴다.
+
+장비 상세 창의 전신 사진은 같은 모습인 덧입는 장비의 사진이다. `python3 tools/gear_look.py`(numpy, Pillow 필요)가 부위 그림을 비교해 모든 부위의 평균 차이가 1.5 미만인 세트만 `source/gear_look.json`에 연결하고, 부위 그림이 없는 세트는 이름이 같은 의상만 잇는다. 그다음 `build_layered.py`를 실행한다. 연결하지 못한 세트는 전신 사진 미확인으로 표시한다.
 
 무기 선택 화면은 Kiranico 제작 미리보기를 확대하고 밝기를 조정했다. 원본은 https://cdn.kiranico.net/file/kiranico/mhworld-web/images/wp/factory/ 아래 swo/VLuKIGB.jpg, sou/2lFb7CY7.jpg, saxe/GeUDXUq9.jpg, caxe/o2T0Sz.jpg이다. © CAPCOM.
 추천 세팅 및 첫 화면의 무기 133종은 같은 제작 미리보기를 사용한다. docs/js/forge.js에서 무기 ID별 시트와 3열 기준 위치를 조회한다. 원본 경로는 docs/js/art.js의 무기 식별자에 .jpg를 붙여 확인할 수 있다.

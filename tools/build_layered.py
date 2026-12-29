@@ -36,5 +36,8 @@ for n, e in enumerate(L):
     o['photo'] = photos[e['ja']]
     out.append(o)
 
-json_ = json.dumps(dict(list=out), ensure_ascii=False, separators=(',', ':'))
+# 전신 사진을 함께 쓰는 방어구 세트(tools/gear_look.py). 1은 그림 대조, 2는 이름만 같음
+Y = {o['ja']: o['id'] for o in out}
+look = {k: [Y[v['ja']], 1 if v['by'] == 'art' else 2] for k, v in json.load(open(P('source/gear_look.json'), encoding='utf8')).items()}
+json_ = json.dumps(dict(list=out, look=look), ensure_ascii=False, separators=(',', ':'))
 open(P('docs/js/layered-data.js'), 'w', encoding='utf8').write('window.MHWLAY=' + json_ + ';\n')

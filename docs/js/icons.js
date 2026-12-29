@@ -34,8 +34,8 @@
   };
   var art = window.HuntArt;
   // 전용 그림이 없는 무기는 강화 전 무기나 같은 종류의 그림을 쓴다
-  if (art && window.MHW) { var byId = {}, rep = {}; window.MHW.weapons.forEach(function (w) { byId[w.id] = w; if (art.ids[w.id] && !rep[w.type]) rep[w.type] = art.ids[w.id]; });
-    window.MHW.weapons.forEach(function (w) { if (art.ids[w.id]) return; var p = w; while (p && !art.ids[p.id]) p = byId[p.prev]; art.ids[w.id] = p ? art.ids[p.id] : rep[w.type]; }); }
+  if (art && window.MHW) { var byId = {}, rep = {}, add = []; art.sub = {}; window.MHW.weapons.forEach(function (w) { byId[w.id] = w; if (art.ids[w.id] && !rep[w.type]) rep[w.type] = art.ids[w.id]; });
+    window.MHW.weapons.forEach(function (w) { if (art.ids[w.id]) return; var p = w; while (p && !art.ids[p.id]) p = byId[p.prev]; add.push([w.id, p ? art.ids[p.id] : rep[w.type], p ? p.id : 1]); }); add.forEach(function (a) { art.ids[a[0]] = a[1]; art.sub[a[0]] = a[2]; }); }
   function tile(id, fallback) {
     var a = (window.GuideArt && window.GuideArt[id]) || (art && art.ids[id]);
     if (!a) return fallback;
@@ -47,12 +47,12 @@
     if (el && el.matches && el.matches('.tile > img')) el.parentNode.classList.add('missing');
   }, true);
   var wpn; function WPN() { if (!wpn) { wpn = {}; window.MHW.weapons.forEach(function (w) { wpn[w.id] = w; }); } return wpn; }
-  var fr; function frees() { if (!fr) { fr = {}; window.MHW.armor.concat(window.MHW.sets).forEach(function (a) { if (a.free) fr[a.id] = a; }); } return fr; }
+  var fr; function frees() { if (!fr) { fr = {}; window.MHW.armor.concat(window.MHW.sets).forEach(function (a) { if (a.free || !(window.GuideArt && window.GuideArt[a.id])) fr[a.id] = a; }); } return fr; }
   function entry(x) {
     if (!x) return '';
     var id = x.id || x, f = frees()[id];
     if (/^t\d/.test(id)) return s(P[/^t(3|12|18)$/.test(id) ? 'smoke' : 'layered']);
-    // 그림이 없는 가디언α, 수비대α는 부위 등급 아이콘을 쓴다. 세트는 상의
+    // 그림이 없는 방어구는 부위 등급 아이콘을 쓴다. 세트는 상의
     return f ? kind(f.part || 'chest', f.rar || 6).replace('tile ty', 'tile ty in') : tile(id, '');
   }
   function symbol(k) {

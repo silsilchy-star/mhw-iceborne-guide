@@ -570,12 +570,11 @@ function guildPanel() {
       return '<button type="button" class="recent-entry" data-s="' + id + '">' + IC.entry(id) + '<span>' + N(id) + '</span><b aria-hidden="true">›</b></button>';
     }).join('') : '<p class="sub s">장비, 몬스터, 퀘스트 등의 상세 정보를 열면 여기에 최대 5개까지 표시됩니다.</p>') + '</div>';
 }
-function sheetHtml(id, ctx) { var x = X[id], h = ''; var head = function (t, s) { var a = window.GuideArt && window.GuideArt[id];
-    var generic = a && a[0] === 'ui0' && /^a[0-9]/.test(id);
-    var note = /^w[0-9]/.test(id) ? '무기 종류 아이콘 / 색은 레어도' : generic ? '부위 대표 아이콘' : /^c[0-9]/.test(id) ? '호석 등급 아이콘' : '';
-    var pic = /^t\d/.test(id) ? '' : IC.entry(id);
+function sheetHtml(id, ctx) { var x = X[id], h = ''; var head = function (t, s) { 
+    var note = /^c[0-9]/.test(id) ? '호석 등급 아이콘' : '';
+    var shot = /^(w\d|a\d|set\d)/.test(id) ? PHOTO.html(x) : '', pic = shot || /^t\d/.test(id) ? '' : IC.entry(id);
     var preview = pic ? '<button type="button" class="inspect" aria-expanded="false" data-a="inspect" aria-label="' + E(nm(x)) + ' 이미지 확대">' + pic + '<span>＋ 확대</span></button>' : '';
-    return '<h2 id="sheet-t">' + t + '</h2>' + preview + (note ? '<small class="sub">' + note + '</small>' : '') + (s ? '<p class="sub s">' + s + '</p>' : ''); }, p, l;
+    return '<h2 id="sheet-t">' + (/^w\d/.test(id) ? IC.entry(id) : '') + t + '</h2>' + shot + preview + (note ? '<small class="sub">' + note + '</small>' : '') + (s ? '<p class="sub s">' + s + '</p>' : ''); }, p, l;
   if (id === 'x-guild') return guildPanel();
   if (/^x-same-/.test(id)) { p = X[id.slice(7)]; if (!p || !p.goals) return head('퀘스트를 찾을 수 없습니다'); return head('같은 몬스터의 다른 퀘스트', '완료 기록은 퀘스트마다 따로 저장됩니다.') + '<ul class="mat">' + same(p).sort(function (a, b) { return (a.ord || 999) - (b.ord || 999); }).map(function (q) { return '<li><span>' + li(q.id, star(q) + ' ' + N(q)) + '<br><small class="sub">' + CAT[q.cat] + ' / ' + E(goalTx(q)) + ' / ' + N(q.loc) + '</small></span></li>'; }).join('') + '</ul>'; }
   if (id === 'x-rank') return head('내 진행도', '월드는 HR, 아이스본은 MR을 입력하십시오. 랭크만 입력하면 임무 완료 기록은 바뀌지 않습니다.') + '<label for="i-hr">HR<input id="i-hr" type="number" min="1" max="999" inputmode="numeric" value="' + (mem.hr || '') + '"></label><label for="i-mr">MR<input id="i-mr" type="number" min="1" max="999" inputmode="numeric" value="' + (mem.mr || '') + '"></label>' + progressInput() + '<button class="btn pri" data-a="saverank">저장</button>';
@@ -729,6 +728,7 @@ qr.addEventListener('mousedown', function (e) { e.preventDefault(); }); qr.addEv
 (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(index, { timeout: 4000 });
 document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' || e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (sheetOn) return; qi.focus(); qi.select(); } else if (e.key === 'Escape' && sheetOn) dismiss(); else if (e.key === 'Tab' && sheetOn) { var f = $$('button,a[href],input,summary,[tabindex="0"]', $('#sheet')).filter(function (x) { return x.checkVisibility ? x.checkVisibility() : x.offsetParent; }), a = document.activeElement; if (e.shiftKey && (a === f[0] || a === $('#sheet section'))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } });
 var LAY = MHWLayeredPage({ X: X, best: best, E: E, N: N, nm: nm, IC: IC, V: V, mem: mem, save: save, url: url, star: star, rkTx: rkTx, qState: qState, title: function () { document.title = LAY.title() + ' — 빛기의 사냥 수첩'; } });
+var PHOTO = MHWGearPhoto({ D: D, X: X, E: E, nm: nm, IC: IC, credit: LAY.credit });
 var MAP = MHWMapPage({ D: D, X: X, E: E, N: N, nm: nm, IC: IC, V: V, mem: mem, save: save, url: url, star: star, rkTx: rkTx, preN: preN, render: function () { render(true); } });
 // ── 조작
 // 이미 월드맵을 보고 있으면 주소가 같아도 새로 고른 대상으로 다시 그린다
@@ -773,6 +773,6 @@ $('#foot').innerHTML = '<div><p><b>빛기의 사냥 수첩</b>은 팬이 만든 
 addEventListener('storage', function (e) { if (e.key === KEY) { load(); render(true); } });
 route();
 // AI 길잡이: Claude 아티팩트에서만 켠다. 공개 사이트에서는 파일도 받지 않는다
-if (window.claude && window.claude.use) window.claude.use('sample').then(function (ask) { if (!ask) return; var c = document.createElement('link'), j = document.createElement('script'); c.rel = 'stylesheet'; c.href = 'css/bot.css?v=1'; j.src = 'js/bot.js?v=2';
+if (window.claude && window.claude.use) window.claude.use('sample').then(function (ask) { if (!ask) return; var c = document.createElement('link'), j = document.createElement('script'); c.rel = 'stylesheet'; c.href = 'css/bot.css?v=1'; j.src = 'js/bot.js?v=3';
   j.onload = function () { window.MHWBOT = window.MHWBot({ D: D, X: X, E: E, nm: nm, IC: IC, ST: ST, SI: SI, V: V, mem: mem, UV: UV, BT: BT, bandOf: bandOf, build: build, calc: calc, find: find, norm: norm, star: star, rkTx: rkTx, goalTx: goalTx, sheet: sheetHtml }, ask); }; document.head.append(c, j); }, function () {});
 })();
