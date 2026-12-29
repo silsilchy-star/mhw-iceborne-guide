@@ -32,3 +32,22 @@
 @keyframes dxin{from{opacity:0;transform:translateY(10px)}}@keyframes dxpop{from{opacity:.2;transform:scale(.7)}}@keyframes dxlit{from{opacity:.2;transform:translateY(5px)}}@keyframes dxstamp{from{opacity:0;transform:rotate(6deg) scale(2.2)}}@keyframes dxnet{0%{opacity:0;clip-path:circle(5% at 50% 0)}35%{opacity:.8;clip-path:circle(120% at 50% 0)}to{opacity:0;clip-path:circle(120% at 50% 0)}}}
 @media(prefers-reduced-motion:no-preference) and (max-width:900px){#dxd{transition:transform .26s cubic-bezier(.3,.8,.3,1),visibility .26s}.open #dxd{transition:transform .26s cubic-bezier(.3,.8,.3,1),visibility 0s}.open .dxscrim{animation:dxfade .2s ease-out}@keyframes dxfade{from{opacity:0}}}
 @media(prefers-reduced-motion:no-preference){.dxpin .pb{animation:dxdrop .42s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--k)*60ms)}.dxpin.on .rg{animation:dxring 1.6s ease-out infinite}.dxz.on{animation:dxlit .5s ease-out}@keyframes dxdrop{from{opacity:0;transform:translateY(-26px)}}@keyframes dxring{from{opacity:.95;transform:scale(.8)}to{opacity:0;transform:scale(1.7)}}}
+
+/* 실제 개체 사진을 원본 비율로 표시한다. */
+.dxgrid .dxi,.dxgrid .rare .dxi,.dxfig,.dxfig.rare,.dxic:has(.dxart){background:#e4e6de}
+.dxgrid .dxi,.dxgrid .rare .dxi{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1.22;border-radius:5px;padding:0;overflow:hidden;min-width:0}
+.dxgrid .dxi img.dxart,.dxic img.dxart,.dxfig .dxzoom img.dxart{width:100%;height:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;image-rendering:auto;transform:none}
+.dxgrid .dxi img.dxart{grid-area:1/1;width:100%;height:100%;position:absolute;inset:0}
+.dxgrid .dxi{position:relative}
+.dxfig,.dxfig:has(.dxck){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;padding:0;overflow:hidden;gap:0}
+.dxfig .dxzoom{position:relative;display:block;width:100%;height:clamp(188px,26vh,300px);padding:0;margin:0;background:transparent;border:0;cursor:zoom-in}
+.dxfig .dxzoom span{position:absolute;bottom:6px;right:6px;background:#132927e6;color:white;font-size:14px;padding:4px 8px;border-radius:4px}
+.dxfig .dxck{position:static;width:100%;border-radius:0;min-height:44px}
+.dxfig .dxgot{pointer-events:none}
+dialog.dxviewer{border:1px solid #57625f;border-radius:8px;background:#171f21;padding:10px;color:white;width:min(940px,96vw);max-height:95dvh}
+.dxviewer::backdrop{background:#080f13dd}
+.dxviewer>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 8px}
+.dxviewer .btn{min-height:44px;color:#18302f;background:#f4f2e9}
+.dxviewer img.dxart{width:100%;height:auto;max-height:calc(92dvh - 80px);object-fit:contain;image-rendering:auto}
+body:has(.dxviewer[open]){overflow:hidden}
+@media(max-width:520px){.dxgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dxgrid .dxi{aspect-ratio:1.28}.dxfig .dxzoom{height:clamp(158px,25dvh,240px)}}
