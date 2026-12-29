@@ -74,7 +74,7 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 
 목록과 세팅 화면은 무기 그림 대신 종류 아이콘을 쓴다. 무기 그림은 장비 상세 창(`docs/js/gear-photo.js`)과 `docs/layout-w04.html`에서 쓴다.
 
-화면 테마는 `tools/build_themes.py`의 `THEMES`에 색상각으로 정의한다. css의 색을 고치거나 더한 뒤에는 `python3 tools/build_themes.py`를 실행한다. 색 값이 `var(--역할_색,원래 색)`으로 감싸이고 `docs/css/themes.css`가 다시 만들어진다. 기본 테마는 원래 색을 그대로 쓴다. 이벤트 게시판, 월드맵, 속성과 경고 색은 테마를 따르지 않는다. `tests/theme.cjs`가 모든 테마의 글자 대비(보통 글자 4.5, 큰 글자 3)를 확인한다.
+화면 테마는 `tools/build_themes.py`의 `THEMES`에 색상각으로 정의한다. css의 색을 고치거나 더한 뒤에는 `python3 tools/build_themes.py`를 실행한다. 색 값이 `var(--역할_색,원래 색)`으로 감싸이고 `docs/css/themes.css`가 다시 만들어진다. 기본 테마는 원래 색을 그대로 쓴다. 사냥터 테마의 지형 실루엣은 같은 파일의 `scenes()`에서 직접 그린 도형이고, 가장 진한 부분에서도 글자 대비가 4.5보다 낮으면 만들기를 멈춘다. 이벤트 게시판, 월드맵, 속성과 경고 색은 테마를 따르지 않는다. `tests/theme.cjs`가 모든 테마의 글자 대비(보통 글자 4.5, 큰 글자 3)를 확인한다.
 
 장비 상세 창의 전신 사진은 같은 모습인 덧입는 장비의 사진이다. `python3 tools/gear_look.py`(numpy, Pillow 필요)가 부위 그림을 비교해 모든 부위의 평균 차이가 1.5 미만인 세트만 `source/gear_look.json`에 연결하고, 부위 그림이 없는 세트는 이름이 같은 의상만 잇는다. 그다음 `build_layered.py`를 실행한다. 연결하지 못한 세트는 전신 사진 미확인으로 표시한다.
 
