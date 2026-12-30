@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const c={window:{},document:{addEventListener(){}}};
 for(const f of ['hangul','data','art','icons','timeline'])vm.runInNewContext(fs.readFileSync(__dirname+'/../docs/js/'+f+'.js','utf8'),c);
-c.KO=c.window.KO;
+c.KO=c.window.KO;c.IC=c.window.IC;c.MatArt=c.window.MatArt;
 const D=c.window.MHW,X=Object.fromEntries([...D.skills,...D.bonuses,...D.monsters,...D.quests,...D.items,...D.weapons].map(x=>[x.id,x]));
 const N=x=>(typeof x==='string'?X[x]:x).ko;
 const V={},T=c.makeTimeline({D,X,V,IC:{entry:N,m:N},E:String,N,sharp:w=>w.sharp||[],elTxt:()=>'',srcTx:String,SEAL:{low:'소',average:'중',high:'대'},PH:new Proxy({},{get:()=>''})});
