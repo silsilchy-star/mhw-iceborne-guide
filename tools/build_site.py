@@ -27,7 +27,7 @@ for q in b['quests']:
     if q['cat'] == 'arena': q['ev'] = {'st': 'check'}
 sid = {s['en']: s['id'] for s in b['skills']}
 # 원자료에 입수처가 없는 소재와 덧입기 전용 소재. 기존 id 뒤에 붙인다
-SRC = json.load(open(f'{ROOT}/source/item_sources.json')); byko = {i['ko']: i for i in b['items']}; qid = {q['id'] for q in b['quests']}
+SRC = json.load(open(f'{ROOT}/source/item_sources.json')); byko = {i['ko']: i for i in b['items']}; qid = {q['id'] for q in b['quests'] + json.load(open(f'{ROOT}/source/patch_quests_monsters.json', encoding='utf-8'))['quests']}
 for k, v in SRC['fill'].items():  # 원자료에 확률이 있으면 그대로 두고, 확률을 모르는 설명은 뺀다
     old = [s for s in byko[k]['src'] if s[0] != 't']; byko[k]['src'] = old + [s for s in v['src'] if not (old and s[0] == 't' and '확률 미확인' in s[1]) and s not in old]
 for n, v in enumerate(SRC['add'], 1001):
