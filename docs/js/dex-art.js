@@ -104,7 +104,7 @@
  function image(x){
    var key=files[x.en];
    if(!key)return '';
-   return '<img class="dxart" decoding="async" src="art/endemic/'+key+'.webp?v=2" alt="'+x.en.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">';
+   return '<img class="dxart" decoding="async" src="art/endemic/'+key+'.webp?v=2" alt="'+(x.ko||x.en).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">';
  }
  function photo(x){
    return '<button type="button" class="dxzoom" aria-label="생물 이미지 확대" aria-haspopup="dialog">'+image(x)+'<span>확대 ↗</span></button>';
@@ -121,7 +121,7 @@
    d.querySelector('strong').textContent=img.alt;
    var view=img.cloneNode(true);
    d.appendChild(view);
-   if(img.alt==='Tsuchinoko'){
+   if(/\/tsuchinoko\./.test(img.src)){
      var swap=document.createElement('button'),room=false;
      swap.type='button';swap.className='btn';swap.textContent='마이하우스에서 보기';
      swap.style.cssText='display:block;margin:8px auto 0';

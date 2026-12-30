@@ -127,7 +127,7 @@ function makeFx(o) {
   function sum(c, k) { var i = k, t = 0; while (i > 0 && !(c[i].craft.create && c[i].craft.create.length)) i--; for (var j = i; j <= k; j++) { if (c[j].cost == null) return null; t += c[j].cost; } return t; }
   function stepBody(c, k) {
     var w = c[k], t = sum(c, k), z = function (n) { return n == null ? '미확인' : '<b data-n="' + n + '">' + n.toLocaleString() + '</b>z'; };
-    return '<p class="rtn">' + (k + 1) + '단계 ' + o.li(w.id) + ' <small class="sub">레어 ' + w.rar + '</small></p><dl><div><dt>공격력</dt><dd><b data-n="' + w.atk + '">' + w.atk.toLocaleString() + '</b></dd></div><div><dt>이 단계 비용</dt><dd>' + z(w.cost) + '</dd></div><div><dt>합계 비용</dt><dd>' + z(t) + '</dd></div></dl><p class="s">속성: ' + o.elTxt(w) + '</p>' + (w.cond ? '<p class="s"><b>발생 조건:</b> ' + w.cond.map(function (y) { return (o.condOk(y) ? '✓ ' : '') + E(o.condTx(y)); }).join(', ') + '</p>' : '');
+    return '<p class="rtn">' + (k + 1) + '단계 ' + o.li(w.id) + ' <small class="sub">레어 ' + w.rar + '</small></p><dl><div><dt>공격력</dt><dd><b data-n="' + w.atk + '">' + w.atk.toLocaleString() + '</b></dd></div><div><dt>이 단계 비용</dt><dd>' + z(w.cost) + '</dd></div><div><dt>합계 비용</dt><dd>' + z(t) + '</dd></div></dl><p class="s">속성: ' + o.elTxt(w) + '</p>' + (w.cond ? '<p class="s"><b>발생 조건:</b> ' + w.cond.map(function (y) { return (o.condOk(y) ? '✓ ' : '') + E(o.condTx(y)); }).join(' 또는 ') + '</p>' : '');
   }
   function route(c, w) {
     var k = c.indexOf(w), n = c.length; if (n < 2) return w.cost ? '<p class="s"><b>비용:</b> ' + w.cost.toLocaleString() + 'z</p>' : '';

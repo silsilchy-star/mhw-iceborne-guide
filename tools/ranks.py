@@ -62,12 +62,12 @@ def apply(b, src, ev, unlock={}):
     def mat(rows):
         v = [it.get(i) for i, _ in rows]
         return None if not v or None in v else (max(x[0] for x in v), max(x[1] for x in v))
-    # 무기의 발생 조건: 임무 달성, 몬스터 사냥, 소재 입수를 모두 채워야 생산 목록에 나온다
+    # 장비의 발생 조건: 임무 달성, 몬스터 사냥, 소재 입수 가운데 하나를 채우면 생산 목록에 나온다
     first = lambda m: min([v for (i, _), v in mon.items() if i == m] or [1])
     def gate(x, o):
-        if not o or x.get('cat') or x.get('ko') not in unlock: return o
-        v = [(qr.get(i, 1), 0) if k == 'q' else (first(i), 0) if k == 'm' else it.get(nid.get(i), (1, 0)) for k, i in unlock[x['ko']][1]]
-        return max([o[0]] + [y[0] for y in v]), max([o[1]] + [y[1] for y in v])
+        if not o or x.get('cat') or not unlock.get(x.get('ko'), (0, 0))[1]: return o
+        v = [(1024, 0) if k == 'e' else (qr.get(i, 1), 0) if k == 'q' else (first(i), 0) if k == 'm' else it.get(nid.get(i), (1, 0)) for k, i in unlock[x['ko']][1]]
+        y = min(v); return max(o[0], y[0]), max(o[1], y[1])
     X = {x['id']: x for k in ('weapons', 'charms') for x in b[k]}; memo = {}
     def tree(x, seen=()):
         if x['id'] in memo: return memo[x['id']]
@@ -81,7 +81,7 @@ def apply(b, src, ev, unlock={}):
             v = tree(x)
             if v and x['ord'] is not None: x['rk'] = list(v)
     for a in b['armor']:
-        v = mat(a['craft'] if isinstance(a.get('craft'), list) else [])
+        v = gate(a, mat(a['craft'] if isinstance(a.get('craft'), list) else []))
         if v and a['ord'] is not None: a['rk'] = list(v)
     apply.items = it
     return mon

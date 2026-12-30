@@ -182,17 +182,20 @@ TY = {'long-sword':'ls','dual-blades':'db','switch-axe':'sa','charge-blade':'cb'
 wid = {(x['name_en'], x['weapon_type']): 'w' + x['id'] for x in R('weapon_base')}
 weap = []; wo = {}
 rows = R('weapon_base'); bykey = {(x['name_en'], x['weapon_type']): x for x in rows}
-# 생산 목록에 나오는 조건: 임무 달성, 몬스터 사냥, 소재 입수를 모두 채워야 한다 (source/weapon_unlock.json)
+# 생산 목록에 나오는 조건: 임무 달성, 몬스터 사냥, 소재 입수 가운데 하나를 채우면 된다 (source/weapon_unlock.json)
 UL = json.load(open(f'{ROOT}/source/weapon_unlock.json', encoding='utf-8')); koi = {}
 for n in iord: koi.setdefault(kI.get(n) or n, n)
 mfirst = {}
 for q in Q.values():
     if q['ord'] and q['cat'] in ('story', 'free', 'special'):
         for g in q['goals']: mfirst[g['m']] = min(mfirst.get(g['m'], 999), q['ord'])
+# 방어구와 호석의 발생 조건, 무기 표에 없는 스토리 완료 조건 e (source/gear_unlock.json)
+GU = json.load(open(f'{ROOT}/source/gear_unlock.json', encoding='utf-8'))
+for n in GU['weaponEnd']: UL[n][1].append(['e', 'q1602'])
+UL.update({n: [None, c] for t in ('armor', 'charm') for n, c in GU[t].items()})
 def gate(ko, o):
-    if o is None or ko not in UL: return o
-    for k, v in UL[ko][1]: o = max(o, (Q[v]['ord'] if k == 'q' else mfirst.get(v, 0) if k == 'm' else iord.get(koi.get(v)) or 0) or 0)
-    return o
+    if o is None or ko not in UL or not UL[ko][1]: return o
+    return max(o, min((Q[v]['ord'] if k in 'qe' else mfirst.get(v, 0) if k == 'm' else iord.get(koi.get(v)) or 0) or 0 for k, v in UL[ko][1]))
 def word(k, seen=()):
     if k in wo: return wo[k]
     if k in seen: return None
@@ -311,6 +314,7 @@ for a in out['armor']:
     v = AX.get(a['en'])
     if v and v > a['df'][1]: a['dx'] = v
 import ranks
+for x in armor + charm: x['ord'] = gate(x['ko'], x['ord'])
 ranks.apply(out, f'{ROOT}/source/ranks.json', json.load(open(f'{ROOT}/source/event_status.json')), UL)
 # 행사 퀘스트의 랭크는 위에서 정해지므로 HR 16 이상을 여기서 한 번 더 뒤로 보낸다
 for q in out['quests']:

@@ -53,7 +53,7 @@ function detail() { var x = X[V.dx], h = hits(), i = h.indexOf(x), sb = function
   return '<div class="dxtop"><b class="dxno">' + no(x) + '</b><span class="dxst">' + sb(-1, '이전 생물', 'left') + sb(1, '다음 생물', 'right') + '<button type="button" class="sq dxx" data-dx="close" aria-label="닫기">' + IC.p('x') + '</button></span></div>' +
     '<div class="dxfig' + (x.life[1] ? ' rare' : '') + (got(x) ? ' got' : '') + '">' + DexArt.photo(x) + '<i class="dxgot">포획</i><button type="button" class="btn dxck" data-dx="got" aria-pressed="' + got(x) + '">' + (got(x) ? '기록 지우기' : '포획 기록') + '</button></div><h2 id="dxh" tabindex="-1">' + N(x) + '</h2><p class="s sub">' + E(x.en) + '</p>' +
     '<p class="dxtag">' + (x.life[1] ? '<span class="badge b-warn">희귀</span>' : '') + '<span class="badge">' + x.life[0] + '</span><span class="badge">' + (x.dx.ib ? '아이스본' : '월드') + '</span><span class="badge">' + (x.dx.r ? '레어 ' + x.dx.r : '레어도 미확인') + '</span></p>' +
-    (x.life[2] ? '<p class="ld">' + links(E(x.life[2])) + '</p>' : '') + '<div class="dxw">' + where(x) + '</div>' + cond(x) + srcs(x) + '<p class="s sub">그림은 이 사이트에서 직접 그렸습니다. 게임 속 모습과 다를 수 있습니다.</p>'; }
+    (x.life[2] ? '<p class="ld">' + links(E(x.life[2])) + '</p>' : '') + '<div class="dxw">' + where(x) + '</div>' + cond(x) + srcs(x) + '<p class="s sub"><span class="tch">사진을 옆으로 밀면 다음 생물로 넘어갑니다. </span>이미지는 게임 화면과 렌더입니다. © CAPCOM</p>'; }
 function draw() { var d = box.querySelector('#dxd'); d.innerHTML = detail(); d.dataset.id = V.dx; d.scrollTop = 0; box.querySelectorAll('#dxl [data-v]').forEach(function (b) { b.setAttribute('aria-current', b.dataset.v === V.dx); }); }
 var BG = ['.skip', '.top', '.foot', '#bot', '#dxm'];
 function open(on) { if (!box) return; var d = box.querySelector('#dxd'); box.classList.toggle('open', on); d.toggleAttribute('inert', drawer() && !on); d.setAttribute('role', drawer() ? 'dialog' : 'region'); if (drawer()) d.setAttribute('aria-modal', 'true'); else d.removeAttribute('aria-modal'); if (on || document.documentElement.classList.contains('dxlock')) BG.forEach(function (s) { var y = document.querySelector(s); if (y) y.inert = on; }); document.documentElement.classList.toggle('dxlock', on); document.title = title() + ' — 빛기의 사냥 수첩'; }
@@ -70,7 +70,7 @@ function html() { var n = function (f) { return L.filter(f).length; };
 function mount() { box = document.querySelector('.dxp'); if (!box) return; if (location.hash.indexOf('#dex') !== 0) history.replaceState(history.state, '', A.url({})); list(); sync(); }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-dx]'); if (!t || V.page !== 'dex' || !box) return; var v = t.dataset.v;
   switch (t.dataset.dx) {
-    case 'pick': var st = t.dataset.step; pick(v); if (st) { var b = box.querySelector('#dxd [data-step="' + st + '"]'), c = box.querySelector('#dxl [data-v="' + v + '"]'); (b.disabled ? box.querySelector('#dxh') : b).focus({ preventScroll: true }); if (c && !drawer()) c.scrollIntoView({ block: 'nearest' }); } break;
+    case 'pick': var st = t.dataset.step; pick(v); if (st) { slide(+st); var b = box.querySelector('#dxd [data-step="' + st + '"]'), c = box.querySelector('#dxl [data-v="' + v + '"]'); (b.disabled ? box.querySelector('#dxh') : b).focus({ preventScroll: true }); if (c && !drawer()) c.scrollIntoView({ block: 'nearest' }); } break;
     case 'fld': field(X[V.dx], v); remap('[data-dx=fld][data-v="' + v + '"]'); break;
     case 'lay': P.l = v; P.z = X[V.dx].life[3][P.f].filter(function (z) { return MF[P.f].layers.some(function (l) { return l.id === v && l.z[z]; }); })[0]; remap('[data-dx=lay][data-v="' + v + '"]'); break;
     case 'zone': P.z = +v; var ly = on(MF[P.f], P.z); if (!ly.some(function (l) { return l.id === P.l; })) P.l = ly[0].id; remap('.dxzl [data-v="' + v + '"]'); break;
@@ -78,6 +78,11 @@ document.addEventListener('click', function (e) { var t = e.target.closest('[dat
     case 'view': U.v = v; U.q = ''; box.querySelector('#dxq').value = ''; box.querySelectorAll('[data-dx=view]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); list(); refit(); break;
     case 'got': if (mem.dex[V.dx]) delete mem.dex[V.dx]; else mem.dex[V.dx] = 1; A.save(); var y = box.querySelector('#dxd').scrollTop; draw(); list(); box.querySelector('#dxd').scrollTop = y; if (got(X[V.dx])) box.querySelector('.dxfig').classList.add('net'); box.querySelector('.dxck').focus({ preventScroll: true }); break;
   } });
+// 사진을 옆으로 밀면 앞뒤 생물로 넘어간다. 새 사진은 넘긴 방향에서 들어온다
+function slide(d) { var g = box.querySelector('.dxfig'); if (g) g.classList.add(d > 0 ? 'nx' : 'pv'); var h = hits(), y = h[h.indexOf(X[V.dx]) + d], k = y && /src="([^"]+)"/.exec(DexArt.svg(y)); if (k) new Image().src = k[1]; }
+var tx = null;
+document.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = e.touches.length === 1 && e.target.closest('#dxd .dxzoom') ? [t.clientX, t.clientY] : null; }, { passive: true });
+document.addEventListener('touchend', function (e) { if (!tx || !box) return; var t = e.changedTouches[0], x = t.clientX - tx[0], y = t.clientY - tx[1]; tx = null; if (Math.abs(x) < 48 || Math.abs(x) < Math.abs(y) * 1.5) return; var b = box.querySelector('#dxd [data-step="' + (x < 0 ? 1 : -1) + '"]'); if (b && !b.disabled) { e.preventDefault(); b.click(); } });
 // 거른 목록이 바뀌면 이전, 다음 단추도 새 목록을 따른다
 function refit() { if (V.dx) { var d = box.querySelector('#dxd'), y = d.scrollTop; draw(); d.scrollTop = y; } }
 document.addEventListener('input', function (e) { if (e.target.id === 'dxq' && box) { U.q = e.target.value; list(); refit(); } });

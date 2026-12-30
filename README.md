@@ -84,8 +84,10 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 ## 덧입는 장비
 - `source/item_sources.json`은 원자료에 입수처가 없던 소재 61종의 입수처와 덧입기 전용 소재 43종이다. `ev`는 근거 주소이며 `game`은 게임 속 아이템 설명이다. 퀘스트 확률은 `source/quest_rewards.csv`에 있는 값만 쓰고, 없으면 확률 미확인으로 표시한다. 인도하는 땅의 구역과 채집 등급은 GameWith 소재별 글을 따른다.
 - `source/extra_tables.json`은 Kiranico 한국어판에서 대조한 표다. 퀘스트 516건의 제한 시간, 인원, 실패 조건, 인원별 체력(`quest`), 채집점별 평소와 증식 중 확률(`gather`), 동료 탐험대 보수(`safari`), 레어도와 매각가(`values`), 콜라보 방어구 35부위의 소재(`craft`), 100% 확정 보수(`reward`). `gather`는 `build_base.py`가, 나머지는 `build_site.py`가 넣는다.
-- `source/weapon_unlock.json`은 Kiranico 한국어판 무기 표에서 옮긴 비용과 발생 조건이다. 형식은 `이름: [비용, [[q 임무|m 몬스터|i 소재, 값]]]`. 조건을 모두 채운 시점을 `build_base.py`와 `ranks.py`가 무기 해금 시점에 반영한다. 방어구와 호석의 발생 조건은 미확인이다.
-- 양동주【3】, 낙법주【3】, 삭격주【3】은 자료마다 레어도가 달라(MHWorldData 11, mhw-db 9, 삭격주는 Monster Hunter Wiki 10) 「미확인」으로 표시한다.
+- `source/weapon_unlock.json`은 Kiranico 한국어판 무기 표에서 옮긴 비용과 발생 조건이다. 형식은 `이름: [비용, [[q 임무|m 몬스터|i 소재, 값]]]`.
+- `source/gear_unlock.json`은 방어구와 호석의 발생 조건, 무기 표에 없는 스토리 완료 조건(`weaponEnd`)이다. 게임 자료의 번호를 무기 조건과 맞춰 풀었다. 「스토리 완료」(`e`)는 진행 번호의 순서로 판단한 추정이다.
+- **발생 조건이 여럿이면 하나만 채우면 된다.** `build_base.py`와 `ranks.py`는 가장 먼저 채워지는 조건을 해금 시점에 반영한다. 모두 채워야 한다고 보면 레어 6 크룰페인이 아이스본 임무를 요구하게 되고, 인벤 공략의 생산 시점(MR 7~9에 EX나르가)과도 어긋난다.
+- 양동주【3】, 낙법주【3】, 삭격주【3】의 레어도는 게임 자료와 MHWorldData가 같은 11을 쓴다. mhw-db의 9는 따르지 않는다.
 - `source/patch_quests_monsters.json`은 원자료에 없는 PS4 전용 퀘스트 3건과 몬스터 3종의 공격 정보, PS4 전용 표시다. 근거 주소를 함께 적었고 추천 계산에는 쓰지 않는다.
 - `source/monster_parts.json`은 Kiranico 한국어판의 부위 내구도, 꼬리 절단 값, 인도하는 땅 지대 Lv1 체력이다. `source/quest_mul.json`은 임무 500개의 몬스터 1,384줄에 걸리는 인원별 배율(공격력, 부위, 기절, 기력 감소, 올라타기)이다. 절단 값이 있는 50종은 꼬리 갈무리 소재가 있는 50종과 일치한다. 최종 계산식은 확인하지 못해 계산하지 않는다.
 - `docs/js/board.js`는 이벤트 퀘스트 게시판이다. `source/event_status.json`에서 배포 중(on)과 2주 교대(rot)인 퀘스트만 싣는다. 판과 문양은 직접 그렸으며 게임 화면을 쓰지 않는다.

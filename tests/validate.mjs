@@ -192,8 +192,11 @@ T('몬스터 이름의 줄표 표기 통일', ['tools/editorial.py', 'source/com
   T('아이템 레어도와 매각가 빈칸 없음', D.items.filter(i => i.src.some(s => 'mql'.includes(s[0])) && i.rar == null && !/^(에일로이 티켓|노라 부족 의용병의 증표)$/.test(i.ko)).map(i => i.ko));
   T('육산호의 대지에서만 나는 소재로 만드는 장비는 HR 6부터', ['공격의 호석Ⅰ', '흑강의태도Ⅰ', '하이메탈헬름'].map((n, i) => { const x = [...D.charms, ...D.weapons, ...D.armor].find(y => y.ko === n); return x.rk[0] < (i === 2 ? 5 : 6) && n + x.rk; }));
   T('무기 비용과 발생 조건: 가공점에서 만드는 무기 전부', [D.weapons.filter(w => w.cond).length < 640 && '조건 수', ...D.weapons.map(w => (((w.craft.create || w.craft.upgrade) && w.cat !== 'Kulve' && !(w.cost > 0)) || (w.cond || []).some(c => !ix[c[1]])) && w.ko)]);
-  T('무기는 발생 조건의 임무보다 먼저 해금되지 않음', D.weapons.filter(w => w.ord != null && w.cond).map(w => w.cond.some(c => c[0] === 'q' && (ix[c[1]].ord > w.ord || ix[c[1]].rk[0] > w.rk[0])) && w.ko));
-  T('고친 값 유지: 흑강의태도Ⅰ, 비룡도【창】의 발생 조건', [['흑강의태도Ⅰ', '이상한 나라의 여왕', 12], ['비룡도【창】', '결말의 땅', 15]].map(([n, q, r]) => { const w = ko('weapons', n); return !(w.cond.some(c => ix[c[1]].ko === q) && w.rk[0] >= r) && n; }));
+  T('장비는 임무 조건뿐이면 그 임무보다 먼저 해금되지 않음', [...D.weapons, ...D.armor, ...D.charms].filter(w => w.ord != null && w.cond && w.cond.every(c => 'qe'.includes(c[0]))).map(w => w.cond.every(c => ix[c[1]].ord > w.ord || (c[0] === 'e' ? 1024 : ix[c[1]].rk[0]) > w.rk[0]) && w.ko));
+  T('발생 조건은 하나만 채우면 됨: 월드 본편 무기가 마스터 랭크 임무를 기다리지 않음', D.weapons.filter(w => w.rar < 9 && w.rk && w.cat !== 'Kulve' && w.rk[0] > 1000 && (w.craft.upgrade || w.craft.create).every(c => ix[c[0]].rar < 9)).map(w => w.ko + w.rk[0]));
+  T('방어구와 호석의 발생 조건', [D.armor.filter(a => a.cond).length !== 1634 && '방어구 수', D.charms.filter(a => a.cond).length !== 308 && '호석 수', ...[...D.armor, ...D.charms].map(a => (a.cond || []).some(c => !ix[c[1]]) && a.ko)]);
+  T('레어도 미확인 환경 생물 없음', D.items.filter(i => i.life && !(i.rar > 0 && i.dx.r === i.rar && i.sell > 0)).map(i => i.ko));
+  T('고친 값 유지: 흑강의태도Ⅰ, 비룡도【창】의 발생 조건', [['흑강의태도Ⅰ', '이상한 나라의 여왕', 6], ['비룡도【창】', '결말의 땅', 13]].map(([n, q, r]) => { const w = ko('weapons', n); return !(w.cond.some(c => ix[c[1]].ko === q) && w.rk[0] >= r) && n; }));
   T('식사 스킬 56종: 계통마다 2개, 4개, 6개 하나씩', [D.meal.skills.length !== 56, ...Object.keys(D.meal.foods).map(f => (D.meal.skills.filter(x => x[1] === f).map(x => x[2]).sort().join() !== '2,4,6' || Object.values(D.meal.foods[f]).some(a => a.length !== 6)) && f)]);
   T('현상금 184건: 횟수, 포인트, 보수', [D.bounty.length !== 184, ...D.bounty.map(b => (!(b[3] > 0 && b[4] > 0) || !b[5].length || b[5].some(r => !(r[1] > 0) || (/^i\d/.test(r[0]) && !ix[r[0]])) || (b[6] && !ix[b[6]].life)) && b[1])]);
   T('조합 개수가 비어 있지 않음', D.mix.map(m => !(m[3] > 0) && m.join()));

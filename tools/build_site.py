@@ -33,7 +33,6 @@ for k, v in XI['add'].items(): byen[k]['src'] += v
 for k, v in XI['meld'].items(): byen[k]['src'].append(['a', *v])
 for d in b['decos']:
     if d['ko'] in XI['meldDeco']: d['meld'] = XI['meldDeco'][d['ko']]
-    if d['en'] in ('Diversion Jewel 3', 'Acrobat Jewel 3', 'Shaver Jewel 3'): d['rq'] = 1  # 자료마다 레어도가 달라(9, 10, 11) 미확인으로 표시
 # 퀘스트 제한 시간과 체력, 확정 보수, 동료 탐험대, 콜라보 방어구의 부위별 소재, 레어도와 매각가 (source/extra_tables.json)
 XT = json.load(open(f'{ROOT}/source/extra_tables.json', encoding='utf-8')); byko = {i['ko']: i for i in b['items'] if i['ko']}
 for k, v in XT['quest'].items(): Q[k]['x'] = v  # [제한 시간, 인원, 실패까지 힘이 다하는 횟수(모르면 null), 그 밖의 실패 조건, [[몬스터, 1인, 2인, 3~4인 체력]]]
@@ -73,11 +72,15 @@ for k, v in QF.items():
 for k, *v in XT['safari']: byko[k]['src'].append(['p', *v])
 for k, (r, s) in XT['values'].items(): byko[k]['rar'] = r; byko[k].update({'sell': s} if s else {})
 arm = {a['ko']: a for a in b['armor']}
+GU = json.load(open(f'{ROOT}/source/gear_unlock.json', encoding='utf-8'))
+for t, l in (('armor', b['armor']), ('charm', b['charms'])):
+    for x in l:
+        if x['ko'] in GU[t]: x['cond'] = [[k, byko[i]['id'] if k == 'i' else i] for k, i in GU[t][x['ko']]]
 # 무기의 생산/강화 비용과 발생 조건 (source/weapon_unlock.json). 감정 무기의 상위와 마스터는 이름이 같아 넣지 않는다
 UL = json.load(open(f'{ROOT}/source/weapon_unlock.json', encoding='utf-8'))
 for w in b['weapons']:
     if w['ko'] in UL and w.get('cat') != 'Kulve':
-        c, u = UL[w['ko']]; w['cost'] = c
+        c, u = UL[w['ko']]; w['cost'] = c; u = u + [['e', 'q1602']] * (w['ko'] in GU['weaponEnd'])
         if u: w['cond'] = [[k, byko[i]['id'] if k == 'i' else i] for k, i in u]
 for k, v in XT['craft'].items(): arm[k]['craft'] = [[byko[n]['id'], c] for n, c in v]
 stages = [dict(id=k, t=v[0], sub=v[1], game=v[2], why=v[3], tip=v[4], note=E.STAGE_NOTE.get(k, [])) for k, v in E.STAGE.items()]
@@ -125,7 +128,7 @@ xj = json.load(open(f'{ROOT}/source/extras.json', encoding='utf-8')); gid = {**{
 out['meld'] = {'out': [[gi(n), p, v] for n, p, v in xj['meld']['out']], 'mat': [[gi(n), v] for n, v in xj['meld']['mat']], 'lists': xj['meld']['lists']}
 out['cat'] = xj['cat']; out['pend'] = [[n, [[gi(i), c] for i, c in m], w] for n, m, w in xj['pendants']]
 out['deliv'] = [[n, p, [[iko[k], c] for k, c in m], g] for n, p, m, g in json.load(open(f'{ROOT}/source/deliveries.json', encoding='utf-8'))['list']]
-cv = json.load(open(f'{ROOT}/source/coverage.json', encoding='utf-8')); out['cover'] = {'date': cv['date'], 'list': [[k, *v] for k, v in cv['list'].items()]}
+cv = json.load(open(f'{ROOT}/source/coverage.json', encoding='utf-8')); out['cover'] = {'date': cv['date'], 'list': [[k, *v] for k, v in cv['list'].items()], 'game': cv['game'], 'gameDate': cv['gameDate']}
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 shutil.copy(f'{ROOT}/tools/skillcalc.js', f'{ROOT}/docs/js/calc.js')
 for n in ('engine', 'concepts'): shutil.copy(f'{ROOT}/tools/{n}.js', f'{ROOT}/docs/js/{n}.js')

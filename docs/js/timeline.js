@@ -45,7 +45,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,SEAL,sharp,elTxt,srcTx}){
    return `<div class="wt-hero"><button data-s="${w.id}" aria-label="${N(w)} 상세">${art(w,112)}</button><div><small>${D.W[w.type].ko}　/　RARE ${w.rar}</small><h2>${N(w)}</h2><button data-s="${w.id}">무기 상세 보기 ↗</button></div></div>
    <dl>${stats}</dl><div class="wt-sharp">예리도 <span role="img" aria-label="기본 예리도 ${sv.map((v,i)=>v?'빨강 주황 노랑 초록 파랑 하양 보라'.split(' ')[i]+v:'').join(' ')}">${sv.map((v,i)=>'<i style="width:'+v/4+'%;background:'+colors[i]+'"></i>').join('')}</span></div>
    ${w.prev?`<div class="wt-path">선행 무기<a href="${link(X[w.prev])}">‹ ${N(w.prev)}</a></div>`:''}
-   ${w.cond?`<h3>발생 조건<small>모두 충족</small></h3>${w.cond.map(c=>`<button class="wt-mat" data-s="${c[1]}">${IC.entry(X[c[1]])||(c[0]==='m'?IC.m(X[c[1]]):'')}<span><b>${N(X[c[1]])}</b><small>${{q:'임무 달성',m:'사냥',i:'입수'}[c[0]]}</small></span><strong>›</strong></button>`).join('')}`:''}
+   ${w.cond?`<h3>발생 조건<small>${w.cond.length>1?'하나만 충족':''}</small></h3>${w.cond.map(c=>`<button class="wt-mat" data-s="${c[1]}">${IC.entry(X[c[1]])||(c[0]==='m'?IC.m(X[c[1]]):'')}<span><b>${N(X[c[1]])}</b><small>${{q:'임무 달성',m:'사냥',i:'입수',e:'스토리 완료 (추정)'}[c[0]]}</small></span><strong>›</strong></button>`).join('')}`:''}
    ${recipe('upgrade','강화 소재')}${recipe('create','직접 생산 소재')}${special}
    ${!w.cat?'<p>소재를 누르면 다른 입수처와 획득 방법을 볼 수 있습니다.</p>':''}
    ${next.length?`<h3>다음 강화</h3>${next.map(v=>`<a class="wt-next" href="${link(v)}">${N(v)} ›</a>`).join('')}`:''}`;
