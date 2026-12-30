@@ -23,20 +23,24 @@ function makeTrack(A) {
     var up = rk && (rk > 1024 || rk > 16 && rk < 1000) && my < rk ? rk - Math.max(my, rk > 1000 ? 1024 : 16) : 0;
     return { all: all, left: left, up: up, rk: rk, cost: left.length + up * .5 };
   }
-  var needQ = function (q) { return need(q.ord, q.rk && q.rk[0], q.pre, q.cat === 'story' ? [] : q.goals.map(function (g) { return g.m; }), q.id); };
+  // 특별 임무로 처음 만나는 몬스터의 자유 퀘스트는 그 특별 임무를 먼저 마친다
+  function intro(q) { if (q.cat !== 'free') return q.pre; var p = (q.pre || []).slice(); q.goals.forEach(function (g) { var a = D.quests.filter(function (x) { return x.rank === q.rank && (x.cat === 'story' || x.cat === 'special') && x.goals.some(function (y) { return y.m === g.m; }); }).sort(function (x, y) { return x.ord - y.ord; })[0]; if (a && a.cat === 'special' && a.ord <= q.ord) p.push(a.id); }); return p; }
+  var needQ = function (q) { return need(q.ord, q.rk && q.rk[0], intro(q), q.cat === 'story' ? [] : q.goals.map(function (g) { return g.m; }), q.id); };
   var needM = function (m, R) { return need((X[m].ords || {})[R] || BASE[R], 0, 0, [m]); };
   // 인도하는 땅: 「인도의 노래」 이후. 지대 조건에 MR이 적혀 있으면 랭크 해제 임무까지 센다
   var needL = function (m) { var g = GATE[m], t = g && /MR (\d+)/.exec(g[0]); return need(144, t ? 1000 + +t[1] : 0, 0, g ? [m] : []); };
-  // 특수 격투장은 수주 조건이 따로 있을 수 있어 뒤로 미룬다
-  function effort(q) { return (q.loc === 'l11' ? 2 : 0) + toil(q); }
+  // 특수 격투장은 그 몬스터를 먼저 포획해야 열리므로 첫 만남이 될 수 없다
+  function den(q) { return q.loc === 'l11' && q.cat === 'free'; }
+  function effort(q) { return (den(q) ? 4 : 0) + toil(q); }
   function toil(q) { return Math.max(.4, q.goals.reduce(function (a, g) { return a + (big(g.m) ? g.n || 1 : .15 * (g.n || 1)); }, 0)); }
   var hp = function (q) { return q.x && q.x[4][0] ? q.x[4][0][1] : 1e9; };
 
   // ── 몬스터
   function monster(id, R) {
-    var qs = D.quests.filter(function (q) { return q.rank === R && q.goals.some(function (g) { return g.m === id; }); }), open = qs.filter(function (q) { return reg[q.cat]; }), ev = qs.filter(function (q) { return !reg[q.cat]; });
-    var first = open.slice().sort(function (a, b) { return a.ord - b.ord || (a.cat !== 'story') - (b.cat !== 'story') || a.rk[0] - b.rk[0]; })[0], land = R === 'MR' ? lands(id) : [];
-    var best = open.map(function (q) { var n = needQ(q); return { q: q, n: n, c: n.cost + effort(q) }; }).sort(function (a, b) { return a.c - b.c || hp(a.q) - hp(b.q); })[0];
+    var qs = D.quests.filter(function (q) { return q.rank === R && q.goals.some(function (g) { return g.m === id; }); }), open = qs.filter(function (q) { return reg[q.cat]; }), way = open.filter(function (q) { return !den(q); }), ev = qs.filter(function (q) { return !reg[q.cat]; });
+    var kind = { story: 0, special: 1, free: 2 }, first = way.slice().sort(function (a, b) { return a.ord - b.ord || kind[a.cat] - kind[b.cat] || a.rk[0] - b.rk[0]; })[0], land = R === 'MR' ? lands(id) : [];
+    var g = land.length && GATE[id] && /MR (\d+)/.exec(GATE[id][0]); if (g && first && first.rk[0] > 1000 + +g[1]) { first = null; way = []; } // 인도하는 땅에서 먼저 나온다
+    var best = (way.length ? way : land.length ? [] : open).map(function (q) { var n = needQ(q); return { q: q, n: n, c: n.cost + effort(q) }; }).sort(function (a, b) { return a.c - b.c || hp(a.q) - hp(b.q); })[0];
     return { id: id, R: R, open: open, ev: ev, first: first, land: land, best: best, ok: !!(first || ev.length || land.length || !big(id) && D.items.some(function (i) { return i.src.some(function (s) { return s[0] === 'm' && s[1] === id && s[2] === R; }); })) };
   }
   // 인도하는 땅에서 나오는 지대와 가장 낮은 지대 Lv
@@ -48,17 +52,18 @@ function makeTrack(A) {
     var by = {}; rows.forEach(function (s) { if (!MINOR.test(s[3]) && !INV.test(s[3]) && !/퀘스트 보수|인도하는 땅/.test(s[3])) by[s[3]] = Math.min(100, (by[s[3]] || 0) + s[5]); });
     var miss = 1; Object.keys(by).forEach(function (k) { miss *= Math.pow(1 - by[k] / 100, k === '갈무리/포획' || k === '갈무리' ? 3 : 1); }); return { miss: miss, by: by };
   }
+  var MT = {}; function meets(m, R) { var k = m + R; return k in MT ? MT[k] : MT[k] = !!lands(m).length && R === 'MR' || D.quests.some(function (q) { return reg[q.cat] && q.rank === R && q.goals.some(function (g) { return g.m === m; }); }); }
   var LAND = { '낮음': 0, '중간': 6, '높음': 14, '역전': 10 }, cache = {}, depth = 0;
   function item(id, R) {
     var it = X[id], C = [], byM = {}, byQ = {}, key = id + R; if (cache[key]) return cache[key];
     it.src.forEach(function (s) { if (s[0] === 'm' && s[2] === R) (byM[s[1]] = byM[s[1]] || []).push(s); if (s[0] === 'q' && X[s[1]].rank === R) (byQ[s[1]] = byQ[s[1]] || []).push(s); });
-    var put = function (o) { o.c = o.n ? o.n.cost + o.e : o.e; C.push(o); };
+    var put = function (o) { if (o.m && !o.q && big(o.m) && !meets(o.m, R)) { o.ev = true; o.e += 60; } o.c = o.n ? o.n.cost + o.e : o.e; C.push(o); };
     D.quests.forEach(function (q) {
       if (q.rank !== R || !byQ[q.id] && !q.goals.some(function (g) { return byM[g.m]; })) return; var miss = 1, how = {};
       q.goals.forEach(function (g) { var r = byM[g.m]; if (!r) return; var b = body(r); miss *= Math.pow(b.miss, big(g.m) ? 1 : Math.min(8, g.n || 1)); for (var k in b.by) how[k] = Math.max(how[k] || 0, b.by[k]); });
       var rw = byQ[q.id], p = 0; if (rw) p = Math.min(100, rw.reduce(function (a, s) { return a + (s[3] || 0); }, 0)); else if (!A.QX.rewards(q.id).length) q.goals.forEach(function (g) { (byM[g.m] || []).forEach(function (s) { if (s[3] === '퀘스트 보수') p = Math.max(p, s[5]); }); });
       if (p) how['퀘스트 보수'] = p; miss *= 1 - p / 100; if (miss > .9999) { if (!rw) return; how['퀘스트 보수'] = null; }
-      var w = 1 - miss; put({ k: 'q', q: q, m: (q.goals.filter(function (g) { return byM[g.m]; })[0] || q.goals[0] || {}).m, p: miss > .9999 ? null : w, how: how, n: needQ(q), ev: !reg[q.cat], e: toil(q) / Math.max(w, .005) + (q.loc === 'l11' ? 2 : 0) + (reg[q.cat] ? 0 : 60) });
+      var w = 1 - miss; put({ k: 'q', q: q, m: (q.goals.filter(function (g) { return byM[g.m]; })[0] || q.goals[0] || {}).m, p: miss > .9999 ? null : w, how: how, n: needQ(q), ev: !reg[q.cat], e: toil(q) / Math.max(w, .005) + (den(q) ? 4 : 0) + (reg[q.cat] ? 0 : 60) });
     });
     Object.keys(byM).forEach(function (m) {
       var r = byM[m], b = body(r), inv = r.filter(function (s) { return INV.test(s[3]); }).sort(function (x, y) { return ease(x) - ease(y); })[0], gl = {}, mi = r.filter(function (s) { return MINOR.test(s[3]); }).sort(function (x, y) { return y[5] - x[5]; })[0], n;
@@ -88,7 +93,7 @@ function makeTrack(A) {
   var stamp = ''; function fresh() { var k = JSON.stringify([mem.hr, mem.mr, mem.done]); if (k !== stamp) { stamp = k; cache = {}; } }
   function ease(s) { return (/보라/.test(s[3]) ? 3 : /금/.test(s[3]) ? 2 : 1.3) * 100 / s[5]; }
   // 입수처의 랭크. 랭크가 적혀 있지 않아도 아이스본에서만 되는 것은 마스터로 본다
-  function rankOf(s, it) { return s[0] === 'q' ? X[s[1]].rank : (s[0] === 'm' || s[0] === 'l' || s[0] === 'p') && s[2] ? s[2] : it.rar > 8 && !it.life || s[1] === 'l12' || s[1] === 'l14' || (s[0] === 'e' || s[0] === 't') && /인도하는 땅|마스터 랭크|무페토|세리에나|돌아올 수 없는/.test(s[1]) ? 'MR' : ''; }
+  function rankOf(s, it) { return s[0] === 'q' ? X[s[1]].rank : (s[0] === 'm' || s[0] === 'l' || s[0] === 'p') && s[2] ? s[2] : it.rar > 8 && !it.life || s[1] === 'l12' || s[1] === 'l14' || (s[0] === 'e' || s[0] === 't') && /인도하는 땅|마스터 랭크|무페토|세리에나|돌아올 수 없는/.test(s[1]) ? 'MR' : s[0] === 't' && /^역전|맘-타로트/.test(s[1]) ? 'HR' : ''; }
   var has = function (id, R) { return X[id].src ? item(id, R).ok : monster(id, R).ok; };
 
   // ── 지도: 가까운 캠프에서 목적지까지
@@ -114,7 +119,7 @@ function makeTrack(A) {
     if (n.up) h += step(rkTx(n.rk) + '까지 랭크 올리기', '<p>자유 퀘스트와 조사를 완료하면 랭크가 오릅니다.</p>');
     return h;
   }
-  function questStep(q, tail) { var g = q.goals.filter(function (x) { return big(x.m); })[0]; return step('퀘스트 수주', '<div class="tkcard">' + (g ? IC.m(X[g.m]) : IC.entry(q.id)) + '<div>' + btn(q.id, '「' + E(nm(q)) + '」') + '<small>' + [A.star(q) + ' ' + A.CAT[q.cat], q.rk && rkTx(q.rk[0]) + '부터', q.loc && nm(q.loc), q.x && q.x[0] + '분'].filter(Boolean).map(E).join(' / ') + '</small><small>' + E(A.goalTx(q)) + '</small></div></div>' + (tail || '')); }
+  function questStep(q, tail) { var g = q.goals.filter(function (x) { return big(x.m); })[0]; return step('퀘스트 수주', '<div class="tkcard">' + (g ? IC.m(X[g.m]) : IC.entry(q.id)) + '<div>' + btn(q.id, '「' + E(nm(q)) + '」') + '<small>' + [A.star(q) + ' ' + A.CAT[q.cat], q.rk && rkTx(q.rk[0]) + '부터', q.loc && nm(q.loc), q.x && q.x[0] + '분'].filter(Boolean).map(E).join(' / ') + '</small><small>' + E(A.goalTx(q)) + '</small>' + (q.gate ? '<small>조건: ' + E(q.gate[0]) + '</small>' : '') + '</div></div>' + (tail || '')); }
   function howHtml(how) { var k = Object.keys(how).sort(function (a, b) { return how[b] - how[a]; }); return '<ul class="tkhow">' + k.map(function (x) { return '<li><span>' + E(x) + '</span><i style="--p:' + (how[x] || 0) + '%"></i><b>' + (how[x] == null ? '미확인' : how[x] === 100 ? '확정' : how[x] + '%') + '</b></li>'; }).join('') + '</ul>'; }
   function landStep(id, t) { var l = lands(id), g = GATE[id]; return step('인도하는 땅 탐색', '<p>' + (l.length ? l.map(function (r) { return '<b>' + r[0] + ' Lv' + r[1] + '</b>'; }).join(', ') + '부터 출현' : '출현 지대 미확인') + '</p>' + (t ? '<p>' + t + '</p>' : '') + (g && !/^(키린|라잔|빙설|진오우거|무페토|알바)/.test(g[0]) ? '<p>조건: <b>' + E(g[0]) + '</b></p>' : '') + (l.length ? '<button type="button" class="btn" data-a="where" data-m="' + id + '" data-f="l14" data-r="' + l[0][2] + '" data-l="' + l[0][1] + '">월드맵에서 지대 보기</button>' : '')); }
   function jump(R, ok) { var k = KS.filter(function (r) { return r !== R && ok(r); }); return k.length ? '<div class="row">' + k.map(function (r) { return '<button type="button" class="btn pri" data-tk="rk" data-v="' + r + '">' + RK[r] + ' 경로 보기</button>'; }).join('') + '</div>' : ''; }
@@ -126,24 +131,24 @@ function makeTrack(A) {
     if (f) {
       var pre = (f.pre || []).map(function (p) { return btn(p); }).join(', ');
       h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>' + rkTx(f.rk[0]) + ' ' + A.CAT[f.cat] + ' ' + btn(f.id, '「' + E(nm(f)) + '」') + '</b>부터 사냥할 수 있습니다.</p><ul class="pt">' + (pre ? '<li>선행 임무: ' + pre + '</li>' : '') + (f.gate ? '<li>추가 조건: ' + E(f.gate[0]) + '</li>' : '') + (R === 'MR' && g && !f.gate ? '<li>인도하는 땅: ' + E(g[0]) + '</li>' : '') + (r.land.length ? '<li>인도하는 땅: ' + r.land.map(function (l) { return l[0] + ' Lv' + l[1]; }).join(', ') + '부터 출현</li>' : '') + '</ul></section>';
-    } else if (r.land.length) h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>인도하는 땅에서만</b> 상시로 만날 수 있습니다.</p><ul class="pt"><li>' + (g ? E(g[0]) : r.land.map(function (l) { return l[0] + ' Lv' + l[1]; }).join(', ') + '부터 출현') + '</li>' + (r.ev.length ? '<li>이벤트 퀘스트 ' + r.ev.length + '건에도 등장</li>' : '') + '</ul></section>';
+    } else if (r.land.length) h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>인도하는 땅에서' + (r.open.length ? ' 먼저</b>' : '만</b> 상시로') + ' 만날 수 있습니다.</p><ul class="pt"><li>' + (g ? E(g[0]) : r.land.map(function (l) { return l[0] + ' Lv' + l[1]; }).join(', ') + '부터 출현') + '</li>' + (r.open.length ? '<li>포획하면 특수 격투장 퀘스트가 열림</li>' : '') + (r.ev.length ? '<li>이벤트 퀘스트 ' + r.ev.length + '건에도 등장</li>' : '') + '</ul></section>';
     else if (r.ev.length) h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>이벤트 퀘스트에서만</b> 만날 수 있습니다.</p><ul class="pt"><li>배포 중인지 게임 내 알림판에서 확인하십시오.</li></ul></section>';
     else h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>' + RK[R] + ' 탐색과 퀘스트</b> 도중에 출현합니다.</p></section>';
     var s = '', q; if (r.best) { q = r.best.q; s = needHtml(r.best.n) + questStep(q) + fin(id, q.loc); }
     else if (r.land.length) s = needHtml(needL(id)) + landStep(id) + step('발견과 사냥', '', 'end');
     else if (r.ev.length) { q = r.ev.slice().sort(function (a, b) { return (a.ev && a.ev.st !== 'on') - (b.ev && b.ev.st !== 'on') || (a.rk || [0])[0] - (b.rk || [0])[0]; })[0]; s = needHtml(needQ(q)) + questStep(q, evNote(q)) + fin(id, q.loc); }
     else s = needHtml(needM(id, R)) + step('탐색에서 찾기', '<p>소형 몬스터는 퀘스트 없이 탐색에서도 만납니다.</p>', 'end');
-    return h + '<section><h4>최적 경로</h4><ol class="tkway">' + s + '</ol>' + tune() + '</section>' + (r.open.length > 1 ? '<details class="mini"><summary>' + RK[R] + '에서 만나는 다른 퀘스트 ' + (r.open.length - 1) + '건</summary><ul class="tkq">' + r.open.filter(function (x) { return x !== q; }).sort(function (a, b) { return a.rk[0] - b.rk[0]; }).map(function (x) { return '<li>' + btn(x.id) + ' <small>' + rkTx(x.rk[0]) + ' ' + A.CAT[x.cat] + '</small></li>'; }).join('') + '</ul></details>' : '') + '<p class="row">' + btn(id, '몬스터 정보와 약점', 'btn') + '</p>';
+    return h + '<section><h4>최적 경로</h4><ol class="tkway">' + s + '</ol>' + tune() + '</section>' + (r.open.length > (r.best ? 1 : 0) ? '<details class="mini"><summary>' + RK[R] + '에서 만나는 다른 퀘스트 ' + (r.open.length - (r.best ? 1 : 0)) + '건</summary><ul class="tkq">' + r.open.filter(function (x) { return x !== q; }).sort(function (a, b) { return a.rk[0] - b.rk[0]; }).map(function (x) { return '<li>' + btn(x.id) + ' <small>' + rkTx(x.rk[0]) + ' ' + A.CAT[x.cat] + '</small></li>'; }).join('') + '</ul></details>' : '') + '<p class="row">' + btn(id, '몬스터 정보와 약점', 'btn') + '</p>';
   }
   var evNote = function (q) { return '<p><b>' + E(A.qState(q)[0]) + '</b>. 이벤트 퀘스트는 배포 기간에만 수주할 수 있습니다.</p>'; };
   function fin(id, f) { return step('현지에서 추적', lair(id, f) || '<p>' + (f ? E(nm(f)) : '필드') + (MF[f] ? '에서 흔적을 모으면 인도벌레가 위치를 안내합니다.' : '에서 사냥합니다.') + '</p>', 'end'); }
   function wayOf(o, id, R) {
-    var s = o.s, sp = o.k === 'l' && A.spots(id).filter(function (p) { return p.f === s[1] && p.r[R]; })[0];
+    var evo = o.ev && !o.q ? step('이벤트 확인', '<p>' + btn(o.m) + ' 이벤트 퀘스트가 배포 중인지 게임 내 알림판에서 확인하십시오.</p>') : '', s = o.s, sp = o.k === 'l' && A.spots(id).filter(function (p) { return p.f === s[1] && p.r[R]; })[0];
     if (o.k === 'q') return needHtml(o.n) + questStep(o.q, o.ev ? evNote(o.q) : '') + step('노릴 부위와 보수', howHtml(o.how), MF[o.q.loc] && o.m ? '' : 'end') + (o.m ? fin(o.m, o.q.loc) : '');
-    if (o.k === 'inv') return needHtml(o.n) + step('조사 퀘스트 입수', '<p>' + btn(o.m) + ' 흔적을 모아 ' + RK[R] + ' 조사를 받고 조사 자료관에서 등록하십시오.</p><p><b>' + (/보라/.test(o.t) ? '보라' : /금/.test(o.t) ? '금' : '은') + ' 상자</b>가 많은 조사를 고르십시오.</p>') + step('사냥 완료', '<p>상자 한 칸마다 <b>' + pct(o.p) + '</b></p>' + (((X[o.m].hab || [])[0] || [])[0] ? lair(o.m, X[o.m].hab[0][0]) : ''), 'end');
+    if (o.k === 'inv') return needHtml(o.n) + evo + step('조사 퀘스트 입수', '<p>' + btn(o.m) + ' 흔적을 모아 ' + RK[R] + ' 조사를 받고 조사 자료관에서 등록하십시오.</p><p><b>' + (/보라/.test(o.t) ? '보라' : /금/.test(o.t) ? '금' : '은') + ' 상자</b>가 많은 조사를 고르십시오.</p>') + step('사냥 완료', '<p>상자 한 칸마다 <b>' + pct(o.p) + '</b></p>' + (((X[o.m].hab || [])[0] || [])[0] ? lair(o.m, X[o.m].hab[0][0]) : ''), 'end');
     if (o.k === 'land') return needHtml(o.n) + landStep(o.m, o.t === '역전' ? '<b>역전 개체</b>를 사냥하십시오.' : '지대 Lv <b>' + o.t + '</b> 구간의 확률입니다.') + step('사냥 후 갈무리', '<p>' + btn(o.m) + ' 갈무리 한 번에 <b>' + pct(o.p) + '</b></p>', 'end');
     if (o.k === 'small') return needHtml(o.n) + step('탐색에서 사냥', '<p>' + btn(o.m) + ' 3마리를 잡고 갈무리하십시오.</p>' + howHtml(o.how), 'end');
-    if (o.k === 'minor') return needHtml(o.n) + step(E(nm(o.m)) + ' 추적', '<p>' + E(o.t) + '로 얻습니다. 한 번에 <b>' + pct(o.p) + '</b></p>', 'end');
+    if (o.k === 'minor') return needHtml(o.n) + evo + step(E(nm(o.m)) + ' 추적', '<p>' + E(o.t) + '로 얻습니다. 한 번에 <b>' + pct(o.p) + '</b></p>', 'end');
     if (o.k === 'l') return needHtml(o.n) + step(E(nm(s[1])) + ' 탐색', '<p>출발: ' + (s[2] ? RK[s[2]] : '모든 랭크') + ' 탐색</p>') + step('채집', '<p>' + E(A.srcTx(s)) + '</p>' + map(s[1], s[3].length ? s[3] : sp ? sp.r[s[2] || R] || sp.r[R] : [], '채집 구역') + (sp ? '<button type="button" class="btn" data-a="spot" data-f="' + s[1] + '" data-i="' + sp.i + '" data-r="' + R + '">월드맵에서 채집 지점 보기</button>' : ''), 'end');
     if (o.k === 'p') return needHtml(o.n) + step('동료 탐험대 파견', '<p>' + E(A.srcTx(s)) + '</p>', 'end');
     if (o.k === 'b') return step('거점으로 이동', '<p>아스테라 또는 세리에나의 물자보급소</p>') + step('구입', '<p><b>1개 ' + s[1].toLocaleString() + 'z</b> <small>상품은 진행에 따라 늘어납니다.</small></p>', 'end');
@@ -157,7 +162,8 @@ function makeTrack(A) {
   function itemHtml(id, R) {
     var r = item(id, R), L = r.list, h = head(id, E(X[id].cat || '소재') + (X[id].rar ? ' / 레어 ' + X[id].rar : '')); if (!L.length) return h + other(id, R, function (k) { return item(id, k).ok; });
     U.alt = Math.min(U.alt, L.length - 1); var o = L[U.alt], od = odds(o), left = o.n ? o.n.left.length : 0;
-    return h + (r.ok ? '' : '<div class="tkno"><p><b>' + RK[R] + ' 퀘스트와 탐색에서는 나오지 않습니다.</b> 아래는 진행에 따라 열리는 다른 방법입니다.</p>' + jump(R, function (k) { return item(id, k).ok; }) + '</div>') + '<section class="tkun"><h4>' + (U.alt ? '다른 경로 ' + U.alt : '최단 경로') + '</h4><p class="tklead"><b>' + title(o) + '</b></p><p class="tkodds">' + [od, left ? '남은 임무 ' + left + '건' : '', o.any ? '랭크 무관' : ''].filter(Boolean).map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</p></section><section><h4>가는 길</h4><ol class="tkway">' + wayOf(o, id, R) + '</ol>' + (o.n ? tune() : '') + '</section>' +
+    var fast = !U.alt && r.ok && !o.any ? KS.filter(function (k) { var x = k !== R && item(id, k); return x && x.ok && !x.list[0].any && x.list[0].c < o.c * .6 - .5; }).sort(function (a, b) { return item(id, a).list[0].c - item(id, b).list[0].c; })[0] : null;
+    return h + (fast ? '<div class="tkno"><p><b>' + RK[fast] + ' 경로가 더 빠릅니다.</b> ' + title(item(id, fast).list[0]) + '</p>' + jump(R, function (k) { return k === fast; }) + '</div>' : '') + (r.ok ? '' : '<div class="tkno"><p><b>' + RK[R] + ' 퀘스트와 탐색에서는 나오지 않습니다.</b> 아래는 진행에 따라 열리는 다른 방법입니다.</p>' + jump(R, function (k) { return item(id, k).ok; }) + '</div>') + '<section class="tkun"><h4>' + (U.alt ? '다른 경로 ' + U.alt : '최단 경로') + '</h4><p class="tklead"><b>' + title(o) + '</b></p><p class="tkodds">' + [od, left ? '남은 임무 ' + left + '건' : '', o.any ? '랭크 무관' : ''].filter(Boolean).map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</p></section><section><h4>가는 길</h4><ol class="tkway">' + wayOf(o, id, R) + '</ol>' + (o.n ? tune() : '') + '</section>' +
       (L.length > 1 ? '<section><h4>경로 비교 <small>빠른 순서</small></h4><div class="tkalt">' + L.slice(0, U.all ? 60 : 5).map(function (a, i) { return '<button type="button" data-tk="alt" data-v="' + i + '" aria-pressed="' + (i === U.alt) + '"><i>' + (i + 1) + '</i><span><b>' + title(a) + '</b><small>' + [odds(a), a.n && a.n.left.length ? '남은 임무 ' + a.n.left.length + '건' : '', a.n && a.n.up ? rkTx(a.n.rk) + ' 필요' : ''].filter(Boolean).join(' / ') + '</small></span></button>'; }).join('') + '</div>' + (L.length > 5 && !U.all ? '<button type="button" class="btn" data-tk="all">나머지 ' + (Math.min(60, L.length) - 5) + '개 경로 보기</button>' : '') + '</section>' : '') +
       '<details class="mini"><summary>순서를 정한 기준</summary><ul class="pt"><li><b>남은 임무 수와 예상 사냥 횟수의 합</b>이 작은 순서 (추정)</li><li>본체 갈무리 3회, 부위 파괴와 꼬리 절단은 모두 성공으로 계산</li><li>퀘스트 보수는 한 칸만 계산하므로 실제 확률은 더 높을 수 있음</li><li>이벤트 퀘스트는 배포 기간이 있어 뒤로 배치</li></ul></details><p class="row">' + btn(id, '모든 입수처 보기', 'btn') + '</p>';
   }
@@ -198,6 +204,10 @@ function makeTrack(A) {
       if (e.target.closest('[data-a]')) { if (innerWidth < 1100) close(true); return; } var t = e.target.closest('[data-tk]'); if (!t) return; var v = t.dataset.v;
       switch (t.dataset.tk) { case 'x': close(); break; case 'rk': U.R = v; U.alt = 0; U.all = false; draw(true); if (!t.dataset.r) el.querySelector('[data-r=' + v + ']').focus(); break; case 'pick': pick(v); break; case 'back': U.id = null; draw(true); inp.focus({ preventScroll: true }); break; case 'more': U.more += 40; draw(); break; case 'all': U.all = true; draw(); break; case 'alt': U.alt = +v; draw(true); var b = out.querySelector('.tkun'); out.scrollTo({ top: b.offsetTop - 12, behavior: RM.matches ? 'auto' : 'smooth' }); var n = out.querySelector('[data-tk=alt][data-v="' + v + '"]'); if (n) n.focus({ preventScroll: true }); break; }
     });
+    var x0 = null, y0, dx, way; // 휴대폰: 오른쪽으로 밀면 창이 손가락을 따라오고, 충분히 밀면 닫힌다
+    el.addEventListener('touchstart', function (e) { x0 = SM.matches && e.touches.length === 1 && !e.target.closest('input') ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; dx = 0; way = 0; }, { passive: true });
+    el.addEventListener('touchmove', function (e) { if (x0 == null) return; var a = e.touches[0].clientX - x0, b = e.touches[0].clientY - y0; if (!way && Math.max(Math.abs(a), Math.abs(b)) > 10) way = a > Math.abs(b) * 1.5 ? 1 : 2; if (way === 2) { x0 = null; return; } if (way !== 1) return; dx = Math.max(0, a); el.style.transition = 'none'; el.style.transform = 'translateX(' + dx + 'px)'; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) { el.addEventListener(t, function () { if (x0 == null && !dx) return; x0 = null; el.style.transition = ''; el.style.transform = ''; if (t === 'touchend' && dx > 90) close(); dx = 0; }); });
     SM.addEventListener && SM.addEventListener('change', function () { if (on) lock(SM.matches); });
   }
   return { mount: mount, open: open, close: close, refresh: function () { if (on) draw(); }, relock: function () { if (on && SM.matches) lock(true); }, monster: monster, item: item, html: function (id, R) { fresh(); U.alt = 0; return X[id].src ? itemHtml(id, R) : monHtml(id, R); }, find: find };
