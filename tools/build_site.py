@@ -21,6 +21,11 @@ for t in json.load(open(f'{ROOT}/source/tools.json', encoding='utf-8'))['list'].
         q['gate'] = [w.replace('자유 퀘스트 ', ''), 'ref']; p = [KOQ[re.sub(r'\s', '', n)] for n in re.findall('「([^」]+)」', w)]
         if p: q['pre'] = p
 Q['q1354']['gate'] = ['「얼음과 불의 틈새에서」를 받은 뒤 세리에나 무기점과 대화', 'ref']
+# 자유 퀘스트의 해금 조건 (free_gates.json). 위에서 정한 조건이 있으면 그대로 두고 빈 곳만 채운다
+for i, (g, p) in json.load(open(f'{ROOT}/source/free_gates.json', encoding='utf-8'))['q'].items():
+    q = Q[f'q{i}']
+    if g and not q.get('gate'): q['gate'] = [g, 'ref']
+    if p and not q.get('pre'): q['pre'] = [f'q{x}' for x in p]
 for i, p in E.SPRE.items(): Q[f'q{i}']['pre'] = [f'q{x}' for x in p]
 for q in b['quests']:
     if q['cat'] in ('event', 'challenge'): q['ev'] = ev.get(q['id'], {'st': 'check'})

@@ -214,5 +214,5 @@ function makeTrack(A) {
     ['touchend', 'touchcancel'].forEach(function (t) { el.addEventListener(t, function () { if (x0 == null && !dx) return; x0 = null; el.style.transition = ''; el.style.transform = ''; if (t === 'touchend' && dx > 90) close(); dx = 0; }); });
     SM.addEventListener && SM.addEventListener('change', function () { if (on) lock(SM.matches); });
   }
-  return { mount: mount, open: open, close: close, refresh: function () { if (on) draw(); }, relock: function () { if (on && SM.matches) lock(true); }, monster: monster, item: item, html: function (id, R) { fresh(); U.alt = 0; return X[id].src ? itemHtml(id, R) : monHtml(id, R); }, find: find };
+  return { passed: passed, mount: mount, open: open, close: close, refresh: function () { if (on) draw(); }, relock: function () { if (on && SM.matches) lock(true); }, monster: monster, item: item, html: function (id, R) { fresh(); U.alt = 0; return X[id].src ? itemHtml(id, R) : monHtml(id, R); }, find: find };
 }

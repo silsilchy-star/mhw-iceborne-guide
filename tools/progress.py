@@ -29,7 +29,8 @@ OPT = {('LR',1):('W01',13),('LR',2):('W01',14),('LR',3):('W02',23),('LR',4):('W0
 ('HR',6):('W05',53),('HR',7):('W05',54),('HR',8):('W06',62),('HR',9):('W08',80),
 ('MR',1):('I01',102),('MR',2):('I02',112),('MR',3):('I03',124),('MR',4):('I04',133),('MR',5):('I05',144),('MR',6):('I06',155)}
 # 몬스터가 자유/특별 임무로만 처음 나올 때의 예외 ord
-MON_ORD = {('Bazelgeuse','HR'):54,('Deviljho','HR'):55,('Lunastra','HR'):79,('Kulve Taroth','HR'):82,('Kulve Taroth','MR'):166,('Vespoid','MR'):102,('Behemoth','HR'):83,('Leshen','HR'):84,('Ancient Leshen','HR'):84,
+MON_ORD = {('Vespoid','LR'):14,('Gajau','LR'):14,  # 고대수의 숲에도 서식
+('Bazelgeuse','HR'):54,('Deviljho','HR'):55,('Lunastra','HR'):79,('Kulve Taroth','HR'):82,('Kulve Taroth','MR'):166,('Vespoid','MR'):102,('Behemoth','HR'):83,('Leshen','HR'):84,('Ancient Leshen','HR'):84,
 ('Savage Deviljho','MR'):145,('Zinogre','MR'):151,('Yian Garuga','MR'):151,('Scarred Yian Garuga','MR'):155,('Brute Tigrex','MR'):155,('Gold Rathian','MR'):156,('Silver Rathalos','MR'):156,('Lunastra','MR'):155,
 ('Rajang','MR'):160,('Stygian Zinogre','MR'):161,("Safi'jiiva",'MR'):163,('Raging Brachydios','MR'):164,('Furious Rajang','MR'):165,('Frostfang Barioth','MR'):167,('Alatreon','MR'):170,('Fatalis','MR'):180,('Velkhana','MR'):140,('Zorah Magdaros','LR'):31,('Zorah Magdaros','HR'):50}
 SMALL = {'Kestodon':(11,50,102),'Jagras':(10,50,102),'Shamos':(32,50,111),'Girros':(33,50,111),'Raphinos':(33,50,111),'Hornetaur':(33,50,111),'Barnos':(53,53,111),'Gastodon':(53,53,111)}

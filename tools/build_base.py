@@ -36,6 +36,7 @@ for x in R('quest_monsters'): qm[x['base_id']].append(x)
 kq = {x['id']: x for x in R('ko_quest')}
 for x in kq.values(): x['name_ko'] = x['name_ko'] or XK['quest'].get(x['name_en'], '')
 Q = {}; mord = {}
+LATE = {261: ('W02', 23), 262: ('W02', 23), 263: ('W02', 23), 363: ('W02', 24), 364: ('W02', 24), 452: ('W03', 34), 641: ('W05', 51), 971: ('W08', 82), 50991: ('W08', 85), 1155: ('I02', 112)}
 DROP = {'50891','995x'}
 RANKS = json.load(open(f'{ROOT}/source/ranks.json', encoding='utf-8'))['quests']
 for x in R('quest_base'):
@@ -58,6 +59,7 @@ for x in R('quest_base'):
              obj=k['objective_ko'] or XK['objective'].get(x['id']), objEn=k['objective_en'], goals=goals, others=others, seg=seg, ord=o, zenny=I(x['zenny']))
     if k['note']: q['fixed'] = 1
     if not k['name_ko']: issues['ko:quest'].append(k['name_en'])
+    if i in LATE: q['seg'], q['ord'] = LATE[i]; o = q['ord']  # 먼저 완료할 임무보다 앞에 놓이지 않게 (free_gates.json)
     if i in ASSIGNED and c == 'story': q['pre'] = ['q%d' % p for p in ASSIGNED[i][2]]
     Q[q['id']] = q
     if c in ('story', 'free') and o:
