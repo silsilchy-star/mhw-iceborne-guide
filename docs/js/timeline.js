@@ -36,17 +36,18 @@ function makeTimeline({D,X,V,IC,E,N,PH,SEAL,sharp,elTxt,srcTx}){
      const source=item.src.filter(s=>s[0]!=='q'||X[s[1]].ev?.st!=='end').sort((a,b)=>score(b)-score(a))[0];
      return `<button class="wt-mat" data-s="${id}">${IC.entry(item)}<span><b>${N(item)}</b><small>${source?E(srcTx(source)):'입수처 미확인'}</small></span><strong>× ${n} ›</strong></button>`;
    };
-   function recipe(k,label){
+   function recipe(w,k,label){
      const list=w.craft[k];if(!list?.length)return '';
      return `<h3>${label}<small>${list.length}종</small></h3>${list.map(material).join('')}`;
    }
    const special=w.cat? `<h3>입수 방법</h3><button class="wt-mat" data-s="${row.m.id}">${IC.m(row.m)}<span><b>${row.name}</b><small>${w.cat==='Safi'?'집회구역 긴급 임무 보수로 각성 무기를 받습니다.':w.prev?'마스터 랭크 맘-타로트 소재로 감정 무기를 강화합니다.':'특별 조사 보수로 받은 무기를 감정합니다.'}</small></span></button>`:'';
+   let root=!w.craft.create&&w.craft.upgrade?X[w.prev]:null;while(root&&!root.craft.create)root=X[root.prev];
    const next=D.weapons.filter(x=>x.prev===w.id);
-   return `<div class="wt-hero"><button data-s="${w.id}" aria-label="${N(w)} 상세">${art(w,112)}</button><div><small>${D.W[w.type].ko}　/　RARE ${w.rar}</small><h2>${N(w)}</h2><button data-s="${w.id}">무기 상세 보기 ↗</button></div></div>
+   return `<div class="wt-hero"><button data-s="${w.id}" aria-label="${N(w)} 상세">${art(w,112)}</button><div><small>${D.W[w.type].ko}　/　RARE ${w.rar}${w.craft.create?'　/　생산 가능':w.craft.upgrade?'　/　강화 전용':''}</small><h2>${N(w)}</h2><button data-s="${w.id}">무기 상세 보기 ↗</button></div></div>
    <dl>${stats}</dl><div class="wt-sharp">예리도 <span role="img" aria-label="기본 예리도 ${sv.map((v,i)=>v?'빨강 주황 노랑 초록 파랑 하양 보라'.split(' ')[i]+v:'').join(' ')}">${sv.map((v,i)=>'<i style="width:'+v/4+'%;background:'+colors[i]+'"></i>').join('')}</span></div>
    ${w.prev?`<div class="wt-path">선행 무기<a href="${link(X[w.prev])}">‹ ${N(w.prev)}</a></div>`:''}
    ${w.cond?`<h3>발생 조건<small>${w.cond.length>1?'하나만 충족':''}</small></h3>${w.cond.map(c=>`<button class="wt-mat" data-s="${c[1]}">${IC.entry(X[c[1]])||(c[0]==='m'?IC.m(X[c[1]]):'')}<span><b>${N(X[c[1]])}</b><small>${{q:'임무 달성',m:'사냥',i:'입수',e:'스토리 완료 (추정)'}[c[0]]}</small></span><strong>›</strong></button>`).join('')}`:''}
-   ${recipe('upgrade','강화 소재')}${recipe('create','직접 생산 소재')}${special}
+   ${recipe(w,'create','생산 소재')}${recipe(w,'upgrade','강화 소재')}${root?`<div class="wt-path">바로 생산 불가, 시작 무기<a href="${link(root)}">‹ ${N(root)}</a></div>${recipe(root,'create','시작 무기의 생산 소재')}`:''}${special}
    ${!w.cat?'<p>소재를 누르면 다른 입수처와 획득 방법을 볼 수 있습니다.</p>':''}
    ${next.length?`<h3>다음 강화</h3>${next.map(v=>`<a class="wt-next" href="${link(v)}">${N(v)} ›</a>`).join('')}`:''}`;
  }
@@ -59,14 +60,14 @@ function makeTimeline({D,X,V,IC,E,N,PH,SEAL,sharp,elTxt,srcTx}){
    <div class="wt-grid"><article aria-live="polite">${info(w)}</article>
    <section class="wt-board"><div class="wt-bar"><b>핵심 몬스터</b><span>강화 순서　→</span><output></output><button aria-label="이전 단계 보기">‹</button><button aria-label="다음 단계 보기">›</button></div>
    <select class="wt-pick" aria-label="계열 선택"></select><div class="wt-scroll" tabindex="0" aria-label="무기 강화 계열"></div>
-   <div class="wt-note">◆ 선택한 무기　 R 희귀도　 <button>선택 위치로</button></div></section></div></section>`;
+   <div class="wt-note">◆ 선택한 무기　 R 희귀도　 <span><em>생산</em> 바로 생산 가능</span> <button>선택 위치로</button></div></section></div></section>`;
  }
  function mount(){
    const root=document.querySelector('.wt'),get=s=>root.querySelector(s),input=get('input'),rar=get('select'),pick=get('.wt-pick'),board=get('.wt-scroll'),w=X[memory[V.w]],mobile=matchMedia('(max-width:760px)');
    let family=byId[w.id],available=[];
    function draw(){
      const list=mobile.matches?[family].filter(Boolean):available;
-     board.innerHTML=list.map(r=>`<div class="wt-row ${r===byId[w.id]?'wt-on':''}"><div class="wt-label">${familyIcon(r)}<span>${E(r.name)}</span></div>${r.list.map((v,i)=>`${i?'<i>›</i>':''}<a href="${link(v)}" ${v===w?'aria-current="true"':''} class="${matches(r,v)?'hit':'context'}"><small>R${v.rar}</small>${art(v,60)}<b>${N(v)}</b></a>`).join('')}</div>`).join('')||'<p>검색 결과가 없습니다. 이름이나 등급을 바꾸십시오.</p>';
+     board.innerHTML=list.map(r=>`<div class="wt-row ${r===byId[w.id]?'wt-on':''}"><div class="wt-label">${familyIcon(r)}<span>${E(r.name)}</span></div>${r.list.map((v,i)=>`${i?'<i>›</i>':''}<a href="${link(v)}" ${v===w?'aria-current="true"':''} class="${matches(r,v)?'hit':'context'}"><small>R${v.rar}${v.craft.create?' <em>생산</em>':''}</small>${art(v,60)}<b>${N(v)}</b></a>`).join('')}</div>`).join('')||'<p>검색 결과가 없습니다. 이름이나 등급을 바꾸십시오.</p>';
      const active=board.querySelector('[aria-current].hit')||board.querySelector('.hit');
      for(const row of board.querySelectorAll('.wt-row')){
        const hit=row.querySelector('[aria-current].hit')||row.querySelector('.hit');

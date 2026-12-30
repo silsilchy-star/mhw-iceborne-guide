@@ -109,3 +109,5 @@
 @media(min-width:761px) and (max-width:815px){.wt-row a b{font-size:14px}}
 @media(max-width:760px),(pointer:coarse){.wt select,.wt input{font-size:16px}}
 @media(min-width:761px) and (max-width:1020px){.wt h1{width:100%}.wt header div{flex:1 0 380px}.wt input{flex:1 1 180px}}
+.wt-row a em,.wt-note em{font-style:normal;font-weight:700;font-size:14px;line-height:1.2;padding:0 4px;border-radius:3px;border:1px solid currentColor;color:var(--mint)}
+.wt-row a small{z-index:1}.wt-note em{white-space:nowrap}.wt-hero small{word-break:keep-all}

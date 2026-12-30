@@ -174,6 +174,7 @@ for r in P('catseries')[0].xpath('.//tr'):
     c = td(r); m = re.match(r'(.+?) (\d+)/(\d+)(.*)', c[1])
     if m: v = m[4].split(); CW.setdefault(m[1], (int(m[2]), int(m[3]), *[next((num(x) for x in v if re.fullmatch(p, x)), 0) for p in (r'[+-]?\d+%', r'[+-]\d+', r'[\d,]+')]))
     for x in re.findall(r'(\S.*?) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+)(?= |$)', c[2]): CA.setdefault(x[0], tuple(map(int, x[1:])))
+D['cat'] = {'weapons': [w for w in D['cat']['weapons'] if w[0] in CW], 'armor': [a for a in D['cat']['armor'] if a[0] in CA and a[2]]}  # Kiranico에 없는 장비는 source/cat_craft.json의 add
 bad = [w for w in D['cat']['weapons'] if CW.get(w[0]) != (*w[1:5], w[5][1] if w[5] else 0)] + [a for a in D['cat']['armor'] if CA.get(a[0]) != (a[2], *a[3])]; n = len(D['cat']['weapons']) + len(D['cat']['armor']); put('동반자 장비 수치', n - len(bad), n, bad)
 O = {T(r.xpath('./td')[0]): slots(r) for r in P('specialtools')[0].xpath('.//tr')}; bad = [t['ko'] for t in D['tools'] if O.get(t['ko']) != sorted(t['slots'], reverse=True)]; put('특수 장비 슬롯', len(D['tools']) - len(bad), len(D['tools']), bad)
 A_, B_ = P('melder'); O = {c[0].replace('３', '3'): (num(c[1]), num(c[2])) for c in map(td, A_.xpath('.//tr')) if len(c) == 3 and c[0]}; bad = [o for o in D['meld']['out'] if O.get(nm(o[0])) != tuple(o[1:3])]; O = defaultdict(list); cur = None

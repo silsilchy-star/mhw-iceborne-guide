@@ -126,7 +126,11 @@ def crit(t):  # 현상금 제목에 나온 환경 생물
 out['bounty'] = [[k, t, d, n, p, [[iko.get(i, i), c] for i, c in r], crit(t)] for k, t, d, n, p, r in cj['bounties']]
 xj = json.load(open(f'{ROOT}/source/extras.json', encoding='utf-8')); gid = {**{d['ko']: d['id'] for d in out['decos'] if d.get('ko')}, **iko}; gi = lambda n: gid.get(n, n)
 out['meld'] = {'out': [[gi(n), p, v] for n, p, v in xj['meld']['out']], 'mat': [[gi(n), v] for n, v in xj['meld']['mat']], 'lists': xj['meld']['lists']}
-out['cat'] = xj['cat']; out['pend'] = [[n, [[gi(i), c] for i, c in m], w] for n, m, w in xj['pendants']]
+CC = json.load(open(f'{ROOT}/source/cat_craft.json', encoding='utf-8')); zz = lambda s: s.replace(' ', ''); CL = {(p, zz(n)): r for p, n, *r in CC['list']}
+def catx(p, n, r): return [[[gi(i), c] for i, c in r[0]], [[k, gi(i) if k == 'i' else i] for k, i in r[1]], r[2] if len(r) > 2 else '']  # [소재, 발생 조건, 비고]
+out['cat'] = {'weapons': [[*w, *catx(0, w[0], CL[0, zz(w[0])])] for w in xj['cat']['weapons'] if w[0] != 'Unavailable'] + [[n, *(v or [None, None, 0, 0, None]), *catx(p, n, (m, c))] for p, n, m, c, v in CC['add'] if p == 0],
+              'armor': [[*a, *catx(a[1] + 1, a[0], CL[a[1] + 1, zz(a[0])])] for a in xj['cat']['armor']] + [[n, p - 1, *(v or [None, None]), *catx(p, n, (m, c))] for p, n, m, c, v in CC['add'] if p]}
+out['pend'] = [[n, [[gi(i), c] for i, c in m], w] for n, m, w in xj['pendants']]
 out['deliv'] = [[n, p, [[iko[k], c] for k, c in m], g] for n, p, m, g in json.load(open(f'{ROOT}/source/deliveries.json', encoding='utf-8'))['list']]
 cv = json.load(open(f'{ROOT}/source/coverage.json', encoding='utf-8')); out['cover'] = {'date': cv['date'], 'list': [[k, *v] for k, v in cv['list'].items()], 'game': cv['game'], 'gameDate': cv['gameDate']}
 open(f'{ROOT}/docs/js/data.js', 'w', encoding='utf-8').write('window.MHW=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
