@@ -71,9 +71,9 @@ function mount() { box = document.querySelector('.dxp'); if (!box) return; if (l
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-dx]'); if (!t || V.page !== 'dex' || !box) return; var v = t.dataset.v;
   switch (t.dataset.dx) {
     case 'pick': var st = t.dataset.step; pick(v); if (st) { slide(+st); var b = box.querySelector('#dxd [data-step="' + st + '"]'), c = box.querySelector('#dxl [data-v="' + v + '"]'); (b.disabled ? box.querySelector('#dxh') : b).focus({ preventScroll: true }); if (c && !drawer()) c.scrollIntoView({ block: 'nearest' }); } break;
-    case 'fld': field(X[V.dx], v); remap('[data-dx=fld][data-v="' + v + '"]'); break;
-    case 'lay': P.l = v; P.z = X[V.dx].life[3][P.f].filter(function (z) { return MF[P.f].layers.some(function (l) { return l.id === v && l.z[z]; }); })[0]; remap('[data-dx=lay][data-v="' + v + '"]'); break;
-    case 'zone': P.z = +v; var ly = on(MF[P.f], P.z); if (!ly.some(function (l) { return l.id === P.l; })) P.l = ly[0].id; remap('.dxzl [data-v="' + v + '"]'); break;
+    case 'fld': if (!X[V.dx]) break; field(X[V.dx], v); remap('[data-dx=fld][data-v="' + v + '"]'); break;
+    case 'lay': if (!X[V.dx]) break; P.l = v; P.z = X[V.dx].life[3][P.f].filter(function (z) { return MF[P.f].layers.some(function (l) { return l.id === v && l.z[z]; }); })[0]; remap('[data-dx=lay][data-v="' + v + '"]'); break;
+    case 'zone': if (!X[V.dx]) break; P.z = +v; var ly = on(MF[P.f], P.z); if (!ly.some(function (l) { return l.id === P.l; })) P.l = ly[0].id; remap('.dxzl [data-v="' + v + '"]'); break;
     case 'close': close(); break;
     case 'view': U.v = v; U.q = ''; box.querySelector('#dxq').value = ''; box.querySelectorAll('[data-dx=view]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); list(); refit(); break;
     case 'got': if (mem.dex[V.dx]) delete mem.dex[V.dx]; else mem.dex[V.dx] = 1; A.save(); var y = box.querySelector('#dxd').scrollTop; draw(); list(); box.querySelector('#dxd').scrollTop = y; if (got(X[V.dx])) box.querySelector('.dxfig').classList.add('net'); box.querySelector('.dxck').focus({ preventScroll: true }); break;
