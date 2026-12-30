@@ -188,3 +188,6 @@ span.mat-price.shop{background:var(--b_fff0c6,#fff0c6);color:var(--t_623900,#623
 .mlo .lk,.mat .lk:has(.mat-art){display:inline-flex;align-items:center;text-align:left;white-space:normal}
 .mts .mat-art{width:27px;height:27px}
 .pot .mat-output small.sub{display:block;margin-top:4px}.pot .mat-output{overflow-wrap:anywhere}
+
+/* 약점의 상태 이름: 누르면 그 상태의 육질로 이동 */
+.wst{min-height:44px;margin:2px 4px 2px 0;padding:4px 12px;border:1px solid var(--accent);border-radius:4px;background:none;color:var(--accent);font-weight:700}.wst:after{content:"↓";margin-left:6px}.wst:hover{background:var(--ac2)}.uel .alt{outline:1px dashed currentColor;outline-offset:-1px}

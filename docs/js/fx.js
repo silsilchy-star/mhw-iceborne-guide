@@ -70,6 +70,14 @@ function makeFx(o) {
     var k = 0; L.forEach(function (e, i) { if (e.hidden) return; var t = e.getBoundingClientRect().top; if (was[i] == null) anim(e, [{ transform: 'translateX(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 200 + 24 * Math.min(k++, 8)); else if (was[i] !== t) anim(e, [{ transform: 'translateY(' + (was[i] - t) + 'px)' }, { transform: 'none' }], 300); });
   }
 
+  // 약점의 상태 이름을 누르면 육질 표로 내려가 그 상태의 줄만 남기고, 가장 잘 통하는 속성 칸을 밝힌다
+  function wst(b) {
+    var root = b.closest('#sheet') || document, box = q('.zn', root), t = box && qa('.chips [data-a=zone]', box).filter(function (x) { return x.dataset.v === b.dataset.v; })[0]; if (!t) return;
+    zone(t); box.scrollIntoView({ block: 'start', behavior: RM.matches ? 'auto' : 'smooth' }); t.focus({ preventScroll: true });
+    var R = qa('tbody tr', box).filter(function (e) { return !e.hidden; }), top = Math.max.apply(null, R.map(function (e) { return Math.max.apply(null, [3, 4, 5, 6, 7].map(function (k) { return parseInt(e.cells[k].textContent, 10); })); }));
+    if (top > 0) R.forEach(function (e) { [3, 4, 5, 6, 7].forEach(function (k) { if (parseInt(e.cells[k].textContent, 10) === top) anim(e.cells[k], [{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], 620); }); });
+  }
+
   // ── 퀘스트 체력: 인원을 바꾸면 막대와 숫자가 함께 늘고 준다
   var PPL = ['1인', '2인', '3~4인'];
   // 배율: [이름, 1명, 2명, 3~4명일 때 쓰는 칸]
@@ -302,5 +310,5 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { slide: slide, parts: parts, zones: zones, zone: zone, zoneSort: zoneSort, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, tough: tough, toughSort: toughSort, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  return { wst: wst, slide: slide, parts: parts, zones: zones, zone: zone, zoneSort: zoneSort, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, tough: tough, toughSort: toughSort, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }
