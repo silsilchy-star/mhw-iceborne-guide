@@ -261,7 +261,7 @@ for n in list(src):  # 퀘스트 보수도 제작에 안 쓰여도 수록
 xord = lambda rows: (lambda v: None if not v or None in v else max(v))([iord.get(n) for n, _ in rows])
 for x in XG['sets']:
     s = dict(id=f'set{len(sets) + 1}', en=x['en'], ko=x['ko'], rank=x['rank'], mon=None, bonus=ben[x['bonus']]['id'] if x['bonus'] else None, x=1); sets.append(s)
-    for k in ('get',):
+    for k in ('get', 'whole', 'ps4'):
         if x.get(k): s[k] = x[k]
     if x.get('mats'): s['mats'] = [[item(n), q] for n, q in x['mats']]
     tw = next((z for z in sets if z['en'] == x.get('twin')), None)

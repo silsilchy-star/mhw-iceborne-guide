@@ -138,7 +138,8 @@
      "SFV Ticket",
      35
     ]
-   ]
+   ],
+   "whole": 1
   },
   {
    "en": "Butterfly F",
@@ -1370,7 +1371,8 @@
      "Hunter King Coin",
      20
     ]
-   ]
+   ],
+   "whole": 1
   },
   {
    "en": "Ryu α",
@@ -1533,7 +1535,8 @@
      "Hunter King Coin",
      25
     ]
-   ]
+   ],
+   "whole": 1
   },
   {
    "en": "Geralt α",
@@ -1703,7 +1706,8 @@
      "Leshen Resin",
      10
     ]
-   ]
+   ],
+   "whole": 1
   },
   {
    "en": "Ciri α",
@@ -1893,7 +1897,7 @@
      ],
      "df": [
       154,
-      162
+      178
      ],
      "res": [
       2,
@@ -1935,7 +1939,7 @@
      ],
      "df": [
       154,
-      162
+      178
      ],
      "res": [
       2,
@@ -1977,7 +1981,7 @@
      ],
      "df": [
       154,
-      162
+      178
      ],
      "res": [
       2,
@@ -2019,7 +2023,7 @@
      ],
      "df": [
       154,
-      162
+      178
      ],
      "res": [
       2,
@@ -2072,7 +2076,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2101,7 +2105,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2129,7 +2133,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2157,7 +2161,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2186,7 +2190,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2225,7 +2229,8 @@
      "S.T.A.R.S. Badge",
      30
     ]
-   ]
+   ],
+   "whole": 1
   },
   {
    "en": "Claire α+",
@@ -2243,7 +2248,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2272,7 +2277,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2300,7 +2305,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2328,7 +2333,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2358,7 +2363,7 @@
      ],
      "df": [
       150,
-      156
+      168
      ],
      "res": [
       3,
@@ -2397,7 +2402,8 @@
      "S.T.A.R.S. Badge",
      30
     ]
-   ]
+   ],
+   "whole": 1
   },
   {
    "en": "Origin",
@@ -2580,7 +2586,7 @@
      ],
      "df": [
       158,
-      166
+      182
      ],
      "res": [
       1,
@@ -2616,7 +2622,7 @@
      ],
      "df": [
       162,
-      168
+      180
      ],
      "res": [
       1,
@@ -2634,6 +2640,739 @@
     }
    },
    "get": "받는 방법은 미확인입니다."
+  },
+  {
+   "en": "Aloy α",
+   "ko": "에일로이α",
+   "rank": "HR",
+   "rar": 5,
+   "bonus": "Anjanath Will",
+   "whole": 1,
+   "ps4": 1,
+   "parts": {
+    "head": {
+     "en": "Aloy's Head α",
+     "ko": "에일로이 페이스α",
+     "slots": [
+      3
+     ],
+     "df": [
+      46,
+      68
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Affinity Sliding",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Aloy's Body α",
+     "ko": "에일로이 보디α",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      46,
+      68
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Marathon Runner",
+       2
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Aloy's Arms α",
+     "ko": "에일로이 암α",
+     "slots": [
+      1
+     ],
+     "df": [
+      46,
+      68
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Weakness Exploit",
+       1
+      ],
+      [
+       "Scenthound",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Aloy's Torso α",
+     "ko": "에일로이 웨스트α",
+     "slots": [
+      2
+     ],
+     "df": [
+      46,
+      68
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Stealth",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Aloy's Leggings α",
+     "ko": "에일로이 레그α",
+     "slots": [
+      2
+     ],
+     "df": [
+      46,
+      68
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Slinger Capacity",
+       2
+      ]
+     ]
+    }
+   },
+   "get": "PS4 전용 이벤트 퀘스트 「시련」의 보수로 생산합니다. 「호라이즌 제로 던」 협업 장비입니다.",
+   "mats": [
+    [
+     "Nora Brave Trophy",
+     4
+    ],
+    [
+     "Anjanath Pelt+",
+     14
+    ],
+    [
+     "Anjanath Nosebone+",
+     6
+    ],
+    [
+     "Anjanath Gem",
+     1
+    ]
+   ]
+  },
+  {
+   "en": "Aloy γ",
+   "ko": "에일로이γ",
+   "rank": "HR",
+   "rar": 8,
+   "bonus": "Anjanath Will",
+   "whole": 1,
+   "ps4": 1,
+   "parts": {
+    "head": {
+     "en": "Aloy's Head γ",
+     "ko": "에일로이 페이스γ",
+     "slots": [
+      3
+     ],
+     "df": [
+      64,
+      70
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Critical Boost",
+       2
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Aloy's Body γ",
+     "ko": "에일로이 보디γ",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      64,
+      70
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Marathon Runner",
+       2
+      ],
+      [
+       "Affinity Sliding",
+       1
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Aloy's Arms γ",
+     "ko": "에일로이 암γ",
+     "slots": [
+      1,
+      1
+     ],
+     "df": [
+      64,
+      70
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Weakness Exploit",
+       2
+      ],
+      [
+       "Slinger Capacity",
+       1
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Aloy's Torso γ",
+     "ko": "에일로이 웨스트γ",
+     "slots": [
+      3,
+      1
+     ],
+     "df": [
+      64,
+      70
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Weakness Exploit",
+       1
+      ],
+      [
+       "Stealth",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Aloy's Leggings γ",
+     "ko": "에일로이 레그γ",
+     "slots": [
+      3
+     ],
+     "df": [
+      64,
+      70
+     ],
+     "res": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sk": [
+      [
+       "Marathon Runner",
+       1
+      ],
+      [
+       "Slinger Capacity",
+       2
+      ]
+     ]
+    }
+   },
+   "get": "PS4 전용 이벤트 퀘스트 「노라의 심장부」의 보수로 생산합니다. 「호라이즌 제로 던」 협업 장비입니다. 보옥 수량은 자료마다 1개와 2개로 다릅니다.",
+   "mats": [
+    [
+     "Aloy Ticket",
+     2
+    ],
+    [
+     "Deviljho Scale",
+     15
+    ],
+    [
+     "Anjanath Gem",
+     1
+    ],
+    [
+     "Deviljho Gem",
+     1
+    ]
+   ]
+  },
+  {
+   "en": "Shield-Weaver +",
+   "ko": "EX실드위버",
+   "rank": "MR",
+   "rar": 12,
+   "bonus": null,
+   "whole": 1,
+   "ps4": 1,
+   "parts": {
+    "head": {
+     "en": "Shield-Weaver Head +",
+     "ko": "EX실드위버 머리",
+     "slots": [
+      4,
+      2
+     ],
+     "df": [
+      132,
+      150
+     ],
+     "res": [
+      -1,
+      -1,
+      3,
+      -1,
+      2
+     ],
+     "sk": [
+      [
+       "Health Boost",
+       2
+      ],
+      [
+       "Thunder Attack",
+       2
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Shield-Weaver Chest +",
+     "ko": "EX실드위버 몸통",
+     "slots": [
+      4,
+      2,
+      1
+     ],
+     "df": [
+      132,
+      150
+     ],
+     "res": [
+      -1,
+      -1,
+      3,
+      -1,
+      2
+     ],
+     "sk": [
+      [
+       "Thunder Attack",
+       3
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Shield-Weaver Arms +",
+     "ko": "EX실드위버 팔",
+     "slots": [
+      4,
+      1
+     ],
+     "df": [
+      132,
+      150
+     ],
+     "res": [
+      -1,
+      -1,
+      3,
+      -1,
+      2
+     ],
+     "sk": [
+      [
+       "Resentment",
+       2
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Shield-Weaver Torso +",
+     "ko": "EX실드위버 허리",
+     "slots": [
+      3,
+      1
+     ],
+     "df": [
+      132,
+      150
+     ],
+     "res": [
+      -1,
+      -1,
+      3,
+      -1,
+      2
+     ],
+     "sk": [
+      [
+       "Resentment",
+       3
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Shield-Weaver Legs +",
+     "ko": "EX실드위버 다리",
+     "slots": [
+      2,
+      1
+     ],
+     "df": [
+      132,
+      150
+     ],
+     "res": [
+      -1,
+      -1,
+      3,
+      -1,
+      2
+     ],
+     "sk": [
+      [
+       "Weakness Exploit",
+       2
+      ]
+     ]
+    }
+   },
+   "get": "PS4 전용 이벤트 퀘스트 「생존자」의 보수로 생산합니다. 「호라이즌 제로 던」 협업 장비입니다. 시리즈 스킬 「太古の鎧」(한국어 이름 미확인)는 방어력을 올리고 피격 반응을 없앱니다. 여러 번 맞으면 풀리고 시간이 지나면 다시 발동합니다.",
+   "mats": [
+    [
+     "Bluegleam",
+     3
+    ],
+    [
+     "Stygian Zinogre Cortex",
+     8
+    ],
+    [
+     "Stygian Zinogre Dragonhold",
+     5
+    ],
+    [
+     "Purecrystal",
+     1
+    ]
+   ]
+  },
+  {
+   "en": "Banuk α+",
+   "ko": "EX바누크α",
+   "rank": "MR",
+   "rar": 12,
+   "bonus": "Anjanath Dominance",
+   "ps4": 1,
+   "parts": {
+    "head": {
+     "en": "Banuk Helm α+",
+     "ko": "EX바누크헬름α",
+     "slots": [
+      4,
+      1,
+      1
+     ],
+     "df": [
+      160,
+      178
+     ],
+     "res": [
+      2,
+      0,
+      2,
+      2,
+      2
+     ],
+     "sk": [
+      [
+       "Focus",
+       2
+      ],
+      [
+       "Aquatic/Polar Mobility",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Daemon Ticket",
+       1
+      ],
+      [
+       "Deviljho Blackpiel",
+       2
+      ],
+      [
+       "Deviljho Shard",
+       1
+      ],
+      [
+       "Dragonbone Artifact",
+       1
+      ]
+     ]
+    },
+    "chest": {
+     "en": "Banuk Mail α+",
+     "ko": "EX바누크메일α",
+     "slots": [
+      4,
+      3
+     ],
+     "df": [
+      160,
+      178
+     ],
+     "res": [
+      2,
+      0,
+      2,
+      2,
+      2
+     ],
+     "sk": [
+      [
+       "Marathon Runner",
+       1
+      ],
+      [
+       "Stamina Surge",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Daemon Ticket",
+       1
+      ],
+      [
+       "Deviljho Blackpiel",
+       2
+      ],
+      [
+       "Deviljho Shard",
+       1
+      ],
+      [
+       "Meldspar Ore",
+       3
+      ]
+     ]
+    },
+    "arms": {
+     "en": "Banuk Arms α+",
+     "ko": "EX바누크암α",
+     "slots": [
+      4,
+      3
+     ],
+     "df": [
+      160,
+      178
+     ],
+     "res": [
+      2,
+      0,
+      2,
+      2,
+      2
+     ],
+     "sk": [
+      [
+       "Focus",
+       1
+      ],
+      [
+       "Stamina Surge",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Daemon Ticket",
+       1
+      ],
+      [
+       "Deviljho Blackpiel",
+       2
+      ],
+      [
+       "Deviljho Shard",
+       1
+      ],
+      [
+       "Wingdrake Finehide",
+       2
+      ]
+     ]
+    },
+    "waist": {
+     "en": "Banuk Coil α+",
+     "ko": "EX바누크코일α",
+     "slots": [
+      4,
+      1,
+      1
+     ],
+     "df": [
+      160,
+      178
+     ],
+     "res": [
+      2,
+      0,
+      2,
+      2,
+      2
+     ],
+     "sk": [
+      [
+       "Marathon Runner",
+       2
+      ],
+      [
+       "Aquatic/Polar Mobility",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Daemon Ticket",
+       1
+      ],
+      [
+       "Deviljho Blackpiel",
+       2
+      ],
+      [
+       "Deviljho Shard",
+       1
+      ],
+      [
+       "Wulg Thickfur",
+       2
+      ]
+     ]
+    },
+    "legs": {
+     "en": "Banuk Greaves α+",
+     "ko": "EX바누크그리브α",
+     "slots": [
+      4,
+      2,
+      2
+     ],
+     "df": [
+      160,
+      178
+     ],
+     "res": [
+      2,
+      0,
+      2,
+      2,
+      2
+     ],
+     "sk": [
+      [
+       "Resuscitate",
+       1
+      ],
+      [
+       "Stamina Surge",
+       1
+      ]
+     ],
+     "craft": [
+      [
+       "Daemon Ticket",
+       1
+      ],
+      [
+       "Deviljho Blackpiel",
+       2
+      ],
+      [
+       "Deviljho Shard",
+       1
+      ],
+      [
+       "Gracium",
+       3
+      ]
+     ]
+    }
+   },
+   "get": "PS4 전용 이벤트 퀘스트 「파이어 브레이크」의 보수로 생산합니다. 「호라이즌 제로 던」 협업 장비입니다. 「생존자」를 완료하면 수주할 수 있습니다."
   }
  ],
  "weapons": [

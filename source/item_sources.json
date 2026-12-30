@@ -918,7 +918,7 @@
   {
    "ko": "에일로이 티켓",
    "ja": "アーロイチケット",
-   "en": "",
+   "en": "Aloy Ticket",
    "rar": null,
    "src": [
     [
@@ -935,7 +935,7 @@
   {
    "ko": "노라 부족 의용병의 증표",
    "ja": "ノラ族義勇兵の証",
-   "en": "",
+   "en": "Nora Brave Trophy",
    "rar": null,
    "src": [
     [
@@ -1535,7 +1535,7 @@
   {
    "ko": "",
    "ja": "デーモンチケット",
-   "en": "",
+   "en": "Daemon Ticket",
    "rar": null,
    "src": [
     [
@@ -1545,6 +1545,21 @@
    ],
    "ev": [
     "https://gamewith.jp/mhw/article/show/179836",
+    "https://game.capcom.com/world/kr/schedule-master.html"
+   ]
+  },
+  {
+   "ko": "",
+   "ja": "碧の宝石",
+   "en": "Bluegleam",
+   "rar": null,
+   "src": [
+    [
+     "e",
+     "PS4 한정 콜라보 「생존자」 클리어 보수 (MR 24 이상)"
+    ]
+   ],
+   "ev": [
     "https://game.capcom.com/world/kr/schedule-master.html"
    ]
   }

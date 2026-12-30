@@ -33,7 +33,7 @@ for k, v in SRC['fill'].items():  # 원자료에 확률이 있으면 그대로 �
 for n, v in enumerate(SRC['add'], 1001):
     assert not any(s[0] == 'q' and s[1] not in qid for s in v['src']), v
     old = next((i for i in b['items'] if i['id'] == f'i{n}'), None)
-    if old: old['src'] = old['src'] + [s for s in v['src'] if s[0] != 'q' or s[1] not in {z[1] for z in old['src'] if z[0] == 'q'}]; old['ko'] = old['ko'] or v['ko']; continue
+    if old: old['src'] = old['src'] + [s for s in v['src'] if s[0] != 'q' or s[1] not in {z[1] for z in old['src'] if z[0] == 'q'}]; old['ko'] = old['ko'] or v['ko']; old.update({} if old['ko'] else {'en': '', 'ja': v['ja']}); old['rar'] = old['rar'] or v['rar']; continue
     b['items'].append({**{k: v[k] for k in ('en', 'ko', 'rar', 'src')}, 'id': f'i{n}', 'ord': None, **({} if v['ko'] else {'ja': v['ja']})})
 # 장비 제작에 쓰이지 않는 아이템의 입수처, 물자보급소 추가 판매품, 마카연금
 XI = json.load(open(f'{ROOT}/source/item_extra.json', encoding='utf-8')); byen = {i['en']: i for i in b['items']}

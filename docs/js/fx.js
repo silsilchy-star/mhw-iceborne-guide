@@ -310,5 +310,16 @@ function makeFx(o) {
 
   document.addEventListener('input', function (e) { if (e.target.id === 'ruler') rulerDraw(); });
   ui.pot = { o: Math.max(0, o.meld.out.findIndex(function (x) { return /^d/.test(x[0]) && o.X[x[0]]; })), m: {} }; ui.meal = {}; ui.flip = {}; ui.rv = {}; ui.fel = '';
-  return { wst: wst, slide: slide, parts: parts, zones: zones, zone: zone, zoneSort: zoneSort, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, tough: tough, toughSort: toughSort, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
+  // 세트 스킬을 누르면 그 스킬이 붙은 부위만 밝게 남긴다. 다시 누르면 풀린다
+  function ssum(b) {
+    var on = b.getAttribute('aria-pressed') !== 'true', id = b.dataset.v, root = b.closest('.ssum').parentNode, n = [];
+    root.querySelectorAll('[data-a=ssum]').forEach(function (x) { x.setAttribute('aria-pressed', String(on && x === b)); });
+    root.querySelectorAll('.spc').forEach(function (l) {
+      var s = l.dataset.sk.split(' ').filter(function (x) { return x.split(':')[0] === id; })[0];
+      l.classList.toggle('dim', on && !s); l.classList.toggle('lit', !!(on && s));
+      if (on && s) n.push(l.querySelector('small').textContent.split(' / ')[0] + ' +' + s.split(':')[1]);
+    });
+    root.querySelector('.ssay').textContent = on ? (n.length ? n.join(', ') : '부위에 붙은 스킬이 아니라 시리즈 스킬로 발동합니다.') : '';
+  }
+  return { ssum: ssum, wst: wst, slide: slide, parts: parts, zones: zones, zone: zone, zoneSort: zoneSort, hpHtml: hpHtml, ppl: ppl, route: route, step: step, meal: meal, eat: eat, pot: pot, brew: brew, foeStep: foeStep, tough: tough, toughSort: toughSort, crown: crown, crownIn: crownIn, guard: guard, guardPick: guardPick, part: part, filter: filter, flip: flip, flipAll: flipAll, rulerHtml: rulerHtml, ring: ring, before: before, after: after, grow: grow, shrink: shrink, pick: function (e) { picked = e; } };
 }

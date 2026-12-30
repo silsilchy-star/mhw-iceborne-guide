@@ -9,7 +9,7 @@ def js(p): t = open(P(p), encoding='utf8').read(); return json.loads(t[t.index('
 D, L, G = js('docs/js/data.js'), js('docs/js/layered-data.js')['list'], js('docs/js/guide-art.js')
 # 세트 영어 이름: 의상 일본어 이름
 NAME = {'Ryu': 'リュウ', 'Ryu α': 'リュウ', 'Sakura α': 'さくら', 'Geralt α': 'ゲラルト', 'Ciri α': 'シリ', 'Buff Body α+': 'マッスルα', 'Leon α+': 'レオン', 'Claire α+': 'クレア',
-        'Origin': 'オリジン', 'Guardian α': 'ガーディアン', 'Acrobat Earrings α+': '身軽さの耳飾り', 'Showman Earrings α+': '陽動の耳飾り'}
+        'Aloy α': 'アーロイ', 'Aloy γ': 'アーロイ', 'Banuk α+': 'バヌーク', 'Origin': 'オリジン', 'Guardian α': 'ガーディアン', 'Acrobat Earrings α+': '身軽さの耳飾り', 'Showman Earrings α+': '陽動の耳飾り'}
 LIMIT, sheets = 1.5, {}
 def cell(i):
     g = G.get(i)
