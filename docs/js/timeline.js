@@ -34,7 +34,7 @@ function makeTimeline({D,X,V,IC,E,N,PH,SEAL,sharp,elTxt,srcTx}){
      const item=X[id],rank=w.rar>=9?'MR':w.rar>=5?'HR':'LR';
      const score=s=>(s[3]==='흔적 채집'?-200:0)+(s[1]===row.m?.id?200:0)+(s[2]===rank?100:0)+(s[0]==='l'?130:s[0]==='m'?60:0)+(s[0]==='m'?s[5]||0:0);
      const source=item.src.filter(s=>s[0]!=='q'||X[s[1]].ev?.st!=='end').sort((a,b)=>score(b)-score(a))[0];
-     return `<button class="wt-mat" data-s="${id}">${IC.entry(item)}<span><b>${N(item)}</b><small>${source?E(srcTx(source)):'입수처 미확인'}</small></span><strong>× ${n} ›</strong></button>`;
+     return `<button class="wt-mat" data-s="${id}">${MatArt.has(id)?MatArt.icon(id):IC.entry(item)}<span><b>${N(item)}</b>${MatArt.badge(id)}<small>${source?E(srcTx(source)):'입수처 미확인'}</small></span><strong>× ${n} ›</strong></button>`;
    };
    function recipe(w,k,label){
      const list=w.craft[k];if(!list?.length)return '';

@@ -67,3 +67,36 @@
   function kind(t, rar) { return '<i class="ic tile ty" aria-hidden="true">' + window.typeIcon(t, RC[rar] || '') + '</i>'; }
   window.IC = { entry: function (x) { var o = x && x.type && x.rar && W[x.type] ? x : typeof x === 'string' && /^w\d/.test(x) ? WPN()[x] : null; return o ? kind(o.type, o.rar) : entry(x); }, w: function (t) { return kind(t); }, part: function (t, rar) { return kind(t, rar); }, weapon: function (x) { return kind(x.type, x.rar); }, p: symbol, m: function (m) { var k = !m.large ? 'small' : cls[m.en] || 'elder'; return '<span class="mi k-' + k + '">' + tile(m.id, s(K[k])) + '</span>'; }, cls: function (m) { return !m.large ? 'small' : cls[m.en] || 'elder'; } };
 })();
+
+// 원본 게임 아이콘과 별도로 제작한 분류 그림. 획득 방법은 입수처 자료로만 판단한다.
+window.MatArt = (function () {
+  var offers = new Map(), types = new Map();
+  var rules = [
+    [/ticket/i,8], [/crystal|stone$|ore$/i,2], [/gem$|ruby|skymerald|heart$|reactor|dragonsphire/i,1],
+    [/bone|marrow|medulla/i,3], [/spike|fang|claw|horn|talon|jaw|thorn|crook/i,4],
+    [/scale|plate|scute/i,5], [/pelt|hide|mane|fur|mantle|hood/i,6], [/shell|pallium|carapace/i,7],
+    [/bomb|barrel|pod$|fireworks/i,9], [/powder|sac$|pouch/i,10], [/berry|herb/i,11],
+    [/potion|antidote|juice|drink|drug|armorskin|catalyst|phial|coating|blood/i,0]
+  ];
+  window.MHW.items.forEach(function (x) {
+    var routes=x.src.filter(function(s){return s[0]==='a'||s[0]==='b'});
+    if(routes.length) offers.set(x.id,routes);
+    var rule=rules.find(function(r){return r[0].test(x.en)});
+    if(rule) types.set(x.id,rule[1]);
+  });
+  function art(n) {
+    return '<i class="mat-art" aria-hidden="true" style="background-position:'+ (n%4*100/3)+'% '+(Math.floor(n/4)*100/3)+'%"></i>';
+  }
+  function icon(id) {
+    if(/^d\d/.test(id))return art(14);
+    return types.has(id)?art(types.get(id)):IC.entry(id)||art(15);
+  }
+  function cost(s) {
+    var shop=s[0]==='b';
+    return '<span class="mat-price '+(shop?'shop':'meld')+'">'+art(shop?12:13)+'<span>'+(shop?'구입 '+s[1].toLocaleString()+'z':'마카연금 / 조사&nbsp;'+s[1].toLocaleString()+'pt / 연금치&nbsp;'+s[2].toLocaleString())+'</span></span>';
+  }
+  function badge(id) {
+    return (offers.get(id)||[]).map(cost).join('');
+  }
+  return {icon:icon,badge:badge,cost:cost,has:function(id){return offers.has(id)}};
+})();
