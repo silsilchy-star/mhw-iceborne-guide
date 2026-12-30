@@ -21,7 +21,7 @@ function makeTrack(A) {
     (pre || []).forEach(add); MAIN.forEach(function (s) { if (s.rk[0] <= (rk || 9999) && (ord ? s.ord < ord : s.rk[0] < rk)) add(s.id); });
     (ms || []).forEach(function (m) { var g = GATE[m] && GATE[m][1], i = g ? g.indexOf(self) : -1; if (g) (i < 0 ? g : g.slice(0, i)).forEach(add); });
     CAPS.forEach(function (c) { if (rk > c[0] && rk > 1000 === c[0] > 1000) add(c[1]); }); delete got[self];
-    var all = Object.keys(got).map(function (k) { return X[k]; }).sort(function (a, b) { return (a.rk[0] > 1000) - (b.rk[0] > 1000) || a.ord - b.ord || a.rk[0] - b.rk[0]; }), left = all.filter(function (q) { return !passed(q); }), my = rk > 1000 ? 1000 + (mem.mr || 0) : mem.hr || 0;
+    var all = Object.keys(got).map(function (k) { return X[k]; }).sort(function (a, b) { return (a.rk[0] > 1000) - (b.rk[0] > 1000) || a.ord - b.ord || a.rk[0] - b.rk[0]; }), seen = {}, line = []; all.forEach(function put(q) { if (seen[q.id]) return; seen[q.id] = 1; (q.pre || []).forEach(function (p) { if (got[p]) put(X[p]); }); line.push(q); }); all = line; var left = all.filter(function (q) { return !passed(q); }), my = rk > 1000 ? 1000 + (mem.mr || 0) : mem.hr || 0;
     var up = rk && (rk > 1024 || rk > 16 && rk < 1000) && my < rk ? rk - Math.max(my, rk > 1000 ? 1024 : 16) : 0;
     return { all: all, left: left, up: up, rk: rk, cost: left.length + up * .5 };
   }

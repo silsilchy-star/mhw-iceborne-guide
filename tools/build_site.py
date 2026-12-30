@@ -12,6 +12,15 @@ for i, (t, src, ) in E.GATE.items():
 # 특수 격투장은 같은 랭크에서 그 몬스터를 포획해야 열린다 (Game8 archives/292426, 311821, Steam 토론 1737715419895816316)
 for q in b['quests']:
     if q['cat'] == 'free' and q['en'].startswith('Special Arena:'): q['gate'] = [f"{dict(LR='하위', HR='상위', MR='마스터 랭크')[q['rank']]}에서 {next(m['ko'] for m in b['monsters'] if m['id'] == q['goals'][0]['m'])} 포획", 'ref']
+# 특수 장비의 입수와 강화 퀘스트가 열리는 조건 (tools.json). 문장에 나온 자유 퀘스트는 선행 임무로 잇는다
+KOQ = {re.sub(r'\s', '', q['ko']): q['id'] for q in b['quests']}
+for t in json.load(open(f'{ROOT}/source/tools.json', encoding='utf-8'))['list'].values():
+    for k, h in (('q', 'how'), ('uq', 'uhow')):
+        q = Q.get(t.get(k)); w = t.get(h)
+        if not q or not w or q['cat'] != 'free' or w.startswith('클리어 후'): continue
+        q['gate'] = [w.replace('자유 퀘스트 ', ''), 'ref']; p = [KOQ[re.sub(r'\s', '', n)] for n in re.findall('「([^」]+)」', w)]
+        if p: q['pre'] = p
+Q['q1354']['gate'] = ['「얼음과 불의 틈새에서」를 받은 뒤 세리에나 무기점과 대화', 'ref']
 for i, p in E.SPRE.items(): Q[f'q{i}']['pre'] = [f'q{x}' for x in p]
 for q in b['quests']:
     if q['cat'] in ('event', 'challenge'): q['ev'] = ev.get(q['id'], {'st': 'check'})
