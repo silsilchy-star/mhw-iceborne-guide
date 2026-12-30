@@ -12,7 +12,9 @@ function makeTrack(A) {
     if (mem.done[q.id]) return true; if (q.cat !== 'story') return false;
     var last = STORY.filter(function (s) { return mem.done[s.id]; }).pop(), v = q.rk[0];
     if (last && q.ord < last.ord && !(q.ord > 70 && q.ord < 100 && last.ord >= 100)) return true;
-    return v > 1000 ? mem.mr != null && mem.mr > v - 1000 : v < 16 && mem.mr > 0 || mem.hr != null && mem.hr > v;
+    // 랭크만 알 때: 다음 순서의 임무를 받을 수 있는 랭크가 되어야 마친 것으로 본다 (다음 목표와 같은 기준)
+    var r = v > 1000 ? mem.mr ? 1000 + mem.mr : 0 : v < 16 && mem.mr > 0 ? 999 : mem.hr || 0, up = MAIN.filter(function (s) { return s.ord > q.ord && s.rk[0] > v && s.rk[0] > 1000 === v > 1000; }).map(function (s) { return s.rk[0]; });
+    return q.id === 'q1606' ? r > 1049 : q.id === 'q1602' ? r >= 1024 : up.length && MAIN.indexOf(q) >= 0 ? r >= Math.min.apply(0, up) : r > v;
   }
   function need(ord, rk, pre, ms, self) {
     var got = {}, add = function (id) { if (got[id] || id === self || !X[id]) return; got[id] = 1; (X[id].pre || []).forEach(add); };
@@ -31,17 +33,19 @@ function makeTrack(A) {
   var needL = function (m) { var g = GATE[m], t = g && /MR (\d+)/.exec(g[0]); return need(144, t ? 1000 + +t[1] : 0, 0, g ? [m] : []); };
   // 특수 격투장은 그 몬스터를 먼저 포획해야 열리므로 첫 만남이 될 수 없다
   function den(q) { return q.loc === 'l11' && q.cat === 'free'; }
+  // 격퇴와 방어 임무: 아직 토벌할 수 없는 시기라 갈무리 소재가 나오지 않는다
+  function rep(q, m) { var o = (X[m].ords || {})[q.rank]; return !!X[m].large && reg[q.cat] && o != null && q.ord < o; }
   function effort(q) { return (den(q) ? 4 : 0) + toil(q); }
   function toil(q) { return Math.max(.4, q.goals.reduce(function (a, g) { return a + (big(g.m) ? g.n || 1 : .15 * (g.n || 1)); }, 0)); }
   var hp = function (q) { return q.x && q.x[4][0] ? q.x[4][0][1] : 1e9; };
 
   // ── 몬스터
   function monster(id, R) {
-    var qs = D.quests.filter(function (q) { return q.rank === R && q.goals.some(function (g) { return g.m === id; }); }), open = qs.filter(function (q) { return reg[q.cat]; }), way = open.filter(function (q) { return !den(q); }), ev = qs.filter(function (q) { return !reg[q.cat]; });
+    var qs = D.quests.filter(function (q) { return q.rank === R && q.goals.some(function (g) { return g.m === id; }); }), open = qs.filter(function (q) { return reg[q.cat]; }), way = open.filter(function (q) { return !den(q) && !rep(q, id); }), foe = open.filter(function (q) { return rep(q, id); }).sort(function (a, b) { return a.ord - b.ord; }), ev = qs.filter(function (q) { return !reg[q.cat]; });
     var kind = { story: 0, special: 1, free: 2 }, first = way.slice().sort(function (a, b) { return a.ord - b.ord || kind[a.cat] - kind[b.cat] || a.rk[0] - b.rk[0]; })[0], land = R === 'MR' ? lands(id) : [];
     var g = land.length && GATE[id] && /MR (\d+)/.exec(GATE[id][0]); if (g && first && first.rk[0] > 1000 + +g[1]) { first = null; way = []; } // 인도하는 땅에서 먼저 나온다
     var best = (way.length ? way : land.length ? [] : open).map(function (q) { var n = needQ(q); return { q: q, n: n, c: n.cost + effort(q) }; }).sort(function (a, b) { return a.c - b.c || hp(a.q) - hp(b.q); })[0];
-    return { id: id, R: R, open: open, ev: ev, first: first, land: land, best: best, ok: !!(first || ev.length || land.length || !big(id) && D.items.some(function (i) { return i.src.some(function (s) { return s[0] === 'm' && s[1] === id && s[2] === R; }); })) };
+    return { id: id, R: R, open: open.filter(function (q) { return foe.indexOf(q) < 0; }), foe: foe, ev: ev, first: first, land: land, best: best, ok: !!(first || ev.length || land.length || !big(id) && D.items.some(function (i) { return i.src.some(function (s) { return s[0] === 'm' && s[1] === id && s[2] === R; }); })) };
   }
   // 인도하는 땅에서 나오는 지대와 가장 낮은 지대 Lv
   function lands(id) { var G = window.MHWMAP.guiding; return A.regions.map(function (r) { var l = [1, 2, 3, 4, 5, 6, 7].filter(function (n) { return (G[r[0]][n] || {})[id]; }); return l.length ? [r[1], l[0], r[0]] : 0; }).filter(Boolean).sort(function (a, b) { return a[1] - b[1]; }); }
@@ -59,8 +63,8 @@ function makeTrack(A) {
     it.src.forEach(function (s) { if (s[0] === 'm' && s[2] === R) (byM[s[1]] = byM[s[1]] || []).push(s); if (s[0] === 'q' && X[s[1]].rank === R) (byQ[s[1]] = byQ[s[1]] || []).push(s); });
     var put = function (o) { if (o.m && !o.q && big(o.m) && !meets(o.m, R)) { o.ev = true; o.e += 60; } o.c = o.n ? o.n.cost + o.e : o.e; C.push(o); };
     D.quests.forEach(function (q) {
-      if (q.rank !== R || !byQ[q.id] && !q.goals.some(function (g) { return byM[g.m]; })) return; var miss = 1, how = {};
-      q.goals.forEach(function (g) { var r = byM[g.m]; if (!r) return; var b = body(r); miss *= Math.pow(b.miss, big(g.m) ? 1 : Math.min(8, g.n || 1)); for (var k in b.by) how[k] = Math.max(how[k] || 0, b.by[k]); });
+      if (q.rank !== R || !byQ[q.id] && !q.goals.some(function (g) { return byM[g.m] && !rep(q, g.m); })) return; var miss = 1, how = {};
+      q.goals.forEach(function (g) { var r = byM[g.m]; if (!r || rep(q, g.m)) return; var b = body(r); miss *= Math.pow(b.miss, big(g.m) ? 1 : Math.min(8, g.n || 1)); for (var k in b.by) how[k] = Math.max(how[k] || 0, b.by[k]); });
       var rw = byQ[q.id], p = 0; if (rw) p = Math.min(100, rw.reduce(function (a, s) { return a + (s[3] || 0); }, 0)); else if (!A.QX.rewards(q.id).length) q.goals.forEach(function (g) { (byM[g.m] || []).forEach(function (s) { if (s[3] === '퀘스트 보수') p = Math.max(p, s[5]); }); });
       if (p) how['퀘스트 보수'] = p; miss *= 1 - p / 100; if (miss > .9999) { if (!rw) return; how['퀘스트 보수'] = null; }
       var w = 1 - miss; put({ k: 'q', q: q, m: (q.goals.filter(function (g) { return byM[g.m]; })[0] || q.goals[0] || {}).m, p: miss > .9999 ? null : w, how: how, n: needQ(q), ev: !reg[q.cat], e: toil(q) / Math.max(w, .005) + (den(q) ? 4 : 0) + (reg[q.cat] ? 0 : 60) });
@@ -115,7 +119,7 @@ function makeTrack(A) {
   var qLine = function (q) { return A.star(q) + ' ' + A.CAT[q.cat] + ' 「' + E(nm(q)) + '」'; }, step = function (t, b, c) { return '<li' + (c ? ' class="' + c + '"' : '') + '><div><b class="tkst">' + t + '</b>' + (b || '') + '</div></li>'; };
   function needHtml(n) {
     if (!n) return ''; var h = '', l = n.left, one = function (q) { return '<li>' + btn(q.id) + ' <small>' + rkTx(q.rk[0]) + '</small></li>'; };
-    if (l.length) { var nx = l[0], k = l.length - 1; h += step('임무 ' + l.length + '건 완료', '<p>다음 임무: ' + btn(nx.id, '「' + E(nm(nx)) + '」') + ' <small>' + rkTx(nx.rk[0]) + '</small></p>' + (k ? '<details class="mini"><summary>남은 임무 ' + l.length + '건 순서대로 보기</summary><ol class="tkq">' + l.map(one).join('') + '</ol></details>' : '')); }
+    if (l.length) { var nx = l[0], k = l.length - 1; h += step('임무 ' + l.length + '건 완료', '<p>다음 임무: ' + btn(nx.id, '「' + E(nm(nx)) + '」') + ' <small>' + rkTx(nx.rk[0]) + '</small></p><div class="tkgauge" role="img" aria-label="경로의 임무 ' + n.all.length + '건 중 ' + (n.all.length - l.length) + '건 완료"><i style="--p:' + (n.all.length - l.length) / n.all.length + '"></i></div><button type="button" class="btn tkdone" data-a="done" data-q="' + nx.id + '" aria-label="' + E(nm(nx)) + ' 완료로 기록">이 임무 완료</button>' + (k ? '<details class="mini"><summary>남은 임무 ' + l.length + '건 순서대로 보기</summary><ol class="tkq">' + l.map(one).join('') + '</ol></details>' : '')); }
     if (n.up) h += step(rkTx(n.rk) + '까지 랭크 올리기', '<p>자유 퀘스트와 조사를 완료하면 랭크가 오릅니다.</p>');
     return h;
   }
@@ -130,7 +134,7 @@ function makeTrack(A) {
     var r = monster(id, R), f = r.first, g = GATE[id], h = head(id, RK[R] + ' / ' + (big(id) ? '대형 몬스터' : '소형 몬스터')); if (!r.ok) return h + other(id, R, function (k) { return monster(id, k).ok; });
     if (f) {
       var pre = (f.pre || []).map(function (p) { return btn(p); }).join(', ');
-      h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>' + rkTx(f.rk[0]) + ' ' + A.CAT[f.cat] + ' ' + btn(f.id, '「' + E(nm(f)) + '」') + '</b>부터 사냥할 수 있습니다.</p><ul class="pt">' + (pre ? '<li>선행 임무: ' + pre + '</li>' : '') + (f.gate ? '<li>추가 조건: ' + E(f.gate[0]) + '</li>' : '') + (R === 'MR' && g && !f.gate ? '<li>인도하는 땅: ' + E(g[0]) + '</li>' : '') + (r.land.length ? '<li>인도하는 땅: ' + r.land.map(function (l) { return l[0] + ' Lv' + l[1]; }).join(', ') + '부터 출현</li>' : '') + '</ul></section>';
+      h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>' + rkTx(f.rk[0]) + ' ' + A.CAT[f.cat] + ' ' + btn(f.id, '「' + E(nm(f)) + '」') + '</b>부터 사냥할 수 있습니다.</p><ul class="pt">' + (r.foe.length ? '<li>그 전의 ' + r.foe.map(function (q) { return btn(q.id, '「' + E(nm(q)) + '」'); }).join(', ') + '에서는 <b>격퇴만</b> 가능</li>' : '') + (pre ? '<li>선행 임무: ' + pre + '</li>' : '') + (f.gate ? '<li>추가 조건: ' + E(f.gate[0]) + '</li>' : '') + (R === 'MR' && g && !f.gate ? '<li>인도하는 땅: ' + E(g[0]) + '</li>' : '') + (r.land.length ? '<li>인도하는 땅: ' + r.land.map(function (l) { return l[0] + ' Lv' + l[1]; }).join(', ') + '부터 출현</li>' : '') + '</ul></section>';
     } else if (r.land.length) h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>인도하는 땅에서' + (r.open.length ? ' 먼저</b>' : '만</b> 상시로') + ' 만날 수 있습니다.</p><ul class="pt"><li>' + (g ? E(g[0]) : r.land.map(function (l) { return l[0] + ' Lv' + l[1]; }).join(', ') + '부터 출현') + '</li>' + (r.open.length ? '<li>포획하면 특수 격투장 퀘스트가 열림</li>' : '') + (r.ev.length ? '<li>이벤트 퀘스트 ' + r.ev.length + '건에도 등장</li>' : '') + '</ul></section>';
     else if (r.ev.length) h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>이벤트 퀘스트에서만</b> 만날 수 있습니다.</p><ul class="pt"><li>배포 중인지 게임 내 알림판에서 확인하십시오.</li></ul></section>';
     else h += '<section class="tkun"><h4>해금 조건</h4><p class="tklead"><b>' + RK[R] + ' 탐색과 퀘스트</b> 도중에 출현합니다.</p></section>';
@@ -182,7 +186,7 @@ function makeTrack(A) {
   }
   function draw(anim) {
     fresh(); el.querySelectorAll('[data-tk=rk][data-r]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.r === U.R); }); el.dataset.r = U.R;
-    out.innerHTML = U.id ? '<button type="button" class="tkback" data-tk="back">검색으로 돌아가기</button><div class="tkres">' + (X[U.id].src ? itemHtml(U.id, U.R) : monHtml(U.id, U.R)) + '</div>' : listHtml(); if (anim) { out.scrollTop = 0; fly(); }
+    out.innerHTML = U.id ? '<button type="button" class="tkback" data-tk="back">검색으로 돌아가기</button><div class="tkres' + (U.did ? ' go' : '') + '">' + (U.did && mem.done[U.did] ? '<p class="tkdid" role="status"><span><b>「' + E(nm(X[U.did])) + '」</b> 완료로 기록했습니다.</span><button type="button" class="lk" data-a="done" data-q="' + U.did + '">되돌리기</button></p>' : '') + (X[U.id].src ? itemHtml(U.id, U.R) : monHtml(U.id, U.R)) + '</div>' : listHtml(); if (anim) { out.scrollTop = 0; fly(); }
   }
   // 고른 대상으로 인도벌레가 모여드는 움직임
   function fly() { if (RM.matches || !out.animate || !U.id) return; var t = out.querySelector('.tkhd>:first-child'), a = inp.getBoundingClientRect(); if (!t) return; var b = t.getBoundingClientRect(), p = el.getBoundingClientRect(); for (var i = 0; i < 9; i++) { var d = document.createElement('i'); d.className = 'tkbug'; el.appendChild(d); var x0 = a.left - p.left + a.width * Math.random(), y0 = a.top - p.top + a.height / 2, x1 = b.left - p.left + b.width / 2, y1 = b.top - p.top + b.height / 2, k = (Math.random() - .5) * 120; d.animate([{ transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(.4)', opacity: 0 }, { transform: 'translate(' + ((x0 + x1) / 2 + k) + 'px,' + ((y0 + y1) / 2 - 20) + 'px) scale(1.2)', opacity: 1, offset: .55 }, { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.5)', opacity: 0 }], { duration: 620 + i * 45, delay: i * 25, easing: 'ease-in-out', fill: 'both' }).onfinish = d.remove.bind(d); } }
@@ -197,11 +201,11 @@ function makeTrack(A) {
     el.innerHTML = '<header>' + CLAW + '<h2 id="tkt">추적</h2><button type="button" data-tk="x">닫기</button></header><div class="tkq0"><div class="tkrk" role="group" aria-label="랭크">' + KS.map(function (r) { return '<button type="button" data-tk="rk" data-r="' + r + '" data-v="' + r + '" aria-pressed="false">' + RK[r] + '</button>'; }).join('') + '</div><label for="tkin">몬스터 또는 소재 이름</label><input id="tkin" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="예: 리오레우스, 화룡의 홍옥"></div><div class="tkout"></div>';
     document.body.appendChild(tab); document.body.appendChild(el); inp = el.querySelector('#tkin'); out = el.querySelector('.tkout');
     tab.addEventListener('click', function () { on ? close() : open(); });
-    inp.addEventListener('input', function () { U.q = inp.value; U.id = null; U.more = 0; draw(); out.scrollTop = 0; });
+    inp.addEventListener('input', function () { U.q = inp.value; U.id = U.did = null; U.more = 0; draw(); out.scrollTop = 0; });
     inp.addEventListener('keydown', function (e) { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter') { var a = find(U.q)[0]; if (a) { e.preventDefault(); pick(a.id); } } else if (e.key === 'ArrowDown') { var b = out.querySelector('button'); if (b) { e.preventDefault(); b.focus(); } } });
     el.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || e.isComposing) return; e.preventDefault(); e.stopPropagation(); if (e.target === inp && inp.value) { inp.value = U.q = ''; draw(); } else close(); });
     el.addEventListener('click', function (e) {
-      if (e.target.closest('[data-a]')) { if (innerWidth < 1100) close(true); return; } var t = e.target.closest('[data-tk]'); if (!t) return; var v = t.dataset.v;
+      var dn = e.target.closest('[data-a=done]'); if (dn) { U.did = mem.done[dn.dataset.q] ? null : dn.dataset.q; setTimeout(function () { var b = out.querySelector('.tkdone') || out.querySelector('.tkdid button') || out.querySelector('h3'); if (on && b) b.focus({ preventScroll: true }); }); return; } U.did = null; if (e.target.closest('[data-a]')) { if (innerWidth < 1100) close(true); return; } var t = e.target.closest('[data-tk]'); if (!t) return; var v = t.dataset.v;
       switch (t.dataset.tk) { case 'x': close(); break; case 'rk': U.R = v; U.alt = 0; U.all = false; draw(true); if (!t.dataset.r) el.querySelector('[data-r=' + v + ']').focus(); break; case 'pick': pick(v); break; case 'back': U.id = null; draw(true); inp.focus({ preventScroll: true }); break; case 'more': U.more += 40; draw(); break; case 'all': U.all = true; draw(); break; case 'alt': U.alt = +v; draw(true); var b = out.querySelector('.tkun'); out.scrollTo({ top: b.offsetTop - 12, behavior: RM.matches ? 'auto' : 'smooth' }); var n = out.querySelector('[data-tk=alt][data-v="' + v + '"]'); if (n) n.focus({ preventScroll: true }); break; }
     });
     var x0 = null, y0, dx, way; // 휴대폰: 오른쪽으로 밀면 창이 손가락을 따라오고, 충분히 밀면 닫힌다
