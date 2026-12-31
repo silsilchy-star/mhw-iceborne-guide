@@ -52,5 +52,12 @@
 },
 "item_combination_list": {
  "슬링어 음폭탄 40": ["한 번에 3개로 고침 (tools/build_base.py)", false]
+},
+"weapon_base 나머지": {
+ "흑룡순부 cb": ["원자료의 강격병은 차지액스에 없는 병. 유탄병으로 바로잡음 (Game8, Fextralife 확인)", ["", "", false, "high", "impact", 0]],
+ "진-흑룡순부 cb": ["원자료의 강격병은 차지액스에 없는 병. 유탄병으로 바로잡음 (Game8, Fextralife 확인)", ["Fatalis Charger", "", false, "high", "impact", 0]]
+},
+"item_base 나머지": {
+ "노라 부족 의용병의 증표": ["PS4 한정 소재. 레어도 미확인", [null, 0, 0, 0, null]]
 }
 }

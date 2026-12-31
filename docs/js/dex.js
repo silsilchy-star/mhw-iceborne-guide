@@ -76,7 +76,7 @@ document.addEventListener('click', function (e) { var t = e.target.closest('[dat
     case 'zone': if (!X[V.dx]) break; P.z = +v; var ly = on(MF[P.f], P.z); if (!ly.some(function (l) { return l.id === P.l; })) P.l = ly[0].id; remap('.dxzl [data-v="' + v + '"]'); break;
     case 'close': close(); break;
     case 'view': U.v = v; U.q = ''; box.querySelector('#dxq').value = ''; box.querySelectorAll('[data-dx=view]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); list(); refit(); break;
-    case 'got': if (mem.dex[V.dx]) delete mem.dex[V.dx]; else mem.dex[V.dx] = 1; A.save(); var y = box.querySelector('#dxd').scrollTop; draw(); list(); box.querySelector('#dxd').scrollTop = y; if (got(X[V.dx])) box.querySelector('.dxfig').classList.add('net'); box.querySelector('.dxck').focus({ preventScroll: true }); break;
+    case 'got': if (!X[V.dx]) break; if (mem.dex[V.dx]) delete mem.dex[V.dx]; else mem.dex[V.dx] = 1; A.save(); var y = box.querySelector('#dxd').scrollTop; draw(); list(); box.querySelector('#dxd').scrollTop = y; if (got(X[V.dx])) box.querySelector('.dxfig').classList.add('net'); box.querySelector('.dxck').focus({ preventScroll: true }); break;
   } });
 // 사진을 옆으로 밀면 앞뒤 생물로 넘어간다. 새 사진은 넘긴 방향에서 들어온다
 function slide(d) { var g = box.querySelector('.dxfig'); if (g) g.classList.add(d > 0 ? 'nx' : 'pv'); var h = hits(), y = h[h.indexOf(X[V.dx]) + d], k = y && /src="([^"]+)"/.exec(DexArt.svg(y)); if (k) new Image().src = k[1]; }

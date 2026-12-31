@@ -43,6 +43,7 @@ python3 tools/adoption.py   # 공략 채택률
 python3 tools/build_site.py
 python3 tools/build_maps.py   # 월드맵 자료(docs/js/maps.js). build_site.py 다음에 실행
 python3 tools/build_layered.py   # 덧입는 장비 자료와 사진 주소(docs/js/layered-data.js). build_site.py 다음에 실행
+python3 tools/versions.py   # 바뀐 화면 파일의 주소 버전을 올린다. docs/를 고친 뒤 마지막에 실행
 node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --quick이면 전체 화면 열기, 무작위 조작, 화면 밀림을 뺀다
 ```
 
@@ -50,10 +51,13 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 
 | 검사 | 확인하는 것 |
 |---|---|
-| `tools/audit_source.py` | `source/`의 원자료 표 20종, 21,162줄이 `data.js`에 빠짐없이 같은 값으로 실렸는지. 일부러 바꾼 값은 `source/audit_known.json`에 이유와 바꾼 값을 적는다 |
+| `tools/audit_source.py` | `source/`의 원자료 표와 손으로 채운 자료, 약 4만 7천 줄이 `data.js`에 빠짐없이 같은 값으로 실렸는지. 일부러 바꾼 값은 `source/audit_known.json`에 이유와 바꾼 값을 적는다 |
 | `tools/compare_kiranico.py` | 받아 둔 Kiranico 페이지와 `data.js`를 모든 칸에서 비교. 결과(`source/coverage.json`)는 「검증 기준」 화면의 원문 대조율에 나온다. 페이지가 저장소에 없으므로 `all.mjs`에는 들어 있지 않다. `a/`(방어구 세트), `w/`(무기), `i/`(아이템), `m/`(몬스터), `q/`(임무), `p/`(스킬, 조합, 납품 등 목록)와 `decos.html`, `armor.html`을 담은 폴더를 넘긴다 |
 | `tests/audit-self.py` | 표마다 값 하나를 일부러 틀리게 해서 위 대조 도구가 잡아내는지 |
-| `tests/validate.mjs` | 자료끼리의 모순, 해금 조건, 고친 값 유지 |
+| `tests/validate.mjs` | 자료끼리의 모순, 해금 조건, 고친 값 유지. 장비의 해금 시점은 소재와 조건에서 다시 계산해 비교한다 |
+| `tests/rebuild.py` | 임시 폴더에서 다시 만든 자료가 지금 사이트 자료와 같은지. 원자료만 고치고 다시 만들지 않았거나 `docs/js`를 손으로 고치면 걸린다 |
+| `tools/versions.py --check` | 화면 파일이 바뀌었는데 주소의 `?v=`가 그대로인지. `--check` 없이 실행하면 버전을 올려 준다 |
+| `tests/mutate.mjs` | 검사의 검사, 1분 안팎. 자료의 칸마다 틀린 값을 넣어 어떤 칸이 검사를 빠져나가는지 잰다. `all.mjs`에는 넣지 않았으므로 자료 칸이나 검사를 바꾼 뒤 따로 실행한다 |
 | `tests/browser.cjs`, `qa.cjs`, `bot.cjs` | 화면 동작. `browser.cjs`는 `PART=1`부터 `PART=6`까지 나눌 수 있다 |
 | `tests/crawl.cjs` | 모든 화면과 상세 창을 열어 빈 값, 표현, 넘침, 겹친 id |
 | `tests/monkey.cjs` | 무작위 조작 중 오류 |

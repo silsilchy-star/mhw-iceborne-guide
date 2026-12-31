@@ -87,6 +87,142 @@ for x in R('quest_base'):
     if not q: T('quest_base', x['name_en'], '없음', '있음'); continue
     T('quest_base', q['ko'] + ' ' + q['id'], [q['rank'], q['star'], q['zenny']], [x['rank'], I(x['stars']), I(x['zenny'])])
     g = {g['m']: g['n'] for g in q['goals']}; T('quest_monsters', q['ko'] + ' ' + q['id'], [g, sorted(set(q['others']))], [{m: c for (m, o), c in qm[x['id']].items() if o}, sorted({m for (m, o) in qm[x['id']] if not o})])
+# 나머지 열과 한국어 이름. 값이 틀려도 위 대조가 지나치던 칸이다 (tests/mutate.mjs로 찾음)
+XK = json.load(open(f'{ROOT}/source/ko_extra.json', encoding='utf-8')); sq = lambda v: ' '.join(v.split())
+from terms import LOC_KO
+SRCKO = {v['en']: v['ko'] for v in json.load(open(f'{ROOT}/source/item_sources.json', encoding='utf-8'))['add']}
+def names(tab, k, f, xk, key='name_en'):
+    ix = by(k)
+    for x in R(f):
+        o = ix.get(sq(x[key]))
+        w = o and (x['name_ko'] or XK.get(xk, {}).get(x[key]) or LOC_KO.get(x[key]) or SRCKO.get(x[key], ''))
+        if o: T(tab, o['en'], o['ko'], w)
+for a in (('이름 아이템', 'items', 'ko_item', 'item'), ('이름 몬스터', 'monsters', 'ko_monster', 'monster'), ('이름 스킬', 'skills', 'ko_skill', 'skill'), ('이름 방어구', 'armor', 'ko_armor', 'armor'), ('이름 세트', 'sets', 'ko_armorset', 'armorset'), ('이름 세트 보너스', 'bonuses', 'ko_armorset_bonus', 'bonus'), ('이름 호석', 'charms', 'ko_charm', 'charm'), ('이름 장식품', 'decos', 'ko_decoration', 'deco'), ('이름 필드', 'locs', 'ko_location', 'location')): names(*a)
+for x in R('ko_weapon'):
+    w = W.get((x['name_en'], WT.get(x['weapon_type'])))
+    if w: T('이름 무기', w['en'] + ' ' + w['type'], w['ko'], x['name_ko'] or XK['weapon'].get(x['name_en'], ''))
+for x in R('ko_quest'):
+    q = ID.get('q' + x['id'])
+    if q: T('이름 임무', q['id'], [q['ko'], q['en'], q['obj'], q['objEn']], [x['name_ko'] or XK['quest'].get(x['name_en'], ''), x['name_en'], x['objective_ko'] or XK['objective'].get(x['id']), x['objective_en']])
+CATQ = dict(assigned='story', optional='free')
+for x in R('quest_base'):
+    q = ID.get('q' + x['id'])
+    if q: T('quest_base 나머지', q['ko'] + ' ' + q['id'], [q['cat'], q['type'], q['loc']], [CATQ.get(x['category'], x['category']), x['quest_type'], loc[x['location_en']]['id']])
+for x in R('armor_base'):
+    a = armor.get(sq(x['name_en']))
+    if a: T('armor_base 나머지', a['ko'], a['df'][1:], [I(x['defense_max'])])
+sets, sid = by('sets'), {s['en']: s['id'] for s in D['skills']}; own = defaultdict(set)
+for x in R('armorset_base'):
+    s = sets.get(sq(x['name_en']))
+    if not s: T('armorset_base', x['name_en'], '없음', '있음'); continue
+    b = bonus[x['bonus']]['id'] if x['bonus'] else None; T('armorset_base', s['ko'], [s['rank'], s['mon'], s['bonus']], [x['rank'], mon[x['monster']]['id'] if x['monster'] in mon else None, b])
+    for k in ('head', 'chest', 'arms', 'waist', 'legs'):
+        a = armor.get(sq(x[k])) if x[k] else None
+        if a: T('armorset_base 부위', s['ko'] + '/' + a['ko'], [a['set'], a['rank'], a['bonus'], a['part']], [s['id'], s['rank'], b, k])
+for x in R('weapon_base'):
+    w = W.get((x['name_en'], WT.get(x['weapon_type'])))
+    if w: T('weapon_base 나머지', w['ko'] + ' ' + w['type'], [ID[w['prev']]['en'] if w['prev'] else '', w.get('cat', ''), w['hidden'], w.get('seal', ''), w.get('phial', ''), w.get('phialPow', 0)], [x['previous_en'], x['category'], x['element_hidden'] == 'TRUE', x['elderseal'], x['phial'], I(x['phial_power'])])
+for x in R('skill_base'): s = skill[x['name_en']]; T('skill_base', s['ko'], [s['secret'], s.get('unlocks', '')], [I(x['secret']), sid.get(x['unlocks'], '')])
+for k, v in lv.items(): T('skill_levels 설명', skill[k]['ko'], [skill[k]['lv'], skill[k]['max']], [[v[i] for i in sorted(v)], len(v) - skill[k]['secret']])  # 최대 레벨은 「극의」로 늘어나는 몫을 뺀 값
+XT = json.load(open(f'{ROOT}/source/extra_tables.json', encoding='utf-8')); XI = json.load(open(f'{ROOT}/source/item_extra.json', encoding='utf-8'))
+ICAT = {'account': '정산 아이템', 'trade': '환금 아이템', 'supply': '지급품', 'appraisal': '감정 아이템'}
+for x in R('item_base'):
+    i = item.get(sq(x['name_en']))
+    v = XT['values'].get(i['ko'], [0, 0]) if i else 0  # 원자료의 빈칸을 채운 값
+    if i: T('item_base 나머지', i['ko'], [i['rar'], i.get('sell', 0), i.get('max', 0), i.get('pts', 0), i.get('cat')], [v[0] or I(x['rarity']), v[1] or I(x['sell_price']), I(x['carry_limit']) or XI['max'].get(x['name_en'], 0), I(x['points']), ICAT.get(x['subcategory']) or {'item': '아이템', 'ammo': '탄, 병', 'hidden': '탄, 병'}.get(x['category'])])
+tool = {t['en']: t for t in D['tools']}
+for x in R('tool_base'):
+    t = tool.get(x['name_en'].rstrip('+')); T('tool_base', x['name_en'], t and [t['type'], t['dur'], t.get('durUp', 0), t['re'], t['slots']], [x['tool_type'], I(x['duration']), I(x['duration_upgraded']), I(x['recharge']), slots(x)])
+# 손으로 채운 자료 (source/*.json). 이름을 번호로 바꾸는 일을 빌드와 따로 해서 비교한다
+J = lambda n: json.load(open(f'{ROOT}/source/{n}.json', encoding='utf-8')); NM = {}
+for k in ('items', 'decos'):
+    for x in D[k]:
+        if x['ko']: NM[x['ko']] = x['id']  # 이름이 같으면 장식품이 앞선다
+IN = {i['ko']: i['id'] for i in D['items'] if i['ko']}; NM.update({k: v for k, v in IN.items() if k not in NM}); ref = lambda v: NM.get(v, v); PS4 = J('patch_quests_monsters')
+CT = J('canteen'); T('현상금', '건수', len(D['bounty']), len(CT['bounties']))
+for x, y in zip(D['bounty'], CT['bounties']): T('현상금', f'{y[0]} {y[1]} {y[2]}', x[:6], [*y[:5], [[ref(i), c] for i, c in y[5]]])
+DL = J('deliveries')['list']; T('납품 의뢰', '건수', len(D['deliv']), len(DL))
+for x, y in zip(D['deliv'], DL): T('납품 의뢰', y[0], x, [y[0], y[1], [[IN[i], c] for i, c in y[2]], y[3]])
+EX = J('extras'); T('치장품', '건수', len(D['pend']), len(EX['pendants']))
+for x, y in zip(D['pend'], EX['pendants']): T('치장품', y[0], x, [y[0], [[ref(i), c] for i, c in y[1]], y[2]])
+CC = J('cat_craft'); CL = defaultdict(list)  # 이름이 같은 것이 한 쌍 있다(EX제노고양이드레스α)
+for r in CC['list'] + CC['add']: CL[r[0], r[1].replace(' ', '')].append(r)
+for part, k in ((None, 'weapons'), (1, 'armor')):
+    orig = {x[0]: x for x in EX['cat'][k]}
+    for x in D['cat'][k]:
+        L = CL[0 if part is None else x[1] + 1, x[0].replace(' ', '')]; c = next((r for r in L if [n for _, n in r[2]] == [n for _, n in x[-3]] and [ref(i) for i, _ in r[2]] == [i for i, _ in x[-3]]), L[0]); add = c in CC['add']; T('동반자 장비', x[0], [x[-3], x[-2], x[-1]], c and [[[ref(i), n] for i, n in c[2]], [[a, ref(i) if a == 'i' else i] for a, i in c[3]], c[4] if len(c) > 4 and isinstance(c[4], str) else ''])
+        o = None if add else orig.get(x[0]) if part is None else next((y for y in EX['cat'][k] if y[:2] == x[:2]), None)
+        if o: T('동반자 장비 수치', x[0], x[:len(o)], o)
+        elif len(c) > 4 and isinstance(c[4], list): T('동반자 장비 수치', x[0], x[1:-3] if part is None else x[2:-3], c[4])
+QF = J('quest_rewards_full')['quests']; XQ = XT['quest']; QM = J('quest_mul')['mul']; FG = J('free_gates')['q']; CR = J('crowns'); MP = J('monster_parts'); ME = J('monster_extra')
+for k, v in QF.items(): T('임무 랭크 포인트', k, [ID[k]['hrp'], D['box'][ID[k]['bx']]], [v['p'], [[IN[i], n, c] for i, n, c in v['s']]])
+for k, v in XQ.items():
+    hp = [[*r, *(QM.get(k, {}).get(f'{r[0]}@{r[1]}') or QM.get(k, {}).get(r[0], []))] for r in v[4] or []] if v[4] is not None else None; T('임무 제한과 체력', k, ID[k]['x'], [*v[:4], hp])
+for k, (g, pre) in FG.items():  # 특수 장비 조건이 먼저 정해진 임무는 그쪽이 앞선다
+    q = ID['q' + k]
+    if g: T('자유 퀘스트 조건', q['id'] + ' ' + q['ko'], bool(q.get('gate')) and (q['gate'][0] == g or q['id'] in {t.get(z) for t in J('tools')['list'].values() for z in ('q', 'uq')} or q['en'].startswith('Special Arena')), True)
+    if pre: T('자유 퀘스트 선행', q['id'] + ' ' + q['ko'], q.get('pre'), [f'q{z}' for z in pre])
+for m in D['monsters']:
+    i = m['id']
+    for k, w in (('size', CR['size'].get(i)), ('cr', CR['quests'].get(i, []) if i in CR['size'] else None), ('tough', MP['part'].get(i)), ('cut', MP['sever'].get(i)), ('gl', MP['gl'].get(i)), ('rock', PS4['rock'].get(i)), ('rage', ME['rage'].get(m['en']))): T('몬스터 ' + k, m['ko'], m.get(k), w)
+aq = defaultdict(dict)
+for x in R('monster_ailments'): aq[x['base_name_en']] = {k: v for k, v in x.items() if k != 'base_name_en' and v}
+for m in D['monsters']:
+    if m['large']: T('monster_ailments', m['ko'], m.get('ail', {}), PS4['ail'].get(m['id']) or {k: v for k, v in aq[m['en']].items() if k not in PS4['ailCut'].get(m['id'], [])})
+TL = {k.rstrip('+'): v for k, v in J('tools')['list'].items()}; TK = {x['name_en'].rstrip('+'): x['name_ko'].rstrip('+') for x in R('ko_tool')}
+for t in D['tools']:
+    v = TL[t['en']]; give = lambda g: g and {**g, 'mats': [[item[i]['id'], c] for i, c in g['mats']]}
+    T('특수 도구', t['ko'], [t['ko'], *(t.get(k) for k in ('fx', 'q', 'uq')), t.get('how', ''), t.get('uhow', ''), t.get('give'), t.get('ugive')], [TK[t['en']], *(v.get(k) or None for k in ('fx', 'q', 'uq')), v.get('how', ''), v.get('uhow', ''), give(v.get('give')), give(v.get('ugive'))])
+UL, GU = J('weapon_unlock'), J('gear_unlock'); cond = lambda c: [[k, IN[i] if k == 'i' else i] for k, i in c]
+for w in D['weapons']:
+    if w['ko'] in UL and w.get('cat') != 'Kulve': c, u = UL[w['ko']]; T('무기 비용과 조건', w['ko'], [w['cost'], w.get('cond', [])], [c, cond(u) + [['e', 'q1602']] * (w['ko'] in GU['weaponEnd'])])
+for t, k in (('armor', 'armor'), ('charm', 'charms')):
+    for x in D[k]: T('방어구와 호석 조건', x['ko'], x.get('cond', []), cond(GU[t].get(x['ko'], [])))
+LF = {x['ko']: x for x in J('endemic')['list']}
+for i in D['items']:
+    if i.get('life'): e = LF[i['ko']]; T('환경 생물', i['ko'], [i['life'][0], i['life'][1], i['life'][2]], [e['kind'], e['rare'], e['tip']])
+    if i.get('life'): T('환경 생물 조건', i['ko'], [i['life'][3], {k: v for k, v in i['dx'].items() if k not in ('r', 'ib')}, i['dx']['ib']], [e['hab'], e.get('cond') or {}, e['ib']])
+MS = J('monster_status')['list']
+for m in D['monsters']: T('몬스터 상태 이상', m['ko'], m.get('sta'), MS.get(m['en'])); T('몬스터 hx', m['ko'], [z[1:] for z in m.get('hx', [])], [z[1:] for z in ME['hx'].get(m['en'], [])])
+wv = defaultdict(list); N = lambda v: I(v) if v else None
+for x in R('monster_weaknesses'): wv[x['name_en']].append(dict(form=x['form'], alt=x['alt_description'], el=[N(x[c]) for c in ('fire', 'water', 'thunder', 'ice', 'dragon')], st=[N(x[c]) for c in ('poison', 'sleep', 'paralysis', 'blast', 'stun')]))
+for m in D['monsters']:
+    if m['large']: T('monster_weaknesses 값', m['ko'], m['weak'], wv[m['en']])
+ES = J('event_status'); PQ = {q['id'] for q in PS4['quests']}
+for q in D['quests']:
+    if q['cat'] in ('event', 'challenge') and q['id'] not in PQ: T('이벤트 상태', q['ko'], {k: v for k, v in q['ev'].items() if k != 'ps4'}, {k: v for k, v in ES.get(q['id'], {'st': 'check'}).items() if k != 'ps4'}); T('이벤트 PS4 표시', q['ko'], q['ev'].get('ps4'), 1 if q['id'] in PS4['ps4'] or ES.get(q['id'], {}).get('ps4') else None)
+ML = {'ls': 3.3, 'db': 1.4, 'sa': 3.5, 'cb': 3.6}
+for w in D['weapons']: T('무기 기초 공격력', w['ko'], w['raw'], round(w['atk'] / ML[w['type']]))
+mx = {(x['base_name_en'], WT.get(x['weapon_type'])): x['maxed'] == 'TRUE' for x in R('weapon_sharpness')}
+for x in R('weapon_base'):
+    w = W.get((x['name_en'], WT.get(x['weapon_type'])))
+    if w: T('무기 스킬과 예리도 한계', w['ko'], [w.get('bonus'), w.get('skset'), w['sharpMax']], [bonus[x['skill']]['id'] if x['skill'] in bonus else None, sid.get(x['skill']) if x['skill'] not in bonus else None, mx.get((x['name_en'], w['type']), False)])
+XG = J('extra_gear')
+IA = {v['en']: f'i{n}' for n, v in enumerate(J('item_sources')['add'], 1001)}; iany = lambda n: IA[n] if n in IA and n not in item else item[n]['id'] if ' '.join(n.split()) in item else n  # 한국어 이름이 없는 소재는 영문 이름도 비워 둔다
+for x in XG['weapons']:  # 원자료에 없어 따로 넣은 장비
+    w = W[x['en'], x['type']]; T('추가 무기', w['ko'], [w['ko'], ID[w['prev']]['en'] if w['prev'] else '', *(w[k] for k in ('rar', 'atk', 'aff', 'df', 'el', 'slots', 'sharp', 'sharpMax')), w.get('seal'), w.get('phial'), w['craft']], [x['ko'], x['prev'] or '', *(x[k] for k in ('rar', 'atk', 'aff', 'df', 'el', 'slots', 'sharp', 'maxed')), x.get('seal'), x.get('phial'), {k: [[iany(i), c] for i, c in v] for k, v in x['craft'].items()}])
+SI = {z['id']: z for z in D['sets']}; tw = {z['en']: z['twin'] for z in XG['sets'] if z.get('twin')}; tw.update({v: k for k, v in list(tw.items())})
+start = {z['en']: z for z in J('armor_start')['sets']}; xs = {z['en']: z for z in XG['sets']}
+for z in D['sets']:
+    x = xs.get(z['en'], start.get(z['en'], {})); T('추가 세트', z['ko'], [z['ko'], z['rank'], z.get('get'), z.get('whole'), z.get('ps4'), z.get('x'), z.get('free'), SI[z['twin']]['en'] if z.get('twin') else None, z.get('mats')], [x.get('ko', z['ko']), x.get('rank', z['rank']), x.get('get'), x.get('whole'), x.get('ps4'), 1 if z['en'] in xs else None, 1 if z['en'] in start else None, tw.get(z['en']), x.get('mats') and [[iany(i), c] for i, c in x['mats']]])
+AM = {**{sq(x['name_en']): I(x['defense_augment_max']) for x in R('armor_base')}, **{sq(k): v for k, v in J('armor_max')['max'].items()}}; AG = {sq(x['name_en']): x['gender'] for x in R('armor_base')}
+for x in XG['sets']:
+    for y in x['parts'].values(): AG[y['ko']] = x.get('gender', 'both')  # 남녀 짝은 영문 이름이 같아 한국어 이름으로 찾는다
+for a in D['armor']:
+    v = AM.get(sq(a['en']), 0); T('방어구 강화 한계와 성별', a['ko'], [a.get('dx', 0), a.get('gender', 'both'), a.get('free')], [v if v > a['df'][1] else 0, AG.get(a['ko']) or AG.get(sq(a['en']), 'both'), 1 if a['set'] and SI[a['set']].get('free') else None])
+for z in D['sets']:
+    if z['en'] in xs: T('추가 세트', z['ko'] + ' 보너스', z['bonus'], bonus[xs[z['en']]['bonus']]['id'] if xs[z['en']]['bonus'] else None)
+    for a in D['armor']:
+        if a['set'] == z['id']: T('방어구의 세트 보너스', a['ko'], [a['bonus'], a['rank']], [z['bonus'], z['rank']])
+lif = {i['ko']: i['id'] for i in D['items'] if i.get('life')}
+for x in D['bounty']: k = re.sub(' 포획$', '', x[1]); T('현상금 환경 생물', x[1], x[6], lif.get(k) or lif.get(k.replace('금관 ', '')))
+import editorial as ED  # 손으로 쓴 안내 글
+for x, y in zip(D['farm'], ED.FARM): T('파밍 글', y[4], [x[k] for k in ('goal', 'seg', 'w', 'q', 'get', 'why', 'stop', 'alt')], list(y))
+for x, y in zip(D['field'], ED.FIELD): T('필드 글', y[3], [x[k] for k in ('seg', 'id', 'after', 't', 'd')], list(y))
+for x in D['stages']: T('구간 글', x['id'], [*(x[k] for k in ('t', 'sub', 'game', 'why', 'tip')), x['note']], [*ED.STAGE[x['id']], ED.STAGE_NOTE.get(x['id'], [])])
+T('안내 글 건수', '전체', [len(D['farm']), len(D['field']), len(D['stages'])], [len(ED.FARM), len(ED.FIELD), len(ED.STAGE)])
+nk = {x['name_en'] for x in R('ko_location') if not x['name_ko'] and x['name_en'] not in XK['location']}
+for x in D['locs']: T('이름 필드', x['en'] + ' 번역 표시', x.get('nk'), 1 if x['en'] in nk else None)
 # 서로 다른 것이 같은 한국어 이름을 쓰면 이름으로 잇는 도구가 둘을 합칠 수 있다. 기호까지 그대로 비교한다
 for k in ('items', 'monsters', 'skills', 'decos', 'charms', 'armor'):
     for a, c in Counter(x['ko'] for x in D[k]).items(): T('같은 이름 ' + k, a, c, 1)
