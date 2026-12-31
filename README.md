@@ -9,7 +9,7 @@
 - 장비, 스킬, 소재, 육질, 퀘스트: [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (MIT, 2021-03-04 판). 라이선스: `source/LICENSE-MHWorldData`
 - 소재 없이 받는 방어구 가디언α, 수비대α: 원자료에 없어 `source/armor_start.json`에 직접 적었다. 받는 방법은 공식 안내([수비대α](https://www.monsterhunter.com/world/pc/kr/topics/boost/), [가디언α](https://www.monsterhunter.com/world-iceborne/us/topics/free-guardian/)), 수치는 [Kiranico](https://mhworld.kiranico.com/en/armorseries/B9WJ7/guardian-a)와 대조했다. 계산기는 「빠른 진행」과 범용 「가디언α 진행」에만 쓴다
 - 원자료에 없던 한국어 이름: [Kiranico 한국어판](https://mhworld.kiranico.com/ko) 목록과 대조 (`source/ko_extra.json`)
-- 이벤트 배포 구분과 참가 조건: [CAPCOM 이벤트 일정표](https://game.capcom.com/world/kr/schedule-master.html), 2026-12-30 확인 (`source/event_status.json`)
+- 이벤트 배포 구분과 참가 조건: [CAPCOM 이벤트 일정표](https://game.capcom.com/world/kr/schedule-master.html), 2026-12-31 확인 (`source/event_status.json`)
 - 범용 세팅의 국내 추천 근거: `source/community.json`의 `uni`. 공략 채택률 표본: `source/build_samples.json`, 집계: `source/adoption.json`. 국내 추천의 마스터 랭크 구간(`ok`)은 인벤 글의 장비 화면에서 방어구를 확인했고, 하위와 상위 구간과 채택률 표본은 검색 결과에서 확인한 자료가 많다.
 - 무기 종류와 방어구 부위 아이콘: MHWorldDatabase (MIT, `docs/licenses/MHWorldDatabase.txt`), `tools/type_icons.py`로 변환. 색은 레어도 구분용으로 이 저장소에서 정했다.
 - 무기와 몬스터 이미지 © CAPCOM. [Kiranico 무기](https://mhworld.kiranico.com/ko/weapons?type=3) 및 [몬스터](https://mhworld.kiranico.com/ko/monsters)에서 대조한 아이콘을 로컬 WebP로 제공. 일부 이미지 로딩 오류 시 자체 SVG를 대체 표시로 사용.
@@ -107,7 +107,7 @@ node tests/all.mjs   # 모든 검사를 나눠서 동시에 돌리고 요약. --
 - `source/carry.json`은 탕화 암석처럼 들고 옮기는 납품 물건의 위치와 경로다. 퀘스트 상세 창에 지도로 나온다.
 - `source/free_gates.json`은 자유 퀘스트와 특별 임무가 열리는 조건이다. `build_site.py`가 빈 곳에만 채운다. 모르는 퀘스트는 `unknown`에 번호로 남기고 화면에 「미확인」으로 표시한다. 먼저 완료할 임무보다 앞 구간에 놓이는 퀘스트는 `build_base.py`의 `LATE`에서 옮긴다.
 - `docs/js/track.js`는 오른쪽 「추적」 창이다. 몬스터는 랭크별로 가장 먼저 열리는 임무, 선행 임무, 추천 퀘스트, 휴식처를 잇고, 소재는 입수처마다 「남은 임무 수 + 예상 사냥 횟수」를 계산해 작은 순서로 보여 준다. 본체 갈무리 3회와 모든 부위 파괴를 가정한 추정이며, 이벤트 퀘스트와 특수 격투장은 뒤로 미룬다. 특수 격투장은 같은 랭크에서 그 몬스터를 포획해야 열리므로 첫 해금으로 보지 않는다(`tools/build_site.py`에서 조건 표시, 출처 Game8 [자유 퀘스트 목록](https://game8.co/games/Monster-Hunter-World/archives/292426), 아이스본은 [SegmentNext](https://segmentnext.com/monster-hunter-world/quests/iceborne-optional)에서도 확인). 이벤트에서만 만나는 몬스터의 소재에는 배포 확인 단계를 넣는다. 특수 장비의 입수와 강화 퀘스트가 열리는 조건은 `source/tools.json`의 문장에서 `tools/build_site.py`가 옮긴다. 퀘스트 상세의 「여는 순서」는 `pre`를 거슬러 올라가 그린다. 완료 기록이 없으면 랭크로 지난 임무를 추정한다.
-- `docs/js/event-link.js`는 이벤트와 파밍 화면을 잇는다. 이벤트마다 모을 수 있는 것을 한정 소재, 확정 구슬, 파밍 추천, 금관 확률 12% 이상으로 계산한다. 주소는 `#event-목적-랭크`와 `#event-퀘스트`이며, 예전 `#farm-board-구간`도 이벤트 화면을 연다.
+- `docs/js/event-link.js`는 이벤트와 파밍 화면을 잇는다. 이벤트마다 모을 수 있는 것을 한정 소재, 구슬(확정 또는 30% 이상), 갑옥과 커스텀 강화 소재(확정), 덧입기 소재, 파밍 추천, 금관 확률 12% 이상으로 계산한다. 수첩에 없는 무기 종류는 `source/event_gear.json`에서 읽는다. 주소는 `#event-목적-랭크`와 `#event-퀘스트`이며, 예전 `#farm-board-구간`도 이벤트 화면을 연다.
 - `docs/js/jewel.js`는 장식주 파밍 화면이다. 구슬별 감정 확률(`source/deco_rates.json`)에 퀘스트 보수와 조사 보수 확률을 곱해 유리한 곳을 고른다. 퀘스트는 확정 보수와 추첨 한 칸, 조사는 보라색 보수 한 칸만 계산하므로 예상 횟수는 실제보다 많게 나온다. 보수 칸 수의 자료가 없기 때문이다.
 - `docs/js/dex.js`는 생태 도감이다. 번호는 게임 아이템 목록 순서이고 `source/endemic.json`의 `cond`가 출현 조건이다. 자료끼리 다르면 한쪽을 고르지 않고 「자료마다 다름」과 그 내용을 적는다. 위치 지도는 월드맵과 같은 `docs/js/maps.js`의 구역을 쓰고, 구역 안의 자리는 자료에 있는 것만 `cond.p`에 적는다. 환경 생물 98종의 게임 화면과 렌더 이미지는 `docs/art/endemic/`에 있고, 이름별 연결은 `docs/js/dex-art.js`, 이미지 출처는 [환경 생물 이미지 자료](docs/licenses/endemic.md)에 기록한다.
 - `source/layered.json`은 월드부터 아이스본까지 의상 269종의 이름, 소재, 조사 포인트, 관련 퀘스트와 출처다. 화면은 `docs/js/layered.js`다.

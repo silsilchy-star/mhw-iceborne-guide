@@ -337,7 +337,7 @@ function questPathHtml(q) {
     h += '<div class="uch nxq"><h3>완료하면 이어지는 퀘스트 <small class="sub">' + F.length + '건</small></h3><ul class="mat">' + F.slice(0, 4).map(row).join('') + '</ul>' + (F.length > 4 ? '<details><summary>나머지 ' + (F.length - 4) + '건 보기</summary><ul class="mat">' + F.slice(4).map(row).join('') + '</ul></details>' : '') + '</div>'; }
   return h; }
 // 이 이벤트에서만 나오는 소재와 그 소재로 만드는 장비. 필요한 소재 전체는 눌러서 펼친다
-var evUse = null;
+var evUse = null; function evOn(q) { return q.cat === 'event' || !!q.ev && /^(on|rot)$/.test(q.ev.st); } // 챌린지로 분류된 배포 퀘스트도 포함
 function evMakes(q) {
   if (!evUse) { evUse = {}; var put = function (o, L, had) { L.forEach(function (c) { if ((had || []).some(function (z) { return z[0] === c[0]; })) return; var m = evUse[c[0]] = evUse[c[0]] || {}, r = m[o.id] = m[o.id] || { o: o, n: 0, m: {} }; r.n += c[1]; L.forEach(function (z) { r.m[z[0]] = (r.m[z[0]] || 0) + z[1]; }); }); };
     D.sets.forEach(function (s) { put(s, s.mats || sumMats(D.armor.filter(function (a) { return a.set === s.id; }))); });
@@ -345,10 +345,10 @@ function evMakes(q) {
     (window.MHWLAY ? MHWLAY.list : []).forEach(function (o) { put({ id: 'y:' + o.id, ko: o.ko, kind: '덧입는 장비', to: '#layered-' + o.id }, o.m); });
     [[D.cat.armor, 4], [D.cat.weapons, 6]].forEach(function (z) { z[0].forEach(function (c) { put({ id: 'c:' + c[0], ko: c[0], kind: '동반자 장비', to: '#farm-cat-W01' }, c[z[1]]); }); });
     D.pend.forEach(function (c) { put({ id: 'p:' + c[0], ko: c[0], kind: '치장품' }, c[1]); }); }
-  return D.items.filter(function (i) { return evUse[i.id] && i.src.some(function (s) { return s[0] === 'q' && s[1] === q.id; }) && i.src.every(function (s) { return s[0] === 'q' && X[s[1]].cat === 'event'; }); });
+  return D.items.filter(function (i) { return evUse[i.id] && i.src.some(function (s) { return s[0] === 'q' && s[1] === q.id; }) && i.src.every(function (s) { return s[0] === 'q' && evOn(X[s[1]]); }); });
 }
 function sumMats(ps) { var m = {}; ps.forEach(function (a) { a.craft.forEach(function (c) { m[c[0]] = (m[c[0]] || 0) + c[1]; }); }); return Object.keys(m).map(function (k) { return [k, m[k]]; }); }
-function evHtml(q) { if (q.cat !== 'event') return ''; var n = 0;
+function evHtml(q) { if (!evOn(q)) return ''; var n = 0;
   return evMakes(q).map(function (i) { return '<div class="evmk"><h3>이 이벤트의 한정 소재로 만드는 것</h3><p class="s">' + li(i.id) + '</p>' + Object.keys(evUse[i.id]).map(function (k) { var r = evUse[i.id][k], s = r.o.kind || (r.o.whole ? '원세트 방어구' : r.o.type ? D.W[r.o.type].ko || '무기' : /^set/.test(k) ? '방어구 세트' : '호석');
     return '<details style="--i:' + n++ + '"><summary>' + '<b>' + N(r.o) + '</b><small class="sub">' + s + '</small><span class="need">한정 소재 <b>' + r.n + '개</b></span></summary><ul class="mat">' + Object.keys(r.m).map(function (z) { return '<li><span>' + li(z) + '</span><b>' + r.m[z] + '개</b></li>'; }).join('') + '</ul>' + (r.o.kind ? r.o.to ? '<p class="row"><a class="btn" href="' + r.o.to + '">' + r.o.kind + ' 화면에서 보기</a></p>' : '' : '<p class="row"><button type="button" class="btn" data-s="' + k + '">' + N(r.o) + ' 자세히</button></p>') + '</details>'; }).join('') + '</div>'; }).join(''); }
 // 들고 옮기는 납품: 물건 위치와 옮기는 순서를 실제 지도에 그린다
@@ -685,7 +685,7 @@ function dismiss() { var d = (history.state || {}).d || 0; if (d) history.go(-d)
 // 지금 보고 있는 세팅의 스킬 레벨. 세팅 화면이 아니면 null
 function haveSk() { var r = {}; if (V.page === 'setup' && V.w && curL) SkillCalc.compute({ weapon: X[curL.weapon], armor: curL.armor.map(function (a) { return X[a]; }), charm: X[curL.charm], decos: curL.decos.map(function (d) { return X[d[2]]; }) }, db).skills.forEach(function (s) { r[s.id] = s.lv; }); else if (V.page === 'uni' && $('.usk li[data-k]')) document.querySelectorAll('.usk li[data-k]').forEach(function (e) { r[e.dataset.k] = +e.dataset.v; }); else return null; return r; }
 var QX = makeQuest({ D: D, X: X, E: E, li: li, nm: nm, RK: RK });
-var LINK = makeEventLink({ D: D, X: X, E: E, li: li, GOAL: GOAL, V: V, SI: SI, RK: RK, ORB: ORB, star: star, fold: foldList, rewards: QX.rewards, makes: evMakes, uses: function (i) { return evUse[i]; } });
+var LINK = makeEventLink({ D: D, X: X, E: E, li: li, GOAL: GOAL, V: V, SI: SI, RK: RK, ORB: ORB, nm: nm, star: star, fold: foldList, rewards: QX.rewards, makes: evMakes, uses: function (i) { return evUse[i]; } });
 var BOARD = makeBoard({ LINK: LINK, synced: function () { history.replaceState(null, '', url({})); lastBase = url({ sheet: null }); }, QX: QX, D: D, X: X, E: E, N: N, nm: nm, IC: IC, V: V, mem: mem, li: li, met: met, rkTx: rkTx, star: star, goalTx: goalTx, CAT: CAT, sift: function (a, f, q) { return KO.sift(a, f, q); } });
 var POP = makePopular({ D: D, X: X, E: E, nm: nm, IC: IC, li: li });
 var FX = makeFx({ have: haveSk, cuts: function () { return D.monsters.map(function (m) { return m.cut; }).filter(Boolean); }, X: X, IC: IC, N: N, E: E, ui: ui, li: li, elTxt: elTxt, meal: D.meal, meld: D.meld, anyN: function (y) { return anyN(y); }, condTx: condTx, condOk: condOk });

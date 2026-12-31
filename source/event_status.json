@@ -1,5 +1,5 @@
 {
- "_checked": "2026-12-30",
+ "_checked": "2026-12-31",
  "_source": [
   "https://game.capcom.com/world/kr/schedule-master.html",
   "https://game.capcom.com/world/kr/schedule.html"
@@ -594,7 +594,8 @@
  "q66610": {
   "st": "on",
   "req": "HR 50 이상",
-  "src": "https://game.capcom.com/world/kr/schedule.html"
+  "src": "https://game.capcom.com/world/kr/schedule.html",
+  "d": "CAPCOM 일정표에는 「모든 타겟 사냥」으로 표기"
  },
  "q63009": {
   "st": "on",

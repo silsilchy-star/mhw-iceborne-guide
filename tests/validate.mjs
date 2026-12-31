@@ -100,6 +100,8 @@ console.log('상대', D.pairs.length, '· 조합', all.length, '· 상대당 무
 T('역전 진오우거 이벤트 MR 24', [ix.q66835.rk?.[0] !== 1024 || ix.q66835.ev?.req !== 'MR 24 이상']);
 T('맘-타로트, 무페토-지바 보수 구별', ['q50901','q66833','q51605'].map(id => !D.farm.some(f => f.q.includes(id) && !f.alt.length) && id));
 T('추천 장식품 퀘스트와 랭크', ['q61606','q61607','q66835','q67815'].map((id,i) => (!D.farm.some(f => f.goal === 'deco' && [...f.q,...f.alt].includes(id)) || rkq(id) !== [50,50,1024,1100][i]) && id));
+{ const lv = q => q.cat === 'event' || q.ev && /^(on|rot)$/.test(q.ev.st), Q = new Map(D.quests.map(q => [q.id, q])), W = ['대검', '한손검', '해머', '수렵피리', '랜스', '건랜스', '조충곤', '라이트보우건', '헤비보우건', '활'];
+  T('다른 무기에 쓰는 이벤트 소재: 배포 이벤트에서만 나오고 무기 이름이 맞음', [Object.keys(D.evw).length !== 9 && Object.keys(D.evw).length, ...Object.entries(D.evw).flatMap(([i, w]) => { const it = D.items.find(x => x.id === i); return [(!it || !it.src.length || !it.src.every(s => s[0] === 'q' && lv(Q.get(s[1])))) && i + ' 한정 소재 아님', (!w.length || w.some(x => !W.includes(x)) || new Set(w).size !== w.length) && i + ' ' + w]; }), D.evw.i2037 + '' !== '해머' && '뻣뻣 티켓', D.evw.i2039 + '' !== '대검' && '명장의 설계도']); }
 T('회피 복장 강화는 MR 12부터', [!D.farm.some(f => f.q.includes('q1323') && f.seg[0] === 'I04') || rkq('q1323') !== 1012]);
 // 설명문: 첫 줄은 핵심 한 문장, 다음 줄부터는 마침표 없는 짧은 목록
 { const all = [...D.stages.map(s => s.why), ...D.farm.map(f => f.why), ...Object.values(D.boss.info).map(i => i.key)], items = [...all.flatMap(t => t.split('\n').slice(1)), ...D.stages.flatMap(s => [...s.tip.split('\n'), ...s.note]), ...Object.values(D.tips).flatMap(w => Object.values(w).flatMap(t => t.split('\n'))), ...Object.values(D.boss.info).flatMap(i => i.how || [])];

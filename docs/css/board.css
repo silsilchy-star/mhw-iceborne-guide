@@ -44,3 +44,6 @@
 @media(max-width:760px){.elr>li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:350px){.top .nav{grid-template-columns:repeat(5,minmax(0,1fr))}.top .nav a{min-height:46px}html{scroll-padding-bottom:110px}body{padding-bottom:110px}}
 @media(prefers-reduced-motion:no-preference){.elk a:after{transition:transform .2s}.elk a:hover:after,.elk a:focus-visible:after{transform:translateX(4px) rotate(45deg)}.bdq.hit{animation:elhit .9s cubic-bezier(.2,.9,.3,1.2)}@keyframes elhit{0%{transform:perspective(900px) rotateX(-22deg) translateY(-26px);outline-color:transparent}60%{transform:none;outline-color:var(--e_ffffff,#fff)}100%{outline-color:var(--gd)}}}
+.elo{display:grid;min-height:44px;align-content:center;padding:4px 10px;border:1px dashed var(--line);border-radius:4px;font-size:15px;line-height:1.25}.elo small{font-size:14px;color:inherit}.bdq .elo{border-color:#8a6a3d}
+.bdw4 li,.c4 summary{transition:background-color .2s,box-shadow .2s}.bdw4 .lit,.c4 summary.lit{background:#ffe9a8;box-shadow:-6px 0 #a5281a}
+@media(prefers-reduced-motion:reduce){.bdw4 li,.c4 summary{transition:none}}

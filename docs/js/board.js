@@ -79,6 +79,13 @@ function makeBoard(o) {
   // 파밍에서 넘어온 퀘스트를 화면 가운데에 놓고 잠깐 강조한다
   function show(id) { var e = document.getElementById('b-' + id); if (!e) return; e.scrollIntoView({ block: e.offsetHeight > innerHeight * .6 ? 'start' : 'center' }); e.classList.add('hit'); var b = e.querySelector('.bdn'); if (b) b.focus({ preventScroll: true }); }
   function find(v) { S.q = v; S.pg = 0; document.getElementById('bdl').innerHTML = list(); }
+  // 「모을 수 있는 것」에 손이나 초점이 가면 근거가 되는 보상 칸을 밝힌다. 접힌 칸이면 펼침 단추를 밝힌다
+  function light(e) {
+    document.querySelectorAll('.bdw4 .lit,.c4 summary.lit').forEach(function (x) { x.classList.remove('lit'); });
+    var f = '.bdq .elk [data-i]', a = e.type !== 'focusout' && (e.target.closest && e.target.closest(f) || document.activeElement.closest(f)); if (!a) return;
+    a.dataset.i.split(' ').forEach(function (i) { var b = i && a.closest('.c4').querySelector('.bdw4 [data-s="' + i + '"]'); if (!b) return; var d = b.closest('details'); (d && !d.open ? d.querySelector('summary') : b.closest('li')).classList.add('lit'); });
+  }
+  ['mouseover', 'focusin', 'focusout'].forEach(function (t) { document.addEventListener(t, light); });
   // 휴대폰: 목록을 좌우로 밀면 장이 넘어간다
   var x0 = 0, y0 = 0;
   document.addEventListener('touchstart', function (e) { var b = e.target.closest && e.target.closest('.bdq0'); x0 = b && e.touches.length === 1 ? e.touches[0].clientX : 0; y0 = x0 ? e.touches[0].clientY : 0; }, { passive: true });

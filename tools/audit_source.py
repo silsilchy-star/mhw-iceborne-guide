@@ -222,6 +222,7 @@ import editorial as ED  # 손으로 쓴 안내 글
 for x, y in zip(D['farm'], ED.FARM): T('파밍 글', y[4], [x[k] for k in ('goal', 'seg', 'w', 'q', 'get', 'why', 'stop', 'alt')], list(y))
 for x, y in zip(D['field'], ED.FIELD): T('필드 글', y[3], [x[k] for k in ('seg', 'id', 'after', 't', 'd')], list(y))
 for x in D['stages']: T('구간 글', x['id'], [*(x[k] for k in ('t', 'sub', 'game', 'why', 'tip')), x['note']], [*ED.STAGE[x['id']], ED.STAGE_NOTE.get(x['id'], [])])
+for k, v in json.load(open(f'{ROOT}/source/event_gear.json', encoding='utf-8'))['items'].items(): T('이벤트 소재의 다른 무기', k, D['evw'].get(k), v)
 T('안내 글 건수', '전체', [len(D['farm']), len(D['field']), len(D['stages'])], [len(ED.FARM), len(ED.FIELD), len(ED.STAGE)])
 nk = {x['name_en'] for x in R('ko_location') if not x['name_ko'] and x['name_en'] not in XK['location']}
 for x in D['locs']: T('이름 필드', x['en'] + ' 번역 표시', x.get('nk'), 1 if x['en'] in nk else None)
