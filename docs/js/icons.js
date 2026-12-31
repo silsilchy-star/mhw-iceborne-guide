@@ -56,7 +56,7 @@
     if (/^t\d/.test(id)) return s(P[/^t(3|12|18)$/.test(id) ? 'smoke' : 'layered']);
     // 그림이 없는 방어구는 부위 등급 아이콘을 쓴다. 세트는 상의
     if (window.DexArt && LF()[id]) return '<i class="ic dxic" aria-hidden="true">' + window.DexArt.svg(LF()[id]) + '</i>';
-    return f ? kind(f.part || 'chest', f.rar || 6).replace('tile ty', 'tile ty in') : tile(id, '');
+    return f ? kind(f.part || 'chest', f.rar || 6).replace('tile ty', 'tile ty in') : tile(id, '') || (/^i\d/.test(id) && window.MatArt ? window.MatArt.pic(id) : '');
   }
   function symbol(k) {
     var signs = {left:'‹', right:'›', down:'⌄', up:'↑', check:'✓'};
@@ -84,6 +84,20 @@ window.MatArt = (function () {
   function icon(id) {
     return slots[id]?art(slots[id]):IC.entry(id);
   }
+  // 가격 자료가 없는 재료: 월드맵의 채집물 그림, 게임에서 같은 모양과 색을 쓰는 그림 순으로 찾는다. [그림, 물들일 색]
+  var SAME = { i3212: ['loot2:58'], i3211: ['loot2:58'], i3007: ['loot3:50', '#62d5ea'], i2055: ['loot3:50', '#62d5ea'], i2065: ['materials:57'], i3011: ['materials:57'], i3002: ['loot3:50', '#f2ea2a'], i3009: ['loot2:9'], i3032: ['loot2:34'], i3112: ['materials:17'], i3123: ['materials:29'], i3126: ['materials:21'], i3046: ['loot0:60'], i3048: ['loot2:6', '#e6c98d'], i3001: ['materials:58', ''], i3235: ['materials:60'], i3234: ['materials:54', '#ef5a5a'], i3037: ['map:5', '#4f9a58'], i3233: ['map:0'], i3038: ['map:44'] };
+  // 연기옥과 나이프는 쓸 수 있는 그림이 없어 직접 그렸다
+  var KNIFE = 'M31 3l6 6-17 21-8-8zM11 23l8 8-3 3-2-2-7 9-5-5 8-7-2-2z', SMOKE = 'M20 38a13 13 0 1 1 0-26 13 13 0 0 1 0 26zM16 12c-6-5 5-6 0-11M25 12c-5-4 5-6 1-10', DRAWN = { i3230: [KNIFE, '#f08cb0'], i3226: [KNIFE, '#f4f4f4'], i3227: [KNIFE, '#a18bd8'], i3228: [KNIFE, '#62d5ea'], i3229: [KNIFE, '#f2ea2a'], i3025: [SMOKE, '#f4f4f4'], i3026: [SMOKE, '#a18bd8'] };
+  var names; function nameOf(id) { if (!names) { names = {}; window.MHW.items.forEach(function (i) { names[i.id] = i.ko; }); } return names[id]; }
+  function map(n, c) { var u = 'background-image:url(art/map/markers.webp);background-size:1000% 1200%;background-position:' + n % 10 * 100 / 9 + '% ' + Math.floor(n / 10) * 100 / 11 + '%'; return '<i class="mat-art" aria-hidden="true" style="' + tint(u, 'art/map/markers.webp', c) + '"></i>'; }
+  function tint(u, f, c) { return c ? u + ';background-color:' + c + ';background-blend-mode:multiply;' + ['-webkit-mask-image:url(' + f + ')'].concat(['size', 'position'].map(function (k) { return '-webkit-mask-' + k + ':' + new RegExp('background-' + k + ':([^;]+)').exec(u)[1]; })).join(';') : u; }
+  function same(s) { var p = s[0].split(':'); if (p[0] === 'map') return map(+p[1], s[1]); var h = art(s[0]); if (s[1] === '') return h.replace('style="', 'style="filter:hue-rotate(225deg);'); return s[1] ? h.replace(/style="([^"]+)"/, function (m, u) { return 'style="' + tint(u, /url\(([^)]+)\)/.exec(u)[1], s[1]) + '"'; }) : h; }
+  // 재료 그림: 전용 그림 → 채집물 그림 → 같은 아이콘 → 직접 그린 그림. 없으면 빈 문자열
+  function pic(id) {
+    if (slots[id]) return art(slots[id]); var n = window.MapArt && window.MapArt.icons[nameOf(id)], g = window.GuideArt && window.GuideArt[id];
+    if (g) return IC.entry(id); if (n != null) return map(n); if (SAME[id]) return same(SAME[id]); var d = DRAWN[id];
+    return d ? '<i class="mat-art own" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="' + d[0] + '" fill="' + d[1] + '" stroke="#1d1d1d" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/></svg></i>' : '';
+  }
   function cost(s) {
     var shop=s[0]==='b';
     return '<span class="mat-price '+(shop?'shop':'meld')+'">'+art(shop?'materials:69':'materials:70')+'<span>'+(shop?'구입 '+s[1].toLocaleString()+'z':'마카연금 / 조사&nbsp;'+s[1].toLocaleString()+'pt / 연금치&nbsp;'+s[2].toLocaleString())+'</span></span>';
@@ -91,5 +105,5 @@ window.MatArt = (function () {
   function badge(id) {
     return (offers.get(id)||[]).map(cost).join('');
   }
-  return {icon:icon,badge:badge,cost:cost,has:function(id){return offers.has(id)}};
+  return {icon:icon,pic:pic,badge:badge,cost:cost,has:function(id){return offers.has(id)}};
 })();

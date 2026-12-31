@@ -8,8 +8,8 @@
   "5cd47b4b0f954460"
  ],
  "js/bot.js": [
-  "6",
-  "de0a0064de10097e"
+  "7",
+  "a4ff91a1bf064ae9"
  ],
  "fonts/pretendard/pretendard.css": [
   "1",
@@ -100,8 +100,8 @@
   "89587b0f11ff2ef3"
  ],
  "js/icons.js": [
-  "9",
-  "7f121d813229550a"
+  "10",
+  "6667cc0e7f505e1d"
  ],
  "js/trial.js": [
   "3",
@@ -168,12 +168,12 @@
   "ffacd9716dc883a7"
  ],
  "js/track.js": [
-  "7",
-  "b68edfe5605330d1"
+  "8",
+  "b121cbdc65272408"
  ],
  "js/app.js": [
-  "91",
-  "9dfa91d739f6cb69"
+  "93",
+  "c69a79322addd2e5"
  ],
  "js/event-link.js": [
   "2",
@@ -184,7 +184,15 @@
   "a7c7b1940b2bdd72"
  ],
  "js/target.js": [
-  "5",
-  "da6dbf70e0fa6c1d"
+  "6",
+  "ae9bf6a9fbcefbc5"
+ ],
+ "css/craft.css": [
+  "1",
+  "dc59ee3766b62a5d"
+ ],
+ "js/craft.js": [
+  "2",
+  "088c0e4c82a3a709"
  ]
 }

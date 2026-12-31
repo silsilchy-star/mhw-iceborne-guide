@@ -1,5 +1,5 @@
-// 타겟 세팅: 몬스터를 찾고 난도를 고르면 네 가지를 한 화면에서 답한다
-// 1 무기별 유리한 세팅  2 얻는 아이템  3 약점 부위  4 등장 장소
+// 타겟 세팅: 몬스터를 찾고 난도를 고르면 다섯 가지를 한 화면에서 답한다
+// 1 무기별 유리한 세팅  2 얻는 아이템  3 약점 부위  4 등장 장소  5 조합과 재료 추적 (craft.js)
 function makeTarget(A) {
   'use strict';
   var D = A.D, X = A.X, E = A.E, N = A.N, nm = A.nm, IC = A.IC, V = A.V, RK = A.RK, KS = ['LR', 'HR', 'MR'], WK = ['ls', 'db', 'sa', 'cb'], RM = matchMedia('(prefers-reduced-motion:reduce)');
@@ -87,17 +87,20 @@ function makeTarget(A) {
       '<h3>' + RK[R] + ' 퀘스트 <small class="sub">' + Q.length + '건</small></h3><ul class="mat tgqs">' + Q.slice(0, 5).map(row).join('') + '</ul>' + (Q.length > 5 ? '<details><summary>나머지 퀘스트 ' + (Q.length - 5) + '건</summary><ul class="mat tgqs">' + Q.slice(5).map(row).join('') + '</ul></details>' : '') + '</section>';
   }
 
+  // ── 5 준비물 조합과 재료 추적
+  function craft(m, R) { return '<section class="card tgc" id="tg-craft"><h2><i aria-hidden="true">5</i>조합과 재료 추적</h2><p class="s"><b>이 몬스터에게 통하는 준비물</b>입니다. 고르면 조합법, 재료 입수처, 채집 지도가 나옵니다.</p>' + A.craft().target(m, R) + '</section>'; }
+
   // ── 고른 대상
   function hero(m, R, p) {
     var L = lead(m)[0], P = places(m, R), G = guiding(m, R), Q = quests(m, R), e = A.topEl(m).map(function (k) { return A.EL[k]; }).join(', ');
-    var J = [['set', '유리한 세팅', e ? e + '속성 약점' : '물리 위주'], ['item', '얻는 아이템', drops(m.id, R).length + '종'], ['weak', '약점 부위', E(L[0][0])], ['where', '등장 장소', P.length ? N(P[0][0]) + (P.length > 1 ? ' 외 ' + (P.length - 1) + '곳' : '') : G.length ? '인도하는 땅' : Q[0] && Q[0].loc ? N(Q[0].loc) : '퀘스트']];
+    var J = [['set', '유리한 세팅', e ? e + '속성 약점' : '물리 위주'], ['item', '얻는 아이템', drops(m.id, R).length + '종'], ['weak', '약점 부위', E(L[0][0])], ['where', '등장 장소', P.length ? N(P[0][0]) + (P.length > 1 ? ' 외 ' + (P.length - 1) + '곳' : '') : G.length ? '인도하는 땅' : Q[0] && Q[0].loc ? N(Q[0].loc) : '퀘스트'], ['craft', '조합과 재료 추적', '준비물 ' + A.craft().pack(m, R).length + '종']];
     return '<section class="tgt" aria-label="선택한 타겟"><div class="tgi">' + IC.m(m) + '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 30V8h22M70 8h22v22M92 70v22H70M30 92H8V70"/></svg></div><div class="tgn"><p>' + RK[R] + ' 랭크 / ' + A.rkTx(pairs(m.id, R)[0].R) + '부터</p><h1 tabindex="-1">' + N(m) + '</h1><button type="button" class="btn" data-s="' + m.id + '">몬스터 상세 정보</button></div><ol class="tgj">' + J.map(function (j, i) { return '<li><button type="button" data-tg="j" data-v="' + j[0] + '"><i aria-hidden="true">' + (i + 1) + '</i><span>' + j[1] + '<b>' + j[2] + '</b></span></button></li>'; }).join('') + '</ol></section>';
   }
   function html() {
     var m = V.tm && X[V.tm], R = V.tr, p = m && R && pick(m.id, R), h = '<div class="wrap stack tgpage">' + (p ? '<p class="ttl">타겟 세팅</p>' : '<h1 class="ttl">타겟 세팅</h1>') + picker();
-    if (!m) return h + '<p class="keyline"><b>몬스터를 고르면</b> 유리한 세팅, 얻는 아이템, 약점 부위, 등장 장소를 보여 줍니다.</p></div>';
+    if (!m) return h + '<p class="keyline"><b>몬스터를 고르면</b> 유리한 세팅, 얻는 아이템, 약점 부위, 등장 장소, 준비물 조합을 보여 줍니다.</p></div>';
     if (!p) return h + '<p class="keyline tgask">' + IC.m(m) + '<span><b>' + N(m) + '</b>의 난도를 선택하십시오.<br>난도에 따라 세팅과 얻는 아이템이 달라집니다.</span></p></div>';
-    return h + hero(m, R, p) + setups(p, pairs(m.id, R)) + items(m.id, R) + weak(m) + where(m, R) + '</div>';
+    return h + hero(m, R, p) + setups(p, pairs(m.id, R)) + items(m.id, R) + weak(m) + where(m, R) + craft(m, R) + '</div>';
   }
 
   // ── 주소와 조작
