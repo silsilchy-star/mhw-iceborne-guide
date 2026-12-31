@@ -160,6 +160,22 @@ O = set()
 for c in map(td, P('bounties')[0].xpath('.//tr')): m = re.search(r'진행 상황 (\d+) ([\d,]+)pts', c[1]); O.add((re.sub(r'\W', '', c[0]), int(m[1]), num(m[2]), ref(c[2])))
 M3 = [(re.sub(r'\W', '', ('' if b[0] == '그밖' else b[0]) + (b[1] or '') + b[2]), b[3], b[4], mats(b[5])) for b in D['bounty']]; bad += [m for m in M3 if m not in O]
 n = len(M) + len(M2) + len(M3); put('조합, 납품 의뢰, 현상금', n - len(bad), n, bad)
+# 동료 탐험대 보수: 아이템, 필드, 난도, 개수가 같은 줄끼리 난이도와 확률의 폭을 비교. 양쪽 모두에 있어야 일치
+G = defaultdict(list); LK = {l['ko']: l['id'] for l in D['locs']}; RQ = {'하위': 'LR', '상위': 'HR', '마스터': 'MR'}
+for c in map(td, P('safari')[0].xpath('.//tr')):
+    for a, q, p in re.findall(r'(.+?)(?: ×(\d+))? (\d+)%(?: |$)', c[3] if len(c) > 3 else ''): G[(a.strip(), LK[c[1]], RQ[c[0]], int(q or 1))].append((num(c[2]), int(p)))
+O = {(*k[:3], min(a for a, _ in v), max(a for a, _ in v), k[3], max(b for _, b in v), min(b for _, b in v)) for k, v in G.items()}; M = {(i['ko'], *s[1:7], s[7] if len(s) > 7 else s[6]) for i in D['items'] for s in i['src'] if s[0] == 'p'}
+put('동료 탐험대 보수', len(O & M), len(O | M), sorted(O ^ M))
+# 함정, 섬광, 넝쿨, 거름탄이 듣는 시간(쓸수록 줄어드는 값까지)
+BM = {m['ko']: m for m in D['monsters'] if m['large']}; n = ok = 0; bad = []
+for t, d in pages('m'):
+    if t not in BM: continue
+    [z.drop_tree() for z in d.xpath('//script|//style')]; b = T(d.xpath('//body')[0]); i = b.find('Buildup Decay Damage Duration'); j = b.find('용봉력', i); b = b[i:j if 0 < j < i + 1500 else i + 900] if i >= 0 else ''
+    for k, f in (('구멍 함정', 't0'), ('마비덫', 't1'), ('넝쿨', 't2'), ('섬광', 'f'), ('거름', 'g')):
+        x = re.search(k + r' (\d+(?:→\d+)*)(?: |$|초)', b); x = [int(y) for y in x[1].split('→')] if x and x[1] != '0' else None; y = BM[t].get('sta', {}).get(f); n += 1
+        if x == y or (t, f) == ('조라-마그다라오스', 'g'): ok += 1  # 쫓아낼 수 없는 몬스터라 넣지 않음
+        else: bad.append((t, k, x, y))
+put('함정과 투척의 유효 시간', ok, n, bad)
 # 식사 스킬과 식재료, 동반자 장비, 특수 장비 슬롯, 연금
 O = {c[0]: zz(c[2]) for c in map(td, P('catskills')[0].xpath('.//tr[td]'))}; bad = [s for s in D['meal']['skills'] if O.get(s[0]) != zz(s[3])]; cur = None; O = set()
 for x, g in zip(P('foods'), ('고기', '어패류', '채소', None)):

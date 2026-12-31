@@ -69,6 +69,9 @@ for m, r, _, c, t in MF:
 for i in b['items']:  # 개체마다 표가 다른 소형 몬스터는 가장 높은 확률만 실려 있다
     for s in i['src']:
         if s[0] == 'm' and s[2] == 'MR' and s[3] == '본체 갈무리' and s[1] in (MI['가우시카'], MI['보와보와']): s[3] = '본체 갈무리(개체별 최고)'
+for m, r, c, i, n, o, p in json.load(open(f'{ROOT}/source/monster_rewards_fix.json', encoding='utf-8'))['best']:
+    if o is not None: byko[i]['src'].remove(['m', MI[m], r, c, n, o])
+    byko[i]['src'].append(['m', MI[m], r, c, n, p])
 # 소형 몬스터 육질: 기본 자료(build_base.py)는 대형만 싣는다. 원자료에 없는 종은 source/small_hitzones.json
 SH = json.load(open(f'{ROOT}/source/small_hitzones.json', encoding='utf-8'))['list']; SZ = {}
 for x in __import__('csv').DictReader(open(f'{ROOT}/source/monster_hitzones.csv', encoding='utf-8')):

@@ -60,7 +60,7 @@ function makeTrack(A) {
   var LAND = { '낮음': 0, '중간': 6, '높음': 14, '역전': 10 }, cache = {}, depth = 0;
   function item(id, R) {
     var it = X[id], C = [], byM = {}, byQ = {}, key = id + R; if (cache[key]) return cache[key];
-    it.src.forEach(function (s) { if (s[0] === 'm' && s[2] === R) (byM[s[1]] = byM[s[1]] || []).push(s); if (s[0] === 'q' && X[s[1]].rank === R) (byQ[s[1]] = byQ[s[1]] || []).push(s); });
+    it.src.forEach(function (s) { if (s[0] === 'm' && s[2] === R && !/출현 임무 미확인/.test(s[3])) (byM[s[1]] = byM[s[1]] || []).push(s); if (s[0] === 'q' && X[s[1]].rank === R) (byQ[s[1]] = byQ[s[1]] || []).push(s); });
     var put = function (o) { if (o.m && !o.q && big(o.m) && !meets(o.m, R)) { o.ev = true; o.e += 60; } o.c = o.n ? o.n.cost + o.e : o.e; C.push(o); };
     D.quests.forEach(function (q) {
       if (q.rank !== R || !byQ[q.id] && !q.goals.some(function (g) { return byM[g.m] && !rep(q, g.m); })) return; var miss = 1, how = {};

@@ -157,6 +157,9 @@ for part, k in ((None, 'weapons'), (1, 'armor')):
 QF = J('quest_rewards_full')['quests']; XQ = XT['quest']; QM = J('quest_mul')['mul']; FG = J('free_gates')['q']; CR = J('crowns'); MP = J('monster_parts'); ME = J('monster_extra')
 CY = J('carry')['q']
 for q in D['quests']: T('운반 경로', q['ko'], q.get('carry'), CY.get(q['id'][1:]))
+SF = {}
+for k, *v in XT['safari']: SF.setdefault(k, []).append(['p', *v])
+for i in D['items']: T('동료 탐험대 보수', i['ko'], [s for s in i['src'] if s[0] == 'p'], SF.get(i['ko'], []))
 for k, v in QF.items(): T('임무 랭크 포인트', k, [ID[k]['hrp'], D['box'][ID[k]['bx']]], [v['p'], [[IN[i], n, c] for i, n, c in v['s']]])
 for k, v in XQ.items():
     hp = [[*r, *(QM.get(k, {}).get(f'{r[0]}@{r[1]}') or QM.get(k, {}).get(r[0], []))] for r in v[4] or []] if v[4] is not None else None; T('임무 제한과 체력', k, ID[k]['x'], [*v[:4], hp])

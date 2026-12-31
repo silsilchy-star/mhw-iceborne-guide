@@ -83,8 +83,8 @@ function makeCraft(A) {
     var text = (c ? E(c.n) + ' → ' : '') + T.way.map(function (q) { return N(q.id) + ' ' + q.z + '번'; }).join(' → '), seen = [], apart = T.way.map(function (q) { var x = q.x; seen.forEach(function (o) { if (Math.abs(o[1] - q.y) < v[3] * .085 && Math.abs(o[0] - x) < v[2] * .085) x = o[0] + v[2] * .085; }); if (x > v[0] + v[2] * .95) x = q.x; seen.push([x, q.y]); return x; }), rest = y.dots.filter(function (q) { return T.way.indexOf(q) < 0; }), place = function (q) { return 'style="' + at(q.x, q.y) + '" title="' + E(nm(q.id)) + ' ' + q.z + '번 구역' + (q.about ? ' (구역 안 위치 미확인)' : '') + '"'; }, face = function (q) { return q.m ? IC.m(X[q.m]) : pic(q.id); };
     return '<figure class="cfg"><div class="cfw" style="aspect-ratio:' + v[2].toFixed(0) + '/' + v[3].toFixed(0) + '" role="img" aria-label="' + E(nm(f.id)) + ' ' + L.ko + ' 재료 지도. ' + text + '"><svg viewBox="' + v.map(function (q) { return q.toFixed(0); }).join(' ') + '" aria-hidden="true"><image href="art/map/' + f.id + '-' + L.id + '.webp" x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '"/>' +
       Object.keys(hot).filter(function (z) { return L.z[z]; }).map(function (z) { return '<path class="cfz" d="' + L.z[z].d + '" fill-rule="evenodd" stroke-width="' + (1.4 * u).toFixed(1) + '"/>'; }).join('') + (way.length > 1 ? '<path class="cfl" pathLength="100" d="M' + way.join('L') + '" stroke-width="' + (4 * u).toFixed(1) + '"/>' : '') + '</svg>' +
-      rest.map(function (q) { return '<i class="cfq' + (q.about ? ' ab' : '') + '" ' + place(q) + '>' + face(q) + '</i>'; }).join('') + (c ? '<i class="cfc ' + (T.way[0].y < c.at[1] ? 'dn' : 'up') + '" style="' + at(c.at[0], c.at[1]) + '">캠프</i>' : '') +
-      T.way.map(function (q, i) { return '<i class="cfq on' + (q.about ? ' ab' : '') + '" style="' + at(apart[i], q.y) + ';--k:' + i + '" title="' + E(nm(q.id)) + ' ' + q.z + '번 구역">' + face(q) + '<b>' + (i + 1) + '</b></i>'; }).join('') + '</div><figcaption><b>' + N(f.id) + ' ' + L.ko + '</b><ol class="cfr">' + (c ? '<li>' + E(c.n) + ' 출발</li>' : '') + T.way.map(function (q, i) { return '<li><b>' + (i + 1) + '</b> ' + (q.m ? N(q.m) + '에게서 ' : '') + N(q.id) + ' <small>' + q.z + '번 구역</small></li>'; }).join('') + '</ol><small class="sub">점선은 가까운 순서만 표시하며 실제 길과 다를 수 있습니다.' + (y.dots.some(function (q) { return q.about; }) ? ' 점선 테두리는 구역까지만 확인한 위치입니다.' : '') + '</small></figcaption></figure>' + mapBtn(f, L);
+      rest.map(function (q) { return '<i class="cfq' + (q.about ? ' ab' : '') + '" data-v="' + q.id + '" ' + place(q) + '>' + face(q) + '</i>'; }).join('') + (c ? '<i class="cfc ' + (T.way[0].y < c.at[1] ? 'dn' : 'up') + '" style="' + at(c.at[0], c.at[1]) + '">캠프</i>' : '') +
+      T.way.map(function (q, i) { return '<i class="cfq on' + (q.about ? ' ab' : '') + '" data-v="' + q.id + '" style="' + at(apart[i], q.y) + ';--k:' + i + '" title="' + E(nm(q.id)) + ' ' + q.z + '번 구역">' + face(q) + '<b>' + (i + 1) + '</b></i>'; }).join('') + '</div><figcaption><b>' + N(f.id) + ' ' + L.ko + '</b><ol class="cfr">' + (c ? '<li>' + E(c.n) + ' 출발</li>' : '') + T.way.map(function (q, i) { return '<li data-v="' + q.id + '"><b>' + (i + 1) + '</b> ' + (q.m ? N(q.m) + '에게서 ' : '') + N(q.id) + ' <small>' + q.z + '번 구역</small></li>'; }).join('') + '</ol><small class="sub">점선은 가까운 순서만 표시하며 실제 길과 다를 수 있습니다.' + (y.dots.some(function (q) { return q.about; }) ? ' 점선 테두리는 구역까지만 확인한 위치입니다.' : '') + '</small></figcaption></figure>' + mapBtn(f, L);
   }
   // 월드맵은 한 번에 한 재료를 강조하므로, 고른 재료(없으면 동선의 첫 재료)로 연다
   function mapBtn(f, L) { var ids = U.sel ? [U.sel] : cur().P.order, s = null; ids.some(function (id) { s = places(id, ctx.R).filter(function (p) { return p.f === f.id; })[0]; return s && (s = [s, id]); }); if (!s) return ''; var p = s[0]; return p.i != null ? '<button type="button" class="btn" data-a="spot" data-f="' + f.id + '" data-i="' + p.i + '" data-r="' + ctx.R + '">월드맵에서 ' + N(s[1]) + ' 보기</button>' : '<button type="button" class="btn" data-a="where" data-m="' + p.m + '" data-f="' + f.id + '">월드맵에서 ' + N(p.m) + ' 보기</button>'; }
@@ -95,12 +95,12 @@ function makeCraft(A) {
 
   // ── 사냥감에 맞는 준비물: [아이템, 묶음, 이유]
   function pack(m, R) {
-    var s = m.sta || {}, t = m.traps || [], o = [], put = function (ko, g, w) { var i = D.items.filter(function (x) { return x.ko === ko && made(x.id); })[0]; if (i) o.push([i.id, g, w]); }, sec = function (a) { return a && a[0] ? '첫 번째 ' + a[0] + '초' : '통함'; }, at = (m.hab || []).map(function (h) { return h[0]; });
+    var s = m.sta || {}, t = m.traps || [], o = [], put = function (ko, g, w) { var i = D.items.filter(function (x) { return x.ko === ko && made(x.id); })[0]; if (i) o.push([i.id, g, w]); }, sec = function (a) { return a && a[0] ? '첫 번째 ' + a[0] + '초' : '통함'; }, in_ = function (f) { return A.at(f, R).some(function (y) { return y.m === m.id; }); };
     if (t[0]) put('구멍 함정', '함정과 투척', '구멍 함정이 통함, ' + sec(s.t0)); if (t[1]) put('마비덫', '함정과 투척', '마비덫이 통함, ' + sec(s.t1)); if (t[0] || t[1]) put('포획용마취옥', '함정과 투척', '포획할 때 함정과 함께 사용');
     if (s.f && s.f[0]) put('슬링어 섬광탄', '함정과 투척', '섬광이 통함, ' + sec(s.f)); if (/디아블로스/.test(nm(m.id))) put('슬링어 음폭탄', '함정과 투척', '땅속에 숨었을 때 끌어냄');
     put('슬링어 거름탄', '함정과 투척', '난입한 다른 몬스터를 쫓아냄');
     put('그레이트 회복약', '회복', '기본 회복약'); put('비약', '회복', '체력을 최대로 회복'); put('고대의 비약', '회복', '체력과 스태미나를 최대로 회복'); put('생명의 가루', '회복', '주변 동료도 함께 회복');
-    if (m.ail && m.ail.poison) put('해독약', '회복', '이 몬스터의 독을 해제'); if (at.indexOf('l5') >= 0) put('쿨드링크', '회복', nm('l5') + '의 더위 대비'); if (at.indexOf('l12') >= 0) put('핫드링크', '회복', nm('l12') + '의 추위 대비');
+    if (m.ail && m.ail.poison) put('해독약', '회복', '이 몬스터의 독을 해제'); if (in_('l5')) put('쿨드링크', '회복', nm('l5') + '의 더위 대비'); if (in_('l12')) put('핫드링크', '회복', nm('l12') + '의 추위 대비');
     put('그레이트 귀인약', '강화', '공격력 강화'); put('그레이트 경화약', '강화', '방어력 강화'); put('대형나무통폭탄', '폭탄', '잠든 몬스터를 깨울 때 사용'); put('대형나무통폭탄G', '폭탄', '대형나무통폭탄의 강화판');
     return o;
   }
@@ -114,7 +114,7 @@ function makeCraft(A) {
   }
 
   function draw(k) {
-    var e = document.getElementById('cf'); if (!e) return; e.innerHTML = body(); e.classList.remove('go', 'way'); if (k) { void e.offsetWidth; e.classList.add(k); }
+    var e = document.getElementById('cf'); if (!e) return; e.innerHTML = body(); e.dataset.lit = ''; e.classList.remove('go', 'way', 'lit'); if (k) { void e.offsetWidth; e.classList.add(k); }
     var id = cur().id; document.querySelectorAll('.cfk [data-cf=pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === id); }); document.querySelectorAll('#craft [data-cf=r]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === ctx.R); });
   }
   function toBoard() { var e = document.querySelector('#cf .cfname'); if (!e) return; e.focus({ preventScroll: true }); scrollTo({ top: document.getElementById('cf').getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 12, behavior: RM.matches ? 'auto' : 'smooth' }); }
@@ -128,6 +128,9 @@ function makeCraft(A) {
     if (k === 'alt') { U.alt = +v; U.sel = U.f = U.l = null; draw('go'); } else if (k === 'n') { U.n = +v; draw(); } else if (k === 'sel') { U.sel = U.sel === v ? null : v; U.f = U.l = null; draw('way'); } else if (k === 'f') { U.f = v; U.l = null; draw('way'); } else if (k === 'l') { U.l = v; draw('way'); }
     var b = document.querySelector(back) || document.querySelector('#cf .cfp'); if (b) b.focus({ preventScroll: true });
   });
+  // 재료 카드나 동선 이름을 가리키면 지도에서 그 재료의 자리만 밝힌다
+  function light(e) { var b = document.getElementById('cf'); if (!b) return; var S = '#cf .cft li,#cf .cfr li[data-v]', on = document.activeElement, t = e.target.closest && e.target.closest(S) || on && on.matches(':focus-visible') && on.closest(S), v = t ? t.dataset.v || t.querySelector('.cfp').dataset.v : ''; if (b.dataset.lit === v) return; b.dataset.lit = v; var any = v && b.querySelector('.cfq[data-v="' + v + '"]'); b.classList.toggle('lit', !!any); b.querySelectorAll('.cfq').forEach(function (q) { q.classList.toggle('hi', !!any && q.dataset.v === v); }); }
+  document.addEventListener('pointerover', light); document.addEventListener('focusin', light);
   function mount() { if (!U.go || !document.getElementById('craft')) return; U.go = false; draw('go'); toBoard(); }
   return { target: target, farm: farm, plan: plan, places: places, fields: fields, tour: tour, pack: pack, mount: mount, made: made };
 }
