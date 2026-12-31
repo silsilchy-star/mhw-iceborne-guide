@@ -26,7 +26,7 @@ function makeBoard(o) {
       (q.pre || []).map(function (p) { return '<small>선행: ' + o.li(p) + (mem.done[p] ? ' 완료' : '') + '</small>'; }).join('') + (q.gate ? '<small>' + E(q.gate[0]) + '</small>' : '') +
       (q.ev.st === 'rot' ? '<span class="bdw">2주 교대 개최</span>' : '') + (q.ev.ps4 ? '<span class="bdw">PS4 전용</span>' : '');
   }
-  function item(q) { var t = (q.obj || '').replace(/ \d+개 납품$/, ''); return D.items.filter(function (i) { return i.ko === t; })[0]; }
+  function item(q) { var t = (q.obj || '').replace(/ \d+개 납품$/, '').replace('후루츠', '후르츠'); /* 목표 글의 표기가 아이템 이름과 다르다 */ return D.items.filter(function (i) { return i.ko === t; })[0]; }
   function goal(q) {
     var v = verb(q), h = '', it = v === '납품' && item(q), n = v === '납품' && /(\d+)개/.exec(q.obj);
     if (v === '납품') h = '<li class="bdt"><span class="bdp">' + (it && IC.entry(it.id) || mark('납품')) + '</span>' + (n ? '<i>×' + n[1] + '</i>' : '') + '</li>';

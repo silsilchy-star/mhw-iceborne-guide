@@ -1,10 +1,126 @@
 {
  "_note": "들고 옮겨 납품하는 물건의 위치와 경로. path는 [구역 번호, 할 일] 순서이고 pick은 물건을 드는 구역, to는 납품하는 캠프의 구역. 게임 안에서 직접 확인한 값이 아니라 여러 공략의 검색 요약이 서로 같은 내용만 적는다",
  "_checked": "2026-12-31",
- "src": ["https://game8.co/games/Monster-Hunter-World/archives/314952", "https://game8.jp/mhw/289500", "https://altema.jp/mhw/quest/370", "https://tanage.hatenablog.jp/entry/mhwi-yukemuri", "https://www.inven.co.kr/board/mhf/1754/607486"],
+ "src": [
+  "https://game8.co/games/Monster-Hunter-World/archives/314952",
+  "https://game8.jp/mhw/289500",
+  "https://altema.jp/mhw/quest/370",
+  "https://tanage.hatenablog.jp/entry/mhwi-yukemuri",
+  "https://www.inven.co.kr/board/mhf/1754/607486",
+  "https://noshilog.com/mhw-carry-soshokuryunotamago",
+  "https://simogames.com/mhw-syou-taago/",
+  "https://noshilog.com/mhw-carry-hiryunotamago",
+  "https://simogames.com/mhw-hiryu-tamao/",
+  "https://game8.jp/mhw/198098",
+  "https://noshilog.com/mhw-carry-nikunokatamari",
+  "https://altema.jp/mhw/item/806",
+  "https://www.gosunoob.com/monster-hunter-world/lump-of-meat-location-meat-of-the-matter-quest/"
+ ],
  "q": {
-  "1424": {"what": "탕화 암석", "n": 2, "field": "l12", "pick": 13, "to": 5,
-   "path": [[12, "난파선 캠프에서 출발해 덩굴을 타고 13번으로 이동"], [13, "작은 온천을 지나 안쪽 온천 옆의 김이 나는 노란 돌을 들기"], [5, "13번 남쪽으로 나가 서쪽 캠프의 지급품 BOX에 납품"]],
-   "tip": ["**서쪽 캠프에서만 납품**: 든 채로는 웅크릴 수 없어 중앙 캠프와 북동 캠프에 들어갈 수 없음", "**은신 복장 추천**: 운반 중 대형 몬스터를 피하기 쉬움"]}
+  "364": {
+   "what": "초식룡의 알",
+   "n": 2,
+   "field": "l2",
+   "pick": 4,
+   "to": 1,
+   "path": [
+    [
+     1,
+     "남서 캠프에서 출발해 남쪽 가장자리를 따라 동쪽으로 이동"
+    ],
+    [
+     4,
+     "구역 남쪽의 움푹한 곳, 아프케로스 무리 뒤의 둥지에서 알을 들기"
+    ],
+    [
+     1,
+     "온 길로 돌아가 지급품 BOX에 납품"
+    ]
+   ],
+   "tip": [
+    "**12번 구역의 알은 다른 알**: 비룡의 알이므로 이 퀘스트에 납품할 수 없음",
+    "**은신 복장 추천**: 알을 들면 아프케로스가 공격함"
+   ]
+  },
+  "452": {
+   "what": "비룡의 알",
+   "n": 2,
+   "field": "l1",
+   "pick": 16,
+   "to": 17,
+   "path": [
+    [
+     17,
+     "고대수 캠프에서 출발해 바로 옆 둥지로 이동"
+    ],
+    [
+     16,
+     "리오레우스와 리오레이아의 둥지에서 알을 들기"
+    ],
+    [
+     15,
+     "지름길은 웅크려야 지나갈 수 있으므로 15번으로 돌아가기"
+    ],
+    [
+     17,
+     "고대수 캠프의 지급품 BOX에 납품"
+    ]
+   ],
+   "tip": [
+    "**고대수 캠프부터 설치**: 없으면 먼 캠프까지 옮겨야 함",
+    "**은신 복장 추천**: 알을 들면 비룡이 쫓아옴. 들키면 알을 떨어뜨리기 쉬움"
+   ]
+  },
+  "583": {
+   "what": "고기 덩어리",
+   "n": 2,
+   "field": "l4",
+   "pick": 13,
+   "to": 11,
+   "path": [
+    [
+     11,
+     "중앙 캠프에서 출발"
+    ],
+    [
+     13,
+     "오도가론의 둥지 안쪽, 덩굴을 헤치고 들어간 곳의 사체에서 고기를 들기"
+    ],
+    [
+     11,
+     "온 길로 돌아가 지급품 BOX에 납품"
+    ]
+   ],
+   "tip": [
+    "**중앙 캠프에 납품**: 13번에서 가장 가까운 캠프",
+    "**은신 복장 추천**: 고기를 들면 몬스터가 몰려듦",
+    "길에 있는 소형 몬스터를 먼저 처치하면 옮기기 쉬움"
+   ]
+  },
+  "1424": {
+   "what": "탕화 암석",
+   "n": 2,
+   "field": "l12",
+   "pick": 13,
+   "to": 5,
+   "path": [
+    [
+     12,
+     "난파선 캠프에서 출발해 덩굴을 타고 13번으로 이동"
+    ],
+    [
+     13,
+     "작은 온천을 지나 안쪽 온천 옆의 김이 나는 노란 돌을 들기"
+    ],
+    [
+     5,
+     "13번 남쪽으로 나가 서쪽 캠프의 지급품 BOX에 납품"
+    ]
+   ],
+   "tip": [
+    "**서쪽 캠프에서만 납품**: 든 채로는 웅크릴 수 없어 중앙 캠프와 북동 캠프에 들어갈 수 없음",
+    "**은신 복장 추천**: 운반 중 대형 몬스터를 피하기 쉬움"
+   ]
+  }
  }
 }
