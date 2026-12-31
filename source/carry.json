@@ -1,0 +1,10 @@
+{
+ "_note": "들고 옮겨 납품하는 물건의 위치와 경로. path는 [구역 번호, 할 일] 순서이고 pick은 물건을 드는 구역, to는 납품하는 캠프의 구역. 게임 안에서 직접 확인한 값이 아니라 여러 공략의 검색 요약이 서로 같은 내용만 적는다",
+ "_checked": "2026-12-31",
+ "src": ["https://game8.co/games/Monster-Hunter-World/archives/314952", "https://game8.jp/mhw/289500", "https://altema.jp/mhw/quest/370", "https://tanage.hatenablog.jp/entry/mhwi-yukemuri", "https://www.inven.co.kr/board/mhf/1754/607486"],
+ "q": {
+  "1424": {"what": "탕화 암석", "n": 2, "field": "l12", "pick": 13, "to": 5,
+   "path": [[12, "난파선 캠프에서 출발해 덩굴을 타고 13번으로 이동"], [13, "작은 온천을 지나 안쪽 온천 옆의 김이 나는 노란 돌을 들기"], [5, "13번 남쪽으로 나가 서쪽 캠프의 지급품 BOX에 납품"]],
+   "tip": ["**서쪽 캠프에서만 납품**: 든 채로는 웅크릴 수 없어 중앙 캠프와 북동 캠프에 들어갈 수 없음", "**은신 복장 추천**: 운반 중 대형 몬스터를 피하기 쉬움"]}
+ }
+}

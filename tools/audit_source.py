@@ -155,6 +155,8 @@ for part, k in ((None, 'weapons'), (1, 'armor')):
         if o: T('동반자 장비 수치', x[0], x[:len(o)], o)
         elif len(c) > 4 and isinstance(c[4], list): T('동반자 장비 수치', x[0], x[1:-3] if part is None else x[2:-3], c[4])
 QF = J('quest_rewards_full')['quests']; XQ = XT['quest']; QM = J('quest_mul')['mul']; FG = J('free_gates')['q']; CR = J('crowns'); MP = J('monster_parts'); ME = J('monster_extra')
+CY = J('carry')['q']
+for q in D['quests']: T('운반 경로', q['ko'], q.get('carry'), CY.get(q['id'][1:]))
 for k, v in QF.items(): T('임무 랭크 포인트', k, [ID[k]['hrp'], D['box'][ID[k]['bx']]], [v['p'], [[IN[i], n, c] for i, n, c in v['s']]])
 for k, v in XQ.items():
     hp = [[*r, *(QM.get(k, {}).get(f'{r[0]}@{r[1]}') or QM.get(k, {}).get(r[0], []))] for r in v[4] or []] if v[4] is not None else None; T('임무 제한과 체력', k, ID[k]['x'], [*v[:4], hp])

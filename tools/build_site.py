@@ -26,6 +26,7 @@ for i, (g, p) in json.load(open(f'{ROOT}/source/free_gates.json', encoding='utf-
     q = Q[f'q{i}']
     if g and not q.get('gate'): q['gate'] = [g, 'ref']
     if p and not q.get('pre'): q['pre'] = [f'q{x}' for x in p]
+for i, c in json.load(open(f'{ROOT}/source/carry.json', encoding='utf-8'))['q'].items(): Q[f'q{i}']['carry'] = c  # 운반 납품의 위치와 경로
 for i, p in E.SPRE.items(): Q[f'q{i}']['pre'] = [f'q{x}' for x in p]
 for q in b['quests']:
     if q['cat'] in ('event', 'challenge'): q['ev'] = ev.get(q['id'], {'st': 'check'})
