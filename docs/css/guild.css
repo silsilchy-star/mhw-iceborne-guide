@@ -115,5 +115,5 @@ main>.wrap{padding-top:20px}
 @media(max-width:760px),(min-width:1371px) and (max-width:1500px){.top .bar:has(#q:focus) .guild-open{display:none}}
 @media(max-width:400px){.top .bar:has(#q:focus) :is(.brand,#theme){display:none}}
 @media(min-width:761px){.top .searchbar{min-width:200px}}
-@media(min-width:1371px){.top .bar{max-width:1560px}}
+@media(min-width:1371px){.top .bar{max-width:1680px}}
 @media(min-width:1371px) and (max-width:1500px){.top .brand small{display:none}}

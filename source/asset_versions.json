@@ -8,8 +8,8 @@
   "5cd47b4b0f954460"
  ],
  "js/bot.js": [
-  "4",
-  "39f2ac2a975a6919"
+  "5",
+  "528650f0957fce4a"
  ],
  "fonts/pretendard/pretendard.css": [
   "1",
@@ -20,24 +20,24 @@
   "38d277af4422996e"
  ],
  "css/guild.css": [
-  "6",
-  "e8d24e7a2caa1055"
+  "7",
+  "588f376f4cf85bcd"
  ],
  "css/hunt-road.css": [
   "4",
   "ac841b61a3afe7ef"
  ],
  "css/timeline.css": [
-  "7",
-  "aec48f4c204b8baf"
+  "9",
+  "a93acedbf77efe2e"
  ],
  "css/motion.css": [
   "2",
   "13b9dfe6bb6f6453"
  ],
  "css/board.css": [
-  "6",
-  "0d73fdd17274a9d9"
+  "8",
+  "e06ebdd650732bfd"
  ],
  "css/fx.css": [
   "39",
@@ -56,8 +56,8 @@
   "5229b794b914a596"
  ],
  "css/themes.css": [
-  "6",
-  "a01b1cb4672702e6"
+  "7",
+  "c2dfc03be1abe5aa"
  ],
  "js/theme.js": [
   "2",
@@ -100,8 +100,8 @@
   "89587b0f11ff2ef3"
  ],
  "js/icons.js": [
-  "8",
-  "5c1a3f56ccbdbe89"
+  "9",
+  "7f121d813229550a"
  ],
  "js/trial.js": [
   "3",
@@ -136,8 +136,8 @@
   "21fdc70ac440cc1b"
  ],
  "js/board.js": [
-  "3",
-  "f09075f1627ab6e7"
+  "4",
+  "b7299022970de199"
  ],
  "js/quest.js": [
   "2",
@@ -172,7 +172,11 @@
   "405c7221d4526292"
  ],
  "js/app.js": [
-  "86",
-  "99097b783944cdc2"
+  "87",
+  "691ffdb4376ee381"
+ ],
+ "js/event-link.js": [
+  "1",
+  "14b6a0edc82550e1"
  ]
 }
